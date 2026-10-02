@@ -1,0 +1,31 @@
+# Draft settings. Fill and freeze these after inspecting the GDC mutation files.
+analysis_status: draft
+reference_genome: null
+matrix_generation:
+  qc_run: results/qc/full_cohort/run_20260927T125335969868Z
+  output_root: data/derived/mutation_context
+  reference_genome: GRCh38
+cosmic_version: null
+candidate_sbs_signatures: []
+candidate_id_signatures: []
+primary_method: SigProfilerAssignment
+independent_method: null  # MuSiCal is proposed in the implementation plan.
+
+sample_selection:
+  tumour_sample_types: ["Primary Tumor"]
+  duplicate_sample_rule: null
+
+process_classes:
+  planned_labels:
+    - MMRd
+    - POLE
+    - CIN_clock_like_MSS
+    - exploratory_colibactin
+    - uncertain_mixed
+  thresholds: null
+  minimum_colibactin_subgroup_size: null
+
+notes: >-
+  Confirm genome build, COSMIC release, candidate signatures, duplicate handling,
+  classification thresholds, and the independent tool before formal results.
+  CIN classification also needs copy-number evidence.
