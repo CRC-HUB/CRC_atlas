@@ -1,0 +1,15 @@
+{
+  "input": "C:\\Users\\User\\Desktop\\Dr_nehme\\Colorectal\\crc_mutational_process\\data_extraction\\pephub_with_overall_design.csv",
+  "records": 500,
+  "design_errors": 3,
+  "design_missing": 3,
+  "method": "TF-IDF word and bigram cosine similarity; title repeated twice, overall design once",
+  "neighbors_per_node": 5,
+  "minimum_similarity": 0.15,
+  "edge_rule": "union of each node’s top-k qualifying neighbors; actual degree may exceed k",
+  "group_rule": "connected components of selected graph; isolated nodes labelled isolated",
+  "edges": 329,
+  "groups": 72,
+  "isolated": 253,
+  "warning": "Keyword overlap is not evidence of biological equivalence; connected components may join indirectly. Review high scoring pairs and adjust threshold."
+}
