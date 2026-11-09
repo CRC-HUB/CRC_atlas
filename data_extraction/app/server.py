@@ -6,20 +6,50 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parent
-CSV_PATH = ROOT.parent / 'pephub_strategies_classified.csv'
+sys.path.insert(0, str(ROOT.parent / 'Pipelines'))
+from fetch_raw import geo_metadata, extract_files, series_matrices
+CSV_PATH = ROOT.parent / 'crc_geo_search_results_with_design_and_species.csv'
 GRAPH_PATH = ROOT.parent / 'similarity_results'
-
-def parse_json(value, default):
-    try: return json.loads(value)
-    except (TypeError, ValueError): return default
 
 def records():
     with CSV_PATH.open(encoding='utf-8-sig', newline='') as f:
-        rows = list(csv.DictReader(f))
-    for row in rows:
-        for key in ['organism_sample_counts', 'sample_instrument_model', 'sample_library_strategy', 'library_strategy']:
-            row[key] = parse_json(row.get(key), {})
-    return rows
+        reader = csv.DictReader(f)
+        required = {'gse', 'title', 'sample_count', 'geo_species', 'geo_experiment_type'}
+        if not required.issubset(reader.fieldnames or []):
+            raise ValueError('The GEO collection CSV is missing required columns')
+        return list(reader)
+
+def geo_samples(text, accession):
+    """Read sample metadata from a GEO series SOFT response."""
+    samples = []
+    current = None
+    for line in text.splitlines():
+        if line.startswith('^'):
+            match = re.fullmatch(r'\^SAMPLE\s*=\s*(GSM\d+)\s*', line, re.I)
+            current = {'sample_geo_accession': match.group(1).upper()} if match else None
+            if current is not None:
+                samples.append(current)
+            continue
+        if current is None:
+            continue
+        match = re.fullmatch(r'!(Sample_[\w/]+)\s*=\s*(.*)', line, re.I)
+        if not match:
+            continue
+        key, value = match.group(1).lower(), match.group(2).strip()
+        if key.startswith('sample_contact_') or key == 'sample_geo_accession':
+            continue
+        if key in current:
+            old = current[key]
+            current[key] = [*old, value] if isinstance(old, list) else [old, value]
+        else:
+            current[key] = value
+    found = [sample for sample in samples if accession in (
+        sample['sample_series_id'] if isinstance(sample.get('sample_series_id'), list)
+        else [sample.get('sample_series_id')]
+    )]
+    if not found:
+        raise ValueError('GEO returned no sample metadata for this study')
+    return found
 
 def similarity_graph():
     with (GRAPH_PATH / 'nodes.csv').open(encoding='utf-8-sig', newline='') as f:
@@ -54,7 +84,21 @@ class Handler(SimpleHTTPRequestHandler):
             return
         if path.path == '/api/studies':
             try: self.reply(records())
-            except (OSError, csv.Error) as e: self.reply({'error': str(e)},500)
+            except (OSError, csv.Error, ValueError) as e: self.reply({'error': str(e)},500)
+            return
+        match=re.fullmatch(r'/api/studies/(GSE\d+)/files',path.path,re.I)
+        if match:
+            accession=match.group(1).upper()
+            try:
+                files, relations=extract_files(geo_metadata(accession), accession)
+            except (HTTPError, URLError, TimeoutError, ValueError, OSError) as e:
+                self.reply({'error': f'Could not load GEO supplementary files: {e}'}, 502)
+                return
+            try:
+                matrices=series_matrices(accession); matrix_error=''
+            except (HTTPError, URLError, TimeoutError, ValueError, OSError) as e:
+                matrices=[]; matrix_error=f'Could not check GEO series matrices: {e}'
+            self.reply({'accession': accession, 'files': files, 'matrices': matrices, 'matrix_error': matrix_error, 'relations': relations})
             return
         match=re.fullmatch(r'/api/studies/(GSE\d+)/samples',path.path,re.I)
         if match:
@@ -66,7 +110,16 @@ class Handler(SimpleHTTPRequestHandler):
                 samples=data.get('samples',data.get('sample_list')) if isinstance(data,dict) else None
                 if not isinstance(samples,list) or any(not isinstance(s,dict) for s in samples): raise ValueError('PEPHub returned an unexpected sample table')
                 self.reply({'samples':samples})
-            except (HTTPError,URLError,TimeoutError,ValueError) as e: self.reply({'error':f'Could not load PEPHub sample metadata: {e}'},502)
+            except HTTPError as e:
+                if e.code == 404 and tag == 'default':
+                    try:
+                        accession = gse.upper()
+                        self.reply({'samples': geo_samples(geo_metadata(accession), accession)})
+                    except (OSError, ValueError) as geo_error:
+                        self.reply({'error': f'Could not load GEO sample metadata: {geo_error}'}, 502)
+                else:
+                    self.reply({'error': f'Could not load PEPHub sample metadata: {e}'}, 502)
+            except (URLError,TimeoutError,ValueError) as e: self.reply({'error':f'Could not load PEPHub sample metadata: {e}'},502)
             return
         if path.path.startswith('/api/'): self.reply({'error':'Not found'},404); return
         return super().do_GET()

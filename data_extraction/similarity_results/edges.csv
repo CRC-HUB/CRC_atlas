@@ -1,330 +1,335 @@
-source,target,similarity,distance,shared_terms
+﻿source,target,similarity,distance,shared_terms
 GSE277544,GSE277940,1.0,0.0,ezh2; methyltransferase ezh2; interception colorectal; interception; inhibition histone
-GSE263580,GSE263581,0.970562,0.029438,screening engineered; engineered colorectal; screening; metastasis crispr; grna knockout
-GSE263581,GSE263582,0.970562,0.029438,screening engineered; engineered colorectal; screening; metastasis crispr; grna knockout
-GSE294825,GSE303692,0.961095,0.038905,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE263580,GSE263582,0.960773,0.039227,screening engineered; engineered colorectal; screening; metastasis crispr; grna knockout
-GSE311016,GSE312098,0.95695,0.04305,trop2; perk; immu132; advanced colorectal; catenin signaling
-GSE269880,GSE269881,0.930327,0.069673,tretinoin; encorafenib binimetinib; binimetinib; encorafenib; tretinoin synergistically
-GSE274027,GSE274028,0.930254,0.069746,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
-GSE313934,GSE316410,0.925851,0.074149,mitochondrial complex; mitochondrial; complex; stable colorectal; resistance microsatellite
-GSE278081,GSE278083,0.913592,0.086408,arid1a; vulnerability arachidonic; targeting vulnerability; metabolism enhance; immunotherapy efficacy
-GSE280383,GSE280384,0.911195,0.088805,plasma; seq plasma; vesicles unique; used liquid; unique cargo
-GSE290751,GSE290752,0.906002,0.093998,seq_met; established organoids; primary tumours; plasticity driven; organoids primary
-GSE311795,GSE333904,0.900278,0.099722,cd73; shmettl3 knockdown; shmettl3; reprogram rna; mutations reprogram
-GSE274076,GSE274079,0.896132,0.103868,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
-GSE280254,GSE280367,0.890068,0.109932,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE290752,GSE290753,0.889813,0.110187,metastasis rna; established organoids; primary tumours; plasticity driven; organoids primary
-GSE274027,GSE274076,0.886281,0.113719,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
-GSE307935,GSE307937,0.879533,0.120467,pkm2; treatment facilitating; super enhancer; resistance bevacizumab; pkm2 lactylation
-GSE274027,GSE274079,0.878954,0.121046,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
-GSE233354,GSE233356,0.876106,0.123894,trna; serves translational; modification serves; histone biosynthesis; biosynthesis facilitates
-GSE285873,GSE286168,0.869433,0.130567,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE268978,GSE268979,0.867133,0.132867,pten; transition epithelial; seq pten; reduces global; reduces
-GSE312194,GSE312195,0.859793,0.140207,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
-GSE338052,GSE338053,0.859389,0.140611,yy1; yy1 p53; yy1 dkk4; sensitivity yy1; p53 yy1
-GSE231804,GSE231709,0.853731,0.146269,macrophage interactions; il 1r; glia macrophage; glia; enteric glia
-GSE278082,GSE278083,0.852502,0.147498,arid1a; vulnerability arachidonic; targeting vulnerability; metabolism enhance; immunotherapy efficacy
-GSE283772,GSE284613,0.848548,0.151452,acsl4; mechanisms acsl4; induces immunosuppression; immunosuppression colorectal; immunosuppression
-GSE270360,GSE270361,0.846076,0.153924,setd8; phosphorylation; setd8 suppress; phosphorylation setd8; gsk3 phosphorylation
-GSE274028,GSE274076,0.843595,0.156405,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
-GSE266745,GSE266748,0.840214,0.159786,gata6; gene gata6; aid; target gene; regulator gene
-GSE290751,GSE290753,0.839457,0.160543,established organoids; primary tumours; plasticity driven; organoids primary; loss fuels
-GSE274028,GSE274079,0.836621,0.163379,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
-GSE233356,GSE233358,0.832487,0.167513,serves translational; modification serves; histone biosynthesis; biosynthesis facilitates; trna m1a
-GSE284264,GSE284989,0.829204,0.170796,spatial genomics; reveals cholesterol; key factor; immunotherapy resistance; genomics reveals
-GSE236756,GSE236757,0.823711,0.176289,nfib; targeting nampt; synthesis colorectal; salvage synthesis; salvage
-GSE278081,GSE278082,0.814168,0.185832,arid1a; vulnerability arachidonic; targeting vulnerability; metabolism enhance; immunotherapy efficacy
-GSE233354,GSE233358,0.812302,0.187698,trna; serves translational; modification serves; histone biosynthesis; biosynthesis facilitates
-GSE297086,GSE286405,0.800006,0.199994,tumorigenesis colorectal; seq reveals; role ndrg1; reveals promotive; promotive role
-GSE290616,GSE290618,0.789689,0.210311,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE217758,GSE232209,0.78672,0.21328,expression data; treated tankyrase; tankyrase inhibitors; tankyrase; derived cells
-GSE235617,GSE236757,0.784072,0.215928,nfib; targeting nampt; synthesis colorectal; salvage synthesis; salvage
-GSE285501,GSE285504,0.782839,0.217161,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE266747,GSE266748,0.782195,0.217805,gata6; gene gata6; aid; target gene; regulator gene
-GSE307935,GSE307936,0.777631,0.222369,pkm2; fosl1; treatment facilitating; super enhancer; resistance bevacizumab
-GSE307936,GSE307937,0.776941,0.223059,pkm2; fosl1; treatment facilitating; super enhancer; resistance bevacizumab
-GSE288874,GSE287585,0.773012,0.226988,initiating cells; initiating; cics; cancer initiating; susceptibiliy immune
-GSE221162,GSE221163,0.770754,0.229246,mini colons; vivo colorectal; spatiotemporally resolved; spatiotemporally; resolved ex
-GSE274325,GSE274326,0.767993,0.232007,migration rna; tight junction; tight; stabilization collective; preventing tight
-GSE266745,GSE266747,0.766562,0.233438,gata6; gene gata6; aid; target gene; regulator gene
-GSE283029,GSE282967,0.765674,0.234326,rnasea free; rnasea; group treated; tip; pipette tip
-GSE294817,GSE294819,0.75337,0.24663,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE266742,GSE266748,0.752426,0.247574,gata6; gene gata6; aid; target gene; regulator gene
-GSE308375,GSE308376,0.751649,0.248351,translation reduce; smarca4 genomic; smarca4; regulates smarca4; reduce adhesion
-GSE285500,GSE285501,0.749979,0.250021,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE280367,GSE280385,0.746822,0.253178,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE290619,GSE311260,0.74576,0.25424,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE280254,GSE280383,0.73905,0.26095,diagnostics mirna; mirna; mirna seq; vesicles unique; used liquid
-GSE305020,GSE305039,0.737255,0.262745,ckap2l; stat3 areg; smoking promotes; smoking; promotes progression
-GSE294817,GSE304518,0.729024,0.270976,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE256187,GSE256188,0.728732,0.271268,fbxw7; super enhancers; sensitization oxaliplatin; sensitization; resistant fbxw7
-GSE326231,GSE326232,0.728201,0.271799,run; gata6; plasticity driven; loss fuels; gata6 loss
-GSE294819,GSE304518,0.727277,0.272723,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE235617,GSE236756,0.723409,0.276591,nfib; targeting nampt; synthesis colorectal; salvage synthesis; salvage
-GSE280367,GSE280384,0.723261,0.276739,diagnostics rna; vesicles unique; used liquid; unique cargo; secrete vesicles
-GSE280254,GSE280385,0.722424,0.277576,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE266742,GSE266745,0.720651,0.279349,gata6; dld cells; gene gata6; aid; target gene
-GSE266743,GSE266748,0.714471,0.285529,gata6; aid; gene gata6; target gene; regulator gene
-GSE297054,GSE333618,0.71415,0.28585,tumor architecture; heterogeneity evolves; express; evolves tumor; evolves
-GSE271438,GSE271350,0.705244,0.294756,silencing decorin; promote vasculogenic; mimicry colorectal; epigenetic silencing; decorin
-GSE302405,GSE319984,0.704409,0.295591,targeted rna; rna n6; n6 methyladenosine; n6; migration colorectal
-GSE290622,GSE290623,0.701756,0.298244,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE266743,GSE266745,0.700098,0.299902,gata6; aid; gene gata6; target gene; regulator gene
-GSE311796,GSE311797,0.699677,0.300323,reprogram rna; mutations reprogram; modification drive; kras mutations; drive cd73
-GSE300901,GSE301367,0.698276,0.301724,cd300e; progression macrophages; macrophages reprogramming; immunosuppressive tumor; driver immunosuppressive
-GSE290001,GSE290002,0.693093,0.306907,selectivity; cdk8; selectivity activity; inhibitor selectivity; confirmation cdk8
-GSE274325,GSE274368,0.688419,0.311581,tight junction; tight; stabilization collective; preventing tight; preventing
-GSE312194,GSE312197,0.68506,0.31494,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
-GSE312195,GSE312197,0.682618,0.317382,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
-GSE285500,GSE285504,0.677584,0.322416,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE222709,GSE222712,0.677384,0.322616,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE274321,GSE274325,0.676795,0.323205,tight junction; tight; stabilization collective; preventing tight; preventing
-GSE280384,GSE280385,0.665516,0.334484,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE266742,GSE266747,0.65938,0.34062,gata6; gene gata6; aid; target gene; regulator gene
-GSE274326,GSE274368,0.658869,0.341131,tight junction; tight; stabilization collective; preventing tight; preventing
-GSE232137,GSE232138,0.658723,0.341277,smad4; vitro organoid; tumor suppressive; suppressive mechanisms; suppressive
-GSE290756,GSE326231,0.653611,0.346389,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
-GSE266743,GSE266747,0.652027,0.347973,gata6; aid; gene gata6; target gene; regulator gene
-GSE314368,GSE276018,0.651631,0.348369,ta; pbs injections; 25 days; injections; cachexia
-GSE311796,GSE333904,0.649856,0.350144,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
-GSE280383,GSE280385,0.647913,0.352087,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE309233,GSE309346,0.647784,0.352216,signaling nodes; plasticity cancer; pi3k mapk; nodes divergent; mapk signaling
-GSE274321,GSE274368,0.643508,0.356492,tight junction; tight; stabilization collective; preventing tight; preventing
-GSE290756,GSE326232,0.639367,0.360633,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE222710,GSE222713,0.638695,0.361305,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE189486,GSE189558,0.637906,0.362094,wt overexpression; oe colorectal; overexpression oe; oe; wildtype wt
-GSE280367,GSE280383,0.634498,0.365502,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE319983,GSE319984,0.633243,0.366757,targeted rna; rna n6; n6 methyladenosine; n6; migration colorectal
-GSE311797,GSE333904,0.631956,0.368044,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
-GSE290618,GSE290623,0.631161,0.368839,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE280254,GSE280384,0.630445,0.369555,vesicles unique; used liquid; unique cargo; secrete vesicles; diagnostics
-GSE288874,GSE287597,0.628494,0.371506,initiating cells; initiating; cancer initiating; responses rna; susceptibiliy immune
-GSE274321,GSE274326,0.626676,0.373324,tight junction; tight; stabilization collective; preventing tight; preventing
-GSE290623,GSE311260,0.626661,0.373339,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE246568,GSE221163,0.625937,0.374063,vivo colorectal; spatiotemporally resolved; spatiotemporally; resolved ex; engineered mini
-GSE290619,GSE290623,0.623244,0.376756,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE285500,GSE285503,0.610055,0.389945,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE222711,GSE222713,0.608607,0.391393,sox17 initiates; sox17; program early; initiates immune; initiates
-GSE311795,GSE311796,0.606722,0.393278,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
-GSE312196,GSE312197,0.606494,0.393506,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
-GSE326794,GSE327329,0.604875,0.395125,igf2bp3; fbxw7; stabilization m6a; refractoriness fbxw7; refractoriness
-GSE280266,GSE280280,0.604706,0.395294,response mapk; reprogramming cellular; regulatory circuits; plasticity ets; myc core
-GSE266742,GSE266743,0.602532,0.397468,gata6; aid; gene gata6; target gene; regulator gene
-GSE336415,GSE336781,0.597623,0.402377,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE285503,GSE285505,0.597337,0.402663,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE270765,GSE270767,0.597056,0.402944,wound healing; wound; program epidermal; keratinocyte; healing program
-GSE272391,GSE272456,0.595363,0.404637,mitochondrial metabolism; key determinant; determinant chemotherapy; determinant; mitochondrial
-GSE244968,GSE247632,0.595161,0.404839,cancerous tissues; tissues corresponding; non cancerous; corresponding non; cancerous
-GSE311795,GSE311797,0.59001,0.40999,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
-GSE222712,GSE222713,0.587948,0.412052,sox17 initiates; sox17; program early; initiates immune; initiates
-GSE294827,GSE304518,0.58493,0.41507,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE290616,GSE290623,0.581283,0.418717,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE221159,GSE221163,0.580748,0.419252,mini colons; mini; vivo colorectal; spatiotemporally resolved; spatiotemporally
-GSE233356,GSE233361,0.579316,0.420684,trna m1a; trna; trmt6 mediated; trmt6; translational checkpoint
-GSE285501,GSE285503,0.576233,0.423767,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE233354,GSE233361,0.573986,0.426014,trna; trna m1a; trmt6 mediated; trmt6; translational checkpoint
-GSE294819,GSE294827,0.573251,0.426749,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE246568,GSE221162,0.562797,0.437203,mini colons; vivo colorectal; spatiotemporally resolved; spatiotemporally; resolved ex
-GSE275454,GSE275455,0.562227,0.437773,id3; restructuring myc; restructuring; myc promotes; id3 enhances
-GSE294819,GSE294825,0.55992,0.44008,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE308653,GSE308699,0.559042,0.440958,yap driven; therapies metastatic; tead induced; stemness tead; resistance krasg12c
-GSE294819,GSE303692,0.5578,0.4422,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE266748,GSE266750,0.557747,0.442253,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
-GSE294825,GSE304518,0.556792,0.443208,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE233358,GSE233361,0.556759,0.443241,trna m1a; trna; trmt6 mediated; trmt6; translational checkpoint
-GSE256159,GSE261016,0.555419,0.444581,glucocorticoid; glucocorticoid receptor; tet2; regulation glucocorticoid; receptor tet2
-GSE303692,GSE304518,0.554684,0.445316,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE294817,GSE294827,0.554122,0.445878,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE268199,GSE268513,0.552319,0.447681,3b; proteasome; alteration; synthesis dna; proteasome inhibition
-GSE289006,GSE289007,0.551503,0.448497,yg 22; yg; 22; signal pathway; reveals jianpi
-GSE336319,GSE336781,0.551476,0.448524,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE294817,GSE303692,0.548631,0.451369,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE294817,GSE294825,0.544334,0.455666,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE272487,GSE272488,0.543455,0.456545,supermeres; cell supermeres; cancer cell; secreted carriers; rna colorectal
-GSE336564,GSE336781,0.540255,0.459745,zfp36l2 orchestrates; zfp36l2; stress adaptive; regeneration colorectal; regeneration
-GSE246568,GSE221159,0.539682,0.460318,colons rna; mini colons; mini; vivo colorectal; spatiotemporally resolved
-GSE302405,GSE319983,0.538484,0.461516,targeted rna; rna n6; n6 methyladenosine; n6; migration colorectal
-GSE294822,GSE294827,0.536786,0.463214,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE285503,GSE285504,0.534805,0.465195,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE289007,GSE289008,0.531983,0.468017,yg 22; yg; 22; signal pathway; reveals jianpi
-GSE266745,GSE266750,0.529998,0.470002,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
-GSE290618,GSE311260,0.529442,0.470558,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE290618,GSE290619,0.527573,0.472427,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE290617,GSE290619,0.526156,0.473844,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE221159,GSE221162,0.525701,0.474299,mini colons; mini; colons; vivo colorectal; spatiotemporally resolved
-GSE289006,GSE289008,0.525488,0.474512,yg 22; yg; 22; signal pathway; reveals jianpi
-GSE296998,GSE296999,0.525439,0.474561,vivo rna; syngeneic cell; studying high; studying; risk brafv600e
-GSE287585,GSE287597,0.521111,0.478889,initiating cells; initiating; cancer initiating; susceptibiliy immune; susceptibiliy
-GSE290752,GSE290756,0.518474,0.481526,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE290618,GSE290622,0.517257,0.482743,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE290753,GSE290756,0.516228,0.483772,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE232136,GSE232138,0.512564,0.487436,smad4; vitro organoid; tumor suppressive; suppressive mechanisms; suppressive
-GSE290751,GSE290756,0.512122,0.487878,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE312194,GSE312196,0.507602,0.492398,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
-GSE285500,GSE285505,0.507229,0.492771,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE266747,GSE266750,0.505995,0.494005,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
-GSE290622,GSE311260,0.505759,0.494241,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE290619,GSE290622,0.503002,0.496998,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE312195,GSE312196,0.499418,0.500582,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
-GSE336416,GSE336781,0.495158,0.504842,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE316623,GSE316624,0.494166,0.505834,slc7a11; monoclonal antibody; monoclonal; slc7a11 monoclonal; cd8 cells
-GSE290617,GSE311260,0.490265,0.509735,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE290616,GSE290622,0.488472,0.511528,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE285501,GSE285505,0.48365,0.51635,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE285504,GSE285505,0.482168,0.517832,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE222710,GSE222712,0.478964,0.521036,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE288874,GSE287214,0.47485,0.52515,initiating cells; initiating; cancer initiating; susceptibiliy immune; susceptibiliy
-GSE285872,GSE285873,0.474456,0.525544,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE294827,GSE303692,0.468309,0.531691,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE222711,GSE222712,0.467355,0.532645,sox17 initiates; sox17; program early; initiates immune; initiates
-GSE313053,GSE270361,0.464928,0.535072,setd8; phosphorylation; setd8 suppress; phosphorylation setd8; gsk3 phosphorylation
-GSE222710,GSE222711,0.464896,0.535104,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE294825,GSE294827,0.464641,0.535359,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE222709,GSE222713,0.46349,0.53651,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE266742,GSE266750,0.459909,0.540091,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
-GSE237980,GSE263581,0.458897,0.541103,engineered colorectal; screening engineered; screening; regulators metastasis; regulators
-GSE237980,GSE263580,0.458609,0.541391,engineered colorectal; screening engineered; screening; regulators metastasis; regulators
-GSE237980,GSE263582,0.458609,0.541391,engineered colorectal; screening engineered; screening; regulators metastasis; regulators
-GSE287214,GSE287597,0.452883,0.547117,susceptibiliy immune; susceptibiliy; stemness properties; properties susceptibiliy; modulate stemness
-GSE313053,GSE270360,0.448284,0.551716,setd8; phosphorylation; setd8 suppress; phosphorylation setd8; gsk3 phosphorylation
-GSE285872,GSE286168,0.446827,0.553173,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE290617,GSE290623,0.440936,0.559064,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE266743,GSE266750,0.440226,0.559774,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
-GSE336417,GSE336781,0.437775,0.562225,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE290616,GSE290619,0.437546,0.562454,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE336415,GSE336416,0.428634,0.571366,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE290616,GSE311260,0.428545,0.571455,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE294820,GSE294827,0.42844,0.57156,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE285872,GSE286169,0.421002,0.578998,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE287214,GSE287585,0.415604,0.584396,initiating cells; initiating; cancer initiating; susceptibiliy immune; susceptibiliy
-GSE280312,GSE280315,0.412443,0.587557,cycles; cycles read; 10 cycles; using high; read
-GSE290752,GSE326231,0.411318,0.588682,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
-GSE290753,GSE326231,0.409536,0.590464,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
-GSE336319,GSE336415,0.40948,0.59052,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE232136,GSE232137,0.407824,0.592176,smad4; vitro organoid; tumor suppressive; suppressive mechanisms; suppressive
-GSE290751,GSE326231,0.406279,0.593721,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
-GSE336415,GSE336417,0.405805,0.594195,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE294819,GSE294822,0.405642,0.594358,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE222713,GSE245668,0.405279,0.594721,sox17 initiates; sox17; program early; initiates immune; initiates
-GSE294822,GSE304518,0.403376,0.596624,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE294817,GSE294822,0.40224,0.59776,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE222709,GSE222710,0.399908,0.600092,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE290752,GSE326232,0.393954,0.606046,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE290753,GSE326232,0.392247,0.607753,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE290751,GSE326232,0.389127,0.610873,plasticity driven; loss fuels; gata6 loss; fuels colorectal; driven gata6
-GSE285872,GSE286167,0.385219,0.614781,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE222712,GSE245668,0.382227,0.617773,sox17 initiates; sox17; program early; initiates immune; initiates
-GSE336415,GSE336564,0.37757,0.62243,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE285872,GSE286166,0.377497,0.622503,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE280314,GSE280315,0.37342,0.62658,ffpe tissue; sections; using high; definition spatial; characterization immune
-GSE290617,GSE290618,0.370599,0.629401,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE294823,GSE294827,0.365514,0.634486,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE336319,GSE336564,0.359462,0.640538,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE294822,GSE303692,0.359205,0.640795,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE290617,GSE290622,0.355867,0.644133,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
-GSE222709,GSE222711,0.350867,0.649133,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE285873,GSE286167,0.34939,0.65061,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE280313,GSE280315,0.349338,0.650662,spatial gene; spatial; using high; definition spatial; characterization immune
-GSE286167,GSE286168,0.34599,0.65401,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE286167,GSE286169,0.345269,0.654731,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE336319,GSE336416,0.33953,0.66047,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE215093,GSE216143,0.339325,0.660675,fusobacterium nucleatum; serum; nucleatum; fusobacterium; serum colorectal
-GSE273567,GSE288951,0.338317,0.661683,underlies poor; secretory iga; secretory; prognosis fusobacterium; infected colorectal
-GSE325415,GSE314368,0.337321,0.662679,injections; induced cachexia; pbs injections; cachexia; 25
-GSE285873,GSE286169,0.337177,0.662823,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE222710,GSE245668,0.336686,0.663314,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE336416,GSE336564,0.334946,0.665054,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE286168,GSE286169,0.333895,0.666105,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE286166,GSE286169,0.332698,0.667302,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE325415,GSE276018,0.330649,0.669351,injections; sex; pbs injections; cachexia; 25
-GSE222711,GSE245668,0.327012,0.672988,sox17 initiates; sox17; program early; initiates immune; initiates
-GSE280311,GSE280313,0.322637,0.677363,spatial; using high; definition spatial; characterization immune; spatial profiling
-GSE222709,GSE245668,0.317748,0.682252,sox17; sox17 initiates; program early; initiates immune; initiates
-GSE285873,GSE286166,0.317647,0.682353,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE286166,GSE286168,0.314556,0.685444,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE286166,GSE286167,0.312279,0.687721,stemness program; revival stemness; revival; metastasis revival; ceramides drive
-GSE254890,GSE254891,0.306975,0.693025,rsc; cbc; sw480; subtype; cancer stem
-GSE280311,GSE280314,0.29802,0.70198,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE280311,GSE280315,0.295934,0.704066,ffpe; sections; spatial; using high; definition spatial
-GSE336319,GSE336417,0.294934,0.705066,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE336417,GSE336564,0.292081,0.707919,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE280311,GSE280312,0.287831,0.712169,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE294820,GSE294822,0.284845,0.715155,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE294819,GSE294823,0.27761,0.72239,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE336416,GSE336417,0.276302,0.723698,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
-GSE294823,GSE304518,0.27606,0.72394,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE294819,GSE294820,0.274648,0.725352,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE294817,GSE294820,0.273548,0.726452,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE294820,GSE304518,0.273114,0.726886,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE294817,GSE294823,0.270308,0.729692,rm 044; rm; 044; therapeutic bypass; state conversion
-GSE275454,GSE242552,0.269919,0.730081,pd l1; l1; cancer immune; pd; immune escape
-GSE326101,GSE267401,0.269124,0.730876,spatial; spatial transcriptomics; transcriptomics; paraffin embedded; paraffin
-GSE294822,GSE294823,0.26512,0.73488,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
-GSE280312,GSE280313,0.261476,0.738524,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE341873,GSE220160,0.249022,0.750978,wide dna; methylation; dna methylation; genome wide; wide
-GSE280312,GSE280314,0.234293,0.765707,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE283052,GSE267401,0.232289,0.767711,spatial; spatial transcriptomics; transcriptomics; tissues; cancer tissues
-GSE280313,GSE280314,0.230009,0.769991,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE293077,GSE166708,0.22559,0.77441,water; dss; drinking water; drinking; colitis
-GSE290756,GSE237954,0.21641,0.78359,fuels; driven; plasticity; refer individual; individual series
-GSE302045,GSE280384,0.216126,0.783874,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE196429,GSE247632,0.211727,0.788273,m6a methylation; merip seq; merip; m6a; methylation
-GSE302045,GSE280383,0.210409,0.789591,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE302045,GSE303377,0.20857,0.79143,open; submitting personally; submitting; submitted geo; samples submitted
-GSE352606,GSE314768,0.203522,0.796478,resistant hct116; resistant; transcriptomic profiling; cells transcriptomic; parental
-GSE303377,GSE280384,0.202727,0.797273,open; submitting personally; submitting; submitted geo; samples submitted
-GSE303377,GSE280383,0.197365,0.802635,open; submitting personally; submitting; submitted geo; samples submitted
-GSE335811,GSE271350,0.19214,0.80786,fibroblasts promote; associated fibroblasts; cancer associated; fibroblasts; promote
-GSE188433,GSE277272,0.19136,0.80864,vesicles colorectal; extracellular; extracellular vesicles; vesicles; rnas
-GSE283052,GSE284989,0.191045,0.808955,spatial; visium spatial; cancer visium; visium; spatial transcriptomics
-GSE292601,GSE302045,0.19054,0.80946,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE308833,GSE292281,0.189095,0.810905,effect depletion; depletion; effect; gene expression; gene
-GSE338021,GSE308833,0.185881,0.814119,expression hct116; hct116 colorectal; effect; hct116; gene expression
-GSE316410,GSE306871,0.184342,0.815658,stable colorectal; microsatellite stable; microsatellite; stable; immune evasion
-GSE325868,GSE302045,0.184072,0.815928,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE292601,GSE280384,0.182414,0.817586,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE226723,GSE221159,0.178835,0.821165,mini colons; mini; colons; analysis bulk; organoids
-GSE349730,GSE184482,0.177989,0.822011,cancer models; derived colorectal; models; patient derived; patient
-GSE271438,GSE335811,0.177018,0.822982,fibroblasts promote; associated fibroblasts; cancer associated; fibroblasts; promote
-GSE292601,GSE280383,0.17641,0.82359,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE313934,GSE306871,0.176322,0.823678,stable colorectal; microsatellite stable; microsatellite; stable; immune evasion
-GSE275455,GSE242552,0.175964,0.824036,pd l1; l1; cancer immune; pd; promotes colorectal
-GSE200407,GSE260661,0.175954,0.824046,folfox chemotherapy; folfox; chemotherapy; rna seq; seq
-GSE235617,GSE261016,0.174579,0.825421,chip seq; chip; promotes; sequencing chip; immunoprecipitation dna
-GSE347194,GSE310036,0.172234,0.827766,ht29 colorectal; ht29; transcriptomic profiling; control biological; transcriptomic
-GSE292601,GSE303377,0.171179,0.828821,open; submitting personally; submitting; submitted geo; samples submitted
-GSE226723,GSE246568,0.171157,0.828843,mini colons; mini; colons; analysis bulk; organoids
-GSE325868,GSE280384,0.170833,0.829167,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE289499,GSE266390,0.170735,0.829265,adenoma; carcinoma; adenoma carcinoma; 10 adenoma; adenoma patients
-GSE303880,GSE302045,0.170004,0.829996,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE315767,GSE292108,0.169453,0.830547,analysis human; sequencing analysis; human colorectal; explore; human
-GSE276336,GSE223243,0.167694,0.832306,zeb1; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal
-GSE275455,GSE261016,0.167293,0.832707,chip seq; chip; promotes; seq chromatin; immunoprecipitation dna
-GSE338021,GSE207709,0.164942,0.835058,effect; data hct116; comparative gene; analysis rna; hct116
-GSE280932,GSE173606,0.164743,0.835257,non coding; coding rna; coding; non; rna
-GSE281413,GSE284325,0.164,0.836,onset; onset colorectal; early onset; early; populations
-GSE216143,GSE273567,0.163584,0.836416,fusobacterium; infected; fusobacterium nucleatum; nucleatum; nucleatum infection
-GSE325868,GSE280383,0.163263,0.836737,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE315154,GSE294894,0.163198,0.836802,screen; oxaliplatin; cas9 screen; crispr; crispr cas9
-GSE313035,GSE264145,0.161732,0.838268,tumor immunity; anti tumor; immunity; anti; tumor
-GSE303880,GSE280384,0.161154,0.838846,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE316623,GSE325746,0.160956,0.839044,body weight; body; weight; mg kg; kg
-GSE328207,GSE311766,0.160436,0.839564,runx3; cell infiltration; infiltration; cancer runx3; function
-GSE276336,GSE278226,0.159326,0.840674,transition colorectal; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal
-GSE312983,GSE284325,0.159039,0.840961,onset colorectal; early onset; features early; onset; features
-GSE311796,GSE214262,0.158669,0.841331,merip seq; merip; m6a; rna m6a; m6a modification
-GSE325868,GSE303377,0.158168,0.841832,open; submitting personally; submitting; submitted geo; samples submitted
-GSE303880,GSE280383,0.156892,0.843108,submitting personally; submitting; submitted geo; samples submitted; open access
-GSE216143,GSE286405,0.155776,0.844224,fusobacterium nucleatum; nucleatum; fusobacterium
-GSE345216,GSE283230,0.155565,0.844435,sting signaling; sting; restrains; signaling; cell
-GSE325868,GSE292601,0.155149,0.844851,modulate; submitting personally; submitting; submitted geo; samples submitted
-GSE330797,GSE311294,0.154952,0.845048,transcriptomics analysis; transcriptomics; cancer crc; analysis; crc
-GSE271350,GSE226723,0.152976,0.847024,associated fibroblasts; cancer associated; fibroblasts; associated; seq data
-GSE200407,GSE272456,0.152851,0.847149,chemotherapy sensitivity; sensitivity; chemotherapy
-GSE271043,GSE276336,0.152277,0.847723,transition colorectal; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal
-GSE303880,GSE303377,0.151995,0.848005,open; submitting personally; submitting; submitted geo; samples submitted
-GSE319984,GSE274368,0.151601,0.848399,cell migration; migration; refer individual; individual series; individual
-GSE311294,GSE283052,0.150734,0.849266,spatial transcriptomics; spatial; transcriptomics; visium; analysis
-GSE226723,GSE221162,0.150585,0.849415,mini colons; mini; colons; seq; rna seq
-GSE309895,GSE313035,0.150465,0.849535,tumor immunity; anti tumor; immunity; anti; oxaliplatin
+GSE263580,GSE263581,0.970593,0.029407,screening engineered; engineered colorectal; screening; metastasis crispr; grna knockout
+GSE263581,GSE263582,0.970593,0.029407,screening engineered; engineered colorectal; screening; metastasis crispr; grna knockout
+GSE294825,GSE303692,0.961089,0.038911,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE263580,GSE263582,0.960814,0.039186,screening engineered; engineered colorectal; screening; metastasis crispr; grna knockout
+GSE311016,GSE312098,0.956904,0.043096,trop2; perk; immu132; advanced colorectal; wnt catenin
+GSE274027,GSE274028,0.930278,0.069722,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
+GSE269880,GSE269881,0.930255,0.069745,tretinoin; encorafenib binimetinib; binimetinib; encorafenib; tretinoin synergistically
+GSE313934,GSE316410,0.926138,0.073862,mitochondrial complex; mitochondrial; complex; stable colorectal; resistance microsatellite
+GSE278081,GSE278083,0.913575,0.086425,arid1a; vulnerability arachidonic; targeting vulnerability; metabolism enhance; immunotherapy efficacy
+GSE280383,GSE280384,0.910527,0.089473,plasma; seq plasma; vesicles unique; used liquid; unique cargo
+GSE290751,GSE290752,0.905979,0.094021,seq_met; established organoids; primary tumours; plasticity driven; organoids primary
+GSE311795,GSE333904,0.9005,0.0995,cd73; shmettl3 knockdown; shmettl3; reprogram rna; mutations reprogram
+GSE274076,GSE274079,0.896135,0.103865,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
+GSE280254,GSE280367,0.890123,0.109877,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE290752,GSE290753,0.889761,0.110239,metastasis rna; established organoids; primary tumours; plasticity driven; organoids primary
+GSE274027,GSE274076,0.88629,0.11371,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
+GSE307935,GSE307937,0.879705,0.120295,pkm2; treatment facilitating; super enhancer; resistance bevacizumab; pkm2 lactylation
+GSE274027,GSE274079,0.878999,0.121001,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
+GSE233354,GSE233356,0.876008,0.123992,trna; serves translational; modification serves; histone biosynthesis; biosynthesis facilitates
+GSE285873,GSE286168,0.869344,0.130656,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE268978,GSE268979,0.867029,0.132971,pten; transition epithelial; seq pten; reduces global; reduces
+GSE312194,GSE312195,0.859988,0.140012,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
+GSE338052,GSE338053,0.859354,0.140646,yy1; yy1 p53; yy1 dkk4; sensitivity yy1; p53 yy1
+GSE231804,GSE231709,0.853429,0.146571,macrophage interactions; il 1r; glia macrophage; glia; enteric glia
+GSE278082,GSE278083,0.852639,0.147361,arid1a; vulnerability arachidonic; targeting vulnerability; metabolism enhance; immunotherapy efficacy
+GSE283772,GSE284613,0.848493,0.151507,acsl4; mechanisms acsl4; induces immunosuppression; immunosuppression colorectal; immunosuppression
+GSE270360,GSE270361,0.846448,0.153552,setd8; phosphorylation; setd8 suppress; phosphorylation setd8; gsk3 phosphorylation
+GSE274028,GSE274076,0.843556,0.156444,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
+GSE266745,GSE266748,0.840407,0.159593,gata6; gene gata6; aid; target gene; regulator gene
+GSE290751,GSE290753,0.839401,0.160599,established organoids; primary tumours; plasticity driven; organoids primary; loss fuels
+GSE274028,GSE274079,0.836617,0.163383,trmt61a; trmt61a induces; signaling therapeutic; rna m1a; methyltransferase trmt61a
+GSE233356,GSE233358,0.832317,0.167683,serves translational; modification serves; histone biosynthesis; biosynthesis facilitates; trna m1a
+GSE284264,GSE284989,0.829362,0.170638,spatial genomics; reveals cholesterol; key factor; immunotherapy resistance; genomics reveals
+GSE236756,GSE236757,0.823831,0.176169,nfib; targeting nampt; synthesis colorectal; salvage synthesis; salvage
+GSE278081,GSE278082,0.814,0.186,arid1a; vulnerability arachidonic; targeting vulnerability; metabolism enhance; immunotherapy efficacy
+GSE233354,GSE233358,0.812029,0.187971,trna; serves translational; modification serves; histone biosynthesis; biosynthesis facilitates
+GSE290616,GSE290618,0.789347,0.210653,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE217758,GSE232209,0.786773,0.213227,expression data; treated tankyrase; tankyrase inhibitors; tankyrase; derived cells
+GSE235617,GSE236757,0.78369,0.21631,nfib; targeting nampt; synthesis colorectal; salvage synthesis; salvage
+GSE266747,GSE266748,0.783243,0.216757,gata6; gene gata6; aid; target gene; regulator gene
+GSE285501,GSE285504,0.78306,0.21694,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE307935,GSE307936,0.77771,0.22229,pkm2; fosl1; treatment facilitating; super enhancer; resistance bevacizumab
+GSE307936,GSE307937,0.777279,0.222721,pkm2; fosl1; treatment facilitating; super enhancer; resistance bevacizumab
+GSE288874,GSE287585,0.773067,0.226933,initiating cells; initiating; cics; cancer initiating; susceptibiliy immune
+GSE221162,GSE221163,0.771133,0.228867,mini colons; vivo colorectal; spatiotemporally resolved; spatiotemporally; resolved ex
+GSE274325,GSE274326,0.768108,0.231892,migration rna; tight junction; tight; stabilization collective; preventing tight
+GSE266745,GSE266747,0.767454,0.232546,gata6; gene gata6; aid; target gene; regulator gene
+GSE283029,GSE282967,0.765695,0.234305,rnasea free; rnasea; group treated; tip; pipette tip
+GSE294817,GSE294819,0.753675,0.246325,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE266742,GSE266748,0.752621,0.247379,gata6; gene gata6; aid; target gene; regulator gene
+GSE308375,GSE308376,0.750768,0.249232,translation reduce; smarca4 genomic; smarca4; regulates smarca4; reduce adhesion
+GSE285500,GSE285501,0.750014,0.249986,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE290619,GSE311260,0.747239,0.252761,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE280367,GSE280385,0.746925,0.253075,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE280254,GSE280383,0.741839,0.258161,diagnostics mirna; mirna; mirna seq; vesicles unique; used liquid
+GSE305020,GSE305039,0.737076,0.262924,ckap2l; stat3 areg; smoking promotes; smoking; promotes progression
+GSE294817,GSE304518,0.72931,0.27069,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE326231,GSE326232,0.729166,0.270834,run; gata6; plasticity driven; loss fuels; gata6 loss
+GSE256187,GSE256188,0.729086,0.270914,fbxw7; super enhancers; sensitization oxaliplatin; sensitization; resistant fbxw7
+GSE294819,GSE304518,0.727443,0.272557,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE280367,GSE280384,0.7261,0.2739,diagnostics rna; vesicles unique; used liquid; unique cargo; secrete vesicles
+GSE235617,GSE236756,0.723358,0.276642,nfib; targeting nampt; synthesis colorectal; salvage synthesis; salvage
+GSE280254,GSE280385,0.722466,0.277534,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE266742,GSE266745,0.72076,0.27924,gata6; dld cells; gene gata6; aid; target gene
+GSE266743,GSE266748,0.714669,0.285331,gata6; aid; gene gata6; target gene; regulator gene
+GSE297054,GSE333618,0.714382,0.285618,tumor architecture; heterogeneity evolves; express; evolves tumor; evolves
+GSE290622,GSE290623,0.70741,0.29259,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE271438,GSE271350,0.705085,0.294915,silencing decorin; promote vasculogenic; mimicry colorectal; epigenetic silencing; decorin
+GSE302405,GSE319984,0.704719,0.295281,targeted rna; rna n6; n6 methyladenosine; n6; migration colorectal
+GSE266743,GSE266745,0.700165,0.299835,gata6; aid; gene gata6; target gene; regulator gene
+GSE311796,GSE311797,0.699476,0.300524,reprogram rna; mutations reprogram; modification drive; kras mutations; drive cd73
+GSE300901,GSE301367,0.695987,0.304013,cd300e; progression macrophages; macrophages reprogramming; immunosuppressive tumor; driver immunosuppressive
+GSE290001,GSE290002,0.693154,0.306846,selectivity; cdk8; selectivity activity; inhibitor selectivity; confirmation cdk8
+GSE274325,GSE274368,0.68884,0.31116,tight junction; tight; stabilization collective; preventing tight; preventing
+GSE312194,GSE312197,0.685092,0.314908,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
+GSE312195,GSE312197,0.682784,0.317216,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
+GSE285500,GSE285504,0.677847,0.322153,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE274321,GSE274325,0.677149,0.322851,tight junction; tight; stabilization collective; preventing tight; preventing
+GSE222709,GSE222712,0.676739,0.323261,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE280384,GSE280385,0.66834,0.33166,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE266742,GSE266747,0.660199,0.339801,gata6; gene gata6; aid; target gene; regulator gene
+GSE274326,GSE274368,0.659298,0.340702,tight junction; tight; stabilization collective; preventing tight; preventing
+GSE232137,GSE232138,0.658737,0.341263,smad4; vitro organoid; tumor suppressive; suppressive mechanisms; suppressive
+GSE290756,GSE326231,0.654917,0.345083,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
+GSE266743,GSE266747,0.652814,0.347186,gata6; aid; gene gata6; target gene; regulator gene
+GSE314368,GSE276018,0.652105,0.347895,ta; pbs injections; 25 days; injections; cachexia
+GSE280383,GSE280385,0.650479,0.349521,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE311796,GSE333904,0.64978,0.35022,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
+GSE309233,GSE309346,0.647628,0.352372,signaling nodes; plasticity cancer; pi3k mapk; nodes divergent; mapk signaling
+GSE274321,GSE274368,0.643955,0.356045,tight junction; tight; stabilization collective; preventing tight; preventing
+GSE290756,GSE326232,0.64074,0.35926,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE222710,GSE222713,0.638137,0.361863,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE280367,GSE280383,0.63691,0.36309,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE189486,GSE189558,0.635679,0.364321,wt overexpression; oe colorectal; overexpression oe; oe; wildtype wt
+GSE319983,GSE319984,0.633405,0.366595,targeted rna; rna n6; n6 methyladenosine; n6; migration colorectal
+GSE280254,GSE280384,0.63297,0.36703,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE311797,GSE333904,0.631848,0.368152,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
+GSE290618,GSE290623,0.63129,0.36871,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE288874,GSE287597,0.628837,0.371163,initiating cells; initiating; cancer initiating; responses rna; susceptibiliy immune
+GSE290623,GSE311260,0.627793,0.372207,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE274321,GSE274326,0.627024,0.372976,tight junction; tight; stabilization collective; preventing tight; preventing
+GSE246568,GSE221163,0.626263,0.373737,vivo colorectal; spatiotemporally resolved; spatiotemporally; resolved ex; engineered mini
+GSE290619,GSE290623,0.623671,0.376329,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE285500,GSE285503,0.612161,0.387839,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE222711,GSE222713,0.607966,0.392034,sox17 initiates; sox17; program early; initiates immune; initiates
+GSE311795,GSE311796,0.606631,0.393369,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
+GSE312196,GSE312197,0.606545,0.393455,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
+GSE280266,GSE280280,0.605365,0.394635,response mapk; reprogramming cellular; regulatory circuits; plasticity ets; myc core
+GSE327329,GSE326794,0.604761,0.395239,igf2bp3; fbxw7; stabilization m6a; refractoriness fbxw7; refractoriness
+GSE266742,GSE266743,0.602637,0.397363,gata6; aid; gene gata6; target gene; regulator gene
+GSE336415,GSE336781,0.597848,0.402152,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE270765,GSE270767,0.597791,0.402209,wound healing; wound; program epidermal; keratinocyte; healing program
+GSE244968,GSE247632,0.595455,0.404545,cancerous tissues; tissues corresponding; non cancerous; corresponding non; cancerous
+GSE285503,GSE285505,0.595449,0.404551,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE272391,GSE272456,0.595328,0.404672,mitochondrial metabolism; key determinant; determinant chemotherapy; determinant; mitochondrial
+GSE311795,GSE311797,0.58989,0.41011,cd73; reprogram rna; mutations reprogram; modification drive; kras mutations
+GSE222712,GSE222713,0.587699,0.412301,sox17 initiates; sox17; program early; initiates immune; initiates
+GSE294827,GSE304518,0.585118,0.414882,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE290616,GSE290623,0.581294,0.418706,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE221159,GSE221163,0.581185,0.418815,mini colons; mini; vivo colorectal; spatiotemporally resolved; spatiotemporally
+GSE233356,GSE233361,0.579762,0.420238,trna m1a; trna; trmt6 mediated; trmt6; translational checkpoint
+GSE285501,GSE285503,0.578284,0.421716,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE233354,GSE233361,0.574332,0.425668,trna; trna m1a; trmt6 mediated; trmt6; translational checkpoint
+GSE294819,GSE294827,0.573459,0.426541,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE246568,GSE221162,0.563212,0.436788,mini colons; vivo colorectal; spatiotemporally resolved; spatiotemporally; resolved ex
+GSE275454,GSE275455,0.561973,0.438027,id3; restructuring myc; restructuring; myc promotes; id3 enhances
+GSE294819,GSE294825,0.56025,0.43975,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE308653,GSE308699,0.559618,0.440382,yap driven; therapies metastatic; tead induced; stemness tead; resistance krasg12c
+GSE294819,GSE303692,0.558135,0.441865,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE266748,GSE266750,0.557541,0.442459,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
+GSE294825,GSE304518,0.557116,0.442884,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE233358,GSE233361,0.557084,0.442916,trna m1a; trna; trmt6 mediated; trmt6; translational checkpoint
+GSE256159,GSE261016,0.555777,0.444223,glucocorticoid; tet2; glucocorticoid receptor; regulation glucocorticoid; receptor tet2
+GSE303692,GSE304518,0.555013,0.444987,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE294817,GSE294827,0.554426,0.445574,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE268199,GSE268513,0.552763,0.447237,3b; proteasome; alteration; synthesis dna; proteasome inhibition
+GSE336319,GSE336781,0.55184,0.44816,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE289006,GSE289007,0.551527,0.448473,yg 22; yg; 22; signal pathway; reveals jianpi
+GSE294817,GSE303692,0.549039,0.450961,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE294817,GSE294825,0.544735,0.455265,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE272487,GSE272488,0.543609,0.456391,supermeres; cell supermeres; cancer cell; secreted carriers; rna colorectal
+GSE336564,GSE336781,0.540402,0.459598,zfp36l2 orchestrates; zfp36l2; stress adaptive; regeneration colorectal; regeneration
+GSE246568,GSE221159,0.539751,0.460249,colons rna; mini colons; mini; vivo colorectal; spatiotemporally resolved
+GSE302405,GSE319983,0.538708,0.461292,targeted rna; rna n6; n6 methyladenosine; n6; migration colorectal
+GSE285503,GSE285504,0.536989,0.463011,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE294822,GSE294827,0.535155,0.464845,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE289007,GSE289008,0.532148,0.467852,yg 22; yg; 22; signal pathway; reveals jianpi
+GSE290618,GSE311260,0.530695,0.469305,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE266745,GSE266750,0.529755,0.470245,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
+GSE290618,GSE290619,0.527732,0.472268,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE296998,GSE296999,0.527002,0.472998,vivo rna; syngeneic cell; studying high; studying; risk brafv600e
+GSE221159,GSE221162,0.52622,0.47378,mini colons; mini; colons; vivo colorectal; spatiotemporally resolved
+GSE290617,GSE290619,0.525895,0.474105,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE289006,GSE289008,0.525449,0.474551,yg 22; yg; 22; signal pathway; reveals jianpi
+GSE290618,GSE290622,0.521598,0.478402,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE287585,GSE287597,0.521463,0.478537,initiating cells; initiating; cancer initiating; susceptibiliy immune; susceptibiliy
+GSE290752,GSE290756,0.520689,0.479311,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE290753,GSE290756,0.518439,0.481561,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE290751,GSE290756,0.514284,0.485716,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE232136,GSE232138,0.512864,0.487136,smad4; vitro organoid; tumor suppressive; suppressive mechanisms; suppressive
+GSE290622,GSE311260,0.510919,0.489081,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE285500,GSE285505,0.50881,0.49119,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE312194,GSE312196,0.507745,0.492255,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
+GSE290619,GSE290622,0.507565,0.492435,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE266747,GSE266750,0.506341,0.493659,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
+GSE312195,GSE312196,0.499701,0.500299,suppression protein; protein synthesis; mtor associated; loss colorectal; induces axin1
+GSE336416,GSE336781,0.495293,0.504707,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE316623,GSE316624,0.494005,0.505995,slc7a11; monoclonal antibody; monoclonal; slc7a11 monoclonal; cd8 cells
+GSE290616,GSE290622,0.492511,0.507489,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE290617,GSE311260,0.491377,0.508623,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE285501,GSE285505,0.48516,0.51484,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE285504,GSE285505,0.483759,0.516241,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE222710,GSE222712,0.478903,0.521097,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE288874,GSE287214,0.475346,0.524654,initiating cells; initiating; cancer initiating; susceptibiliy immune; susceptibiliy
+GSE285872,GSE285873,0.474155,0.525845,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE294827,GSE303692,0.468609,0.531391,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE222711,GSE222712,0.467114,0.532886,sox17 initiates; sox17; program early; initiates immune; initiates
+GSE294825,GSE294827,0.464936,0.535064,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE313053,GSE270361,0.464515,0.535485,setd8; phosphorylation; setd8 suppress; phosphorylation setd8; gsk3 phosphorylation
+GSE222710,GSE222711,0.464311,0.535689,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE222709,GSE222713,0.463059,0.536941,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE266742,GSE266750,0.459739,0.540261,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
+GSE237980,GSE263581,0.459503,0.540497,engineered colorectal; screening engineered; screening; regulators metastasis; regulators
+GSE237980,GSE263580,0.459216,0.540784,engineered colorectal; screening engineered; screening; regulators metastasis; regulators
+GSE237980,GSE263582,0.459216,0.540784,engineered colorectal; screening engineered; screening; regulators metastasis; regulators
+GSE287214,GSE287597,0.453156,0.546844,susceptibiliy immune; susceptibiliy; stemness properties; properties susceptibiliy; modulate stemness
+GSE313053,GSE270360,0.447781,0.552219,setd8; phosphorylation; setd8 suppress; phosphorylation setd8; gsk3 phosphorylation
+GSE285872,GSE286168,0.446431,0.553569,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE196006,GSE251845,0.442444,0.557556,onset colorectal; early onset; onset; early; tumors patient
+GSE290617,GSE290623,0.440926,0.559074,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE266743,GSE266750,0.440051,0.559949,gata6; regulator gene; novel regulator; genome colorectal; gata6 novel
+GSE336417,GSE336781,0.438096,0.561904,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE290616,GSE290619,0.43747,0.56253,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE290616,GSE311260,0.429375,0.570625,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE294820,GSE294827,0.428811,0.571189,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE336415,GSE336416,0.428567,0.571433,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE285872,GSE286169,0.420431,0.579569,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE287214,GSE287585,0.416005,0.583995,initiating cells; initiating; cancer initiating; susceptibiliy immune; susceptibiliy
+GSE290752,GSE326231,0.413596,0.586404,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
+GSE280312,GSE280315,0.412327,0.587673,cycles; cycles read; 10 cycles; using high; read
+GSE290753,GSE326231,0.411808,0.588192,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
+GSE336319,GSE336415,0.409948,0.590052,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE290751,GSE326231,0.408508,0.591492,gata6; plasticity driven; loss fuels; gata6 loss; fuels colorectal
+GSE232136,GSE232137,0.408142,0.591858,smad4; vitro organoid; tumor suppressive; suppressive mechanisms; suppressive
+GSE336415,GSE336417,0.406084,0.593916,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE222713,GSE245668,0.404921,0.595079,sox17 initiates; sox17; program early; initiates immune; initiates
+GSE294819,GSE294822,0.404353,0.595647,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE294822,GSE304518,0.402091,0.597909,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE294817,GSE294822,0.401015,0.598985,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE222709,GSE222710,0.399758,0.600242,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE290752,GSE326232,0.396122,0.603878,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE290753,GSE326232,0.394409,0.605591,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE290751,GSE326232,0.391249,0.608751,plasticity driven; loss fuels; gata6 loss; fuels colorectal; fuels
+GSE285872,GSE286167,0.384637,0.615363,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE222712,GSE245668,0.381819,0.618181,sox17 initiates; sox17; program early; initiates immune; initiates
+GSE336415,GSE336564,0.37788,0.62212,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE285872,GSE286166,0.376853,0.623147,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE280314,GSE280315,0.372956,0.627044,ffpe tissue; sections; using high; definition spatial; characterization immune
+GSE290617,GSE290618,0.370458,0.629542,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE294823,GSE294827,0.366006,0.633994,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE336319,GSE336564,0.359735,0.640265,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE290617,GSE290622,0.358841,0.641159,subsets colorectal; regulatory cell; opposing functions; opposing; functions distinct
+GSE294822,GSE303692,0.358077,0.641923,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE222709,GSE222711,0.350479,0.649521,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE285873,GSE286167,0.348847,0.651153,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE280313,GSE280315,0.348787,0.651213,spatial gene; spatial; using high; definition spatial; characterization immune
+GSE286167,GSE286168,0.345389,0.654611,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE286167,GSE286169,0.344877,0.655123,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE215093,GSE216143,0.34274,0.65726,fusobacterium nucleatum; nucleatum; fusobacterium; serum; serum colorectal
+GSE336319,GSE336416,0.339788,0.660212,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE273567,GSE288951,0.339309,0.660691,underlies poor; secretory iga; secretory; prognosis fusobacterium; infected colorectal
+GSE325415,GSE314368,0.337961,0.662039,injections; induced cachexia; pbs injections; cachexia; 25
+GSE285873,GSE286169,0.336755,0.663245,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE222710,GSE245668,0.336479,0.663521,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE336416,GSE336564,0.335146,0.664854,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE286168,GSE286169,0.333416,0.666584,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE286166,GSE286169,0.332258,0.667742,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE325415,GSE276018,0.330824,0.669176,injections; sex; pbs injections; cachexia; 25
+GSE222711,GSE245668,0.326733,0.673267,sox17 initiates; sox17; program early; initiates immune; initiates
+GSE280311,GSE280313,0.322187,0.677813,spatial; using high; definition spatial; characterization immune; spatial profiling
+GSE222709,GSE245668,0.317349,0.682651,sox17; sox17 initiates; program early; initiates immune; initiates
+GSE285873,GSE286166,0.317165,0.682835,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE286166,GSE286168,0.314021,0.685979,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE286166,GSE286167,0.311781,0.688219,stemness program; revival stemness; revival; metastasis revival; ceramides drive
+GSE254890,GSE254891,0.305906,0.694094,rsc; cbc; sw480; subtype; cancer stem
+GSE280311,GSE280314,0.297651,0.702349,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE336319,GSE336417,0.295387,0.704613,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE280311,GSE280315,0.295061,0.704939,spatial; ffpe; sections; using high; definition spatial
+GSE336417,GSE336564,0.292381,0.707619,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE280311,GSE280312,0.287791,0.712209,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE294820,GSE294822,0.28417,0.71583,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE294819,GSE294823,0.278099,0.721901,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE294823,GSE304518,0.276543,0.723457,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE336416,GSE336417,0.276452,0.723548,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; regeneration
+GSE294819,GSE294820,0.274989,0.725011,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE294817,GSE294820,0.273917,0.726083,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE294820,GSE304518,0.273451,0.726549,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE294817,GSE294823,0.270819,0.729181,rm 044; rm; 044; therapeutic bypass; state conversion
+GSE275454,GSE242552,0.270134,0.729866,pd l1; l1; cancer immune; pd; immune escape
+GSE294822,GSE294823,0.264593,0.735407,therapeutic bypass; state conversion; plastic emp1; lgr5 cell; lgr5
+GSE280312,GSE280313,0.261222,0.738778,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE326101,GSE267401,0.260459,0.739541,spatial; spatial transcriptomics; transcriptomics; paraffin embedded; paraffin
+GSE341873,GSE220160,0.24956,0.75044,wide dna; methylation; dna methylation; genome wide; wide
+GSE283052,GSE267401,0.235074,0.764926,spatial; spatial transcriptomics; transcriptomics; tissues; cancer tissues
+GSE280312,GSE280314,0.234211,0.765789,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE352702,GSE302045,0.229984,0.770016,peritoneal; submitting personally; submitting; submitted geo; samples submitted
+GSE280313,GSE280314,0.229573,0.770427,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE293077,GSE166708,0.225838,0.774162,water; dss; drinking water; drinking; colitis
+GSE196429,GSE247632,0.211925,0.788075,m6a methylation; merip seq; merip; m6a; methylation
+GSE302045,GSE280384,0.210422,0.789578,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE302045,GSE280383,0.204798,0.795202,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE302045,GSE303377,0.204033,0.795967,open; submitting personally; submitting; submitted geo; samples submitted
+GSE352702,GSE292601,0.203878,0.796122,epithelial; sequencing raw; submitting personally; submitting; submitted geo
+GSE352606,GSE314768,0.203501,0.796499,resistant hct116; resistant; transcriptomic profiling; cells transcriptomic; parental
+GSE303377,GSE280384,0.197548,0.802452,open; submitting personally; submitting; submitted geo; samples submitted
+GSE352702,GSE280384,0.196124,0.803876,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE303377,GSE280383,0.192269,0.807731,open; submitting personally; submitting; submitted geo; samples submitted
+GSE188433,GSE277272,0.191588,0.808412,vesicles colorectal; extracellular; extracellular vesicles; vesicles; rnas
+GSE283052,GSE284989,0.191498,0.808502,spatial; visium spatial; cancer visium; visium; spatial transcriptomics
+GSE335811,GSE271350,0.191081,0.808919,fibroblasts promote; associated fibroblasts; cancer associated; fibroblasts; promote
+GSE308833,GSE292281,0.188706,0.811294,effect depletion; depletion; effect; gene expression; gene
+GSE352702,GSE280383,0.188201,0.811799,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE352702,GSE303377,0.186897,0.813103,open; submitting personally; submitting; submitted geo; samples submitted
+GSE284325,GSE196006,0.186583,0.813417,onset colorectal; early onset; onset; early; adjacent colonic
+GSE338021,GSE308833,0.185603,0.814397,expression hct116; hct116 colorectal; effect; hct116; gene expression
+GSE292601,GSE302045,0.185565,0.814435,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE316410,GSE306871,0.184626,0.815374,stable colorectal; microsatellite stable; microsatellite; stable; immune evasion
+GSE307572,GSE309532,0.183946,0.816054,wnt catenin; catenin signaling; catenin; wnt; signaling
+GSE284325,GSE251845,0.182597,0.817403,onset colorectal; early onset; onset; early; unique
+GSE325868,GSE302045,0.179482,0.820518,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE349730,GSE184482,0.177376,0.822624,cancer models; derived colorectal; models; patient derived; patient
+GSE292601,GSE280384,0.177131,0.822869,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE275455,GSE242552,0.176893,0.823107,pd l1; l1; cancer immune; pd; promotes colorectal
+GSE313934,GSE306871,0.176719,0.823281,stable colorectal; microsatellite stable; microsatellite; stable; immune evasion
+GSE200407,GSE260661,0.176558,0.823442,folfox chemotherapy; folfox; chemotherapy; rna seq; seq
+GSE271438,GSE335811,0.175884,0.824116,fibroblasts promote; associated fibroblasts; cancer associated; fibroblasts; promote
+GSE281413,GSE196006,0.175872,0.824128,onset; onset colorectal; early onset; early; matched
+GSE235617,GSE261016,0.175044,0.824956,chip seq; chip; promotes; sequencing chip; immunoprecipitation dna
+GSE347194,GSE310036,0.172451,0.827549,ht29 colorectal; ht29; transcriptomic profiling; control biological; transcriptomic
+GSE352702,GSE325868,0.172178,0.827822,reveals; submitting personally; submitting; submitted geo; samples submitted
+GSE292601,GSE280383,0.171239,0.828761,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE289499,GSE266390,0.170608,0.829392,adenoma; carcinoma; adenoma carcinoma; 10 adenoma; adenoma patients
+GSE276336,GSE223243,0.167954,0.832046,zeb1; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal
+GSE275455,GSE261016,0.167731,0.832269,chip seq; chip; promotes; seq chromatin; immunoprecipitation dna
+GSE216143,GSE273567,0.16708,0.83292,fusobacterium; infected; fusobacterium nucleatum; nucleatum; nucleatum infection
+GSE292601,GSE303377,0.166829,0.833171,open; submitting personally; submitting; submitted geo; samples submitted
+GSE325868,GSE280384,0.165756,0.834244,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE303880,GSE302045,0.165392,0.834608,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE280932,GSE173606,0.164785,0.835215,non coding; coding rna; coding; non; rna
+GSE338021,GSE207709,0.164661,0.835339,effect; data hct116; comparative gene; analysis rna; hct116
+GSE315154,GSE294894,0.163438,0.836562,screen; oxaliplatin; cas9 screen; crispr; crispr cas9
+GSE316623,GSE325746,0.160969,0.839031,body weight; body; weight; mg kg; kg
+GSE313035,GSE264145,0.160823,0.839177,tumor immunity; anti tumor; immunity; anti; tumor
+GSE328207,GSE311766,0.160605,0.839395,runx3; cell infiltration; infiltration; cancer runx3; function
+GSE276336,GSE278226,0.159682,0.840318,transition colorectal; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal
+GSE311796,GSE214262,0.158779,0.841221,merip seq; merip; m6a; rna m6a; m6a modification
+GSE325868,GSE280383,0.158307,0.841693,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE352702,GSE303880,0.157587,0.842413,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE248094,GSE245552,0.156375,0.843625,accession; isolated primary; human accession; genome sequence; deposited genome
+GSE303880,GSE280384,0.156233,0.843767,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE345216,GSE283230,0.155435,0.844565,sting signaling; sting; restrains; signaling; cell
+GSE330797,GSE311294,0.155123,0.844877,transcriptomics analysis; transcriptomics; cancer crc; analysis; crc
+GSE325868,GSE303377,0.154034,0.845966,open; submitting personally; submitting; submitted geo; samples submitted
+GSE200407,GSE272456,0.153178,0.846822,chemotherapy sensitivity; sensitivity; chemotherapy
+GSE281413,GSE284325,0.152991,0.847009,onset; onset colorectal; early onset; early; populations
+GSE271043,GSE276336,0.152552,0.847448,transition colorectal; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal
+GSE226723,GSE221159,0.152328,0.847672,mini colons; mini; colons; analysis bulk; seq data
+GSE303880,GSE280383,0.152057,0.847943,submitting personally; submitting; submitted geo; samples submitted; open access
+GSE319984,GSE274368,0.151717,0.848283,cell migration; migration; refer individual; individual series; individual
+GSE312983,GSE284325,0.151683,0.848317,features early; onset colorectal; early onset; onset; features
+GSE311294,GSE283052,0.151266,0.848734,spatial transcriptomics; spatial; transcriptomics; visium; analysis
+GSE281413,GSE251845,0.150947,0.849053,onset; onset colorectal; early onset; early; matched
+GSE271043,GSE278226,0.150272,0.849728,transition colorectal; transition; mesenchymal transition; epithelial mesenchymal; mesenchymal

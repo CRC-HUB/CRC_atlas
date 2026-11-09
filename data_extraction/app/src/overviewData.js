@@ -35,10 +35,13 @@ function sizeGroup(r){
   return n<10?'Fewer than 10':n<50?'10–49':n<100?'50–99':'100 or more';
 }
 export function overviewStats(studies){
+ const instruments = studies.map(instrumentGroup);
  return [
   {key:'species',title:'Species',subtitle:'Studies by reported organism',items:bucket(studies.map(speciesGroup))},
-  {key:'strategy',title:'Experimental type',subtitle:'Reported strategies and GEO fallbacks',items:bucket(studies.map(strategyGroup))},
-  {key:'instrument',title:'Sequencing instrument',subtitle:'Studies by reported instrument model',items:bucket(studies.map(instrumentGroup))},
+  {key:'strategy',title:'Experimental type',subtitle:'Experiment types reported by GEO',items:bucket(studies.map(strategyGroup))},
+  ...(instruments.some(value => value !== 'Not reported')
+    ? [{key:'instrument',title:'Sequencing instrument',subtitle:'Studies by reported instrument model',items:bucket(instruments)}]
+    : []),
   {key:'size',title:'Study size',subtitle:'Studies by number of samples',items:bucket(studies.map(sizeGroup))},
  ];
 }

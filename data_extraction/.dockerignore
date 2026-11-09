@@ -8,7 +8,9 @@
 !app/server.py
 !app/src/
 !app/src/**
-!pephub_strategies_classified.csv
+!Pipelines/
+!Pipelines/fetch_raw.py
+!crc_geo_search_results_with_design_and_species.csv
 !similarity_results/
 !similarity_results/nodes.csv
 !similarity_results/edges.csv
