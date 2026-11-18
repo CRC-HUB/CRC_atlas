@@ -1,15 +1,31 @@
-import csv, json, os, re, sys
+import csv
+import json
+import os
+import re
+import sqlite3
+import sys
 from pathlib import Path
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs, urlencode
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
+from flask import Flask, abort, jsonify, request, send_from_directory
+
+from cell_lines import cell_line_response, snapshot_ready
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent / 'Pipelines'))
+GEO_HELPERS = ROOT.parent / 'Pipelines'
+if not (GEO_HELPERS / 'fetch_raw.py').is_file():
+    GEO_HELPERS = ROOT.parent / 'api_scripts'
+sys.path.insert(0, str(GEO_HELPERS))
 from fetch_raw import geo_metadata, extract_files, series_matrices
 CSV_PATH = ROOT.parent / 'crc_geo_search_results_with_design_and_species.csv'
+if not CSV_PATH.is_file():
+    CSV_PATH = ROOT.parent / 'Reports' / CSV_PATH.name
 GRAPH_PATH = ROOT.parent / 'similarity_results'
+DIST = ROOT / 'dist'
+app = Flask(__name__, static_folder=DIST / 'assets', static_url_path='/assets')
+app.json.ensure_ascii = False
+app.json.sort_keys = False
 
 def records():
     with CSV_PATH.open(encoding='utf-8-sig', newline='') as f:
@@ -71,61 +87,125 @@ def similarity_graph():
             raise ValueError('Graph similarity must be between 0 and 1')
     return {'nodes': nodes, 'edges': edges, 'settings': settings}
 
-class Handler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, **kwargs): super().__init__(*args, directory=str(ROOT / 'dist'), **kwargs)
-    def reply(self, data, status=200):
-        raw=json.dumps(data, ensure_ascii=False).encode('utf-8')
-        self.send_response(status); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Content-Length',str(len(raw))); self.end_headers(); self.wfile.write(raw)
-    def do_GET(self):
-        path=urlparse(self.path)
-        if path.path == '/api/similarity':
-            try: self.reply(similarity_graph())
-            except (OSError, csv.Error, ValueError, KeyError, TypeError) as e: self.reply({'error': f'Cannot load similarity graph: {e}'}, 500)
-            return
-        if path.path == '/api/studies':
-            try: self.reply(records())
-            except (OSError, csv.Error, ValueError) as e: self.reply({'error': str(e)},500)
-            return
-        match=re.fullmatch(r'/api/studies/(GSE\d+)/files',path.path,re.I)
-        if match:
-            accession=match.group(1).upper()
+
+@app.get('/')
+def index():
+    return send_from_directory(DIST, 'index.html')
+
+
+@app.get('/healthz')
+def health():
+    if not (DIST / 'index.html').is_file() or not (DIST / 'assets').is_dir():
+        return jsonify(status='unavailable', component='frontend'), 503
+    try:
+        if not records():
+            raise ValueError('The GEO study catalog is empty.')
+        similarity_graph()
+    except (OSError, csv.Error, ValueError, KeyError, TypeError) as error:
+        app.logger.warning('GEO readiness check failed: %s', error)
+        return jsonify(status='unavailable', component='geo_catalog'), 503
+    try:
+        if not snapshot_ready():
+            raise ValueError('The cell-line snapshot is empty.')
+    except (sqlite3.Error, ValueError) as error:
+        app.logger.warning('Cell-line readiness check failed: %s', error)
+        return jsonify(status='unavailable', component='cell_lines'), 503
+    return jsonify(status='ok')
+
+
+@app.get('/api/studies')
+def studies():
+    try:
+        return jsonify(records())
+    except (OSError, csv.Error, ValueError) as error:
+        app.logger.error('Study catalog failed to load: %s', error)
+        return jsonify(error='Unable to load the study collection.'), 500
+
+
+@app.get('/api/similarity')
+def similarity():
+    try:
+        return jsonify(similarity_graph())
+    except (OSError, csv.Error, ValueError, KeyError, TypeError) as error:
+        app.logger.error('Similarity graph failed to load: %s', error)
+        return jsonify(error='Unable to load the similarity graph.'), 500
+
+
+@app.get('/api/cell-lines', defaults={'subpath': ''})
+@app.get('/api/cell-lines/<path:subpath>')
+def cell_lines(subpath):
+    try:
+        path = ('/api/cell-lines/' + subpath) if subpath else '/api/cell-lines'
+        payload, status = cell_line_response(path, request.query_string.decode('utf-8', 'replace'))
+        return jsonify(payload), status
+    except sqlite3.Error as error:
+        app.logger.error('Cell-line database query failed: %s', error)
+        return jsonify(error='The cell-line database could not be read.'), 503
+    except (OSError, csv.Error, ValueError, KeyError, TypeError) as error:
+        app.logger.error('Cell-line coverage audit could not be read: %s', error)
+        return jsonify(error='The cohort selection audit is unavailable.'), 503
+
+
+def geo_accession(value):
+    if not re.fullmatch(r'GSE\d+', value, re.I):
+        abort(404)
+    return value.upper()
+
+
+@app.get('/api/studies/<accession>/files')
+def study_files(accession):
+    accession = geo_accession(accession)
+    try:
+        files, relations = extract_files(geo_metadata(accession), accession)
+    except (URLError, TimeoutError, ValueError, OSError) as error:
+        return jsonify(error=f'Could not load GEO supplementary files: {error}'), 502
+    try:
+        matrices, matrix_error = series_matrices(accession), ''
+    except (URLError, TimeoutError, ValueError, OSError) as error:
+        matrices, matrix_error = [], f'Could not check GEO series matrices: {error}'
+    return jsonify(accession=accession, files=files, matrices=matrices,
+                   matrix_error=matrix_error, relations=relations)
+
+
+@app.get('/api/studies/<accession>/samples')
+def study_samples(accession):
+    accession = geo_accession(accession)
+    tag = request.args.get('tag') or 'default'
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+', tag):
+        return jsonify(error='Invalid tag'), 400
+    query = urlencode({'tag': tag, 'raw': 'true'})
+    url = f'https://pephub-api.databio.org/api/v1/projects/geo/{accession.lower()}?{query}'
+    headers = {'Accept': 'application/json', 'User-Agent': 'GEO-study-explorer/1.0'}
+    try:
+        with urlopen(Request(url, headers=headers), timeout=45) as response:
+            data = json.load(response)
+        samples = data.get('samples', data.get('sample_list')) if isinstance(data, dict) else None
+        if not isinstance(samples, list) or any(not isinstance(sample, dict) for sample in samples):
+            raise ValueError('PEPHub returned an unexpected sample table')
+        return jsonify(samples=samples)
+    except HTTPError as error:
+        if error.code == 404 and tag == 'default':
             try:
-                files, relations=extract_files(geo_metadata(accession), accession)
-            except (HTTPError, URLError, TimeoutError, ValueError, OSError) as e:
-                self.reply({'error': f'Could not load GEO supplementary files: {e}'}, 502)
-                return
-            try:
-                matrices=series_matrices(accession); matrix_error=''
-            except (HTTPError, URLError, TimeoutError, ValueError, OSError) as e:
-                matrices=[]; matrix_error=f'Could not check GEO series matrices: {e}'
-            self.reply({'accession': accession, 'files': files, 'matrices': matrices, 'matrix_error': matrix_error, 'relations': relations})
-            return
-        match=re.fullmatch(r'/api/studies/(GSE\d+)/samples',path.path,re.I)
-        if match:
-            gse=match.group(1).lower(); tag=parse_qs(path.query).get('tag',['default'])[0]
-            if not re.fullmatch(r'[A-Za-z0-9_.-]+',tag): self.reply({'error':'Invalid tag'},400); return
-            url='https://pephub-api.databio.org/api/v1/projects/geo/'+gse+'?'+urlencode({'tag':tag,'raw':'true'})
-            try:
-                with urlopen(Request(url,headers={'Accept':'application/json','User-Agent':'GEO-study-explorer/1.0'}),timeout=45) as res: data=json.load(res)
-                samples=data.get('samples',data.get('sample_list')) if isinstance(data,dict) else None
-                if not isinstance(samples,list) or any(not isinstance(s,dict) for s in samples): raise ValueError('PEPHub returned an unexpected sample table')
-                self.reply({'samples':samples})
-            except HTTPError as e:
-                if e.code == 404 and tag == 'default':
-                    try:
-                        accession = gse.upper()
-                        self.reply({'samples': geo_samples(geo_metadata(accession), accession)})
-                    except (OSError, ValueError) as geo_error:
-                        self.reply({'error': f'Could not load GEO sample metadata: {geo_error}'}, 502)
-                else:
-                    self.reply({'error': f'Could not load PEPHub sample metadata: {e}'}, 502)
-            except (URLError,TimeoutError,ValueError) as e: self.reply({'error':f'Could not load PEPHub sample metadata: {e}'},502)
-            return
-        if path.path.startswith('/api/'): self.reply({'error':'Not found'},404); return
-        return super().do_GET()
+                return jsonify(samples=geo_samples(geo_metadata(accession), accession))
+            except (OSError, ValueError) as geo_error:
+                return jsonify(error=f'Could not load GEO sample metadata: {geo_error}'), 502
+        return jsonify(error=f'Could not load PEPHub sample metadata: {error}'), 502
+    except (URLError, TimeoutError, ValueError) as error:
+        return jsonify(error=f'Could not load PEPHub sample metadata: {error}'), 502
+
+
+@app.errorhandler(404)
+def not_found(error):
+    if request.path.startswith('/api/'):
+        return jsonify(error='Not found'), 404
+    return error
+
 
 if __name__ == '__main__':
-    port=int(sys.argv[1]) if len(sys.argv)>1 else int(os.environ.get('PORT', '8000'))
-    host='0.0.0.0' if os.environ.get('RENDER') else '127.0.0.1'
-    print(f'GEO explorer listening on {host}:{port}',flush=True)
-    ThreadingHTTPServer((host,port),Handler).serve_forever()
+    from waitress import serve
+
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get('PORT', '8000'))
+    default_host = '0.0.0.0' if os.environ.get('RENDER') else '127.0.0.1'
+    host = os.environ.get('HOST', default_host)
+    print(f'CRC Study Atlas listening on {host}:{port}', flush=True)
+    serve(app, host=host, port=port)
