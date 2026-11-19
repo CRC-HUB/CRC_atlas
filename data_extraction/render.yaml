@@ -3,4 +3,7 @@ services:
     name: crc-study-atlas
     runtime: docker
     plan: free
-    healthCheckPath: /api/studies
+    rootDir: data_extraction
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz

@@ -1,0 +1,19 @@
+{
+  "release": "DepMap 24Q4 Public",
+  "model_csv_md5": "675210d17675f3517b0ce39a3c274f16",
+  "total_broad_models": 2105,
+  "colorectal_adenocarcinoma_models": 96,
+  "colorectal_adenocarcinoma_cell_lines": 95,
+  "colorectal_adenocarcinoma_other_types": {
+    "Organoid": 1
+  },
+  "non_cancerous_colorectal_fibroblast_models": 3,
+  "other_neuroendocrine_colorectal_models": 1,
+  "patient_matched_non_cancerous_models": 1,
+  "sanger_2026_colorectal_cancer_cell_lines": 90,
+  "sanger_with_broad_id": 83,
+  "sanger_without_broad_id": 7,
+  "common_cell_lines_by_broad_id": 78,
+  "broad_cancer_cell_lines_not_matched_to_sanger_selection_by_broad_id": 17,
+  "sanger_cancer_cell_lines_with_broad_id_not_in_broad_cancer_group": 5
+}
