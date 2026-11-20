@@ -1,4 +1,4 @@
-// Generated from the saved GDSC2 benchmark by export_app_prediction_benchmark.R.
+// Generated from the saved GDSC2 benchmark by run_gdsc2_drug_response.R.
 import type {PredictionBenchmark} from './predictionBenchmarkTypes';
 
 export const predictionBenchmark: PredictionBenchmark = {

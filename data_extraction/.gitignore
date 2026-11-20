@@ -1,7 +1,6 @@
 # Local app artifacts, GEO exports, and analysis data.
 /app/node_modules/
 /app/dist/
-/data_load_raw/Models/
 /crc_geo_search_results_with_design_and_species.csv
 /geo_sample_metadata_final.csv
 /geo_sample_metadata_by_gse.csv
@@ -9,25 +8,17 @@
 /CRC_GEO_Download_Report.docx
 ~$*
 
-# Local ARCHS4 archives
-/data_load_raw/ARCHS4/
+# Local data used to rerun the research and database builds.
+/input_data/
 
-# Local DepMap source data and caches. Keep code, documentation, and app build reports.
-/data_load_raw/DepMap/broad_depmap_24Q4/*
-!/data_load_raw/DepMap/broad_depmap_24Q4/README.md
-!/data_load_raw/DepMap/broad_depmap_24Q4/audit_colorectal_cohort.py
-!/data_load_raw/DepMap/broad_depmap_24Q4/comparison_summary.json
-!/data_load_raw/DepMap/broad_depmap_24Q4/broad_95_colorectal_drug_screen_coverage.csv
-
-/data_load_raw/DepMap/sanger_crc_rnaseq/*
-!/data_load_raw/DepMap/sanger_crc_rnaseq/README.md
-!/data_load_raw/DepMap/sanger_crc_rnaseq/extract_crc.py
-!/data_load_raw/DepMap/sanger_crc_rnaseq/remote_zip.py
-!/data_load_raw/DepMap/sanger_crc_rnaseq/prism_comparison/
-/data_load_raw/DepMap/sanger_crc_rnaseq/prism_comparison/*
-!/data_load_raw/DepMap/sanger_crc_rnaseq/prism_comparison/README.md
-!/data_load_raw/DepMap/sanger_crc_rnaseq/prism_comparison/compare_prism_gdsc2.py
-
-/data_load_raw/DepMap/ccle_pharmacological/*
-!/data_load_raw/DepMap/ccle_pharmacological/README.md
-!/data_load_raw/DepMap/ccle_pharmacological/explore_ccle.py
+# Local caches and archived outputs. Publish the source notes only.
+/local_rebuild_inputs/**
+!/local_rebuild_inputs/DepMap/
+!/local_rebuild_inputs/DepMap/broad_depmap_24Q4/
+!/local_rebuild_inputs/DepMap/broad_depmap_24Q4/README.md
+!/local_rebuild_inputs/DepMap/sanger_crc_rnaseq/
+!/local_rebuild_inputs/DepMap/sanger_crc_rnaseq/README.md
+!/local_rebuild_inputs/DepMap/sanger_crc_rnaseq/prism_comparison/
+!/local_rebuild_inputs/DepMap/sanger_crc_rnaseq/prism_comparison/README.md
+!/local_rebuild_inputs/DepMap/ccle_pharmacological/
+!/local_rebuild_inputs/DepMap/ccle_pharmacological/README.md

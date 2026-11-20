@@ -1,22 +1,17 @@
-# Cell-line and tumor data
+# App database snapshots
 
-| Folder | Contents |
+| Archive | App data |
 | --- | --- |
-| [cell_line_inputs](cell_line_inputs/) | Four curated CSVs. The model metadata, log₂(TPM + 1), and IC₅₀ tables build the Cell Lines database. The RSEM expected-count table is for Celligner. |
-| [geo_snapshots](geo_snapshots/) | Compressed catalog and sample SQLite databases for the app build. The source CSVs at the project root stay local. |
-| [DepMap](DepMap/) | Broad, Sanger, PRISM, and CCLE audit scripts and source notes. Keep `comparison_summary.json` and `broad_95_colorectal_drug_screen_coverage.csv` under `DepMap/broad_depmap_24Q4` for the standard app build. |
-| `ARCHS4` | Local H5 files. `colorectal_selected_with_verified_studies.h5` supplies the cohort for Celligner. `human_gene_v2.5.h5` is the full human expression archive used by the [extraction script](../scripts/ARCHS4/extract_colorectal_h5.R). |
+| `geo_catalog.sqlite.gz` | GEO studies and study-level metadata |
+| `geo_samples.sqlite.gz` | GEO samples and their study memberships |
+| `cell_lines.sqlite.gz` | Cell-line metadata, expression, drug responses, and cohort coverage |
 
-Run `python scripts/atlas/build_cell_lines_db.py` from `data_extraction` to
-build the app's Cell Lines database from the curated CSVs and saved reports.
+Docker restores the three archives to `app/data`, where the app reads them
+as SQLite databases. From `data_extraction`, restore the same local files with
+`python scripts/api_scripts/build_geo_dbs.py --restore --include-cell-lines`.
 
-For a full audit refresh, add `--refresh-audit`. This also needs the saved
-Broad model and expression files, the Sanger model lists and RNA-seq
-extracts, and the drug-screen data in the locations described in the
-[audit README](DepMap/broad_depmap_24Q4/README.md). Keep these source files
-in local or backup storage. Git ignores the source folders' data and caches.
-
-The [Sanger extractor](DepMap/sanger_crc_rnaseq/extract_crc.py) writes its RNA-seq
-and GDSC2 extracts under `DepMap/sanger_crc_rnaseq/results/all_crc`.
-The curated inputs in `cell_line_inputs` supply the reviewed values used by
-the current app and analysis scripts.
+The local `input_data` folder holds ARCHS4 and MSigDB inputs,
+curated cell-line CSVs and saved cohort reports, and saved analysis results.
+DepMap sources, local R packages, cached Celligner code, and archived outputs live in
+`local_rebuild_inputs`. See the [DepMap source notes](../local_rebuild_inputs/DepMap/broad_depmap_24Q4/README.md)
+for the files used by a fresh Cell Lines audit.

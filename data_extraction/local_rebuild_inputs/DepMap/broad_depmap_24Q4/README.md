@@ -7,25 +7,22 @@ Official file ID 51065297, size 645,696 bytes, MD5
 This older release was selected because the current DepMap download portal
 required browser verification. It should not be represented as the latest release.
 
-Run `python audit_colorectal_cohort.py` in this directory to regenerate the
-model comparison, availability audit, and drug-screen coverage reports.
-It uses Python 3 and the saved inputs, including the RNA-seq extracts from
-`sanger_crc_rnaseq/extract_crc.py`. Use `--output-dir` to write the reports
-to a separate folder.
+Run `python scripts/depmap/build_cell_lines_db.py --refresh-audit` from `data_extraction`
+to rerun the cohort audit and write its comparison summary and 95-model
+coverage directly into `app/data/cell_lines.sqlite` for the app's Cohort
+Selection page. The builder uses Python 3 and the saved inputs, including
+the RNA-seq extracts from the archived `local_rebuild_inputs/DepMap/extract_crc.py`.
 
-- `broad_colorectal_model_candidates.csv`: original Broad model columns plus
-  a selection category, 2026 Sanger crosswalk where available, and previously
-  extracted RNA/GDSC2 and downloaded PRISM 19Q4 coverage indicators.
-- `comparison_summary.json`: counts and overlap by Broad `ModelID`.
-- `broad_models_rna_drug_availability.csv` and `availability_summary.json`:
-  Broad RNA-seq and drug-screen availability for the candidate models.
-- `broad_95_colorectal_drug_screen_coverage.csv`: one row per colorectal
-  adenocarcinoma cell line, including combined RNA-seq and drug-screen coverage.
+The audit sources are under `local_rebuild_inputs/DepMap`. For default local
+rebuilds, `input_data/cell_line_inputs/cohort_audit.json` supplies the catalog
+totals and candidate coverage fields used by the app.
 
-The Cell Lines database builder imports `comparison_summary.json` and
-`broad_95_colorectal_drug_screen_coverage.csv` for the app's Cohort Selection
-page. Run `python scripts/atlas/build_cell_lines_db.py --refresh-audit` from
-`data_extraction` to refresh the audit and build SQLite in one command.
+Run `python scripts/depmap/build_cell_line_inputs.py` to regenerate the four
+curated CSVs for the 61-model cohort from the local DepMap archive. The file
+`hcc56_broad_24q4_expected_counts.csv.gz` preserves the matched RSEM values for
+Broad profile `PR-4Gx3lv` from the original export at commit `274b0e7`. The
+original cohort CSVs include HCC-56 for provenance. The SQLite builder excludes
+it during the identity review.
 
 ## Saved audit inputs
 
@@ -33,10 +30,10 @@ page. Run `python scripts/atlas/build_cell_lines_db.py --refresh-audit` from
 | --- | --- |
 | Broad DepMap 24Q4 | `Model.csv` defines the candidate cohort. `OmicsProfiles.csv` and `OmicsExpressionProteinCodingGenesTPMLogp1.csv` show which Broad models have RNA profiles and expression values. |
 | Sanger | `model_list_20261013.csv` links Broad and Sanger model IDs. `colorectal_models.csv` records the earlier Sanger selection. `cell_line_coverage.csv` and the two `crc_rsem_*.csv.gz` extracts provide the saved Sanger/Broad RNA coverage. |
-| Drug screens | The saved GDSC1 and GDSC2 workbooks, CCLE values and model mapping, PRISM primary and secondary exports, and CTRPv2 refit supply the coverage checks. Eligibility for the app uses numeric IC50 from GDSC2, CCLE, PRISM secondary, or CTRPv2. |
+| Drug screens | The saved GDSC1 and GDSC2 workbooks, the original CCLE drug-response CSV, PRISM primary and secondary exports, and CTRPv2 refit supply the coverage checks. Eligibility for the app uses numeric IC50 from GDSC2, CCLE, PRISM secondary, or CTRPv2. |
 
 The audit produces coverage flags and counts. The three curated 61-model
-CSV inputs to the SQLite builder are in `data_load_raw/cell_line_inputs`
+CSV inputs to the SQLite builder are in `input_data/cell_line_inputs`
 and contain reviewed metadata, expression values, and harmonized drug
 responses.
 

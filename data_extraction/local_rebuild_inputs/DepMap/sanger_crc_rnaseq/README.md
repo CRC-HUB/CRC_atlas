@@ -6,19 +6,19 @@ Run with Python 3.10 or later and `openpyxl` installed.
 
 ```powershell
 python -m pip install openpyxl
-python extract_crc.py
-python extract_crc.py --cell-line "HT-29"
-python extract_crc.py --cell-line SIDM00136 --cell-line SIDM00783 --output results/my_selection
+python local_rebuild_inputs/DepMap/extract_crc.py
+python local_rebuild_inputs/DepMap/extract_crc.py --cell-line "HT-29"
+python local_rebuild_inputs/DepMap/extract_crc.py --cell-line SIDM00136 --cell-line SIDM00783 --output local_rebuild_inputs/DepMap/sanger_crc_rnaseq/results/my_selection
 ```
 
-Run these commands from the script folder. Without a filter, output goes to `results/all_crc`. A single selected model goes to `results/<Sanger ID>` by default. Use `--output` to choose a different directory.
+Run these commands from `data_extraction`. Within this Sanger data folder, the default full output is `results/all_crc`, and one selected model goes to `results/<Sanger ID>`. Use `--output` to choose a different directory.
 
 - `cell_line_coverage.csv` lists every selected model, its name and Broad ID, and whether it has both RNA expression and GDSC2 measurements.
 - `crc_rsem_tpm.csv.gz` and `crc_rsem_expected_count.csv.gz` preserve the source gene annotations and the expression columns for the selected models. The first rows give each model's ID, name, and expression source (Sanger or Broad). The TPM values are log₂(TPM + 1). RSEM expected counts are estimated and may be fractional.
 - `gdsc2_drug_response.csv` contains the fitted results for selected models. Join `SANGER_MODEL_ID` to the RNA matrix column ID. Keep `DRUG_ID` when identifying a drug screen. `LN_IC50` is the natural log of fitted IC₅₀, and `AUC` is the fitted area under the dose-response curve.
 - `tpm_model_ids.json` and `expected_count_model_ids.json` record the model IDs in each expression matrix.
 
-The script saves the GDSC2 workbook and the required byte ranges of the RNA archive in `.source_cache`. Reruns reuse that cache, including completed byte ranges from an interrupted transfer.
+The script saves the GDSC2 workbook and the required byte ranges of the RNA archive under `local_rebuild_inputs/DepMap/sanger_crc_rnaseq/.source_cache`. Reruns reuse that cache, including completed byte ranges from an interrupted transfer.
 
 Sources
 

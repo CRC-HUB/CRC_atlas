@@ -1,6 +1,5 @@
 """Read-only queries for the Cell Lines explorer."""
 
-import csv
 import json
 from contextlib import closing
 from pathlib import Path
@@ -10,7 +9,9 @@ from urllib.parse import parse_qs
 
 
 DATABASE = Path(__file__).resolve().parent / "data" / "cell_lines.sqlite"
-COHORT_AUDIT_DIR = DATABASE.parents[2] / "data_load_raw" / "DepMap" / "broad_depmap_24Q4"
+COHORT_AUDIT_DIR = DATABASE.parents[2] / "input_data" / "cell_line_inputs"
+COHORT_AUDIT_FILE = "cohort_audit.json"
+# Keep the report keys used by the existing SQLite snapshots.
 CATALOG_REPORT = "comparison_summary.json"
 COVERAGE_REPORT = "broad_95_colorectal_drug_screen_coverage.csv"
 COHORT_REPORTS_VERSION = 2
@@ -135,11 +136,12 @@ def cohort_summary(db):
 
 
 def read_cohort_reports(audit_dir):
-    with (audit_dir / CATALOG_REPORT).open(encoding="utf-8") as source:
-        catalog = json.load(source)
-    with (audit_dir / COVERAGE_REPORT).open(encoding="utf-8-sig", newline="") as source:
-        coverage = list(csv.DictReader(source))
-    return {CATALOG_REPORT: catalog, COVERAGE_REPORT: coverage}
+    with (audit_dir / COHORT_AUDIT_FILE).open(encoding="utf-8") as source:
+        audit = json.load(source)
+    columns = audit["coverage_columns"]
+    # Match the string-valued coverage rows in existing SQLite snapshots.
+    coverage = [dict(zip(columns, map(str, row), strict=True)) for row in audit["coverage"]]
+    return {CATALOG_REPORT: audit["catalog"], COVERAGE_REPORT: coverage}
 
 
 def cohort_selection(db):
@@ -298,7 +300,7 @@ def cell_line_response(path, query_string):
     if not re.fullmatch(r"[1-9]\d{0,5}", page_value):
         return {"error": "Page must be a positive integer."}, 400
     if not DATABASE.is_file():
-        return {"error": "The cell-line database is missing. Run python scripts/atlas/build_cell_lines_db.py."}, 503
+        return {"error": "The cell-line database is missing. Run python scripts/depmap/build_cell_lines_db.py."}, 503
 
     with closing(open_snapshot()) as db:
         if summary:

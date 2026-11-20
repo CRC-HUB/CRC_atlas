@@ -8,16 +8,16 @@ Local SHA-256: `9dce1a7d4c27627bcb3b5c2e6d14873955aac2906e5d44ad344c265a491404e5
 This checksum records the downloaded bytes; it was not compared with a
 publisher-provided checksum. The accompanying profiling CSV lists compounds.
 
-Run `python explore_ccle.py` to regenerate the model-coverage CSV, unresolved
-name CSV, and summary JSON. This is an exploratory inventory; it does not
-modify or expand any existing RNA or drug-response table.
+From `data_extraction`, run `python scripts/depmap/build_cell_lines_db.py --refresh-audit`
+to recompute the CCLE model matches during the cohort audit. The builder prints
+matching totals and stores the combined drug-screen coverage in SQLite.
 
 The script matches the legacy `CCLE Cell Line Name` to the `CCLEName` field
 of the official Broad DepMap 24Q4 `Model.csv`. When an exact CCLE name is not
 available, it accepts a unique normalized match between the legacy primary
 cell-line name and the Broad model name, and records the match method. Such
-name-based links should be reviewed. Six legacy labels remain unmatched or
-ambiguous; they are retained in a separate audit table.
+name-based links should be reviewed. The audit reports the count of unmatched
+or ambiguous labels in its log.
 
 Colorectal candidates require `OncotreePrimaryDisease = Colorectal
 Adenocarcinoma` and `ModelType = Cell Line`. RNA availability is checked

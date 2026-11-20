@@ -5,8 +5,7 @@ React frontend and Flask API for the GEO study collection and Cell Lines explore
 ## Start
 
 ```powershell
-python scripts/atlas/build_geo_dbs.py --restore
-python scripts/atlas/build_cell_lines_db.py
+python scripts/api_scripts/build_geo_dbs.py --restore --include-cell-lines
 cd app
 python -m pip install -r requirements.txt
 npm ci
@@ -14,18 +13,29 @@ npm run build
 python server.py
 ```
 
-Run the first two commands from `data_extraction`. Open http://127.0.0.1:8000 and select a study to see its saved sample metadata.
+Run the restore command from `data_extraction`. Open http://127.0.0.1:8000 and select a study to see its saved sample metadata.
 
 For development, run `python server.py` in one terminal and `npm run dev` in another, then use the Vite URL. Rebuild with `npm run build` after editing the frontend for the Python-served version.
 
 The app reads the catalog from `app/data/geo_catalog.sqlite` and sample records
 from `app/data/geo_samples.sqlite`. The `--restore` command prepares both from
-the compressed snapshots in `data_load_raw/geo_snapshots`. After changing the
+the compressed snapshots in `data_load_raw`. After changing the
 local catalog or final sample CSV at the `data_extraction` root, run
-`python scripts/atlas/build_geo_dbs.py` to rebuild both databases, then run
-`python scripts/atlas/build_geo_dbs.py --package` to refresh the compressed
+`python scripts/api_scripts/build_geo_dbs.py` to rebuild both databases, then run
+`python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed
 snapshots. The catalog shows the counts reported by GEO, and the sample table
 shows the GSMs retained in the saved export.
+
+From `data_extraction`, use the shared GEO script to search for studies, export
+sample metadata, review file links, or download files in bulk. Use `--help`
+after a command to see its options.
+
+```powershell
+python scripts/api_scripts/fetch_geo_data.py search --limit 10
+python scripts/api_scripts/fetch_geo_data.py samples GSE350441
+python scripts/api_scripts/fetch_geo_data.py files GSE350441
+python scripts/api_scripts/fetch_geo_data.py download GSE350441 GSE350442
+```
 
 ## Design component plan
 
@@ -45,9 +55,11 @@ When changing a shared component, check desktop and phone layouts and keyboard f
 
 ## Cell Lines explorer
 
-From the `data_extraction` directory, run `python scripts/atlas/build_cell_lines_db.py` to build `app/data/cell_lines.sqlite` from the three curated metadata, log₂(TPM + 1) expression, and IC50 response CSVs in `data_load_raw/cell_line_inputs` and the two saved cohort reports. The same input folder holds the RSEM expected-count CSV for Celligner. The database includes the reports used by the Cohort Selection page. The builder checks that the audited model IDs match the model data after excluding HCC-56 (`ACH-000467`). The current snapshot has 60 cell lines, 41,145 gene rows per line, and 16,899 drug-response records.
+From the `data_extraction` directory, run `python scripts/depmap/build_cell_lines_db.py` to build `app/data/cell_lines.sqlite`. The builder reads the three curated CSVs for model metadata, log₂(TPM + 1) expression, and IC50 responses, plus `cohort_audit.json`, from `input_data/cell_line_inputs`. The JSON contains the catalog totals and candidate coverage fields used by the Cohort Selection page. The builder stores this data in SQLite and checks that the audited model IDs match the model data after excluding HCC-56 (`ACH-000467`). The current snapshot has 60 cell lines, 41,145 gene rows per line, and 16,899 drug-response records. The input folder also holds the RSEM expected-count CSV for Celligner.
 
-Add `--refresh-audit` to rerun the cohort audit from the saved Broad, Sanger, and drug-screen files in the same command. The build uses temporary audit reports in this mode. The audit determines eligibility. The curated CSVs supply the expression values, reviewed metadata, and harmonized drug responses.
+Use `--refresh-audit` to rerun the audit from the Broad, Sanger, and drug-screen sources in `local_rebuild_inputs/DepMap`.
+Run `python scripts/api_scripts/build_geo_dbs.py --package --include-cell-lines`
+after rebuilding to update the compressed snapshots for deployment.
 
 Build and start the app with the commands above, then select **Cell lines**. The cohort overview shows sample origins, coverage by drug screen, and the sources of the model metadata and RNA-seq. Filter by sample origin or MSI status, open a model, and search its gene expression or drug responses. Expression and response tables load one page at a time. Missing expression appears as **Missing**. IC50 values retain their source scale, so check the scale shown beside each result before comparing screens. The Python server opens the snapshot read-only.
 
@@ -62,11 +74,11 @@ docker run --rm -p 127.0.0.1:8001:10000 crc-study-atlas:local
 
 Open http://127.0.0.1:8001 and check the Study collection, Similarity map, and Cell lines. GET `/healthz` checks the built frontend, both GEO databases, the similarity graph, and the cell-line snapshot. A missing component returns HTTP 503.
 
-The Docker build restores the two compressed GEO databases and imports the
-curated Cell Lines CSVs. The runtime image contains the read-only databases.
-For a Git-backed Render build, commit both gzip snapshots and the Cell Lines
-build inputs. For the surrounding `crc_mutational_process` repository, the
-Blueprint file is `data_extraction/render.yaml`.
+The Docker build restores all three compressed SQLite databases from
+`data_load_raw`. The runtime image contains the read-only databases.
+For a Git-backed Render build, commit the three gzip snapshots. For the
+surrounding `crc_mutational_process` repository, the Blueprint file is
+`data_extraction/render.yaml`.
 
 ## Similarity map
 

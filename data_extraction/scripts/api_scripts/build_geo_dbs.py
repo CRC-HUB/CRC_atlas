@@ -1,5 +1,23 @@
 """Build, package, or restore the app's GEO SQLite databases."""
 
+# Inputs and outputs
+#   The default build reads crc_geo_search_results_with_design_and_species.csv
+#   and geo_sample_metadata_final.csv. It writes geo_catalog.sqlite and
+#   geo_samples.sqlite in app/data, including the many-to-many GSE/GSM links.
+#   --package compresses existing databases into data_load_raw. --restore
+#   restores and validates those snapshots. --include-cell-lines includes
+#   cell_lines.sqlite when packaging or restoring.
+#
+# Functions
+#   validate_header checks the required CSV fields.
+#   create_table creates a SQLite table from the CSV fields and primary key.
+#   build_catalog imports study rows and returns the set of saved GSEs.
+#   build_samples imports sample rows and validates their study memberships.
+#   validate_snapshot checks integrity and required nonempty tables.
+#   package_snapshots and restore_snapshots stage validated gzip or SQLite files.
+#   build_from_csv publishes both databases after their imports succeed.
+#   main parses the command and selects the build, package, or restore workflow.
+
 import argparse
 from contextlib import closing
 import csv
@@ -14,13 +32,14 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "app" / "data"
-SNAPSHOTS = ROOT / "data_load_raw" / "geo_snapshots"
+SNAPSHOTS = ROOT / "data_load_raw"
 CATALOG = ROOT / "crc_geo_search_results_with_design_and_species.csv"
 SAMPLES = ROOT / "geo_sample_metadata_final.csv"
 TABLES = {
     "geo_catalog.sqlite": ("studies",),
     "geo_samples.sqlite": ("samples", "sample_studies"),
 }
+CELL_LINE_TABLES = {"cell_lines.sqlite": ("cohort_reports", "models", "genes", "expression", "drug_responses")}
 CATALOG_FIELDS = {"gse", "title", "sample_count", "geo_species", "geo_experiment_type"}
 SAMPLE_FIELDS = {
     "gsm", "gse_ids", "title", "characteristics", "organism", "source_name", "library_strategy",
@@ -107,11 +126,11 @@ def validate_snapshot(path, tables):
                 raise ValueError(f"{path.name} has an empty {table} table.")
 
 
-def package_snapshots(data_dir, snapshot_dir):
+def package_snapshots(data_dir, snapshot_dir, snapshots=TABLES):
     snapshot_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=snapshot_dir) as temporary:
         staged = []
-        for name, tables in TABLES.items():
+        for name, tables in snapshots.items():
             path = data_dir / name
             validate_snapshot(path, tables)
             archive = Path(temporary) / f"{name}.gz"
@@ -123,15 +142,15 @@ def package_snapshots(data_dir, snapshot_dir):
             print(f"Packaged {archive.replace(snapshot_dir / archive.name)}")
 
 
-def restore_snapshots(snapshot_dir, output_dir):
+def restore_snapshots(snapshot_dir, output_dir, snapshots=TABLES):
     output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output_dir) as temporary:
-        for name, tables in TABLES.items():
+        for name, tables in snapshots.items():
             path = Path(temporary) / name
             with gzip.open(snapshot_dir / f"{name}.gz", "rb") as source, path.open("wb") as target:
                 shutil.copyfileobj(source, target, length=1024 * 1024)
             validate_snapshot(path, tables)
-        for name in TABLES:
+        for name in snapshots:
             print(f"Restored {(Path(temporary) / name).replace(output_dir / name)}")
 
 
@@ -151,15 +170,20 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--restore", action="store_true", help="Restore both SQLite databases from the gzip snapshots.")
     mode.add_argument("--package", action="store_true", help="Package the existing SQLite databases as gzip snapshots.")
+    parser.add_argument("--include-cell-lines", action="store_true",
+                        help="Include the Cell Lines database when packaging or restoring snapshots.")
     parser.add_argument("--catalog", type=Path, default=CATALOG, help="Catalog CSV for a rebuild.")
     parser.add_argument("--samples", type=Path, default=SAMPLES, help="Sample metadata CSV for a rebuild.")
     parser.add_argument("--output-dir", type=Path, default=DATA, help="Directory for the SQLite databases.")
     parser.add_argument("--snapshot-dir", type=Path, default=SNAPSHOTS, help="Directory for the gzip snapshots.")
     args = parser.parse_args()
+    if args.include_cell_lines and not (args.restore or args.package):
+        parser.error("--include-cell-lines requires --restore or --package.")
+    snapshots = TABLES | CELL_LINE_TABLES if args.include_cell_lines else TABLES
     if args.restore:
-        restore_snapshots(args.snapshot_dir, args.output_dir)
+        restore_snapshots(args.snapshot_dir, args.output_dir, snapshots)
     elif args.package:
-        package_snapshots(args.output_dir, args.snapshot_dir)
+        package_snapshots(args.output_dir, args.snapshot_dir, snapshots)
     else:
         build_from_csv(args.catalog, args.samples, args.output_dir)
 

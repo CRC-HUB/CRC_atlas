@@ -14,7 +14,7 @@ from cell_lines import cell_line_response, snapshot_ready
 ROOT = Path(__file__).resolve().parent
 GEO_HELPERS = ROOT.parent / 'scripts' / 'api_scripts'
 sys.path.insert(0, str(GEO_HELPERS))
-from fetch_raw import geo_metadata, extract_files, series_matrices
+from fetch_geo_data import geo_metadata, extract_files, series_matrices
 CATALOG_DB = ROOT / 'data' / 'geo_catalog.sqlite'
 SAMPLES_DB = ROOT / 'data' / 'geo_samples.sqlite'
 GRAPH_PATH = ROOT.parent / 'similarity_results'

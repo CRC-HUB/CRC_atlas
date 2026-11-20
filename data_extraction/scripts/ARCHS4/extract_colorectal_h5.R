@@ -1,5 +1,22 @@
-# Usage: Rscript extract_colorectal_h5.R [INPUT_H5 [OUTPUT_H5]]
-# Requires Bioconductor's rhdf5. Defaults to the local data_load_raw/ARCHS4 folder.
+# Extract samples with colorectal terms or known colorectal cell-line names
+# in their title, source, or characteristics. The subset can include non-tumor
+# samples with matching annotations.
+#
+# Usage
+#   Rscript extract_colorectal_h5.R [INPUT_H5 [OUTPUT_H5]]
+#   Requires Bioconductor's rhdf5 package.
+#
+# Inputs and outputs
+#   Reads input_data/ARCHS4/human_gene_v2.5.h5 by default.
+#   Writes colorectal_by_sample_metadata.h5 alongside the input by default.
+#   Keeps the original gene axis, selected sample metadata, and the corresponding
+#   expression entries. Provide a distinct output path when rerunning.
+#
+# Functions
+#   colorectal_sample_indices identifies rows by sample annotations.
+#   copy_colorectal_h5 copies metadata and expression in batches and checks
+#   the data against the source.
+#   extract_colorectal_h5 validates the paths and publishes the verified subset.
 
 colorectal_sample_indices <- function(input, sample_count) {
   fields <- c("title", "source_name_ch1", "characteristics_ch1")
@@ -114,7 +131,7 @@ if (sys.nframe() == 0L) {
   if (length(args) > 2L || any(startsWith(args, "--"))) stop(usage)
   file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]]
   script_dir <- dirname(normalizePath(sub("^--file=", "", file_arg), mustWork = TRUE))
-  archs4_dir <- file.path(dirname(dirname(script_dir)), "data_load_raw", "ARCHS4")
+  archs4_dir <- file.path(dirname(dirname(script_dir)), "input_data", "ARCHS4")
   input_h5 <- if (length(args)) args[[1L]] else file.path(archs4_dir, "human_gene_v2.5.h5")
   output_h5 <- if (length(args) == 2L) args[[2L]] else file.path(dirname(input_h5), "colorectal_by_sample_metadata.h5")
   extract_colorectal_h5(input_h5, output_h5)

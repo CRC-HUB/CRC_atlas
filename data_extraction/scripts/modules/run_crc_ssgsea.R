@@ -1,6 +1,23 @@
-# Run with Rscript run_crc_ssgsea.R [INPUT_RDS [OUTPUT_CSV]], or source
-# this file in RStudio and call run_crc_ssgsea().
-# Requires Bioconductor edgeR, GSVA, BiocParallel, and CRAN digest.
+# Calculate one ssGSEA score per Hallmark gene set for each colorectal tumor.
+# The score calculation uses pre-alignment tumor counts and applies TMM log-CPM
+# with edgeR before scoring with GSVA.
+#
+# Usage
+#   Rscript run_crc_ssgsea.R [INPUT_RDS [OUTPUT_CSV]]
+#   In RStudio, source this file and call run_crc_ssgsea().
+#   Requires edgeR, GSVA, BiocParallel, and digest.
+#
+# Inputs and outputs
+#   Reads input_data/Models/celligner_crc_1000_input.rds and the MSigDB
+#   Hallmark gene sets and Ensembl map in input_data/Models/.msigdb-cache.
+#   Writes input_data/Models/outputs/ssgsea_crc_1000/ssgsea_hallmark_crc_1000.csv
+#   with a GSM column and 50 Hallmark scores for each of the 1,000 tumors.
+#
+# Functions
+#   msigdb_asset downloads or reuses a cached reference and verifies its checksum.
+#   read_hallmark_gene_sets maps Hallmark gene symbols to unambiguous Ensembl IDs.
+#   run_crc_ssgsea validates the tumor cohort, normalizes and scores the counts,
+#   and writes the CSV consumed by the GDSC2 Hallmark workflow.
 
 ssgsea_module_dir <- local({
   files <- Filter(Negate(is.null), lapply(sys.frames(), function(frame) frame$ofile))
@@ -8,7 +25,9 @@ ssgsea_module_dir <- local({
   path <- if (length(files)) tail(files, 1L)[[1L]] else sub("^--file=", "", arg[1L])
   if (is.na(path) || path == "-") getwd() else dirname(normalizePath(path, mustWork = TRUE))
 })
-ssgsea_models_dir <- file.path(dirname(dirname(ssgsea_module_dir)), "data_load_raw", "Models")
+ssgsea_project_dir <- dirname(dirname(ssgsea_module_dir))
+ssgsea_models_dir <- file.path(ssgsea_project_dir, "input_data", "Models")
+ssgsea_cache_dir <- file.path(ssgsea_project_dir, "local_rebuild_inputs", "Models")
 
 msigdb_asset <- function(cache, location, filename, sha256) {
   verify <- function(path) {
@@ -74,10 +93,9 @@ run_crc_ssgsea <- function(
     input_rds = file.path(ssgsea_models_dir, "celligner_crc_1000_input.rds"),
     output_csv = file.path(ssgsea_models_dir, "outputs", "ssgsea_crc_1000",
                            "ssgsea_hallmark_crc_1000.csv")) {
-  models_dir <- ssgsea_models_dir
   old_libs <- .libPaths()
   on.exit(.libPaths(old_libs), add = TRUE)
-  .libPaths(c(file.path(models_dir, ".celligner-library"), old_libs))
+  .libPaths(c(file.path(ssgsea_cache_dir, ".celligner-library"), old_libs))
   packages <- c("edgeR", "GSVA", "BiocParallel", "digest")
   missing <- packages[!vapply(packages, requireNamespace, logical(1L), quietly = TRUE)]
   if (length(missing)) stop("Install the required packages: ", paste(missing, collapse = ", "))
@@ -95,7 +113,7 @@ run_crc_ssgsea <- function(
             !anyNA(gsm), !anyDuplicated(gsm), all(grepl("^GSM[0-9]+$", gsm)),
             !anyNA(genes), !anyDuplicated(genes), all(grepl("^ENSG[0-9]+$", genes)),
             all(is.finite(counts)), all(counts >= 0), all(rowSums(counts) > 0))
-  gene_sets <- read_hallmark_gene_sets(genes, file.path(models_dir, ".msigdb-cache"))
+  gene_sets <- read_hallmark_gene_sets(genes, file.path(ssgsea_models_dir, ".msigdb-cache"))
 
   message("Computing tumor TMM log-CPM across all 19,363 pre-alignment genes.")
   dge <- edgeR::normLibSizes(edgeR::DGEList(counts = t(counts)), method = "TMM")

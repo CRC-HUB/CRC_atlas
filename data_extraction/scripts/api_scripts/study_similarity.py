@@ -1,5 +1,18 @@
 """Build the Study Atlas similarity graph from its GEO catalog (requires scikit-learn)."""
 
+# Inputs and outputs
+#   Reads crc_geo_search_results_with_design_and_species.csv by default.
+#   The catalog needs GSE accessions, titles, sample counts, and overall designs.
+#   Writes nodes.csv, edges.csv, and run_info.json in similarity_results.
+#   Connections reflect overlap in the study descriptions. The graph groups
+#   connected studies and retains isolated ones.
+#
+# Functions
+#   build_graph builds TF-IDF vectors from titles and designs, measures cosine
+#   similarity, and selects neighboring studies above the configured threshold.
+#   write_graph stages and publishes the node, edge, and settings files.
+#   main validates CLI arguments, reads the catalog, and builds the graph.
+
 import argparse
 import csv
 import json
