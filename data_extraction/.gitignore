@@ -1,7 +1,6 @@
 # Local app artifacts, GEO exports, and analysis data.
 /app/node_modules/
 /app/dist/
-/crc_geo_search_results_with_design_and_species.csv
 /geo_sample_metadata_final.csv
 /geo_sample_metadata_by_gse.csv
 /*.checkpoint.sqlite
