@@ -30,8 +30,15 @@ From `data_extraction`, use the shared GEO script to search for studies, export
 sample metadata, review file links, or download files in bulk. Use `--help`
 after a command to see its options.
 
+For discovery searches, install PyYAML with
+`python -m pip install -r scripts/api_scripts/requirements.txt`. Edit
+[`geo_search.yaml`](../scripts/api_scripts/geo_search.yaml) to set the species,
+the GEO experiment type, and the search phrases. The phrases are combined with
+OR. The YAML file beside the script is loaded by default. Use `--config` to load
+another YAML file.
+
 ```powershell
-python scripts/api_scripts/fetch_geo_data.py search --limit 10
+python scripts/api_scripts/fetch_geo_data.py search --config scripts/api_scripts/geo_search.yaml --limit 10
 python scripts/api_scripts/fetch_geo_data.py samples GSE350441
 python scripts/api_scripts/fetch_geo_data.py files GSE350441
 python scripts/api_scripts/fetch_geo_data.py download GSE350441 GSE350442

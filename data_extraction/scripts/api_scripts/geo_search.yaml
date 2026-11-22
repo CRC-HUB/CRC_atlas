@@ -1,0 +1,15 @@
+# A discovery result must report this species and GEO experiment type.
+species: Homo sapiens
+assay: expression profiling by high throughput sequencing
+
+# GEO is searched for at least one of these phrases.
+search_terms:
+  - colorectal cancer
+  - colon cancer
+  - rectal cancer
+  - colorectal carcinoma
+  - colon carcinoma
+  - rectal carcinoma
+  - colorectal adenocarcinoma
+  - colon adenocarcinoma
+  - rectal adenocarcinoma

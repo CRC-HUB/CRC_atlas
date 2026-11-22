@@ -1,7 +1,7 @@
 """Search GEO studies, export sample metadata, and download GEO files.
 
 Examples, run from data_extraction:
-  python scripts/api_scripts/fetch_geo_data.py search --limit 10
+  python scripts/api_scripts/fetch_geo_data.py search --config scripts/api_scripts/geo_search.yaml --limit 10
   python scripts/api_scripts/fetch_geo_data.py files GSE350441
   python scripts/api_scripts/fetch_geo_data.py files GSE350441 --download-counts
   python scripts/api_scripts/fetch_geo_data.py files --classify-csv catalog.csv
@@ -15,9 +15,9 @@ The download command supports batches, a manifest, and disk and file size limits
 """
 
 # Inputs and outputs by command
-#   search finds human colorectal expression studies through NCBI Entrez or
-#   reads a GSE list. It writes a study catalog, or enriches an existing CSV
-#   with overall designs or experiment types retrieved from GEO.
+#   search finds studies through NCBI Entrez using geo_search.yaml or another
+#   YAML file supplied with --config. It can also retrieve a list of GSEs
+#   or enrich an existing CSV with GEO study designs or experiment types.
 #   samples takes GSEs or a catalog CSV. It writes one row per unique GSM in
 #   geo_sample_metadata_by_gse.csv by default and keeps a SQLite checkpoint.
 #   files takes one GSE and lists supplementary and series matrix links. Its
@@ -45,6 +45,8 @@ The download command supports batches, a manifest, and disk and file size limits
 #     export_study_samples queues pending studies and updates the checkpoint.
 #     run_samples validates the sample export arguments.
 #   Study search and enrichment
+#     load_search_config validates the YAML discovery settings.
+#     build_search_query combines the settings into an Entrez query.
 #     read_catalog_rows reads catalog records and validates the GSE column.
 #     fetch_geo_series retrieves one validated series record.
 #     series_values reads one named field from that series record.
@@ -652,22 +654,52 @@ def run_samples(args, parser):
 
 # Study catalog search and enrichment
 
-EXPERIMENT_TYPE = 'expression profiling by high throughput sequencing'
-DISEASE_TERMS = (
-    'colorectal cancer', 'colon cancer', 'rectal cancer',
-    'colorectal carcinoma', 'colon carcinoma', 'rectal carcinoma',
-    'colorectal adenocarcinoma', 'colon adenocarcinoma', 'rectal adenocarcinoma',
-)
-FILTERS = (
-    'GSE[Entry Type] AND "Homo sapiens"[Organism] '
-    f'AND "{EXPERIMENT_TYPE}"[DataSet Type] '
-    'AND (' + ' OR '.join(f'"{term}"' for term in DISEASE_TERMS) + ')'
-)
+DEFAULT_SEARCH_CONFIG = Path(__file__).resolve().with_name('geo_search.yaml')
 ENTREZ_URL = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
 DEFAULT_CATALOG = Path('crc_geo_search_results.csv')
 DEFAULT_ENRICHMENT_INPUT = Path('pephub_colorectal_extended.csv')
 DEFAULT_ENRICHMENT_OUTPUT = Path('pephub_colorectal_geo_types.csv')
 FIELDS = ['gse', 'title', 'geo_release_status', 'sample_count', 'geo_experiment_type', 'geo_overall_design', 'geo_species']
+
+
+def load_search_config(path):
+    try:
+        import yaml
+    except ImportError as exc:
+        raise ValueError(
+            'YAML discovery settings require PyYAML. From data_extraction, run '
+            'python -m pip install -r scripts/api_scripts/requirements.txt'
+        ) from exc
+
+    with path.open(encoding='utf-8-sig') as stream:
+        try:
+            config = yaml.safe_load(stream)
+        except yaml.YAMLError as exc:
+            raise ValueError(f'Invalid YAML in {path}: {exc}') from exc
+    if not isinstance(config, dict) or config.keys() != {'species', 'assay', 'search_terms'}:
+        raise ValueError(f'{path} must define species, assay, and search_terms.')
+
+    terms = config['search_terms']
+    if not isinstance(terms, list) or not terms:
+        raise ValueError(f'{path}: search_terms must be a nonempty list.')
+    for name, values in (('species', [config['species']]), ('assay', [config['assay']]),
+                         ('search_terms', terms)):
+        if any(not isinstance(value, str) or not value.strip() or re.search(r'["\x00-\x1f\x7f]', value)
+               for value in values):
+            raise ValueError(f'{path}: {name} must contain nonempty text without double quotes or control characters.')
+    return {
+        'species': config['species'].strip(),
+        'assay': config['assay'].strip(),
+        'search_terms': [term.strip() for term in terms],
+    }
+
+
+def build_search_query(config):
+    terms = ' OR '.join(f'"{term}"' for term in config['search_terms'])
+    return (
+        f'GSE[Entry Type] AND "{config["species"]}"[Organism] '
+        f'AND "{config["assay"]}"[DataSet Type] AND ({terms})'
+    )
 
 
 def read_catalog_rows(path):
@@ -706,9 +738,9 @@ def entrez_json(endpoint, **params):
             time.sleep(2 ** attempt)
 
 
-def search_accessions():
+def search_accessions(query):
     """Page through a single GEO search, resolving each hit to a GSE accession."""
-    search = entrez_json('esearch', term=FILTERS, retmax=0, usehistory='y')['esearchresult']
+    search = entrez_json('esearch', term=query, retmax=0, usehistory='y')['esearchresult']
     if search.get('errorlist'):
         raise ValueError(f'GEO query contains unrecognized terms: {search["errorlist"]}')
     total = int(search['count'])
@@ -814,7 +846,7 @@ def enrich_experiment_types(input_path, output_path):
     return 0
 
 
-def retrieve_studies(accessions, excluded, limit, search):
+def retrieve_studies(accessions, excluded, limit, *, config=None):
     """Fill the requested quota after exclusions, lookup failures, and eligibility checks."""
     def new_accessions():
         seen = set(excluded)
@@ -838,10 +870,10 @@ def retrieve_studies(accessions, excluded, limit, search):
         except (OSError, ValueError) as exc:
             print(f'{accession}: could not retrieve the series record: {exc}', file=sys.stderr, flush=True)
             return None
-        if search:
+        if config is not None:
             species = {value.strip().casefold() for value in row['geo_species'].split(';')}
             types = {value.strip().casefold() for value in row['geo_experiment_type'].split(';')}
-            if species != {'homo sapiens'} or EXPERIMENT_TYPE not in types:
+            if species != {config['species'].casefold()} or config['assay'].casefold() not in types:
                 return None
         return row
 
@@ -928,11 +960,13 @@ def run_search(args, parser):
                 print('No new GSE accessions to retrieve.')
                 return 0
             target = len(accessions)
-            rows = retrieve_studies(accessions, excluded, limit=None, search=False)
+            rows = retrieve_studies(accessions, excluded, limit=None)
         else:
-            print(f'Query: {FILTERS}\nExcluding {len(excluded)} saved accessions.', flush=True)
+            config = load_search_config(args.config or DEFAULT_SEARCH_CONFIG)
+            query = build_search_query(config)
+            print(f'Query: {query}\nExcluding {len(excluded)} saved accessions.', flush=True)
             target = limit
-            rows = retrieve_studies(search_accessions(), excluded, limit=target, search=True)
+            rows = retrieve_studies(search_accessions(query), excluded, limit=target, config=config)
 
         print(f'Retrieved {len(rows)} of {target} requested GEO series records.')
         if rows and not save_results(output, rows, args.merge):
@@ -1243,8 +1277,9 @@ def main():
     samples_parser.set_defaults(handler=run_samples, command_parser=samples_parser)
     files_parser.set_defaults(handler=run_files, command_parser=files_parser)
 
-    search_parser = commands.add_parser("search", help="Find colorectal GEO studies or enrich a catalog.")
+    search_parser = commands.add_parser("search", help="Find GEO studies or enrich a catalog.")
     modes = search_parser.add_mutually_exclusive_group()
+    modes.add_argument('--config', type=Path, help=f'YAML discovery settings (default: {DEFAULT_SEARCH_CONFIG.name} beside the script)')
     modes.add_argument('--accession-file', type=Path, help='Fetch these whitespace-separated GSE accessions instead of searching')
     modes.add_argument('--overall-design', action='store_true', help='Add GEO overall design to an existing CSV')
     modes.add_argument('--experiment-types', action='store_true',
