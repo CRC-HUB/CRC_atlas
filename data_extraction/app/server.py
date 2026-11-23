@@ -54,10 +54,14 @@ def records():
         return [dict(row) for row in db.execute("SELECT * FROM studies ORDER BY rowid")]
 
 
-def saved_geo_samples(accession):
+def require_catalog_study(accession):
     with closing(open_geo_db(CATALOG_DB)) as db:
         if db.execute("SELECT 1 FROM studies WHERE gse = ?", (accession,)).fetchone() is None:
             abort(404)
+
+
+def saved_geo_samples(accession):
+    require_catalog_study(accession)
     projection = ', '.join(f's.{field}' for field in SAMPLE_COLUMNS)
     with closing(open_geo_db(SAMPLES_DB)) as db:
         rows = db.execute(f"""
@@ -171,7 +175,11 @@ def geo_accession(value):
 def study_files(accession):
     accession = geo_accession(accession)
     try:
+        require_catalog_study(accession)
         files, relations = extract_files(geo_metadata(accession), accession)
+    except sqlite3.Error as error:
+        app.logger.error('GEO catalog query failed for %s: %s', accession, error)
+        return jsonify(error='The GEO study catalog could not be read.'), 503
     except (URLError, TimeoutError, ValueError, OSError) as error:
         return jsonify(error=f'Could not load GEO supplementary files: {error}'), 502
     try:

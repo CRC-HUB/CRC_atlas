@@ -4,6 +4,8 @@
 #   The default build reads crc_geo_search_results_with_design_and_species.csv
 #   and geo_sample_metadata_final.csv. It writes geo_catalog.sqlite and
 #   geo_samples.sqlite in app/data, including the many-to-many GSE/GSM links.
+#   Sample memberships are restricted to studies in the input catalog.
+#   Legacy PEPHub fields in the sample CSV are omitted from the app database.
 #   --package compresses existing databases into data_load_raw. --restore
 #   restores and validates those snapshots. --include-cell-lines includes
 #   cell_lines.sqlite when packaging or restoring.
@@ -87,7 +89,10 @@ def build_samples(source, target, studies):
     with closing(sqlite3.connect(target)) as db, db, source.open(encoding="utf-8-sig", newline="") as stream:
         db.execute("PRAGMA foreign_keys=ON")
         reader = csv.DictReader(stream, strict=True)
-        fields = validate_header(reader, SAMPLE_FIELDS, source)
+        fields = [
+            field for field in validate_header(reader, SAMPLE_FIELDS, source)
+            if not field.startswith("pephub_")
+        ]
         insert = create_table(db, "samples", fields, "gsm")
         db.execute("""
             CREATE TABLE sample_studies (
@@ -102,13 +107,18 @@ def build_samples(source, target, studies):
             accessions = json.loads(row["gse_ids"])
             if not GSM.fullmatch(gsm or "") or not isinstance(accessions, list) or not accessions:
                 raise ValueError(f"Invalid sample or study membership on line {reader.line_num}.")
-            if any(not isinstance(gse, str) or gse not in studies for gse in accessions):
-                raise ValueError(f"Sample {gsm} references a study absent from the catalog.")
+            if any(not isinstance(gse, str) or not GSE.fullmatch(gse) for gse in accessions):
+                raise ValueError(f"Sample {gsm} has an invalid GEO study accession.")
+            catalog_accessions = [gse for gse in accessions if gse in studies]
+            if not catalog_accessions:
+                continue
+            if catalog_accessions != accessions:
+                row["gse_ids"] = json.dumps(catalog_accessions)
             db.execute(insert, tuple(row[field] for field in fields))
             db.executemany("INSERT INTO sample_studies VALUES (?, ?)",
-                           ((gse, gsm) for gse in dict.fromkeys(accessions)))
+                           ((gse, gsm) for gse in dict.fromkeys(catalog_accessions)))
             count += 1
-            links += len(set(accessions))
+            links += len(set(catalog_accessions))
         db.execute("CREATE INDEX sample_studies_by_gsm ON sample_studies(gsm)")
         if not count or db.execute("PRAGMA foreign_key_check").fetchone() is not None or (
             db.execute("PRAGMA integrity_check").fetchone() != ("ok",)

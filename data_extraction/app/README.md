@@ -24,7 +24,7 @@ local catalog or final sample CSV at the `data_extraction` root, run
 `python scripts/api_scripts/build_geo_dbs.py` to rebuild both databases, then run
 `python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed
 snapshots. The catalog shows the counts reported by GEO, and the sample table
-shows the GSMs retained in the saved export.
+shows saved GSMs with study links from the current catalog.
 
 From `data_extraction`, use the shared GEO script to search for studies, export
 sample metadata, review file links, or download files in bulk. Use `--help`
