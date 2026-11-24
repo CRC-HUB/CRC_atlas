@@ -11,7 +11,7 @@
 #   train reads the Celligner alignment and curated cell-line response and
 #   metadata CSVs. It fits 69 ridge models and one 69-output neural network
 #   on 48 cell lines. It writes the aligned models RDS and CV metrics CSV
-#   under input_data/Models/drug_response.
+#   to the project's output directory.
 #   hallmark reads the saved neural network, aligned tumor profiles, and
 #   ssGSEA scores in output/ssgsea_hallmark_crc_1000.csv. It writes predicted
 #   ln(IC50) values for 1,000 tumors and their Hallmark association statistics
@@ -55,7 +55,7 @@ drug_response_script_dir <- local({
 })
 gdsc2_project_dir <- dirname(dirname(drug_response_script_dir))
 gdsc2_models_dir <- file.path(gdsc2_project_dir, "input_data", "Models")
-gdsc2_tumor_output_dir <- file.path(gdsc2_project_dir, "output")
+gdsc2_output_dir <- file.path(gdsc2_project_dir, "output")
 
 # Ridge regression and shared expression preprocessing
 
@@ -334,7 +334,7 @@ tune_network_decay <- function(expression, y, folds, candidates, n_components,
 }
 
 train_gdsc2_aligned_neural_net <- function(
-    output_dir = file.path(gdsc2_models_dir, "drug_response"), seed = 20261116L) {
+    output_dir = gdsc2_output_dir, seed = 20261116L) {
   if (!requireNamespace("nnet", quietly = TRUE)) stop("Install the R package nnet.")
   models <- gdsc2_models_dir
   cell_line_inputs <- file.path(dirname(models), "cell_line_inputs")
@@ -471,11 +471,11 @@ study_sign_flip_p <- function(study_rho) {
 }
 
 run_tumor_hallmark_associations <- function(
-    output_dir = gdsc2_tumor_output_dir) {
+    output_dir = gdsc2_output_dir) {
   models_dir <- gdsc2_models_dir
-  fit <- readRDS(file.path(models_dir, "drug_response", "gdsc2_aligned_69_models.rds"))
+  fit <- readRDS(file.path(gdsc2_output_dir, "gdsc2_aligned_69_models.rds"))
   alignment <- readRDS(file.path(models_dir, "celligner_crc_1000_logcpm.rds"))
-  scores <- read.csv(file.path(gdsc2_tumor_output_dir, "ssgsea_hallmark_crc_1000.csv"),
+  scores <- read.csv(file.path(gdsc2_output_dir, "ssgsea_hallmark_crc_1000.csv"),
                      check.names = FALSE, stringsAsFactors = FALSE)
   tumor_expression <- alignment$aligned$tumor
   samples <- alignment$samples$tumor
@@ -538,7 +538,7 @@ run_tumor_hallmark_associations <- function(
 # App data exports
 
 export_prediction_benchmark <- function(app_src) {
-  fit <- readRDS(file.path(gdsc2_models_dir, "drug_response", "gdsc2_aligned_69_models.rds"))
+  fit <- readRDS(file.path(gdsc2_output_dir, "gdsc2_aligned_69_models.rds"))
   celligner <- readRDS(file.path(gdsc2_models_dir, "celligner_crc_1000_logcpm.rds"))
   alignment <- celligner$aligned
 
@@ -635,9 +635,9 @@ export_tumor_results <- function(app_src) {
   read_export_csv <- function(path) {
     read.csv(path, check.names = FALSE, stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
   }
-  predictions <- read_export_csv(file.path(gdsc2_tumor_output_dir, "predicted_ln_ic50_crc_1000.csv"))
-  scores <- read_export_csv(file.path(gdsc2_tumor_output_dir, "ssgsea_hallmark_crc_1000.csv"))
-  tests <- read_export_csv(file.path(gdsc2_tumor_output_dir, "hallmark_drug_associations.csv"))
+  predictions <- read_export_csv(file.path(gdsc2_output_dir, "predicted_ln_ic50_crc_1000.csv"))
+  scores <- read_export_csv(file.path(gdsc2_output_dir, "ssgsea_hallmark_crc_1000.csv"))
+  tests <- read_export_csv(file.path(gdsc2_output_dir, "hallmark_drug_associations.csv"))
 
   if (!nrow(predictions) || anyNA(predictions$gsm) || anyDuplicated(predictions$gsm) ||
       anyDuplicated(scores$gsm) || !setequal(predictions$gsm, scores$gsm)) {

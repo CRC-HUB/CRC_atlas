@@ -36,8 +36,9 @@ Celligner-aligned expression. It reads `crc_61_model_metadata.csv` and
 `crc_merged_drug_response_61_models_ic50_filtered.csv` from
 `input_data/cell_line_inputs`. It fits one neural network with 69 outputs
 and 69 ridge models on the 48 cell lines with complete GDSC2 responses.
-The fitted models and evaluation results are written under
-`input_data/Models/drug_response`. Training can run independently of ssGSEA.
+The fitted models and evaluation results are written to
+`output/gdsc2_aligned_69_models.rds` and `output/gdsc2_aligned_69_cv_metrics.csv`.
+Training can run independently of ssGSEA.
 
 To predict responses for the 1,000 tumors and test Hallmark associations,
 run both workflows above, then run:
