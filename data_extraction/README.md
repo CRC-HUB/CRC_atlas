@@ -46,6 +46,10 @@ run both workflows above, then run:
 Rscript scripts/models/run_gdsc2_drug_response.R hallmark
 ```
 
+This command writes `output/predicted_ln_ic50_crc_1000.csv` and
+`output/hallmark_drug_associations.csv`. The `export` command reads these files
+when preparing the Atlas assets.
+
 ## Data sources
 
 Tumor expression comes from ARCHS4 human gene counts v2.5. The cell-line
