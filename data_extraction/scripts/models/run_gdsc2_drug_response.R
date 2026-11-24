@@ -13,8 +13,9 @@
 #   on 48 cell lines. It writes the aligned models RDS and CV metrics CSV
 #   under input_data/Models/drug_response.
 #   hallmark reads the saved neural network, aligned tumor profiles, and
-#   ssGSEA scores. It writes predicted ln(IC50) values for 1,000 tumors and
-#   their Hallmark association statistics to the project's output directory.
+#   ssGSEA scores in output/ssgsea_hallmark_crc_1000.csv. It writes predicted
+#   ln(IC50) values for 1,000 tumors and their Hallmark association statistics
+#   to the project's output directory.
 #   export packages saved models, alignment, tumor predictions, associations,
 #   and scores into the app's TypeScript and JSON assets under app/src.
 #   all runs train, hallmark, and export in that order.
@@ -474,8 +475,7 @@ run_tumor_hallmark_associations <- function(
   models_dir <- gdsc2_models_dir
   fit <- readRDS(file.path(models_dir, "drug_response", "gdsc2_aligned_69_models.rds"))
   alignment <- readRDS(file.path(models_dir, "celligner_crc_1000_logcpm.rds"))
-  scores <- read.csv(file.path(models_dir, "outputs", "ssgsea_crc_1000",
-                               "ssgsea_hallmark_crc_1000.csv"),
+  scores <- read.csv(file.path(gdsc2_tumor_output_dir, "ssgsea_hallmark_crc_1000.csv"),
                      check.names = FALSE, stringsAsFactors = FALSE)
   tumor_expression <- alignment$aligned$tumor
   samples <- alignment$samples$tumor
@@ -632,12 +632,11 @@ export_prediction_benchmark <- function(app_src) {
 }
 
 export_tumor_results <- function(app_src) {
-  outputs <- file.path(gdsc2_models_dir, "outputs")
   read_export_csv <- function(path) {
     read.csv(path, check.names = FALSE, stringsAsFactors = FALSE, fileEncoding = "UTF-8-BOM")
   }
   predictions <- read_export_csv(file.path(gdsc2_tumor_output_dir, "predicted_ln_ic50_crc_1000.csv"))
-  scores <- read_export_csv(file.path(outputs, "ssgsea_crc_1000", "ssgsea_hallmark_crc_1000.csv"))
+  scores <- read_export_csv(file.path(gdsc2_tumor_output_dir, "ssgsea_hallmark_crc_1000.csv"))
   tests <- read_export_csv(file.path(gdsc2_tumor_output_dir, "hallmark_drug_associations.csv"))
 
   if (!nrow(predictions) || anyNA(predictions$gsm) || anyDuplicated(predictions$gsm) ||

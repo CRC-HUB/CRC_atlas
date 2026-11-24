@@ -10,7 +10,7 @@
 # Inputs and outputs
 #   Reads input_data/Models/celligner_crc_1000_input.rds and the MSigDB
 #   Hallmark gene sets and Ensembl map in input_data/Models/.msigdb-cache.
-#   Writes input_data/Models/outputs/ssgsea_crc_1000/ssgsea_hallmark_crc_1000.csv
+#   Writes output/ssgsea_hallmark_crc_1000.csv
 #   with a GSM column and 50 Hallmark scores for each of the 1,000 tumors.
 #
 # Functions
@@ -91,7 +91,7 @@ read_hallmark_gene_sets <- function(genes, cache) {
 
 run_crc_ssgsea <- function(
     input_rds = file.path(ssgsea_models_dir, "celligner_crc_1000_input.rds"),
-    output_csv = file.path(ssgsea_models_dir, "outputs", "ssgsea_crc_1000",
+    output_csv = file.path(ssgsea_project_dir, "output",
                            "ssgsea_hallmark_crc_1000.csv")) {
   old_libs <- .libPaths()
   on.exit(.libPaths(old_libs), add = TRUE)
