@@ -98,9 +98,9 @@ XLSX = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
 INPUT_DIR = ROOT / "input_data" / "cell_line_inputs"
-MODELS_CSV = "crc_61_model_metadata.csv"
-EXPRESSION_CSV = "crc_log2tpm_61_drug_screen_models.csv"
-RESPONSES_CSV = "crc_merged_drug_response_61_models_ic50_filtered.csv"
+MODELS_CSV = "cell_lines_metadata.csv"
+EXPRESSION_CSV = "cell_lines_log2TPM.csv"
+RESPONSES_CSV = "cell_lines_IC50.csv"
 SCHEMA = f"""
 PRAGMA user_version = {COHORT_REPORTS_VERSION};
 CREATE TABLE snapshot_sources (

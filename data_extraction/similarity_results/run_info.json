@@ -11,5 +11,5 @@
   "groups": 253,
   "isolated": 871,
   "warning": "Keyword overlap is not evidence of biological equivalence; connected components may join indirectly. Review high scoring pairs and adjust threshold.",
-  "input": "crc_geo_search_results_with_design_and_species.csv"
+  "input": "Geo_studies_metadata.csv"
 }

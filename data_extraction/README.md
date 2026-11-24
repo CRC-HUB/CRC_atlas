@@ -32,8 +32,8 @@ Rscript scripts/models/run_gdsc2_drug_response.R train
 ```
 
 Training reads `input_data/Models/celligner_crc_1000_logcpm.rds` for
-Celligner-aligned expression. It reads `crc_61_model_metadata.csv` and
-`crc_merged_drug_response_61_models_ic50_filtered.csv` from
+Celligner-aligned expression. It reads `cell_lines_metadata.csv` and
+`cell_lines_IC50.csv` from
 `input_data/cell_line_inputs`. It fits one neural network with 69 outputs
 and 69 ridge models on the 48 cell lines with complete GDSC2 responses.
 The fitted models and evaluation results are written to

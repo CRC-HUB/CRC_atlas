@@ -1,7 +1,7 @@
 """Build the Study Atlas similarity graph from its GEO catalog (requires scikit-learn)."""
 
 # Inputs and outputs
-#   Reads crc_geo_search_results_with_design_and_species.csv by default.
+#   Reads Geo_studies_metadata.csv by default.
 #   The catalog needs GSE accessions, titles, sample counts, and overall designs.
 #   Writes nodes.csv, edges.csv, and run_info.json in similarity_results.
 #   Connections reflect overlap in the study descriptions. The graph groups
@@ -29,7 +29,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOG_NAME = 'crc_geo_search_results_with_design_and_species.csv'
+CATALOG_NAME = 'Geo_studies_metadata.csv'
 NODE_FIELDS = ('gse', 'title', 'sample_count', 'geo_design_status', 'has_overall_design', 'group')
 EDGE_FIELDS = ('source', 'target', 'similarity', 'distance', 'shared_terms')
 

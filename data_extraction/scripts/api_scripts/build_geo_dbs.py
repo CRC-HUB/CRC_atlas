@@ -1,8 +1,8 @@
 """Build, package, or restore the app's GEO SQLite databases."""
 
 # Inputs and outputs
-#   The default build reads crc_geo_search_results_with_design_and_species.csv
-#   and geo_sample_metadata_final.csv. It writes geo_catalog.sqlite and
+#   The default build reads Geo_studies_metadata.csv and geo_sample_metadata.csv.
+#   It writes geo_catalog.sqlite and
 #   geo_samples.sqlite in app/data, including the many-to-many GSE/GSM links.
 #   Sample memberships are restricted to studies in the input catalog.
 #   Legacy PEPHub fields in the sample CSV are omitted from the app database.
@@ -35,8 +35,8 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "app" / "data"
 SNAPSHOTS = ROOT / "data_load_raw"
-CATALOG = ROOT / "crc_geo_search_results_with_design_and_species.csv"
-SAMPLES = ROOT / "geo_sample_metadata_final.csv"
+CATALOG = ROOT / "Geo_studies_metadata.csv"
+SAMPLES = ROOT / "geo_sample_metadata.csv"
 TABLES = {
     "geo_catalog.sqlite": ("studies",),
     "geo_samples.sqlite": ("samples", "sample_studies"),

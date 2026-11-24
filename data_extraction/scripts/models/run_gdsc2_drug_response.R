@@ -339,8 +339,8 @@ train_gdsc2_aligned_neural_net <- function(
   models <- gdsc2_models_dir
   cell_line_inputs <- file.path(dirname(models), "cell_line_inputs")
   inputs <- c(alignment = file.path(models, "celligner_crc_1000_logcpm.rds"),
-              responses = file.path(cell_line_inputs, "crc_merged_drug_response_61_models_ic50_filtered.csv"),
-              metadata = file.path(cell_line_inputs, "crc_61_model_metadata.csv"))
+              responses = file.path(cell_line_inputs, "cell_lines_IC50.csv"),
+              metadata = file.path(cell_line_inputs, "cell_lines_metadata.csv"))
   data <- read_aligned_gdsc2_panel(inputs[["alignment"]], inputs[["responses"]], inputs[["metadata"]])
   x <- data$expression
   y <- data$ln_ic50

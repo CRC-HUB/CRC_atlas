@@ -33,10 +33,10 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[2]
-METADATA_FILE = "crc_61_model_metadata.csv"
-RESPONSE_FILE = "crc_merged_drug_response_61_models_ic50_filtered.csv"
-TPM_FILE = "crc_log2tpm_61_drug_screen_models.csv"
-COUNTS_FILE = "crc_rsem_expected_counts_61_drug_screen_models.csv"
+METADATA_FILE = "cell_lines_metadata.csv"
+RESPONSE_FILE = "cell_lines_IC50.csv"
+TPM_FILE = "cell_lines_log2TPM.csv"
+COUNTS_FILE = "cell_lines_rsem.csv"
 GENE_COLUMNS = ["gene_symbol", "ensembl_gene_id", "gene_id"]
 HCC56 = "SIDM00597"
 REVIEWED_MODEL_IDS = {HCC56: "ACH-000467", "SIDM00842": "ACH-002219"}

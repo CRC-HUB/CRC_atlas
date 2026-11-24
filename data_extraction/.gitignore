@@ -15,9 +15,9 @@
 !/input_data/Models/celligner_crc_1000_logcpm.rds
 !/input_data/cell_line_inputs/
 /input_data/cell_line_inputs/*
-!/input_data/cell_line_inputs/crc_61_model_metadata.csv
-!/input_data/cell_line_inputs/crc_merged_drug_response_61_models_ic50_filtered.csv
-!/input_data/cell_line_inputs/crc_rsem_expected_counts_61_drug_screen_models.csv
+!/input_data/cell_line_inputs/cell_lines_metadata.csv
+!/input_data/cell_line_inputs/cell_lines_IC50.csv
+!/input_data/cell_line_inputs/cell_lines_rsem.csv
 
 # Local caches and archived outputs. Publish the source notes only.
 /local_rebuild_inputs/**
