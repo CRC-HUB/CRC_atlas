@@ -8,7 +8,7 @@ Local SHA-256: `9dce1a7d4c27627bcb3b5c2e6d14873955aac2906e5d44ad344c265a491404e5
 This checksum records the downloaded bytes; it was not compared with a
 publisher-provided checksum. The accompanying profiling CSV lists compounds.
 
-From `data_extraction`, run `python scripts/depmap/build_cell_lines_db.py --refresh-audit`
+From `CRC_platform`, run `python scripts/depmap/build_cell_lines_db.py --refresh-audit`
 to recompute the CCLE model matches during the cohort audit. The builder prints
 matching totals and stores the combined drug-screen coverage in SQLite.
 

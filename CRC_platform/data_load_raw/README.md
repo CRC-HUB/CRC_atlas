@@ -7,7 +7,7 @@
 | `cell_lines.sqlite.gz` | Cell-line metadata, expression, drug responses, and cohort coverage |
 
 Docker restores the three archives to `app/data`, where the app reads them
-as SQLite databases. From `data_extraction`, restore the same local files with
+as SQLite databases. From `CRC_platform`, restore the same local files with
 `python scripts/api_scripts/build_geo_dbs.py --restore --include-cell-lines`.
 
 See the [analysis workflow instructions](../README.md) for the four prepared

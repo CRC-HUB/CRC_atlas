@@ -11,7 +11,7 @@ python local_rebuild_inputs/DepMap/extract_crc.py --cell-line "HT-29"
 python local_rebuild_inputs/DepMap/extract_crc.py --cell-line SIDM00136 --cell-line SIDM00783 --output local_rebuild_inputs/DepMap/sanger_crc_rnaseq/results/my_selection
 ```
 
-Run these commands from `data_extraction`. Within this Sanger data folder, the default full output is `results/all_crc`, and one selected model goes to `results/<Sanger ID>`. Use `--output` to choose a different directory.
+Run these commands from `CRC_platform`. Within this Sanger data folder, the default full output is `results/all_crc`, and one selected model goes to `results/<Sanger ID>`. Use `--output` to choose a different directory.
 
 - `cell_line_coverage.csv` lists every selected model, its name and Broad ID, and whether it has both RNA expression and GDSC2 measurements.
 - `crc_rsem_tpm.csv.gz` and `crc_rsem_expected_count.csv.gz` preserve the source gene annotations and the expression columns for the selected models. The first rows give each model's ID, name, and expression source (Sanger or Broad). The TPM values are log₂(TPM + 1). RSEM expected counts are estimated and may be fractional.

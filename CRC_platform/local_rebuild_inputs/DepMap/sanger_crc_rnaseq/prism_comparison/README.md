@@ -4,7 +4,7 @@
 models and their RNA/GDSC2 coverage with the Broad PRISM Repurposing 19Q4
 secondary-screen dose-response curves. The original PRISM and GDSC2 source
 records are preserved. Run `python scripts/depmap/compare_prism_gdsc2.py`
-from `data_extraction` to write the reports in this data folder.
+from `CRC_platform` to write the reports in this data folder.
 
 The script checks the official Figshare checksums before reading the four
 PRISM files. It joins Sanger `BROAD_ID` to PRISM `depmap_id`, and attaches the

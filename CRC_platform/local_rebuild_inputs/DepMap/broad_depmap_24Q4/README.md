@@ -7,7 +7,7 @@ Official file ID 51065297, size 645,696 bytes, MD5
 This older release was selected because the current DepMap download portal
 required browser verification. It should not be represented as the latest release.
 
-Run `python scripts/depmap/build_cell_lines_db.py --refresh-audit` from `data_extraction`
+Run `python scripts/depmap/build_cell_lines_db.py --refresh-audit` from `CRC_platform`
 to rerun the cohort audit and write its comparison summary and 95-model
 coverage directly into `app/data/cell_lines.sqlite` for the app's Cohort
 Selection page. The builder uses Python 3 and the saved inputs, including

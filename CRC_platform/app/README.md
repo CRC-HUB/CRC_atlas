@@ -13,20 +13,20 @@ npm run build
 python server.py
 ```
 
-Run the restore command from `data_extraction`. Open http://127.0.0.1:8000 and select a study to see its saved sample metadata.
+Run the restore command from `CRC_platform`. Open http://127.0.0.1:8000 and select a study to see its saved sample metadata.
 
 For development, run `python server.py` in one terminal and `npm run dev` in another, then use the Vite URL. Rebuild with `npm run build` after editing the frontend for the Python-served version.
 
 The app reads the catalog from `app/data/geo_catalog.sqlite` and sample records
 from `app/data/geo_samples.sqlite`. The `--restore` command prepares both from
 the compressed snapshots in `data_load_raw`. After changing the
-local catalog or final sample CSV at the `data_extraction` root, run
+local catalog or final sample CSV at the `CRC_platform` root, run
 `python scripts/api_scripts/build_geo_dbs.py` to rebuild both databases, then run
 `python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed
 snapshots. The catalog shows the counts reported by GEO, and the sample table
 shows saved GSMs with study links from the current catalog.
 
-From `data_extraction`, use the shared GEO script to search for studies, export
+From `CRC_platform`, use the shared GEO script to search for studies, export
 sample metadata, review file links, or download files in bulk. Use `--help`
 after a command to see its options.
 
@@ -62,7 +62,7 @@ When changing a shared component, check desktop and phone layouts and keyboard f
 
 ## Cell Lines explorer
 
-From the `data_extraction` directory, run `python scripts/depmap/build_cell_lines_db.py` to build `app/data/cell_lines.sqlite`. The builder reads the three curated CSVs for model metadata, log₂(TPM + 1) expression, and IC50 responses, plus `cohort_audit.json`, from `input_data/cell_line_inputs`. The JSON contains the catalog totals and candidate coverage fields used by the Cohort Selection page. The builder stores this data in SQLite and checks that the audited model IDs match the model data after excluding HCC-56 (`ACH-000467`). The current snapshot has 60 cell lines, 41,145 gene rows per line, and 16,899 drug-response records. The input folder also holds the RSEM expected-count CSV for Celligner.
+From the `CRC_platform` directory, run `python scripts/depmap/build_cell_lines_db.py` to build `app/data/cell_lines.sqlite`. The builder reads the three curated CSVs for model metadata, log₂(TPM + 1) expression, and IC50 responses, plus `cohort_audit.json`, from `input_data/cell_line_inputs`. The JSON contains the catalog totals and candidate coverage fields used by the Cohort Selection page. The builder stores this data in SQLite and checks that the audited model IDs match the model data after excluding HCC-56 (`ACH-000467`). The current snapshot has 60 cell lines, 41,145 gene rows per line, and 16,899 drug-response records. The input folder also holds the RSEM expected-count CSV for Celligner.
 
 Use `--refresh-audit` to rerun the audit from the Broad, Sanger, and drug-screen sources in `local_rebuild_inputs/DepMap`.
 Run `python scripts/api_scripts/build_geo_dbs.py --package --include-cell-lines`
@@ -72,7 +72,7 @@ Build and start the app with the commands above, then select **Cell lines**. The
 
 ## Container build and smoke test
 
-From `data_extraction`, run:
+From `CRC_platform`, run:
 
 ```powershell
 docker build --platform linux/amd64 -t crc-study-atlas:local .
@@ -85,13 +85,13 @@ The Docker build restores all three compressed SQLite databases from
 `data_load_raw`. The runtime image contains the read-only databases.
 For a Git-backed Render build, commit the three gzip snapshots. For the
 surrounding `crc_mutational_process` repository, the Blueprint file is
-`data_extraction/render.yaml`.
+`CRC_platform/render.yaml`.
 
 ## Similarity map
 
 Select **Similarity map** to explore the saved graph in `../similarity_results`. The map includes isolated studies by default. Use **Show isolated studies** to focus on connected studies. Search for a GSE or select a bubble to see its connections and open its study details. Similarity is based on shared words in study titles and designs. Colors identify connected components.
 
-After updating the GEO catalog, run `python scripts/api_scripts/study_similarity.py` from `data_extraction` with scikit-learn installed. This rebuilds the saved graph for the map and the Similar studies sections. Refresh the app to load the updated graph.
+After updating the GEO catalog, run `python scripts/api_scripts/study_similarity.py` from `CRC_platform` with scikit-learn installed. This rebuilds the saved graph for the map and the Similar studies sections. Refresh the app to load the updated graph.
 
 The map has species and experiment-type filters using the same normalized values as the study explorer. Click a selected node again, click the background, or use **Clear** to remove its selection. Open a study, then choose **Visualize sample metadata** for charts and a table from the saved records, and links to connected studies. The charts are descriptive summaries and report missing values.
 

@@ -1,6 +1,6 @@
 """Search GEO studies, export sample metadata, and download GEO files.
 
-Examples, run from data_extraction:
+Examples, run from CRC_platform:
   python scripts/api_scripts/fetch_geo_data.py search --config scripts/api_scripts/geo_search.yaml --limit 10
   python scripts/api_scripts/fetch_geo_data.py files GSE350441
   python scripts/api_scripts/fetch_geo_data.py files GSE350441 --download-counts
@@ -667,7 +667,7 @@ def load_search_config(path):
         import yaml
     except ImportError as exc:
         raise ValueError(
-            'YAML discovery settings require PyYAML. From data_extraction, run '
+            'YAML discovery settings require PyYAML. From CRC_platform, run '
             'python -m pip install -r scripts/api_scripts/requirements.txt'
         ) from exc
 

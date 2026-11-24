@@ -1,6 +1,6 @@
 # Colorectal analysis workflows
 
-Run the commands below from `data_extraction`. For the study browser and
+Run the commands below from `CRC_platform`. For the study browser and
 its SQLite snapshots, see the [Atlas app instructions](app/README.md).
 
 ## R packages
