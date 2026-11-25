@@ -1,6 +1,6 @@
 # CRC Study Atlas workflows
 
-The [Atlas app](app/README.md#start) displays saved GEO studies and sample metadata, the Cell Lines explorer, and the tumor analysis results. The application can be started with the [compressed SQLite snapshots](data_load_raw/README.md) and the saved assets checked into this repository. Commands below are run from `CRC_platform`.
+The [Atlas app](app/README.md#start) displays saved GEO studies and sample metadata, the Cell Lines explorer, and the tumor analysis results. The application can be started with the [compressed SQLite snapshots](sqlite_snapshots/README.md) and the saved assets checked into this repository. Commands below are run from `CRC_platform`.
 
 ## Update GEO metadata
 
@@ -69,6 +69,6 @@ The prediction and association tables are saved as [`predicted_ln_ic50_crc_1000.
 
 - [`extract_colorectal_h5.R`](scripts/ARCHS4/extract_colorectal_h5.R) builds a colorectal subset from a local copy of the ARCHS4 human v2.5 H5 and GEO series metadata.
 - [`run_celligner.R`](scripts/modules/run_celligner.R) normalizes and aligns tumor and cell-line expression. The prepared count RDS is included. Recreating that RDS also requires a local ARCHS4 subset, [cell-line RSEM expected counts](input_data/cell_line_inputs/cell_lines_rsem.csv), and model metadata.
-- The Cell Lines explorer can start from its [packaged SQLite snapshot](data_load_raw/README.md). A fresh rebuild with [`build_cell_lines_db.py`](scripts/depmap/build_cell_lines_db.py) also requires local inputs, including the log2(TPM + 1) matrix and the saved cohort audit or the sources for a fresh audit. The [DepMap source notes](local_rebuild_inputs/DepMap/broad_depmap_24Q4/README.md) describe the upstream data.
+- The Cell Lines explorer can start from its [packaged SQLite snapshot](sqlite_snapshots/README.md). A fresh rebuild with [`build_cell_lines_db.py`](scripts/depmap/build_cell_lines_db.py) also requires local inputs, including the log2(TPM + 1) matrix and the saved cohort audit or the sources for a fresh audit. The [DepMap source notes](local_rebuild_inputs/DepMap/broad_depmap_24Q4/README.md) describe the upstream data.
 
 Tumor expression comes from [ARCHS4](https://archs4.org/help). Cell-line inputs combine [Sanger RNA-seq](https://depmap.sanger.ac.uk/documentation/datasets/expression/), [Broad DepMap 24Q4](https://doi.org/10.25452/figshare.plus.27993248.v1), and drug-response screens including [GDSC2](https://depmap.sanger.ac.uk/documentation/datasets/drug-sensitivity/), CCLE, PRISM, and CTRPv2.

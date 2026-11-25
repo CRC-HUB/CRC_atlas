@@ -19,7 +19,7 @@ For development, run `python server.py` in one terminal and `npm run dev` in ano
 
 The app reads the catalog from `app/data/geo_catalog.sqlite` and sample records
 from `app/data/geo_samples.sqlite`. The `--restore` command prepares both from
-the compressed snapshots in `data_load_raw`. After changing the
+the compressed snapshots in `sqlite_snapshots`. After changing the
 local catalog or final sample CSV at the `CRC_platform` root, run
 `python scripts/api_scripts/build_geo_dbs.py` to rebuild both databases, then run
 `python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed
@@ -82,7 +82,7 @@ docker run --rm -p 127.0.0.1:8001:10000 crc-study-atlas:local
 Open http://127.0.0.1:8001 and check the Study collection, Similarity map, and Cell lines. GET `/healthz` checks the built frontend, both GEO databases, the similarity graph, and the cell-line snapshot. A missing component returns HTTP 503.
 
 The Docker build restores all three compressed SQLite databases from
-`data_load_raw`. The runtime image contains the read-only databases.
+`sqlite_snapshots`. The runtime image contains the read-only databases.
 For a Git-backed Render build, commit the three gzip snapshots. For the
 surrounding `crc_mutational_process` repository, the Blueprint file is
 `CRC_platform/render.yaml`.

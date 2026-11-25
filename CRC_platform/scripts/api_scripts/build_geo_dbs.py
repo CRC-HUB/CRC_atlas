@@ -6,7 +6,7 @@
 #   geo_samples.sqlite in app/data, including the many-to-many GSE/GSM links.
 #   Sample memberships are restricted to studies in the input catalog.
 #   Legacy PEPHub fields in the sample CSV are omitted from the app database.
-#   --package compresses existing databases into data_load_raw. --restore
+#   --package compresses existing databases into sqlite_snapshots. --restore
 #   restores and validates those snapshots. --include-cell-lines includes
 #   cell_lines.sqlite when packaging or restoring.
 #
@@ -34,7 +34,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "app" / "data"
-SNAPSHOTS = ROOT / "data_load_raw"
+SNAPSHOTS = ROOT / "sqlite_snapshots"
 CATALOG = ROOT / "Geo_studies_metadata.csv"
 SAMPLES = ROOT / "geo_sample_metadata.csv"
 TABLES = {
