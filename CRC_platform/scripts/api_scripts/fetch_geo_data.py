@@ -11,6 +11,7 @@ Examples, run from CRC_platform:
 The files command lists links by default. Count candidates are identified by
 filenames and metadata and can include normalized values. The samples command
 writes one row per GSM and stores a SQLite checkpoint for resuming an export.
+Use samples --merge --output CSV to update an existing sample table by GSM.
 The download command supports batches, a manifest, and disk and file size limits.
 """
 
@@ -20,6 +21,7 @@ The download command supports batches, a manifest, and disk and file size limits
 #   or enrich an existing CSV with GEO study designs or experiment types.
 #   samples takes GSEs or a catalog CSV. It writes one row per unique GSM in
 #   geo_sample_metadata_by_gse.csv by default and keeps a SQLite checkpoint.
+#   With --merge, its output is an existing CSV to update by GSM.
 #   files takes one GSE and lists supplementary and series matrix links. Its
 #   flags can screen one GSE or a catalog for count evidence, or download files.
 #   download takes GSEs or a CSV and saves files with download_manifest.csv.
@@ -41,6 +43,7 @@ The download command supports batches, a manifest, and disk and file size limits
 #     parse_samples parses GEO SOFT fields for the expected GSM accessions.
 #     fetch_study retrieves the GSE and verifies that all its GSMs were returned.
 #     field_values merges distinct nonblank values for an exported field.
+#     read_sample_export loads an existing sample CSV and checks its GSM identifiers.
 #     export_samples combines checkpoint records and writes one row per GSM.
 #     export_study_samples queues pending studies and updates the checkpoint.
 #     run_samples validates the sample export arguments.
@@ -487,7 +490,24 @@ def field_values(record, keys):
     return "\n".join(dict.fromkeys(v.strip() for v in values if isinstance(v, str) and v.strip()))
 
 
-def export_samples(database, studies, output):
+def read_sample_export(path):
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        columns = reader.fieldnames or []
+        if not {"gsm", "gse_ids"}.issubset(columns) or len(columns) != len(set(columns)):
+            raise ValueError(f"{path} must have unique columns including gsm and gse_ids.")
+        rows = {}
+        for row in reader:
+            gsm = row["gsm"]
+            if None in row or None in row.values() or not re.fullmatch(r"GSM\d+", gsm or ""):
+                raise ValueError(f"{path} has an invalid sample record ending at line {reader.line_num}.")
+            if gsm in rows:
+                raise ValueError(f"{path} contains duplicate GSM accession {gsm}.")
+            rows[gsm] = row
+        return columns, rows
+
+
+def export_samples(database, studies, output, *, merge=False):
     samples, queried = defaultdict(dict), defaultdict(set)
     for gse in studies:
         result = database.execute("SELECT payload FROM study_metadata WHERE gse=?", (gse,)).fetchone()
@@ -497,21 +517,34 @@ def export_samples(database, studies, output):
             queried[gsm].add(gse)
             for key, values in record.items():
                 samples[gsm].setdefault(key, {}).update(dict.fromkeys(values))
-    columns = ["gsm", "gse_ids", "queried_gse_ids", *EXPORT_FIELDS]
+    if merge and not samples:
+        return 0
+
+    membership_fields = ("gse_ids", "queried_gse_ids")
+    columns = ["gsm", *membership_fields, *EXPORT_FIELDS]
+    existing_columns, rows = read_sample_export(output) if merge else ([], {})
+    columns = list(dict.fromkeys(existing_columns + columns))
+    for gsm in sorted(samples, key=lambda accession: int(accession[3:])):
+        record = {key: list(values) for key, values in samples[gsm].items()}
+        reported = {gse for value in record.get("series_id", []) for gse in GSE.findall(value)}
+        saved = rows.setdefault(gsm, {"gsm": gsm})
+        for field, accessions in zip(membership_fields, (reported | queried[gsm], queried[gsm])):
+            previous = json.loads(saved.get(field) or "[]")
+            if not isinstance(previous, list) or any(
+                not isinstance(gse, str) or not GSE.fullmatch(gse) for gse in previous
+            ):
+                raise ValueError(f"{output} has invalid {field} for {gsm}.")
+            saved[field] = json.dumps(sorted(set(previous) | accessions))
+        for field, keys in EXPORT_FIELDS.items():
+            if not saved.get(field, "").strip():
+                saved[field] = field_values(record, keys)
+
     with TemporaryDirectory(dir=output.parent) as directory:
         staged = Path(directory) / output.name
         with staged.open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=columns)
             writer.writeheader()
-            for gsm in sorted(samples, key=lambda accession: int(accession[3:])):
-                record = {key: list(values) for key, values in samples[gsm].items()}
-                reported = {gse for value in record.get("series_id", []) for gse in GSE.findall(value)}
-                writer.writerow({
-                    "gsm": gsm,
-                    "gse_ids": json.dumps(sorted(reported | queried[gsm])),
-                    "queried_gse_ids": json.dumps(sorted(queried[gsm])),
-                    **{field: field_values(record, keys) for field, keys in EXPORT_FIELDS.items()},
-                })
+            writer.writerows(rows.values())
         staged.replace(output)
     return len(samples)
 
@@ -525,6 +558,8 @@ def export_study_samples(args):
     if args.dry_run:
         return 0
     output = args.output.resolve()
+    if args.merge and not output.is_file():
+        raise ValueError(f"--merge requires an existing sample CSV at {output}.")
     checkpoint = output.with_suffix(".gse.checkpoint.sqlite")
     if args.catalog is not None and args.catalog.resolve() in {output, checkpoint}:
         raise ValueError("Choose an output path separate from the input catalog.")
@@ -567,8 +602,14 @@ def export_study_samples(args):
         completed = len(complete.intersection(studies))
         print(f"Completed {completed:,}/{len(studies):,} series.")
         if completed:
-            exported = export_samples(db, studies, output)
-            print(f"Saved {exported:,} unique GSMs to {output}")
+            with db:
+                # Serialize exports sharing this output's checkpoint.
+                db.execute("BEGIN IMMEDIATE")
+                exported = export_samples(db, studies, output, merge=args.merge)
+            if args.merge:
+                print(f"Merged {exported:,} unique GSMs into {output}")
+            else:
+                print(f"Saved {exported:,} unique GSMs to {output}")
     return int(failed > 0)
 
 
@@ -1272,6 +1313,8 @@ def main():
     samples_parser.add_argument("--catalog", type=Path, help="CSV containing a gse column instead of accessions on the command line.")
     samples_parser.add_argument("--output", type=Path, default=DEFAULT_SAMPLE_OUTPUT,
                         help="Path for the generated CSV (default: geo_sample_metadata_by_gse.csv).")
+    samples_parser.add_argument("--merge", action="store_true",
+                                help="Merge by GSM into the existing output CSV, preserving its fields.")
     samples_parser.add_argument("--limit", type=int, help="Maximum number of uncached studies to fetch this run.")
     samples_parser.add_argument("--dry-run", action="store_true", help="Validate and count studies without fetching or writing.")
     samples_parser.set_defaults(handler=run_samples, command_parser=samples_parser)
