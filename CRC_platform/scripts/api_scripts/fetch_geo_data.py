@@ -278,16 +278,16 @@ def classify_counts(accession, metadata=None, *, before_request=None):
                 terms.add({'FBKM': 'FPKM', 'BAYESIAN': 'BAYES'}.get(term, term))
 
     raw_notes, normalized_notes, ambiguous_notes = [], [], []
-    raw_candidates, estimated, single_cell = [], [], []
+    raw_candidate_notes, estimated_notes, single_cell_notes = [], [], []
     for sample, description in descriptions:
         raw = bool(RAW_COUNTS.search(description)) and not RAW_UNAVAILABLE.search(description)
         normalized = bool(NORMALIZED.search(description))
         evidence = f'{sample}: {description}'[:280]
         estimated_matches = list(ESTIMATED_COUNTS.finditer(description))
         if SINGLE_CELL_COUNTS.search(description) and not normalized:
-            single_cell.append(evidence)
+            single_cell_notes.append(evidence)
         elif estimated_matches and (any(match.group(1) for match in estimated_matches) or not (raw or normalized)):
-            estimated.append(evidence)
+            estimated_notes.append(evidence)
         elif raw and normalized:
             # A single description may explain that the raw counts were transformed.
             ambiguous_notes.append(evidence)
@@ -296,49 +296,71 @@ def classify_counts(accession, metadata=None, *, before_request=None):
         elif normalized:
             normalized_notes.append(evidence)
         elif STAR_COUNTS.search(description):
-            raw_candidates.append(evidence)
+            raw_candidate_notes.append(evidence)
 
-    normalized_names, candidate_names = [], []
-    for entry in entries:
+    normalized_names, count_names, archive_names = [], [], []
+    raw_names, estimated_names, single_cell_names, other_names = [], [], [], []
+    # Prefer a series-wide matrix to individual sample files of the same type.
+    for entry in sorted(entries, key=lambda entry: entry['level'] != 'series'):
         name = entry['filename']
         if NORMALIZED.search(name):
             normalized_names.append(name)
         elif SINGLE_CELL_COUNTS.search(name):
-            single_cell.append(name)
+            single_cell_names.append(name)
         elif ESTIMATED_COUNTS.search(name):
-            estimated.append(name)
+            estimated_names.append(name)
         elif RAW_COUNTS.search(name) or STAR_COUNTS.search(name):
-            raw_candidates.append(name)
-        elif COUNT_PATTERN.search(name) or re.fullmatch(r'GSE\d+_RAW\.tar(?:\.gz)?', name, re.I):
-            candidate_names.append(name)
+            raw_names.append(name)
+        elif re.fullmatch(r'GSE\d+_RAW\.tar(?:\.gz)?', name, re.I):
+            archive_names.append(name)
+        elif COUNT_PATTERN.search(name):
+            count_names.append(name)
+        elif name:
+            other_names.append(name)
 
-    normalized_evidence = normalized_notes or normalized_names
+    def prefer_file(notes, *groups):
+        """Use a listed filename; retain metadata only when no match is identifiable."""
+        names = list(dict.fromkeys(name for group in groups for name in group))
+        # An explicitly named supplementary file is more precise than a heuristic
+        # match, even if its filename does not advertise its expression units.
+        mentioned = [name for name in names + other_names
+                     if any(name.casefold() in note.casefold() for note in notes)]
+        return (mentioned or names or notes)[:1]
+
+    raw_candidates = raw_candidate_notes + raw_names
+    estimated = estimated_notes + estimated_names
+    single_cell = single_cell_notes + single_cell_names
+    candidate_names = count_names + archive_names
+    normalized_evidence = prefer_file(normalized_notes, normalized_names)
+    raw_evidence = prefer_file(raw_notes, raw_names, count_names, archive_names)
     if raw_notes and normalized_evidence:
-        status, evidence = 'raw_and_normalized_indicated', [raw_notes[0], normalized_evidence[0]]
+        status, evidence = 'raw_and_normalized_indicated', raw_evidence + normalized_evidence
     elif raw_notes:
-        status, evidence = 'raw_counts_reported', raw_notes[:1]
+        status, evidence = 'raw_counts_reported', raw_evidence
     elif ambiguous_notes or (raw_candidates and normalized_evidence):
         status = 'needs_review'
-        evidence = ambiguous_notes[:1] or [raw_candidates[0], normalized_evidence[0]]
+        evidence = (prefer_file(ambiguous_notes, raw_names, count_names, archive_names)
+                    if ambiguous_notes else prefer_file(raw_candidate_notes, raw_names))
+        evidence += normalized_evidence or (normalized_names[:1] if ambiguous_notes else [])
     elif raw_candidates:
-        status, evidence = 'raw_count_candidate', raw_candidates[:1]
+        status, evidence = 'raw_count_candidate', prefer_file(raw_candidate_notes, raw_names, count_names, archive_names)
     elif estimated and single_cell:
-        status, evidence = 'needs_review', [estimated[0], single_cell[0]]
+        status, evidence = 'needs_review', prefer_file(estimated_notes, estimated_names) + prefer_file(single_cell_notes, single_cell_names)
     elif estimated:
-        status, evidence = 'estimated_count_candidate', estimated[:1] + normalized_evidence[:1]
+        status, evidence = 'estimated_count_candidate', prefer_file(estimated_notes, estimated_names) + normalized_evidence
     elif single_cell:
-        status, evidence = 'single_cell_count_candidate', single_cell[:1] + normalized_evidence[:1]
+        status, evidence = 'single_cell_count_candidate', prefer_file(single_cell_notes, single_cell_names, archive_names) + normalized_evidence
     elif normalized_notes or (normalized_names and not candidate_names):
         status, evidence = 'normalized_file_indicated', normalized_evidence[:1]
     elif candidate_names:
         status, evidence = 'needs_review', candidate_names[:1] + normalized_evidence[:1]
     else:
         status, evidence = 'no_count_file_found', []
-    return dict(zip(COUNT_FIELDS, (status, '; '.join(sorted(terms)), ' | '.join(evidence))))
+    return dict(zip(COUNT_FIELDS, (status, '; '.join(sorted(terms)), ' | '.join(dict.fromkeys(evidence)))))
 
 
-def classify_csv(path, output=None):
-    """Screen new or failed rows, checkpoint results, and print the elapsed time."""
+def classify_csv(path, output=None, *, refresh_evidence=False):
+    """Screen new or failed rows, optionally refreshing sample-based evidence."""
     started = time.perf_counter()
     target = output or path
     target_mtime = target.stat().st_mtime_ns if target.exists() else None
@@ -392,14 +414,21 @@ def classify_csv(path, output=None):
                 return
 
     pending = [(row, accession) for row, accession in zip(rows, accessions)
-               if row.get('count_status') in (None, '', 'lookup_failed')]
+               if row.get('count_status') in (None, '', 'lookup_failed')
+               or (refresh_evidence and re.search(r'\bGSM\d+:', row.get('count_evidence') or ''))]
     already_saved = len(rows) - len(pending)
     print(f'{len(rows)} records, {already_saved} already screened, {len(pending)} to look up', flush=True)
     pool = ThreadPoolExecutor(max_workers=3)
+    refresh_failures = 0
     try:
         tasks = {pool.submit(screen, accession): row for row, accession in pending}
         for i, task in enumerate(as_completed(tasks), 1):
-            tasks[task].update(task.result())
+            row, result = tasks[task], task.result()
+            if result['count_status'] == 'lookup_failed' and row.get('count_status') not in (None, '', 'lookup_failed'):
+                # Do not destroy saved evidence if a refresh fails.
+                refresh_failures += 1
+            else:
+                row.update(result)
             if i % 10 == 0 or i == len(tasks):
                 checkpoint()
                 print(f'{already_saved + i}/{len(rows)} saved in {time.perf_counter() - started:.1f} s', flush=True)
@@ -413,7 +442,9 @@ def classify_csv(path, output=None):
     for status, count in sorted(totals.items()):
         print(f'{status}: {count}')
     print(f'Elapsed: {time.perf_counter() - started:.1f} s')
-    return int(totals['lookup_failed'] > 0)
+    if refresh_failures:
+        print(f'{refresh_failures} refresh lookups failed; previous evidence retained.')
+    return int(totals['lookup_failed'] > 0 or refresh_failures > 0)
 
 
 def download_file(entry, root):
@@ -618,10 +649,12 @@ def run_files(args, parser):
         if args.accession or args.series_only:
             parser.error('--classify-csv reads all accessions and includes sample metadata')
         try:
-            return classify_csv(args.classify_csv, args.output)
+            return classify_csv(args.classify_csv, args.output, refresh_evidence=args.refresh_evidence)
         except (OSError, ValueError) as exc:
             print(f'CSV screening failed: {exc}', file=sys.stderr)
             return 1
+    if args.refresh_evidence:
+        parser.error('--refresh-evidence requires --classify-csv')
     if not args.accession:
         parser.error('Provide a GEO accession or --classify-csv')
     accession = args.accession.strip().upper()
@@ -1305,6 +1338,7 @@ def main():
     group.add_argument('--download-all', action='store_true', help='Download all supported supplementary and series matrix files (can be large)')
     group.add_argument('--classify-counts', action='store_true', help='Screen one GSE using processing notes and filenames')
     group.add_argument('--classify-csv', type=Path, metavar='CSV', help='Screen GSE accessions in a CSV and add count columns')
+    files_parser.add_argument('--refresh-evidence', action='store_true', help='With --classify-csv, also re-screen rows with GSM-based evidence')
     files_parser.add_argument('--series-only', action='store_true', help='Skip sample-level supplementary files')
     files_parser.add_argument('--output', type=Path, help='Download directory or output CSV for --classify-csv')
 

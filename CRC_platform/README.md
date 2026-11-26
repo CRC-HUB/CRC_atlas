@@ -21,6 +21,14 @@ python scripts/api_scripts/fetch_geo_data.py samples GSE350441 --merge --output 
 
 For GSMs already in the CSV, the merge keeps saved metadata and adds any newly reported series memberships. After updating the CSVs, rebuild the app databases. Rebuild the similarity graph when the study catalog changes.
 
+To screen count availability and refresh existing GSM-based evidence, run:
+
+```powershell
+python scripts/api_scripts/fetch_geo_data.py files --classify-csv Geo_studies_metadata.csv --refresh-evidence
+```
+
+Count evidence now prefers matching supplementary filenames over sample descriptions. An archive or filename alone is not verification of the file contents; saved sample descriptions remain the fallback when a matching filename cannot be identified.
+
 ```powershell
 python scripts/api_scripts/build_geo_dbs.py
 python -m pip install scikit-learn
