@@ -10,9 +10,10 @@
 #
 # Inputs and outputs
 #   The default input is input_data/Models/celligner_crc_1000_input.rds.
-#   Preparation reads the colorectal ARCHS4 H5 plus RSEM expected counts
-#   and model metadata in input_data/cell_line_inputs. It saves the selected
-#   samples, cell lines, and counts for 19,363 shared protein-coding genes.
+#   Preparation and pilot runs use
+#   input_data/ARCHS4/colorectal_by_study_metadata.h5 and the RSEM expected
+#   counts and model metadata in input_data/cell_line_inputs. Preparation saves
+#   the selected samples, cell lines, and counts for 19,363 shared genes.
 #   The default alignment output is celligner_crc_1000_logcpm.rds. It contains
 #   normalized profiles, aligned profiles, study metadata, and matched pairs.
 #   The pilot reads a smaller subset directly from H5 and the cell-line CSVs.
@@ -45,6 +46,7 @@ celligner_project_dir <- local({
 })
 
 celligner_models_dir <- file.path(celligner_project_dir, "input_data", "Models")
+celligner_archs4_filename <- "colorectal_by_study_metadata.h5"
 celligner_cache_dir <- file.path(celligner_project_dir, "local_rebuild_inputs", "Models")
 
 read_archs4_pilot <- function(path, sample_ids) {
@@ -348,7 +350,7 @@ prepare_celligner_crc_1000 <- function(
   if (!requireNamespace("rhdf5", quietly = TRUE)) stop("Install the Bioconductor package rhdf5.")
   if (file.exists(output_file)) stop("Output already exists. Choose a new output_file: ", output_file)
   raw <- dirname(celligner_models_dir)
-  h5 <- file.path(raw, "ARCHS4", "colorectal_selected_with_verified_studies.h5")
+  h5 <- file.path(raw, "ARCHS4", celligner_archs4_filename)
   inputs <- file.path(raw, "cell_line_inputs")
   rsem <- file.path(inputs, "cell_lines_rsem.csv")
   metadata <- file.path(inputs, "cell_lines_metadata.csv")
@@ -475,7 +477,7 @@ run_celligner_logcpm <- function(sample_ids = NULL, max_genes = 2500L,
   broad <- load_broad_celligner(file.path(celligner_cache_dir, ".celligner-source"))
   if (is.null(input_rds)) {
     raw <- dirname(celligner_models_dir)
-    h5 <- file.path(raw, "ARCHS4", "colorectal_selected_with_verified_studies.h5")
+    h5 <- file.path(raw, "ARCHS4", celligner_archs4_filename)
     input <- file.path(raw, "cell_line_inputs")
     rsem <- file.path(input, "cell_lines_rsem.csv")
     metadata <- file.path(input, "cell_lines_metadata.csv")

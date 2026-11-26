@@ -6,6 +6,8 @@ The [Atlas app](app/README.md#start) displays saved GEO studies and sample metad
 
 The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. Study and sample records can be retrieved from NCBI GEO with [`fetch_geo_data.py`](scripts/api_scripts/fetch_geo_data.py).
 
+The curated 26 November 2026 catalog contains 1,992 studies and 37,778 distinct GSMs. The existing local catalog excludes 134 studies annotated only as `Mus musculus`; the sample export retains memberships in the current catalog and excludes records belonging exclusively to the removed studies. The cleaned sample CSV has 18 columns, including `sample_class` and `cohort_group`. Eleven legacy extraction and provenance columns were archived locally rather than included in the published sample table or database snapshot.
+
 Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/geo_search.yaml) to configure the species, assay, and search phrases. The following search merges up to 10 matching studies that are missing from the existing catalog.
 
 ```powershell
@@ -29,6 +31,16 @@ python scripts/api_scripts/fetch_geo_data.py files --classify-csv Geo_studies_me
 
 Count evidence now prefers matching supplementary filenames over sample descriptions. An archive or filename alone is not verification of the file contents; saved sample descriptions remain the fallback when a matching filename cannot be identified.
 
+For a full catalog audit, including studies that were previously classified, use:
+
+```powershell
+python scripts/api_scripts/fetch_geo_data.py files --classify-csv Geo_studies_metadata.csv --refresh-all --sample-cache geo_sample_metadata.csv
+```
+
+The sample cache is used only when its GSM membership exactly matches the current GEO series and the series lists its supplementary files. Otherwise the sample records are fetched from GEO. The audit records actual supplementary filenames, series-matrix filenames when no supplements are listed, or an explicit explanation when no count file can be identified. An unverified table or archive remains `needs_review`; `super_series` records identify their subseries rather than treating the aggregate record as a standalone count matrix.
+
+For a faster file-evidence audit, add `--series-first`. This checks the current series supplementary listing and uses saved processing notes for matching GSMs (which may not cover every sample). When the series has no supplementary links, individual GSM listings are still retrieved. Use `--screen-limit` to checkpoint a bounded number of pending studies and resume without `--refresh-all`.
+
 ```powershell
 python scripts/api_scripts/build_geo_dbs.py
 python -m pip install scikit-learn
@@ -36,6 +48,40 @@ python scripts/api_scripts/study_similarity.py
 ```
 
 Use `python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed GEO snapshots for deployment.
+
+## NCBI SRA gene counts pilot
+
+The separate local pilot script, `../aws_test/fetch_sra_counts.py`, reads the five selected studies from `CRC_platform/Geo_studies_metadata.csv`. It retrieves GSM membership from GEO, maps the samples to SRA runs, and uses anonymous HTTPS access to `s3://sra-rnaseq-analysis/` for all gene expression counts. The pilot requires Python 3.11 or later and network access to NCBI and AWS on the first run. It uses the Python standard library. [AWS Open Data registry](https://registry.opendata.aws/ncbi-sra-rnaseq/) · [NCBI SRA documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-rna-seq/)
+
+These local commands require the sibling `aws_test` folder, which is separate from the `CRC_platform` GitHub sync. Run them from `CRC_platform`.
+
+```powershell
+python -B ../aws_test/fetch_sra_counts.py
+python -B -m unittest discover -s ../aws_test -p test_fetch_sra_counts.py
+```
+
+The first run caches the roughly 606 MiB AWS index. Allow about 1.3 GB of temporary space while it assembles the index ranges. Repeat the same command after an interruption. The script resumes partial objects when their S3 ETags match and reuses downloaded counts after checking their index MD5. Use `--refresh-index` to check AWS for a newer index and `--refresh-metadata` to update the GEO and SRA records.
+
+Outputs are saved in the local `../aws_test/pilot/` directory beside the script.
+
+| Output | Contents |
+| --- | --- |
+| `pilot_studies.csv` | Five accessions, catalog evidence, and selection rationale |
+| `sra_run_metadata.csv` | GSE–GSM–run mapping, library and BioSample details, and duplicate-run flags |
+| `sra_count_availability.csv` | Exact AWS keys and checksums, availability, download status, and SRA analysis metadata |
+| `raw_runs/` | Original checksum-verified NCBI count files |
+| `matrices/` | TSV matrices with `GeneID` rows and GSM columns |
+| `aggregation_report.csv` | Per-GSM contributing runs, compatibility checks, and incomplete or excluded samples |
+| `pilot_summary.csv` | Run and GSM coverage, matrix dimensions, and file sizes |
+| `pilot_report.md` | Results, execution time, provenance, and limitations |
+
+For technical runs, the script requires a shared SRA experiment and BioSample, matching library and analysis metadata, and identical GeneID sets. It sums raw counts by GeneID and preserves fractional values. A matrix uses the largest group of verified GSM profiles that shares a reference and GeneID set. A tie leaves that study without a matrix. Use `aggregation_report.csv` to inspect any exclusions before using the matrices.
+
+### Pilot findings
+
+The 26 November 2026 AWS snapshot covered 67 of 78 runs across 54 GEO samples. All 67 count files passed MD5 verification. The five study matrices have 59,068 GeneIDs each and contain 43 complete profiles. In GSE57961, all 12 GSMs were reconstructed by summing three technical runs apiece. GSE291823 contributed one profile because AWS listed a count file for only one of its 12 runs. That single-sample matrix cannot support within-study comparisons.
+
+The resumed execution took 13 minutes 43 seconds. It transferred 47,959,434 bytes of counts and 550,489,423 bytes of the index, which was 635,424,079 bytes after assembly. An independent check matched the assembled index to AWS's full-object CRC-64/NVME checksum and reproduced every matrix value from the saved run files. The SRA analysis records identified assembly `GCF_000001405.40` and supplied workflow versions. They omitted separate annotation release identifiers, so the compatibility check also used exact GeneID sets. Review coverage and assay suitability before expanding beyond these five studies.
 
 ## R packages
 

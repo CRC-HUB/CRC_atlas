@@ -81,7 +81,57 @@ class CountEvidenceTests(unittest.TestCase):
     def test_keep_description_when_no_matching_filename(self):
         result = self.screen(series_files=['unknown.tsv.gz'], descriptions=['Raw read counts.'])
         self.assertEqual(result['count_status'], 'raw_counts_reported')
-        self.assertEqual(result['count_evidence'], 'GSM10159031: Raw read counts.')
+        self.assertIn('GSM10159031: Raw read counts.', result['count_evidence'])
+        self.assertTrue(result['count_evidence'].startswith('unknown.tsv.gz'))
+
+    def test_generic_count_matrix_with_unconventional_extension(self):
+        result = self.screen(series_files=['GeneMat.results.gz'], descriptions=['Count Matrix for all samples'])
+        self.assertEqual(result['count_status'], 'needs_review')
+        self.assertTrue(result['count_evidence'].startswith('GeneMat.results.gz'))
+
+    def test_normalized_enrichment_scores_are_not_normalized_expression(self):
+        result = self.screen(series_files=['gseapy.report.csv.gz', 'counts_rep1.xlsx.gz'], descriptions=[
+            'gseapy.report.csv contains GSEA results including normalized enrichment scores.',
+            'counts_rep1.xlsx contains gene symbols and counts for each replicate.'])
+        self.assertEqual(result['count_status'], 'needs_review')
+        self.assertEqual(result['count_evidence'], 'counts_rep1.xlsx.gz')
+
+    def test_generic_expression_table_retains_filename(self):
+        result = self.screen(series_files=['GSE352606_expression_matrix.txt.gz'])
+        self.assertEqual(result['count_status'], 'needs_review')
+        self.assertEqual(result['count_evidence'], 'GSE352606_expression_matrix.txt.gz')
+
+    def test_no_supplement_still_has_explicit_evidence(self):
+        result = self.screen()
+        self.assertEqual(result['count_status'], 'no_count_file_found')
+        self.assertIn('No supplementary files', result['count_evidence'])
+
+    def test_super_series_evidence_is_relationship(self):
+        result = geo.classify_counts('GSE352606', metadata='^SERIES = GSE352606\n!Series_relation = SuperSeries of: GSE352607')
+        self.assertEqual(result['count_status'], 'super_series')
+        self.assertEqual(result['count_evidence'], 'SuperSeries of: GSE352607')
+
+    def test_matrix_only_study_uses_actual_matrix_filename(self):
+        with patch.object(geo, 'geo_metadata', return_value='^SERIES = GSE352606'), patch.object(geo, 'series_matrices', return_value=[{'filename': 'GSE352606_series_matrix.txt.gz'}]):
+            result = geo.classify_counts('GSE352606')
+        self.assertEqual(result['count_status'], 'needs_review')
+        self.assertIn('GSE352606_series_matrix.txt.gz', result['count_evidence'])
+
+    def test_metadata_requests_reject_other_hosts_without_network(self):
+        with self.assertRaises(ValueError):
+            geo.open_geo_metadata(geo.Request('https://example.org/'), timeout=1)
+        with self.assertRaises(ValueError):
+            geo.GeoMetadataRedirect().redirect_request(geo.Request(geo.GEO_URL), None, 302, '', {}, 'https://example.org/')
+
+    def test_series_first_uses_live_series_filename_and_matching_cached_note(self):
+        series = ('^SERIES = GSE352606\n!Series_sample_id = GSM10159031\n!Series_sample_id = GSM10159032\n'
+                  '!Series_supplementary_file = https://ftp.ncbi.nlm.nih.gov/GSE352606_RAW.tar')
+        cache = {'GSE352606': {'GSM10159031': 'Supplementary files format and content: Raw gene-level read counts.'}}
+        with patch.object(geo, 'geo_metadata', return_value=series), patch.object(geo, 'request_geo_text') as request:
+            result = geo.classify_counts('GSE352606', sample_cache=cache, series_first=True)
+        request.assert_not_called()
+        self.assertEqual(result['count_status'], 'raw_counts_reported')
+        self.assertEqual(result['count_evidence'], 'GSE352606_RAW.tar')
 
     def test_ambiguous_description_keeps_review_status(self):
         result = self.screen(series_files=['counts.tsv.gz', 'FPKM.tsv.gz'],

@@ -96,7 +96,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlencode, urlparse, urlunparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 
 GEO_URL = 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi'
@@ -105,6 +105,8 @@ TRUSTED_HOSTS = {'ftp.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov'}
 COUNT_PATTERN = re.compile(r'(?i)(?:^|[^a-z])(?:counts?|featurecounts?|htseq|readcounts?)(?:[^a-z]|$)')
 # A raw-data table may contain counts, but its filename alone is not proof.
 RAW_DATA_TABLE = re.compile(r'(?i)(?<![a-z])raw[ _.-]*data(?![a-z]).*\.(?:csv|tsv|txt|xlsx?)(?:\.(?:gz|bz2|xz))?$')
+POSSIBLE_DATA_FILE = re.compile(r'(?i)\.(?:csv|tsv|txt|tab|tabular|results|xlsx?|mtx|h5(?:ad)?|hdf5|rds|rdata|loom|parquet|gct|zip|tar|tgz)(?:\.(?:gz|bz2|xz))?$')
+GENERIC_COUNT_DESCRIPTION = re.compile(r'(?i)\b(?:counts?[ _-]+(?:matrix|table|data|files?)|(?:gene(?:[ _-]level)?|read|umi|expression)[ _-]+counts?|counts?[ _-]+(?:for|per)[ _-]+(?:each|all))\b')
 SCREEN_TERMS = re.compile(
     r'(?i)(?<![a-z])(?:TPM|CPM|FPKM|FBKM|RPKM|TMM|bayes(?:ian)?|raw|STAR|Salmon|kallisto|DESeq2)(?![a-z])'
 )
@@ -156,7 +158,7 @@ EXPORT_FIELDS = {
 GEO_FIELDS = {"series_id"} | {key for keys in EXPORT_FIELDS.values() for key in keys}
 
 
-def series_matrices(accession, *, refresh=False):
+def series_matrices(accession, *, refresh=False, timeout=45):
     """List actual GEO series matrix files, including platform-specific matrices."""
     if not re.fullmatch(r'GSE\d+', accession):
         raise ValueError('Invalid GEO series accession')
@@ -176,7 +178,7 @@ def series_matrices(accession, *, refresh=False):
     if refresh:
         headers['Cache-Control'] = 'no-cache'
     try:
-        with urlopen(Request(base, headers=headers), timeout=45) as response:
+        with open_geo_metadata(Request(base, headers=headers), timeout=timeout) as response:
             secure_url(response.geturl())
             listing = response.read(1024 * 1024 + 1)
     except HTTPError as exc:
@@ -189,23 +191,23 @@ def series_matrices(accession, *, refresh=False):
             for name in sorted(parser.names)]
 
 
-def request_geo_text(accession, target, timeout, before_request=None):
+def request_geo_text(accession, target, timeout, before_request=None, *, attempts=3):
     query = urlencode({'acc': accession, 'targ': target, 'view': 'brief', 'form': 'text'})
     request = Request(GEO_URL + '?' + query, headers={'User-Agent': USER_AGENT})
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
             if before_request:
                 before_request()
-            with urlopen(request, timeout=timeout) as response:
+            with open_geo_metadata(request, timeout=timeout) as response:
                 return response.read().decode('utf-8', errors='replace')
         except (HTTPError, URLError, TimeoutError) as exc:
             if isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504): raise
-            if attempt == 2: raise
+            if attempt == attempts - 1: raise
             time.sleep(2 ** attempt)
 
 
-def geo_metadata(accession, series_only=False, *, timeout=90, before_request=None):
-    text = request_geo_text(accession, 'self' if series_only else 'all', timeout, before_request)
+def geo_metadata(accession, series_only=False, *, timeout=90, before_request=None, attempts=3):
+    text = request_geo_text(accession, 'self' if series_only else 'all', timeout, before_request, attempts=attempts)
     if not re.search(r'^\^SERIES\s*=\s*' + re.escape(accession) + r'\s*$', text, re.I | re.M):
         plain = ' '.join(re.sub(r'<[^>]*>', ' ', html.unescape(text)).split())
         msg = re.search(r'Accession\s+"?' + re.escape(accession) + r'"?\s+(?:is currently private|was deleted)[^.]*\.', plain, re.I)
@@ -218,6 +220,22 @@ def secure_url(value):
     if parsed.scheme.lower() not in ('ftp', 'https') or (parsed.hostname or '').lower() not in TRUSTED_HOSTS or parsed.username or parsed.password or parsed.port:
         raise ValueError(f'Unsupported supplementary link: {value}')
     return urlunparse(('https', parsed.netloc, parsed.path, '', parsed.query, ''))
+
+
+class GeoMetadataRedirect(HTTPRedirectHandler):
+    """Do not permit metadata requests to follow a redirect off GEO's hosts."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlparse(newurl).scheme.lower() != 'https':
+            raise ValueError('Non-HTTPS GEO metadata redirect')
+        secure_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def open_geo_metadata(request, *, timeout):
+    if urlparse(request.full_url).scheme.lower() != 'https':
+        raise ValueError('Non-HTTPS GEO metadata request')
+    secure_url(request.full_url)
+    return build_opener(GeoMetadataRedirect()).open(request, timeout=timeout)
 
 
 def extract_files(text, accession):
@@ -247,19 +265,64 @@ def extract_files(text, accession):
     return entries, relations
 
 
-def classify_counts(accession, metadata=None, *, before_request=None):
+def summarize_filenames(names, limit=8):
+    names = list(dict.fromkeys(name for name in names if name))
+    return ' | '.join(names[:limit]) + (f' | (+{len(names) - limit} additional files)' if len(names) > limit else '')
+
+
+def classify_counts(accession, metadata=None, *, before_request=None, sample_cache=None, series_first=False):
     """Screen GEO descriptions and supplementary filenames without opening the files."""
     if metadata is None:
         # Separate targets omit the often large platform record included by targ=all.
-        metadata = geo_metadata(accession, series_only=True, timeout=25, before_request=before_request)
+        metadata = geo_metadata(accession, series_only=True, timeout=12 if series_first else 25,
+                                before_request=before_request, attempts=1 if series_first else 3)
+        series_entries, relations = extract_files(metadata, accession)
+        super_relations = [relation for relation in relations if re.match(r'^SuperSeries of:', relation, re.I)]
+        if super_relations:
+            return dict(zip(COUNT_FIELDS, ('super_series', '', summarize_filenames(super_relations))))
         expected = set(re.findall(r'^!Series_sample_id\s*=\s*(GSM\d+)', metadata, re.M))
         if expected:
-            samples = request_geo_text(accession, 'gsm', 25, before_request)
+            cached = sample_cache.get(accession, {}) if sample_cache is not None else {}
+            usable = {gsm: cached[gsm] for gsm in expected & cached.keys() if cached[gsm].strip()}
+            if series_first and series_entries and usable:
+                # GSE-level filenames are current GEO listings. Saved notes
+                # from matching samples supply evidence without claiming an
+                # exhaustive assessment of sample-level supplementary files.
+                samples = '\n'.join(f'^SAMPLE = {gsm}\n' + '\n'.join(
+                    f'!Sample_data_processing = {line}' for line in usable[gsm].splitlines()) for gsm in sorted(usable))
+                return classify_counts(accession, metadata=metadata.rstrip()+'\n'+samples)
+            # A complete saved sample set can supply processing notes when the
+            # series itself lists files. Otherwise retrieve actual GSM file links.
+            if series_entries and expected == cached.keys() and all(cached.values()):
+                samples = '\n'.join(f'^SAMPLE = {gsm}\n' + '\n'.join(
+                    f'!Sample_data_processing = {line}' for line in cached[gsm].splitlines()) for gsm in sorted(expected))
+                provisional = classify_counts(accession, metadata=metadata.rstrip()+'\n'+samples)
+                # Uninformative archive names can hide count-specific GSM files.
+                # Inspect their listings when cache-based evidence is inconclusive.
+                archive_only = all(re.fullmatch(r'GSE\d+_RAW\.tar(?:\.gz)?', entry['filename'], re.I) for entry in series_entries)
+                if not archive_only or provisional['count_status'] not in ('needs_review', 'no_count_file_found'):
+                    return provisional
+            samples = request_geo_text(accession, 'gsm', 12 if series_first else 45, before_request,
+                                       attempts=1 if series_first else 3)
             returned = set(re.findall(r'^\^SAMPLE\s*=\s*(GSM\d+)', samples, re.M))
             if returned != expected:
                 raise ValueError(f'GEO returned metadata for {len(returned & expected)} of {len(expected)} expected samples')
             metadata = metadata.rstrip() + '\n' + samples
-    entries, _ = extract_files(metadata, accession)
+        # Check the real matrix directory only when there are no supplementary
+        # links; a standard GEO matrix is not automatically a count matrix.
+        if not extract_files(metadata, accession)[0]:
+            try:
+                if before_request:
+                    before_request()
+                matrices = series_matrices(accession, timeout=12 if series_first else 45)
+            except (OSError, ValueError, HTTPException) as exc:
+                return dict(zip(COUNT_FIELDS, ('needs_review', '', f'No supplementary files listed; series matrix lookup failed: {exc}')))
+            if matrices:
+                return dict(zip(COUNT_FIELDS, ('needs_review', '', summarize_filenames(entry['filename'] for entry in matrices) + ' (series matrix; count content not verified)')))
+    entries, relations = extract_files(metadata, accession)
+    super_relations = [relation for relation in relations if re.match(r'^SuperSeries of:', relation, re.I)]
+    if super_relations:
+        return dict(zip(COUNT_FIELDS, ('super_series', '', summarize_filenames(super_relations))))
     sample, processing, descriptions = '', [], []
     for line in metadata.splitlines():
         if line.startswith('^'):
@@ -268,7 +331,7 @@ def classify_counts(accession, metadata=None, *, before_request=None):
             continue
         value = line.split('=', 1)[-1].strip()
         processing.append((sample, value))
-        match = re.match(r'supplementary[ _]+files[ _]+format[ _]+and[ _]+content\s*:\s*(.*)', value, re.I)
+        match = re.match(r'supplementary[ _]+files?(?:[ _]+format[ _]+and[ _]+content)?\s*:\s*(.*)', value, re.I)
         if match and entries:
             descriptions.append((sample, match.group(1)))
 
@@ -281,10 +344,13 @@ def classify_counts(accession, metadata=None, *, before_request=None):
                 terms.add({'FBKM': 'FPKM', 'BAYESIAN': 'BAYES'}.get(term, term))
 
     raw_notes, normalized_notes, ambiguous_notes = [], [], []
-    raw_candidate_notes, estimated_notes, single_cell_notes = [], [], []
+    raw_candidate_notes, estimated_notes, single_cell_notes, generic_count_notes = [], [], [], []
     for sample, description in descriptions:
         raw = bool(RAW_COUNTS.search(description)) and not RAW_UNAVAILABLE.search(description)
-        normalized = bool(NORMALIZED.search(description))
+        # Normalized enrichment scores in a pathway report are not normalized
+        # gene expression, even when submitted alongside gene-count workbooks.
+        expression_description = re.sub(r'(?i)\bnormali[sz]ed enrichment scores?\b', '', description)
+        normalized = bool(NORMALIZED.search(expression_description))
         evidence = f'{sample}: {description}'
         estimated_matches = list(ESTIMATED_COUNTS.finditer(description))
         if SINGLE_CELL_COUNTS.search(description) and not normalized:
@@ -300,6 +366,8 @@ def classify_counts(accession, metadata=None, *, before_request=None):
             normalized_notes.append(evidence)
         elif STAR_COUNTS.search(description):
             raw_candidate_notes.append(evidence)
+        elif GENERIC_COUNT_DESCRIPTION.search(description):
+            generic_count_notes.append(evidence)
 
     normalized_names, count_names, archive_names = [], [], []
     raw_names, estimated_names, single_cell_names, other_names = [], [], [], []
@@ -363,17 +431,46 @@ def classify_counts(accession, metadata=None, *, before_request=None):
         status, evidence = 'estimated_count_candidate', prefer_file(estimated_notes, estimated_names) + normalized_evidence
     elif single_cell:
         status, evidence = 'single_cell_count_candidate', prefer_file(single_cell_notes, single_cell_names, archive_names) + normalized_evidence
+    elif generic_count_notes and not normalized_evidence:
+        status, evidence = 'needs_review', prefer_file(generic_count_notes, count_names, archive_names)
     elif normalized_notes or (normalized_names and not candidate_names):
         status, evidence = 'normalized_file_indicated', normalized_evidence[:1]
     elif candidate_names:
         status, evidence = 'needs_review', candidate_names[:1] + normalized_evidence[:1]
     else:
-        status, evidence = 'no_count_file_found', []
+        possible = [name for name in other_names if POSSIBLE_DATA_FILE.search(name)]
+        if possible:
+            status, evidence = 'needs_review', [summarize_filenames(possible)]
+        elif other_names:
+            status, evidence = 'no_count_file_found', [summarize_filenames(other_names) + ' (no count-specific file identified)']
+        else:
+            status, evidence = 'no_count_file_found', ['No supplementary files listed in GEO metadata']
+    note_evidence = [item for item in evidence if re.match(r'^GSM\d+:', item)]
+    if note_evidence and entries:
+        # Retain the explanatory note without falsely attributing it to an
+        # unrelated file; also expose the actual files for manual inspection.
+        filename_list = summarize_filenames(entry['filename'] for entry in entries)
+        if filename_list:
+            evidence = [item for item in evidence if item not in note_evidence]
+            evidence.extend([filename_list+' (listed supplements; count-file association unverified)', *note_evidence])
     return dict(zip(COUNT_FIELDS, (status, '; '.join(sorted(terms)), ' | '.join(dict.fromkeys(evidence)))))
 
 
-def classify_csv(path, output=None, *, refresh_evidence=False):
-    """Screen new or failed rows, optionally refreshing sample-based evidence."""
+def load_count_sample_cache(path):
+    """Use only saved GEO processing notes; do not infer missing file listings."""
+    by_study = defaultdict(dict)
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        if not {'gsm', 'gse_ids', 'data_processing'}.issubset(reader.fieldnames or []):
+            raise ValueError('Sample cache requires gsm, gse_ids, and data_processing columns')
+        for row in reader:
+            for accession in json.loads(row['gse_ids']):
+                by_study[accession][row['gsm']] = row['data_processing']
+    return by_study
+
+
+def classify_csv(path, output=None, *, refresh_evidence=False, refresh_all=False, sample_cache=None, screen_limit=None, series_first=False, skip_failed=False):
+    """Screen new or failed rows, optionally refreshing all classifications."""
     started = time.perf_counter()
     target = output or path
     target_mtime = target.stat().st_mtime_ns if target.exists() else None
@@ -398,8 +495,8 @@ def classify_csv(path, output=None, *, refresh_evidence=False):
 
     def screen(accession):
         try:
-            return classify_counts(accession, before_request=pace_requests)
-        except (OSError, ValueError) as exc:
+            return classify_counts(accession, before_request=pace_requests, **({'sample_cache': sample_cache, 'series_first': series_first} if sample_cache is not None else {}))
+        except (OSError, ValueError, HTTPException) as exc:
             return dict(zip(COUNT_FIELDS, ('lookup_failed', '', str(exc))))
 
     def checkpoint():
@@ -427,18 +524,22 @@ def classify_csv(path, output=None, *, refresh_evidence=False):
                 return
 
     pending = [(row, accession) for row, accession in zip(rows, accessions)
-               if row.get('count_status') in (None, '', 'lookup_failed')
+               if refresh_all or row.get('count_status') in (None, '', 'lookup_failed')
                or (refresh_evidence and (row.get('count_status') == 'no_count_file_found'
                    or re.search(r'\bGSM\d+:', row.get('count_evidence') or '')))]
+    if skip_failed:
+        pending = [(row, accession) for row, accession in pending if row.get('count_status') != 'lookup_failed']
     already_saved = len(rows) - len(pending)
+    if screen_limit is not None:
+        pending = pending[:screen_limit]
     print(f'{len(rows)} records, {already_saved} already screened, {len(pending)} to look up', flush=True)
-    pool = ThreadPoolExecutor(max_workers=3)
+    pool = ThreadPoolExecutor(max_workers=6)
     refresh_failures = 0
     try:
         tasks = {pool.submit(screen, accession): row for row, accession in pending}
         for i, task in enumerate(as_completed(tasks), 1):
             row, result = tasks[task], task.result()
-            if result['count_status'] == 'lookup_failed' and row.get('count_status') not in (None, '', 'lookup_failed'):
+            if result['count_status'] == 'lookup_failed' and row.get('count_status') not in (None, '', 'lookup_failed') and row.get('count_evidence'):
                 # Do not destroy saved evidence if a refresh fails.
                 refresh_failures += 1
             else:
@@ -663,12 +764,19 @@ def run_files(args, parser):
         if args.accession or args.series_only:
             parser.error('--classify-csv reads all accessions and includes sample metadata')
         try:
-            return classify_csv(args.classify_csv, args.output, refresh_evidence=args.refresh_evidence)
+            cache = load_count_sample_cache(args.sample_cache) if args.sample_cache else None
+            if args.screen_limit is not None and args.screen_limit < 1:
+                parser.error('--screen-limit must be positive')
+            if args.series_first and cache is None:
+                parser.error('--series-first requires --sample-cache')
+            return classify_csv(args.classify_csv, args.output, refresh_evidence=args.refresh_evidence,
+                                refresh_all=args.refresh_all, sample_cache=cache, screen_limit=args.screen_limit,
+                                series_first=args.series_first, skip_failed=args.skip_failed)
         except (OSError, ValueError) as exc:
             print(f'CSV screening failed: {exc}', file=sys.stderr)
             return 1
-    if args.refresh_evidence:
-        parser.error('--refresh-evidence requires --classify-csv')
+    if args.refresh_evidence or args.refresh_all or args.sample_cache or args.screen_limit is not None or args.series_first or args.skip_failed:
+        parser.error('Count screening options require --classify-csv')
     if not args.accession:
         parser.error('Provide a GEO accession or --classify-csv')
     accession = args.accession.strip().upper()
@@ -1353,6 +1461,11 @@ def main():
     group.add_argument('--classify-counts', action='store_true', help='Screen one GSE using processing notes and filenames')
     group.add_argument('--classify-csv', type=Path, metavar='CSV', help='Screen GSE accessions in a CSV and add count columns')
     files_parser.add_argument('--refresh-evidence', action='store_true', help='With --classify-csv, also re-screen rows with GSM-based or missing count evidence')
+    files_parser.add_argument('--refresh-all', action='store_true', help='With --classify-csv, re-screen every study regardless of saved status')
+    files_parser.add_argument('--sample-cache', type=Path, help='With --classify-csv, optionally reuse complete matching sample processing notes from a CSV')
+    files_parser.add_argument('--screen-limit', type=int, help='With --classify-csv, process at most this many pending studies in one run')
+    files_parser.add_argument('--series-first', action='store_true', help='With --sample-cache, use current series filenames and matching cached sample notes; fetch live GSM links if no series supplements are listed')
+    files_parser.add_argument('--skip-failed', action='store_true', help='With --classify-csv, leave failed lookups for a separate retry pass')
     files_parser.add_argument('--series-only', action='store_true', help='Skip sample-level supplementary files')
     files_parser.add_argument('--output', type=Path, help='Download directory or output CSV for --classify-csv')
 
