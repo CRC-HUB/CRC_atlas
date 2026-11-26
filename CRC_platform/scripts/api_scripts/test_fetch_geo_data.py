@@ -32,6 +32,24 @@ class CountEvidenceTests(unittest.TestCase):
         self.assertEqual(result['count_status'], 'raw_counts_reported')
         self.assertEqual(result['count_evidence'], name)
 
+    def test_geo_prefixed_rawdata_file_with_parenthetical_raw_count_description(self):
+        name = 'GSE349730_Combined_4PDO_rawdata.csv.gz'
+        result = self.screen(series_files=['unrelated_counts.tsv.gz', name], descriptions=[
+            'Combined_4PDO_rawdata.csv: comma-separated matrix of raw (unnormalized) gene-level read counts from featureCounts.'])
+        self.assertEqual(result['count_status'], 'raw_counts_reported')
+        self.assertEqual(result['count_evidence'], name)
+
+    def test_rawdata_filename_without_count_description_requires_review(self):
+        result = self.screen(series_files=['GSE349730_Combined_4PDO_rawdata.csv.gz'])
+        self.assertEqual(result['count_status'], 'needs_review')
+        self.assertEqual(result['count_evidence'], 'GSE349730_Combined_4PDO_rawdata.csv.gz')
+
+    def test_prefixed_and_compressed_alias_can_identify_generic_table(self):
+        name = 'GSE352606_expression.tsv.gz'
+        result = self.screen(series_files=['unrelated_counts.tsv.gz', name],
+                             descriptions=['expression.tsv contains raw gene-level read counts.'])
+        self.assertEqual(result['count_evidence'], name)
+
     def test_generic_archive_is_not_proof_of_raw_counts(self):
         result = self.screen(series_files=['GSE352606_RAW.tar'])
         self.assertEqual(result['count_status'], 'needs_review')
@@ -92,6 +110,24 @@ class CountEvidenceTests(unittest.TestCase):
                 self.assertEqual(geo.classify_csv(path, refresh_evidence=True), 0)
             with path.open(encoding='utf-8-sig', newline='') as stream:
                 self.assertEqual(list(csv.DictReader(stream)), [updated, unchanged])
+
+    def test_refresh_retries_previous_no_count_file_found(self):
+        fields = ['gse', *geo.COUNT_FIELDS]
+        old = {'gse': 'GSE349730', 'count_status': 'no_count_file_found', 'count_terms': 'RAW',
+               'count_evidence': ''}
+        updated = dict(old, count_status='raw_counts_reported',
+                       count_evidence='GSE349730_Combined_4PDO_rawdata.csv.gz')
+        with TemporaryDirectory() as root:
+            path = Path(root) / 'catalog.csv'
+            with path.open('w', encoding='utf-8', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=fields)
+                writer.writeheader()
+                writer.writerow(old)
+            with patch.object(geo, 'classify_counts', return_value={k: updated[k] for k in geo.COUNT_FIELDS}) as classify:
+                self.assertEqual(geo.classify_csv(path, refresh_evidence=True), 0)
+                self.assertEqual(classify.call_count, 1)
+            with path.open(encoding='utf-8-sig', newline='') as stream:
+                self.assertEqual(list(csv.DictReader(stream)), [updated])
 
 
 if __name__ == '__main__':

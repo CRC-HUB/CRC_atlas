@@ -103,6 +103,8 @@ GEO_URL = 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi'
 USER_AGENT = 'CRC-GEO-supplement-fetch/1.0'
 TRUSTED_HOSTS = {'ftp.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov'}
 COUNT_PATTERN = re.compile(r'(?i)(?:^|[^a-z])(?:counts?|featurecounts?|htseq|readcounts?)(?:[^a-z]|$)')
+# A raw-data table may contain counts, but its filename alone is not proof.
+RAW_DATA_TABLE = re.compile(r'(?i)(?<![a-z])raw[ _.-]*data(?![a-z]).*\.(?:csv|tsv|txt|xlsx?)(?:\.(?:gz|bz2|xz))?$')
 SCREEN_TERMS = re.compile(
     r'(?i)(?<![a-z])(?:TPM|CPM|FPKM|FBKM|RPKM|TMM|bayes(?:ian)?|raw|STAR|Salmon|kallisto|DESeq2)(?![a-z])'
 )
@@ -116,6 +118,7 @@ TRANSFORMED_TERMS = (
 TRANSFORMED = re.compile(rf'(?i)(?<![a-z])(?:{TRANSFORMED_TERMS})(?![a-z])')
 RAW_COUNTS = re.compile(
     r'(?<![a-z])(?:raw|un[- _]?normali[sz]ed|non[- _]?normali[sz]ed)'
+    r'(?:[ \t]*\([ \t]*(?:un[- _]?normali[sz]ed|non[- _]?normali[sz]ed)[ \t]*\))?'
     r'(?:[ _.-]+(?:gene(?:[ _.-]+level)?|read|fragment|umi|integer|expression)){0,4}[ _.-]+counts?(?![a-z])',
     re.I,
 )
@@ -282,7 +285,7 @@ def classify_counts(accession, metadata=None, *, before_request=None):
     for sample, description in descriptions:
         raw = bool(RAW_COUNTS.search(description)) and not RAW_UNAVAILABLE.search(description)
         normalized = bool(NORMALIZED.search(description))
-        evidence = f'{sample}: {description}'[:280]
+        evidence = f'{sample}: {description}'
         estimated_matches = list(ESTIMATED_COUNTS.finditer(description))
         if SINGLE_CELL_COUNTS.search(description) and not normalized:
             single_cell_notes.append(evidence)
@@ -313,7 +316,7 @@ def classify_counts(accession, metadata=None, *, before_request=None):
             raw_names.append(name)
         elif re.fullmatch(r'GSE\d+_RAW\.tar(?:\.gz)?', name, re.I):
             archive_names.append(name)
-        elif COUNT_PATTERN.search(name):
+        elif COUNT_PATTERN.search(name) or RAW_DATA_TABLE.search(name):
             count_names.append(name)
         elif name:
             other_names.append(name)
@@ -323,9 +326,19 @@ def classify_counts(accession, metadata=None, *, before_request=None):
         names = list(dict.fromkeys(name for group in groups for name in group))
         # An explicitly named supplementary file is more precise than a heuristic
         # match, even if its filename does not advertise its expression units.
+        def mentioned_in_note(name, note):
+            # GEO can prepend an accession and append a compression suffix to
+            # the submitter's original filename in the supplementary listing.
+            original = re.sub(r'^(?:GSE|GSM)\d+[_-]', '', name, flags=re.I)
+            aliases = {name, original}
+            aliases.update(re.sub(r'\.(?:gz|bz2|xz)$', '', alias, flags=re.I)
+                           for alias in tuple(aliases))
+            return any(re.search(r'(?<![\w])' + re.escape(alias) + r'(?![\w])', note, re.I)
+                       for alias in aliases if alias)
+
         mentioned = [name for name in names + other_names
-                     if any(name.casefold() in note.casefold() for note in notes)]
-        return (mentioned or names or notes)[:1]
+                     if any(mentioned_in_note(name, note) for note in notes)]
+        return (mentioned or names or [note[:280] for note in notes])[:1]
 
     raw_candidates = raw_candidate_notes + raw_names
     estimated = estimated_notes + estimated_names
@@ -415,7 +428,8 @@ def classify_csv(path, output=None, *, refresh_evidence=False):
 
     pending = [(row, accession) for row, accession in zip(rows, accessions)
                if row.get('count_status') in (None, '', 'lookup_failed')
-               or (refresh_evidence and re.search(r'\bGSM\d+:', row.get('count_evidence') or ''))]
+               or (refresh_evidence and (row.get('count_status') == 'no_count_file_found'
+                   or re.search(r'\bGSM\d+:', row.get('count_evidence') or '')))]
     already_saved = len(rows) - len(pending)
     print(f'{len(rows)} records, {already_saved} already screened, {len(pending)} to look up', flush=True)
     pool = ThreadPoolExecutor(max_workers=3)
@@ -1338,7 +1352,7 @@ def main():
     group.add_argument('--download-all', action='store_true', help='Download all supported supplementary and series matrix files (can be large)')
     group.add_argument('--classify-counts', action='store_true', help='Screen one GSE using processing notes and filenames')
     group.add_argument('--classify-csv', type=Path, metavar='CSV', help='Screen GSE accessions in a CSV and add count columns')
-    files_parser.add_argument('--refresh-evidence', action='store_true', help='With --classify-csv, also re-screen rows with GSM-based evidence')
+    files_parser.add_argument('--refresh-evidence', action='store_true', help='With --classify-csv, also re-screen rows with GSM-based or missing count evidence')
     files_parser.add_argument('--series-only', action='store_true', help='Skip sample-level supplementary files')
     files_parser.add_argument('--output', type=Path, help='Download directory or output CSV for --classify-csv')
 

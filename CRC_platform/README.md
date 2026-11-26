@@ -21,7 +21,7 @@ python scripts/api_scripts/fetch_geo_data.py samples GSE350441 --merge --output 
 
 For GSMs already in the CSV, the merge keeps saved metadata and adds any newly reported series memberships. After updating the CSVs, rebuild the app databases. Rebuild the similarity graph when the study catalog changes.
 
-To screen count availability and refresh existing GSM-based evidence, run:
+To screen count availability and refresh existing GSM-based evidence or previous `no_count_file_found` results, run:
 
 ```powershell
 python scripts/api_scripts/fetch_geo_data.py files --classify-csv Geo_studies_metadata.csv --refresh-evidence
