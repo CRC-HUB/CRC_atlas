@@ -42,6 +42,7 @@ SAMPLE_COLUMNS = {
     'sample_class': 'sample_class',
     'cohort_group': 'cohort_group',
 }
+SAMPLE_ANNOTATIONS = ('biosample', 'biological_material', 'seq_type')
 
 
 def open_geo_db(path):
@@ -62,8 +63,10 @@ def require_catalog_study(accession):
 
 def saved_geo_samples(accession):
     require_catalog_study(accession)
-    projection = ', '.join(f's.{field}' for field in SAMPLE_COLUMNS)
     with closing(open_geo_db(SAMPLES_DB)) as db:
+        available = {column['name'] for column in db.execute('PRAGMA table_info(samples)')}
+        columns = {**SAMPLE_COLUMNS, **{field: field for field in SAMPLE_ANNOTATIONS if field in available}}
+        projection = ', '.join(f's.{field}' for field in columns)
         rows = db.execute(f"""
             SELECT {projection}
             FROM sample_studies AS membership
@@ -72,7 +75,7 @@ def saved_geo_samples(accession):
             ORDER BY s.rowid
         """, (accession,))
         return [{key: json.loads(row[field]) if field == 'gse_ids' else row[field]
-                 for field, key in SAMPLE_COLUMNS.items()} for row in rows]
+                 for field, key in columns.items()} for row in rows]
 
 def similarity_graph():
     with (GRAPH_PATH / 'nodes.csv').open(encoding='utf-8-sig', newline='') as f:

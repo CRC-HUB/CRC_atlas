@@ -6,7 +6,7 @@ The [Atlas app](app/README.md#start) displays saved GEO studies and sample metad
 
 The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. Study and sample records can be retrieved from NCBI GEO with [`fetch_geo_data.py`](scripts/api_scripts/fetch_geo_data.py).
 
-The curated 26 November 2026 catalog contains 1,992 studies and 37,778 distinct GSMs. The existing local catalog excludes 134 studies annotated only as `Mus musculus`; the sample export retains memberships in the current catalog and excludes records belonging exclusively to the removed studies. The cleaned sample CSV has 18 columns, including `sample_class` and `cohort_group`. Eleven legacy extraction and provenance columns were archived locally rather than included in the published sample table or database snapshot.
+The curated catalog contains 1,782 studies and 36,080 distinct GSMs. It excludes GEO SuperSeries and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The sample export includes `sample_class`, `cohort_group`, `biosample`, `biological_material`, and `seq_type`. Eleven legacy extraction and provenance columns were archived locally.
 
 Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/geo_search.yaml) to configure the species, assay, and search phrases. The following search merges up to 10 matching studies that are missing from the existing catalog.
 
@@ -22,6 +22,20 @@ python scripts/api_scripts/fetch_geo_data.py samples GSE350441 --merge --output 
 ```
 
 For GSMs already in the CSV, the merge keeps saved metadata and adds any newly reported series memberships. After updating the CSVs, rebuild the app databases. Rebuild the similarity graph when the study catalog changes.
+
+The `biosample` column stores NCBI SAMN accessions and uses one accession per line when a GSM has several links. The `biological_material` column uses submitted BioSample attributes such as the cell line and culture conditions or the tissue. It uses material reported in GEO when BioSample provides no material. [NCBI BioSample attributes](https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/)
+
+To backfill the BioSample columns for the GSMs already in `geo_sample_metadata.csv`, run the following command. Repeat the command to resume from its SQLite checkpoint.
+
+```powershell
+python scripts/api_scripts/fetch_geo_data.py samples --biosample-only
+```
+
+The `seq_type` column labels each GSM `single_cell_rna_seq`, `bulk_rna_seq`, or `unknown`. An `RNA-Seq` library with a `transcriptomic single cell` source is `single_cell_rna_seq`, including single-nucleus expression libraries with that source. Explicit spatial or bulk evidence for that sample keeps a conflicting record `unknown`. For other RNA-seq records, the script uses sample-level extraction and processing methods and unambiguous study designs. Remaining `RNA-Seq` records with a `transcriptomic` library source default to `bulk_rna_seq` after checks for single-cell, other-assay, and conflicting evidence. The backfill below retrieves missing RNA-seq extraction protocols from GEO and checkpoints them by GSM. [GEO SOFT field definitions](https://www.ncbi.nlm.nih.gov/geo/info/soft.html)
+
+```powershell
+python scripts/api_scripts/fetch_geo_data.py samples --seq-type-only
+```
 
 To screen count availability and refresh existing GSM-based evidence or previous `no_count_file_found` results, run:
 

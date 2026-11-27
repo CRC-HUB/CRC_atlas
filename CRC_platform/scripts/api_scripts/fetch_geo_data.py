@@ -10,8 +10,10 @@ Examples, run from CRC_platform:
 
 The files command lists links by default. Count candidates are identified by
 filenames and metadata and can include normalized values. The samples command
-writes one row per GSM and stores a SQLite checkpoint for resuming an export.
-Use samples --merge --output CSV to update an existing sample table by GSM.
+writes one row per GSM with BioSample accessions and biological material.
+Use samples --merge --output CSV to add study samples to an existing table,
+or samples --biosample-only to backfill BioSample fields by GSM.
+Use samples --seq-type-only to add sequencing types to a saved sample CSV.
 The download command supports batches, a manifest, and disk and file size limits.
 """
 
@@ -22,6 +24,8 @@ The download command supports batches, a manifest, and disk and file size limits
 #   samples takes GSEs or a catalog CSV. It writes one row per unique GSM in
 #   geo_sample_metadata_by_gse.csv by default and keeps a SQLite checkpoint.
 #   With --merge, its output is an existing CSV to update by GSM.
+#   With --biosample-only, it enriches the GSMs already saved in the sample CSV.
+#   With --seq-type-only, it labels saved GSMs using GEO methods and study designs.
 #   files takes one GSE and lists supplementary and series matrix links. Its
 #   flags can screen one GSE or a catalog for count evidence, or download files.
 #   download takes GSEs or a CSV and saves files with download_manifest.csv.
@@ -43,8 +47,11 @@ The download command supports batches, a manifest, and disk and file size limits
 #     parse_samples parses GEO SOFT fields for the expected GSM accessions.
 #     fetch_study retrieves the GSE and verifies that all its GSMs were returned.
 #     field_values merges distinct nonblank values for an exported field.
+#     cached_biosamples resolves and checkpoints batches of BioSample records.
+#     classify_seq_type assigns bulk, single-cell, or unknown from the assay metadata.
 #     read_sample_export loads an existing sample CSV and checks its GSM identifiers.
 #     export_samples combines checkpoint records and writes one row per GSM.
+#     backfill_biosamples enriches the GSMs already in a sample CSV.
 #     export_study_samples queues pending studies and updates the checkpoint.
 #     run_samples validates the sample export arguments.
 #   Study search and enrichment
@@ -97,6 +104,7 @@ from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlencode, urlparse, urlunparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
+import xml.etree.ElementTree as ET
 
 
 GEO_URL = 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi'
@@ -135,11 +143,102 @@ COUNT_FIELDS = ('count_status', 'count_terms', 'count_evidence')
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SAMPLE_OUTPUT = ROOT / "geo_sample_metadata_by_gse.csv"
+SAMPLE_METADATA = ROOT / "geo_sample_metadata.csv"
+STUDY_CATALOG = ROOT / "Geo_studies_metadata.csv"
+ENTREZ_URL = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
 GSE = re.compile(r"GSE\d+")
 SERIES_SAMPLE = re.compile(r"^!Series_sample_id\s*=\s*(GSM\d+)\s*$", re.I | re.M)
 REANALYSIS = re.compile(r"^!Series_relation[ \t]*=[ \t]*Reanalysis of:", re.I | re.M)
 SAMPLE = re.compile(r"\^SAMPLE\s*=\s*(GSM\d+)", re.I)
 SAMPLE_FIELD = re.compile(r"!Sample_(\w+)\s*=\s*(.*)", re.I)
+SAMN = re.compile(r"\bSAMN\d+\b", re.I)
+BIOSAMPLE_FIELDS = ("biosample", "biological_material")
+BIOSAMPLE_BATCH_SIZE = 150
+EXTRACT_PROTOCOLS = ("extract_protocol_ch1", "extract_protocol_ch2")
+RNA_SEQ_STRATEGIES = {"rnaseq", "scrnaseq", "bulkrnaseq", "singlecellrnaseq"}
+SINGLE_CELL_SEQ = "single_cell_rna_seq"
+BULK_SEQ = "bulk_rna_seq"
+UNKNOWN_SEQ = "unknown"
+SEQ_TYPES = {SINGLE_CELL_SEQ, BULK_SEQ, UNKNOWN_SEQ}
+RNA_SEQ = re.compile(r"\brna\s*seq(?:uencing)?\b")
+SINGLE_CELL_RNA = re.compile(
+    r"\b(?:sc\s*rna\s*seq(?:uencing)?|single cell(?: [35](?:['′]| prime)?)? "
+    r"(?:rna\s*seq(?:uencing)?|transcriptom\w*|gene expression))\b"
+)
+BULK_RNA = re.compile(r"\bbulk (?:rna\s*seq(?:uencing)?|transcriptom\w*)\b")
+SPATIAL_RNA_TERMS = (
+    r"spatial (?:transcriptom\w*|rna\s*seq(?:uencing)?|gene expression)"
+    r"|space\s*ranger|visium|geomx|cosmx|xenium|merfish|stereo\s*seq|slide\s*seq"
+)
+SPATIAL_RNA_METHOD = re.compile(rf"\b(?:{SPATIAL_RNA_TERMS})\b")
+OTHER_RNA_METHOD = re.compile(
+    r"\b(?:sn\s*rna\s*seq(?:uencing)?|single nucle(?:us|i|ar) (?:rna|transcriptom\w*|gene expression)"
+    r"|nuclei (?:were |was )?(?:loaded|encapsulated) (?:onto|into) (?:the )?(?:10x |chromium)"
+    rf"|{SPATIAL_RNA_TERMS})\b"
+)
+MIXED_RNA_METHODS = re.compile(r"\b(?:bulk\s*(?:and|or|[,/+])\s*single cell|single cell\s*(?:and|or|[,/+])\s*bulk)\b")
+SINGLE_CELL_LIBRARY = re.compile(
+    r"\b(?:chromium(?:tm)?(?: [\w'′]+){0,6} single cell|single cell (?:rna|cdna) librar(?:y|ies)"
+    r"|drop\s*seq|indrops|seq\s*well)\b"
+)
+CELL_BARCODES = re.compile(r"\bcell(?:ular)? (?:specific )?barcod(?:e|es|ing)\b")
+CELL_COUNTS = re.compile(
+    r"\b(?:cell\s*ranger|(?:gene (?:by |x )?cell|cell (?:by |x )?gene) (?:\w+ ){0,3}matri(?:x|ces)"
+    r"|(?:counts?|genes|transcripts|umis?) (?:for each|per) cell)\b"
+)
+BULK_RNA_KIT = re.compile(
+    r"\b(?:true?seq\s*(?:stranded )?(?:total )?(?:mrna|rna)"
+    r"|neb(?:next)?(?: ultra(?:tm)?(?: ii)?)?(?: directional)? (?:mrna|rna)"
+    r"|rna library prep[^.;]{0,30}nebnext ultra|kapa (?:stranded )?(?:mrna|rna)(?: hyperprep| hyperplus)?"
+    r"|smarter stranded total rna|illumina stranded (?:mrna|total rna)|mgieasy rna"
+    r"|lexogen (?:quant\s*seq|corall))\b"
+)
+RNA_EXTRACTION = re.compile(
+    r"\b(?:rna\b[^.;]{0,70}\b(?:extract|isolat|purif|harvest)\w*"
+    r"|(?:extract|isolat|purif|harvest)\w*[^.;]{0,70}\brna\b|from (?:the )?(?:total|extracted) rna\b)"
+)
+POOLED_RNA_SOURCE = re.compile(
+    r"\b(?:pooled rna|rna (?:was )?pooled|(?:whole|homogeni[sz]ed) (?:tissue|cells?)"
+    r"|tissue homogenates?|cell pellets?|pooled cells|tissue lysates?|from (?:each|the) pellet"
+    r"|(?:extract|isolat|harvest)\w* from [^.;]{0,65}\b(?:tissues?(?! cells?)|biops(?:y|ies)|ffpe blocks?))\b"
+)
+RNA_INPUT_AMOUNT = re.compile(
+    r"\b(\d+(?:\.\d+)?)\s*(ng|[uμµ]g)\s*(?:of )?(?:(?:total|input|purified|isolated|extracted) )*rna\b"
+)
+RNA_INPUT_AMOUNT_PAREN = re.compile(
+    r"\b(?:total|input|purified|isolated|extracted) rna\s*\(\s*(\d+(?:\.\d+)?)\s*(ng|[uμµ]g)\s*\)"
+)
+LIBRARY_PREP = re.compile(r"\blibrar(?:y|ies)\b")
+RNA_INPUT_CONTEXT = re.compile(r"\b(?:librar(?:y|ies)|reverse transcription|(?:mrna|poly\s*\(a\) rna) (?:was )?purif\w*)\b")
+CONVENTIONAL_CDNA_LIBRARY = re.compile(
+    r"\b(?:cdna|rna(?:\s*seq(?:uencing)?)?) librar(?:y|ies)\b[^.;]{0,160}"
+    r"\bfirst (?:strand synthesis[^.;]{0,60}second|and second) strand synthesis\b"
+)
+PER_SAMPLE_EXPRESSION = re.compile(
+    r"\b(?:rpkm|fpkm|tpm|(?:gene|read|normalized) counts?)\b[^.;]{0,140}\b(?:per|each) sample\b"
+)
+POOLED_CELL_CDNA = re.compile(
+    r"\bm?rna (?:was |were )?(?:isolated|extracted|purified|harvested) from "
+    r"(?:all (?:the )?|pooled |a pool of )cells\b(?! (?:individually|separately)\b)"
+    r"[^.;]{0,150}\b(?:converted (?:to|into) (?:double stranded )?cdna|reverse transcribed)\b"
+)
+CELL_RESOLVED_CONTEXT = re.compile(r"\b(?:pseudo\s*bulk|individual cells?|each single cell|per cell)\b")
+BULK_DEFAULT_BLOCKER = re.compile(
+    r"\b(?:single (?:cells?|nucle(?:us|i|ar))|(?:isolated|sorted) nuclei|cells (?:individually|separately)"
+    r"|scrna|chromium|10x genomics"
+    r"|multiome|cite\s*seq|immune repertoire|ribosome profiling|polysome profiling"
+    r"|cut\s*(?:and\s*|&\s*)?(?:tag|run)|hi\s*c"
+    r"|(?:(?:sc|sn)?atac|chip|bisulfite|tcr|bcr|v\s*d\s*j|small rna|mirna|ncrna|rip|ribo"
+    r"|exome|whole genome)\s*seq(?:uencing)?)\b"
+)
+DESIGN_REFERENCE = re.compile(
+    r"\b(?:publicly available|previously published|reference (?:atlas|dataset)|reanaly[sz]\w*"
+    r"|(?:subset|half|part|some|\d+) of (?:the |these )?(?:samples?|specimens?|libraries))\b"
+)
+MISSING_MATERIAL = {
+    "", "-", "missing", "n/a", "na", "none", "not applicable", "not available", "not collected",
+    "not provided", "restricted access", "unknown", "unspecified",
+}
 EXPORT_FIELDS = {
     "title": ("title",),
     "characteristics": ("characteristics_ch1", "characteristics_ch2"),
@@ -155,7 +254,7 @@ EXPORT_FIELDS = {
     "library_selection": ("library_selection",),
     "molecule": ("molecule_ch1", "molecule_ch2"),
 }
-GEO_FIELDS = {"series_id"} | {key for keys in EXPORT_FIELDS.values() for key in keys}
+GEO_FIELDS = {"series_id", "relation", *EXTRACT_PROTOCOLS} | {key for keys in EXPORT_FIELDS.values() for key in keys}
 
 
 def series_matrices(accession, *, refresh=False, timeout=45):
@@ -607,7 +706,7 @@ def parse_samples(text, expected):
     for line in text.splitlines():
         if line.startswith("^"):
             gsm = SAMPLE.fullmatch(line)
-            record = by_sample.setdefault(gsm[1].upper(), {}) if gsm and gsm[1].upper() in expected else None
+            record = by_sample.setdefault(gsm[1].upper(), {"relation": [], EXTRACT_PROTOCOLS[0]: []}) if gsm and gsm[1].upper() in expected else None
         elif record is not None and (field := SAMPLE_FIELD.fullmatch(line)):
             key, value = field[1].lower(), field[2].strip()
             if key in GEO_FIELDS and value:
@@ -617,15 +716,16 @@ def parse_samples(text, expected):
 
 def fetch_study(gse, pace):
     series = geo_metadata(gse, series_only=True, timeout=45, before_request=pace)
+    design = "\n".join(series_values(series, "overall_design"))
     expected = {gsm.upper() for gsm in SERIES_SAMPLE.findall(series)}
     if not expected:
         if REANALYSIS.search(series) and not request_geo_text(gse, "gsm", 60, pace).strip():
-            return {}
+            return {}, design
         raise ValueError("GEO lists no sample accessions for this series.")
     usable = parse_samples(request_geo_text(gse, "gsm", 60, pace), expected)
     if usable.keys() != expected:
         raise ValueError(f"GEO returned metadata for {len(usable)} of {len(expected)} listed samples.")
-    return usable
+    return usable, design
 
 
 def field_values(record, keys):
@@ -634,6 +734,309 @@ def field_values(record, keys):
         value = record.get(key)
         values.extend(value if isinstance(value, list) else [value])
     return "\n".join(dict.fromkeys(v.strip() for v in values if isinstance(v, str) and v.strip()))
+
+
+def rna_seq_strategy(row):
+    return re.sub(r"[\W_]+", "", row.get("library_strategy", "").casefold())
+
+
+def normalize_seq_text(text):
+    text = text.casefold().replace("×", "x").replace("®", "").replace("™", "")
+    return re.sub(r"[\s_\-\u2010-\u2015]+", " ", text).strip()
+
+
+def study_seq_type(designs):
+    evidence = set()
+    for design in designs:
+        single = bool(SINGLE_CELL_RNA.search(design))
+        bulk = bool(BULK_RNA.search(design))
+        if not (single or bulk):
+            continue
+        untyped = RNA_SEQ.search(SINGLE_CELL_RNA.sub("", BULK_RNA.sub("", design)))
+        if (single == bulk or untyped or MIXED_RNA_METHODS.search(design)
+                or DESIGN_REFERENCE.search(design) or OTHER_RNA_METHOD.search(design)):
+            return UNKNOWN_SEQ
+        evidence.add(SINGLE_CELL_SEQ if single else BULK_SEQ)
+    return evidence.pop() if len(evidence) == 1 else UNKNOWN_SEQ
+
+
+def classify_seq_type(row, protocol="", designs=(), *, allow_fallback=True):
+    """Classify from GSM evidence, study design, then the transcriptomic bulk default."""
+    strategy = rna_seq_strategy(row)
+    if strategy not in RNA_SEQ_STRATEGIES:
+        return UNKNOWN_SEQ
+
+    names = normalize_seq_text(" ".join(row.get(key, "") for key in ("title", "description", "characteristics")))
+    processing = normalize_seq_text(row.get("data_processing", ""))
+    methods = f"{normalize_seq_text(protocol)} {processing}".strip()
+    sample_text = f"{names}. {methods}"
+    source = normalize_seq_text(row.get("library_source", ""))
+    if source == "transcriptomic single cell":
+        title = normalize_seq_text(row.get("title", ""))
+        if strategy == "bulkrnaseq" or BULK_RNA.search(title) or SPATIAL_RNA_METHOD.search(sample_text):
+            return UNKNOWN_SEQ
+        return SINGLE_CELL_SEQ
+    if (OTHER_RNA_METHOD.search(sample_text) or MIXED_RNA_METHODS.search(sample_text)
+            or source.startswith("genomic") or normalize_seq_text(row.get("molecule", "")) == "nuclear rna"):
+        return UNKNOWN_SEQ
+    sentences = [sentence for sentence in re.split(r"(?<=[.;!?])\s+", methods)
+                 if not DESIGN_REFERENCE.search(sentence)]
+    assay_methods = " ".join(sentences)
+    assay_text = f"{names}. {assay_methods}"
+    single = (strategy in {"scrnaseq", "singlecellrnaseq"} or SINGLE_CELL_RNA.search(assay_text)
+              or SINGLE_CELL_LIBRARY.search(assay_methods)
+              or (CELL_BARCODES.search(assay_methods) and CELL_COUNTS.search(assay_methods)))
+    bulk = strategy == "bulkrnaseq" or BULK_RNA.search(assay_text)
+    if bulk and single:
+        return UNKNOWN_SEQ
+    if single:
+        return SINGLE_CELL_SEQ
+    if bulk:
+        return BULK_SEQ
+
+    designs = [normalize_seq_text(design) for design in designs if design]
+    other_design = any(OTHER_RNA_METHOD.search(design) for design in designs)
+    library = LIBRARY_PREP.search(methods)
+    extracted = RNA_EXTRACTION.search(methods)
+    pooled_input = library and any(
+        float(amount) >= (1 if unit == "ng" else 0.001)
+        for sentence in sentences if RNA_INPUT_CONTEXT.search(sentence)
+        for amount, unit in RNA_INPUT_AMOUNT.findall(sentence) + RNA_INPUT_AMOUNT_PAREN.findall(sentence)
+    )
+    cell_resolved = CELL_BARCODES.search(methods) or CELL_RESOLVED_CONTEXT.search(methods)
+    sample_library = (CONVENTIONAL_CDNA_LIBRARY.search(assay_methods) and PER_SAMPLE_EXPRESSION.search(processing)
+                      and not cell_resolved)
+    pooled_cdna = POOLED_CELL_CDNA.search(assay_methods) and not cell_resolved
+    bulk_prep = pooled_input or pooled_cdna or (extracted and (BULK_RNA_KIT.search(methods)
+                                                              or sample_library
+                                                              or (library and POOLED_RNA_SOURCE.search(methods))))
+    if bulk_prep:
+        competing_design = other_design or any(SINGLE_CELL_RNA.search(design) for design in designs)
+        return UNKNOWN_SEQ if competing_design else BULK_SEQ
+    if other_design or not allow_fallback:
+        return UNKNOWN_SEQ
+    design_type = study_seq_type(designs)
+    if design_type != UNKNOWN_SEQ:
+        return design_type
+    if strategy == "rnaseq" and source == "transcriptomic":
+        details = normalize_seq_text(f"{row.get('source_name', '')} {row.get('instrument_model', '')}")
+        metadata = " ".join((sample_text, details, *designs))
+        if not any(pattern.search(metadata) for pattern in (
+            BULK_DEFAULT_BLOCKER, OTHER_RNA_METHOD, CELL_BARCODES, CELL_COUNTS, CELL_RESOLVED_CONTEXT
+        )):
+            return BULK_SEQ
+    return UNKNOWN_SEQ
+
+
+def prepare_seq_type_cache(database):
+    database.execute("""CREATE TABLE IF NOT EXISTS sample_extract_protocol (
+        gsm TEXT PRIMARY KEY, protocol TEXT NOT NULL
+    )""")
+    database.execute("""CREATE TABLE IF NOT EXISTS study_design (
+        gse TEXT PRIMARY KEY, overall_design TEXT NOT NULL
+    )""")
+
+
+def fetch_sample_protocols(accession, expected, pace):
+    target = "gsm" if GSE.fullmatch(accession) else "self"
+    text = request_geo_text(accession, target, 35, pace)
+    protocols = {gsm: field_values(record, EXTRACT_PROTOCOLS)
+                 for gsm, record in parse_samples(text, expected).items()}
+    if not protocols and target == "self":
+        if accession in text and re.search(r"was deleted|is currently private", text, re.I):
+            return {accession: ""}
+        raise ValueError("GEO did not return the requested sample record.")
+    return protocols
+
+
+def cache_sample_protocols(database, rows, pace):
+    prepare_seq_type_cache(database)
+    protocols = dict(database.execute("SELECT gsm, protocol FROM sample_extract_protocol"))
+    pending = {gsm for gsm, row in rows.items()
+               if rna_seq_strategy(row) in RNA_SEQ_STRATEGIES and gsm not in protocols}
+    if not pending:
+        return protocols, False
+    by_study = defaultdict(set)
+    for gsm in pending:
+        for gse in GSE.findall(rows[gsm]["gse_ids"]):
+            by_study[gse].add(gsm)
+    requests = {}
+    unassigned = set(pending)
+    for gse, members in sorted(by_study.items(), key=lambda item: (-len(item[1]), item[0])):
+        if expected := members & unassigned:
+            requests[gse] = expected
+            unassigned -= expected
+    print(f"Checking extraction protocols for {len(pending):,} GSMs across {len(requests):,} series.", flush=True)
+    failed = 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = {pool.submit(fetch_sample_protocols, gse, members, pace): gse for gse, members in requests.items()}
+        for index, job in enumerate(as_completed(jobs), 1):
+            gse = jobs[job]
+            try:
+                found = job.result()
+            except (OSError, HTTPException, ValueError) as exc:
+                failed += 1
+                print(f"{gse} protocol lookup failed. {exc}", file=sys.stderr)
+                if index == failed == 4:
+                    for remaining in jobs:
+                        remaining.cancel()
+                    return protocols, True
+            else:
+                unassigned.update(requests[gse] - found.keys())
+                with database:
+                    database.executemany("INSERT OR REPLACE INTO sample_extract_protocol VALUES (?, ?)", found.items())
+                protocols.update(found)
+            if index % 100 == 0 or index == len(jobs):
+                print(f"Checked extraction protocols for {index:,}/{len(jobs):,} series.", flush=True)
+
+        jobs = {pool.submit(fetch_sample_protocols, gsm, {gsm}, pace): gsm for gsm in sorted(unassigned)}
+        for job in as_completed(jobs):
+            try:
+                found = job.result()
+            except (OSError, HTTPException, ValueError) as exc:
+                failed += 1
+                print(f"{jobs[job]} protocol lookup failed. {exc}", file=sys.stderr)
+                continue
+            with database:
+                database.executemany("INSERT OR REPLACE INTO sample_extract_protocol VALUES (?, ?)", found.items())
+            protocols.update(found)
+    return protocols, bool(failed)
+
+
+def biosample_accessions(text):
+    return {accession.upper() for accession in SAMN.findall(text)}
+
+
+def geo_biosample_links(record):
+    accessions = set()
+    for relation in record.get("relation", ()):
+        label, _, value = relation.partition(":")
+        if label.strip().casefold() == "biosample":
+            accessions.update(biosample_accessions(value))
+    return accessions
+
+
+def biological_material(attributes):
+    fields = {}
+    for name, value in attributes:
+        key = re.sub(r"[\s_-]+", "_", name.strip().lower())
+        value = " ".join(value.split())
+        if value.casefold() not in MISSING_MATERIAL:
+            fields.setdefault(key, value)
+    for key in ("bio_material", "biological_material", "biomaterial"):
+        if key in fields:
+            return fields[key]
+    if cell_line := fields.get("cell_line"):
+        culture = fields.get("culture_conditions")
+        return f"{cell_line} ({culture})" if culture else cell_line
+    material_fields = ("tissue", "host_tissue_sampled", "source_name", "isolation_source", "cell_type", "sample_type")
+    return next((fields[key] for key in material_fields if key in fields), "")
+
+
+def geo_biological_material(row):
+    # Some older exports separate submitted characteristic labels with commas.
+    characteristics = re.split(r"\n|,(?=\s*[\w /-]+:)", row.get("characteristics", ""))
+    fields = [tuple(value.split(":", 1)) for value in characteristics if ":" in value]
+    fields.extend(("source_name", source) for source in row.get("source_name", "").splitlines())
+    return biological_material(fields)
+
+
+def fetch_biosample_batch(links, pace):
+    """Resolve explicit GEO links and match other records using their submitted GSM IDs."""
+    accessions = set().union(*links.values())
+    ids = set(accessions)
+    unlinked = {gsm for gsm, known in links.items() if not known}
+    if unlinked:
+        term = " OR ".join(f"{gsm}[Accession]" for gsm in sorted(unlinked))
+        search = entrez_json("esearch", before_request=pace, post=True, db="biosample",
+                             term=term, retmax=10000, tool="crc_platform")["esearchresult"]
+        if int(search["count"]) != len(search["idlist"]):
+            raise ValueError("NCBI returned an incomplete BioSample search response.")
+        ids.update(search["idlist"])
+
+    matched = {gsm: set(known) for gsm, known in links.items()}
+    materials = {}
+    ids = sorted(ids)
+    for start in range(0, len(ids), BIOSAMPLE_BATCH_SIZE):
+        params = {"db": "biosample", "id": ",".join(ids[start:start + BIOSAMPLE_BATCH_SIZE]),
+                  "retmode": "xml", "tool": "crc_platform"}
+        root = request_entrez("efetch", params, ET.parse, before_request=pace).getroot()
+        if root.tag != "BioSampleSet" or root.find(".//ERROR") is not None:
+            raise ValueError("Unexpected NCBI BioSample XML response.")
+        for record in root.findall("BioSample"):
+            accession = record.get("accession", "").upper()
+            if not SAMN.fullmatch(accession):
+                continue
+            gsm_ids = set()
+            for identifier in record.findall("./Ids/Id"):
+                gsm = (identifier.text or "").strip().upper()
+                if identifier.get("db", "").casefold() == "geo" and gsm in unlinked:
+                    gsm_ids.add(gsm)
+            for gsm in gsm_ids:
+                matched[gsm].add(accession)
+            if accession in accessions or gsm_ids:
+                materials[accession] = biological_material(
+                    (attribute.get("harmonized_name") or attribute.get("attribute_name", ""), attribute.text or "")
+                    for attribute in record.findall("./Attributes/Attribute")
+                )
+    results = {}
+    for gsm, accessions in matched.items():
+        known = sorted(accessions)
+        labels = dict.fromkeys(materials[accession] for accession in known if materials.get(accession))
+        results[gsm] = ("\n".join(known), "\n".join(labels))
+    return results
+
+
+def cached_biosamples(database, links, pace):
+    database.execute("""CREATE TABLE IF NOT EXISTS sample_biosample (
+        gsm TEXT PRIMARY KEY, biosample TEXT NOT NULL, biological_material TEXT NOT NULL
+    )""")
+    cached = {gsm: (biosample, material) for gsm, biosample, material in database.execute(
+        "SELECT gsm, biosample, biological_material FROM sample_biosample"
+    )}
+    pending_links = {}
+    for gsm, known in links.items():
+        previous = biosample_accessions(cached.get(gsm, ("", ""))[0])
+        if gsm not in cached or known - previous:
+            pending_links[gsm] = known | previous
+    pending = list(pending_links)
+    if not pending:
+        return cached, False
+    print(f"Looking up BioSample metadata for {len(pending):,} GSMs.", flush=True)
+    completed = 0
+    batches = (pending[start:start + BIOSAMPLE_BATCH_SIZE] for start in range(0, len(pending), BIOSAMPLE_BATCH_SIZE))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        jobs = [pool.submit(fetch_biosample_batch, {gsm: pending_links[gsm] for gsm in batch}, pace) for batch in batches]
+        for i, job in enumerate(as_completed(jobs), 1):
+            try:
+                results = job.result()
+            except (OSError, HTTPException, ValueError, ET.ParseError, KeyError) as exc:
+                for remaining in jobs:
+                    remaining.cancel()
+                print(f"BioSample lookup stopped after {completed:,}/{len(pending):,} GSMs: {exc}", file=sys.stderr)
+                return cached, True
+            with database:
+                database.executemany("""INSERT INTO sample_biosample VALUES (?, ?, ?)
+                    ON CONFLICT(gsm) DO UPDATE SET biosample=excluded.biosample,
+                        biological_material=excluded.biological_material
+                """, ((gsm, *fields) for gsm, fields in results.items()))
+            cached.update(results)
+            completed += len(results)
+            if i % 10 == 0 or i == len(jobs):
+                print(f"Checked BioSample metadata for {completed:,}/{len(pending):,} GSMs.", flush=True)
+    return cached, False
+
+
+def fill_biosample_fields(row, annotations, direct_links=()):
+    accessions = biosample_accessions(row.get("biosample", ""))
+    accessions.update(direct_links)
+    if annotations is not None:
+        reported, material = annotations
+        accessions.update(biosample_accessions(reported))
+        if material or not row.get("biological_material", "").strip():
+            row["biological_material"] = material or geo_biological_material(row)
+    if accessions:
+        row["biosample"] = "\n".join(sorted(accessions))
 
 
 def read_sample_export(path):
@@ -653,63 +1056,181 @@ def read_sample_export(path):
         return columns, rows
 
 
-def export_samples(database, studies, output, *, merge=False):
-    samples, queried = defaultdict(dict), defaultdict(set)
-    for gse in studies:
-        result = database.execute("SELECT payload FROM study_metadata WHERE gse=?", (gse,)).fetchone()
-        if result is None or result[0] is None:
-            continue
-        for gsm, record in json.loads(result[0]).items():
-            queried[gsm].add(gse)
-            for key, values in record.items():
-                samples[gsm].setdefault(key, {}).update(dict.fromkeys(values))
-    if merge and not samples:
-        return 0
-
-    membership_fields = ("gse_ids", "queried_gse_ids")
-    columns = ["gsm", *membership_fields, *EXPORT_FIELDS]
-    existing_columns, rows = read_sample_export(output) if merge else ([], {})
-    columns = list(dict.fromkeys(existing_columns + columns))
-    for gsm in sorted(samples, key=lambda accession: int(accession[3:])):
-        record = {key: list(values) for key, values in samples[gsm].items()}
-        reported = {gse for value in record.get("series_id", []) for gse in GSE.findall(value)}
-        saved = rows.setdefault(gsm, {"gsm": gsm})
-        for field, accessions in zip(membership_fields, (reported | queried[gsm], queried[gsm])):
-            previous = json.loads(saved.get(field) or "[]")
-            if not isinstance(previous, list) or any(
-                not isinstance(gse, str) or not GSE.fullmatch(gse) for gse in previous
-            ):
-                raise ValueError(f"{output} has invalid {field} for {gsm}.")
-            saved[field] = json.dumps(sorted(set(previous) | accessions))
-        for field, keys in EXPORT_FIELDS.items():
-            if not saved.get(field, "").strip():
-                saved[field] = field_values(record, keys)
-
+def write_sample_export(output, columns, rows):
     with TemporaryDirectory(dir=output.parent) as directory:
-        staged = Path(directory) / output.name
+        staged = Path(directory) / "sample_export.tmp"
         with staged.open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.DictWriter(stream, fieldnames=columns)
             writer.writeheader()
             writer.writerows(rows.values())
         staged.replace(output)
-    return len(samples)
 
 
-def export_study_samples(args):
-    accessions = read_catalog(args.catalog) if args.catalog is not None else args.gse
-    studies = list(dict.fromkeys(accession.strip().upper() for accession in accessions))
-    if not studies or any(not GSE.fullmatch(gse) for gse in studies):
-        raise ValueError("Provide one or more valid GSE accessions, such as GSE350441.")
-    print(f"Selected {len(studies):,} GEO studies.", flush=True)
+def read_study_samples(database, studies):
+    for gse in studies:
+        row = database.execute("SELECT payload FROM study_metadata WHERE gse=?", (gse,)).fetchone()
+        if row is not None and row[0] is not None:
+            yield gse, json.loads(row[0])
+
+
+def seq_type_study_designs(database, catalog=None):
+    source = catalog or STUDY_CATALOG
+    designs = {}
+    if catalog is not None or source.is_file():
+        _, rows = read_catalog_rows(source)
+        designs.update((row["gse"].strip().upper(), row["geo_overall_design"])
+                       for row in rows if row.get("gse") and row.get("geo_overall_design"))
+    designs.update(database.execute("SELECT gse, overall_design FROM study_design WHERE overall_design <> ''"))
+    return designs
+
+
+def label_seq_types(rows, protocols, designs, *, selected=None):
+    update = {gsm for gsm, row in rows.items()
+              if selected is None or gsm in selected or row.get("seq_type") not in SEQ_TYPES}
+    affected_studies = {gse for gsm in update for gse in GSE.findall(rows[gsm]["gse_ids"])}
+    observed = defaultdict(set)
+    unresolved = []
+    for gsm, row in rows.items():
+        gses = GSE.findall(row["gse_ids"])
+        if gsm not in update and affected_studies.isdisjoint(gses):
+            continue
+        notes = [designs[gse] for gse in gses if gse in designs]
+        protocol = protocols.get(gsm, "")
+        measured = classify_seq_type(row, protocol, notes, allow_fallback=False)
+        if gsm in update:
+            row["seq_type"] = measured
+            if measured == UNKNOWN_SEQ and rna_seq_strategy(row) in RNA_SEQ_STRATEGIES:
+                unresolved.append((row, protocol, gses, notes))
+        if measured != UNKNOWN_SEQ:
+            for gse in gses:
+                observed[gse].add(measured)
+    # Only sample evidence can rule out a fallback for other GSMs in its study.
+    for row, protocol, gses, notes in unresolved:
+        proposed = classify_seq_type(row, protocol, notes)
+        if proposed != UNKNOWN_SEQ and all(observed[gse] <= {proposed} for gse in gses):
+            row["seq_type"] = proposed
+
+
+def resolve_geo_biosamples(database, links, memberships, annotations, pace):
+    unlinked = {gsm for gsm in memberships if not annotations[gsm][0]}
+    if not unlinked:
+        return annotations, False
+    studies = sorted({gse for gsm in unlinked for gse in memberships[gsm]})
+    print(f"Checking GEO relations for {len(unlinked):,} GSMs.", flush=True)
+    _, failed = cache_study_samples(database, studies, pace, require_relations=True)
+    direct = defaultdict(set)
+    for _, records in read_study_samples(database, studies):
+        for gsm in unlinked.intersection(records):
+            if accessions := geo_biosample_links(records[gsm]):
+                direct[gsm].update(accessions)
+    links.update(direct)
+    if direct:
+        annotations, lookup_failed = cached_biosamples(database, direct, pace)
+        failed += lookup_failed
+    return annotations, bool(failed)
+
+
+def export_samples(database, studies, output, pace, *, merge=False, catalog=None):
+    prepare_seq_type_cache(database)
+    samples, queried = defaultdict(dict), defaultdict(set)
+    for gse, records in read_study_samples(database, studies):
+        for gsm, record in records.items():
+            queried[gsm].add(gse)
+            for key, values in record.items():
+                samples[gsm].setdefault(key, {}).update(dict.fromkeys(values))
+    if merge and not samples:
+        return 0, False
+
+    links = {gsm: geo_biosample_links(record) for gsm, record in samples.items()}
+    annotations, failed = cached_biosamples(database, links, pace)
+    if not failed:
+        legacy_memberships = {gsm: queried[gsm] for gsm, record in samples.items() if "relation" not in record}
+        annotations, failed = resolve_geo_biosamples(database, links, legacy_memberships, annotations, pace)
+
+    membership_fields = ("gse_ids", "queried_gse_ids")
+    columns = ["gsm", *membership_fields, *EXPORT_FIELDS, *BIOSAMPLE_FIELDS, "seq_type"]
+    with database:
+        # Serialize writes to CSVs that share a checkpoint.
+        database.execute("BEGIN IMMEDIATE")
+        existing_columns, rows = read_sample_export(output) if merge else ([], {})
+        columns = list(dict.fromkeys(existing_columns + columns))
+        for gsm in sorted(samples, key=lambda accession: int(accession[3:])):
+            record = {key: list(values) for key, values in samples[gsm].items()}
+            reported = {gse for value in record.get("series_id", []) for gse in GSE.findall(value)}
+            saved = rows.setdefault(gsm, {"gsm": gsm})
+            for field, accessions in zip(membership_fields, (reported | queried[gsm], queried[gsm])):
+                previous = json.loads(saved.get(field) or "[]")
+                if not isinstance(previous, list) or any(
+                    not isinstance(gse, str) or not GSE.fullmatch(gse) for gse in previous
+                ):
+                    raise ValueError(f"{output} has invalid {field} for {gsm}.")
+                saved[field] = json.dumps(sorted(set(previous) | accessions))
+            for field, keys in EXPORT_FIELDS.items():
+                if not saved.get(field, "").strip():
+                    saved[field] = field_values(record, keys)
+            fill_biosample_fields(saved, annotations.get(gsm), links[gsm])
+        protocols = dict(database.execute("SELECT gsm, protocol FROM sample_extract_protocol"))
+        label_seq_types(rows, protocols, seq_type_study_designs(database, catalog), selected=samples)
+        write_sample_export(output, columns, rows)
+    return len(samples), failed
+
+
+def backfill_biosamples(args, pace):
+    output = (args.output or SAMPLE_METADATA).resolve()
+    _, rows = read_sample_export(output)
     if args.dry_run:
+        print(f"Selected {len(rows):,} saved GEO samples.")
         return 0
-    output = args.output.resolve()
-    if args.merge and not output.is_file():
-        raise ValueError(f"--merge requires an existing sample CSV at {output}.")
+    links = {gsm: biosample_accessions(row.get("biosample", "")) for gsm, row in rows.items()}
+    checkpoint = output.with_suffix(".gse.checkpoint.sqlite")
+    with closing(sqlite3.connect(checkpoint)) as db:
+        annotations, failed = cached_biosamples(db, links, pace)
+        if not failed:
+            memberships = {gsm: GSE.findall(row["gse_ids"]) for gsm, row in rows.items() if not annotations[gsm][0]}
+            annotations, failed = resolve_geo_biosamples(db, links, memberships, annotations, pace)
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            columns, rows = read_sample_export(output)
+            for gsm, row in rows.items():
+                fill_biosample_fields(row, annotations.get(gsm), links.get(gsm, ()))
+            write_sample_export(output, list(dict.fromkeys([*columns, *BIOSAMPLE_FIELDS])), rows)
+    print(f"Saved {len(rows):,} GSMs to {output}. "
+          f"{sum(bool(row.get('biosample')) for row in rows.values()):,} with SAMN accessions, "
+          f"{sum(bool(row.get('biological_material')) for row in rows.values()):,} with biological material.")
+    return int(failed)
+
+
+def backfill_seq_types(args, pace):
+    output = (args.output or SAMPLE_METADATA).resolve()
+    _, rows = read_sample_export(output)
+    if args.dry_run:
+        print(f"Selected {len(rows):,} saved GEO samples.")
+        return 0
     checkpoint = output.with_suffix(".gse.checkpoint.sqlite")
     if args.catalog is not None and args.catalog.resolve() in {output, checkpoint}:
         raise ValueError("Choose an output path separate from the input catalog.")
-    output.parent.mkdir(parents=True, exist_ok=True)
+    with closing(sqlite3.connect(checkpoint)) as database:
+        if args.catalog is not None:
+            read_catalog_rows(args.catalog)
+        _, failed = cache_sample_protocols(database, rows, pace)
+        if failed:
+            print("Repeat the command to resume the extraction protocol lookups.", file=sys.stderr)
+            return 1
+        with database:
+            database.execute("BEGIN IMMEDIATE")
+            columns, rows = read_sample_export(output)
+            protocols = dict(database.execute("SELECT gsm, protocol FROM sample_extract_protocol"))
+            designs = seq_type_study_designs(database, args.catalog)
+            label_seq_types(rows, protocols, designs)
+            write_sample_export(output, list(dict.fromkeys([*columns, "seq_type"])), rows)
+    counts = Counter(row["seq_type"] for row in rows.values())
+    print(f"Saved {len(rows):,} GSMs to {output}.")
+    for seq_type in (SINGLE_CELL_SEQ, BULK_SEQ, UNKNOWN_SEQ):
+        print(f"  {seq_type} {counts[seq_type]:,}")
+    return 0
+
+
+def sample_request_pacer():
     lock = Lock()
     next_request = 0.0
 
@@ -719,39 +1240,76 @@ def export_study_samples(args):
             time.sleep(max(0, next_request - time.monotonic()))
             next_request = time.monotonic() + 0.4
 
-    failed = 0
-    with closing(sqlite3.connect(checkpoint)) as db:
-        db.execute("""CREATE TABLE IF NOT EXISTS study_metadata (
-            gse TEXT PRIMARY KEY, payload TEXT, error TEXT
-        )""")
+    return pace
+
+
+def cache_study_samples(db, studies, pace, *, limit=None, require_relations=False):
+    db.execute("""CREATE TABLE IF NOT EXISTS study_metadata (
+        gse TEXT PRIMARY KEY, payload TEXT, error TEXT
+    )""")
+    prepare_seq_type_cache(db)
+    if require_relations:
+        complete = {gse for gse, records in read_study_samples(db, studies)
+                    if all("relation" in record for record in records.values())}
+    else:
         complete = {gse for gse, in db.execute("SELECT gse FROM study_metadata WHERE payload IS NOT NULL")}
-        pending = [gse for gse in studies if gse not in complete][:args.limit]
-        print(f"Fetching {len(pending):,} series. Checkpoint: {checkpoint}", flush=True)
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            futures = {pool.submit(fetch_study, gse, pace): gse for gse in pending}
-            for i, future in enumerate(as_completed(futures), 1):
-                gse = futures[future]
-                try:
-                    payload, error = json.dumps(future.result(), ensure_ascii=False), None
-                    complete.add(gse)
-                except (OSError, HTTPException, ValueError) as exc:
-                    payload, error = None, str(exc)
-                    failed += 1
-                    print(f"{gse}: {error}", flush=True)
-                with db:
-                    db.execute("""INSERT INTO study_metadata (gse,payload,error) VALUES (?,?,?)
-                        ON CONFLICT(gse) DO UPDATE SET payload=excluded.payload, error=excluded.error
-                        WHERE excluded.payload IS NOT NULL OR study_metadata.payload IS NULL
-                    """, (gse, payload, error))
-                if i % 25 == 0 or i == len(pending):
-                    print(f"Processed {i:,}/{len(pending):,} requested series.", flush=True)
-        completed = len(complete.intersection(studies))
-        print(f"Completed {completed:,}/{len(studies):,} series.")
-        if completed:
+    pending = [gse for gse in studies if gse not in complete][:limit]
+    print(f"Fetching {len(pending):,} series.", flush=True)
+    failed = 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {pool.submit(fetch_study, gse, pace): gse for gse in pending}
+        for i, future in enumerate(as_completed(futures), 1):
+            gse = futures[future]
+            try:
+                records, design = future.result()
+                payload, error = json.dumps(records, ensure_ascii=False), None
+                complete.add(gse)
+            except (OSError, HTTPException, ValueError) as exc:
+                payload, error = None, str(exc)
+                failed += 1
+                print(f"{gse}: {error}", flush=True)
             with db:
-                # Serialize exports sharing this output's checkpoint.
-                db.execute("BEGIN IMMEDIATE")
-                exported = export_samples(db, studies, output, merge=args.merge)
+                db.execute("""INSERT INTO study_metadata (gse,payload,error) VALUES (?,?,?)
+                    ON CONFLICT(gse) DO UPDATE SET payload=excluded.payload, error=excluded.error
+                    WHERE excluded.payload IS NOT NULL OR study_metadata.payload IS NULL
+                """, (gse, payload, error))
+                if payload is not None:
+                    db.execute("INSERT OR REPLACE INTO study_design VALUES (?, ?)", (gse, design))
+                    db.executemany("""INSERT INTO sample_extract_protocol VALUES (?, ?)
+                        ON CONFLICT(gsm) DO UPDATE SET protocol=excluded.protocol
+                        WHERE excluded.protocol <> '' OR sample_extract_protocol.protocol = ''
+                    """, ((gsm, field_values(record, EXTRACT_PROTOCOLS)) for gsm, record in records.items()
+                          if rna_seq_strategy({"library_strategy": field_values(record, ("library_strategy",))})
+                          in RNA_SEQ_STRATEGIES))
+            if i % 25 == 0 or i == len(pending):
+                print(f"Processed {i:,}/{len(pending):,} requested series.", flush=True)
+    completed = len(complete.intersection(studies))
+    print(f"Completed {completed:,}/{len(studies):,} series.")
+    return completed, failed
+
+
+def export_study_samples(args, pace):
+    accessions = read_catalog(args.catalog) if args.catalog is not None else args.gse
+    studies = list(dict.fromkeys(accession.strip().upper() for accession in accessions))
+    if not studies or any(not GSE.fullmatch(gse) for gse in studies):
+        raise ValueError("Provide one or more valid GSE accessions, such as GSE350441.")
+    print(f"Selected {len(studies):,} GEO studies.", flush=True)
+    if args.dry_run:
+        return 0
+    output = (args.output or DEFAULT_SAMPLE_OUTPUT).resolve()
+    if args.merge and not output.is_file():
+        raise ValueError(f"--merge requires an existing sample CSV at {output}.")
+    checkpoint = output.with_suffix(".gse.checkpoint.sqlite")
+    if args.catalog is not None and args.catalog.resolve() in {output, checkpoint}:
+        raise ValueError("Choose an output path separate from the input catalog.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    print(f"Checkpoint: {checkpoint}", flush=True)
+    with closing(sqlite3.connect(checkpoint)) as db:
+        completed, failed = cache_study_samples(db, studies, pace, limit=args.limit)
+        if completed:
+            exported, lookup_failed = export_samples(db, studies, output, pace, merge=args.merge, catalog=args.catalog)
+            failed += lookup_failed
             if args.merge:
                 print(f"Merged {exported:,} unique GSMs into {output}")
             else:
@@ -838,12 +1396,22 @@ def run_files(args, parser):
 
 
 def run_samples(args, parser):
-    if bool(args.gse) == (args.catalog is not None):
-        parser.error("Provide GSE accessions or --catalog.")
+    if args.biosample_only or args.seq_type_only:
+        if args.biosample_only and (args.gse or args.catalog is not None or args.merge or args.limit is not None):
+            parser.error("--biosample-only reads the saved CSV and takes only --output or --dry-run.")
+        if args.seq_type_only and (args.gse or args.merge or args.limit is not None):
+            parser.error("--seq-type-only reads the saved CSV and takes --catalog, --output, and --dry-run.")
+    elif bool(args.gse) == (args.catalog is not None):
+        parser.error("Provide GSE accessions, --catalog, --biosample-only, or --seq-type-only.")
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     try:
-        return export_study_samples(args)
+        pace = sample_request_pacer()
+        if args.seq_type_only:
+            return backfill_seq_types(args, pace)
+        if args.biosample_only:
+            return backfill_biosamples(args, pace)
+        return export_study_samples(args, pace)
     except (OSError, ValueError, csv.Error, sqlite3.Error) as exc:
         parser.exit(1, f"{exc}\n")
 
@@ -851,7 +1419,6 @@ def run_samples(args, parser):
 # Study catalog search and enrichment
 
 DEFAULT_SEARCH_CONFIG = Path(__file__).resolve().with_name('geo_search.yaml')
-ENTREZ_URL = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
 DEFAULT_CATALOG = Path('crc_geo_search_results.csv')
 DEFAULT_ENRICHMENT_INPUT = Path('pephub_colorectal_extended.csv')
 DEFAULT_ENRICHMENT_OUTPUT = Path('pephub_colorectal_geo_types.csv')
@@ -919,19 +1486,28 @@ def series_values(record, field):
     ) if value.strip()]
 
 
-def entrez_json(endpoint, **params):
-    url = f'{ENTREZ_URL}/{endpoint}.fcgi?' + urlencode({'db': 'gds', 'retmode': 'json', **params})
+def request_entrez(endpoint, params, read, *, before_request=None, post=False):
+    url = f'{ENTREZ_URL}/{endpoint}.fcgi'
+    query = urlencode(params)
+    request = Request(url, data=query.encode('ascii')) if post else f'{url}?{query}'
     for attempt in range(3):
         try:
-            with urlopen(url, timeout=30) as response:
-                result = json.load(response)
-            if result.get('error') or result.get('ERROR'):
-                raise ValueError(f'NCBI {endpoint} returned {result.get("error") or result["ERROR"]}')
-            return result
-        except (URLError, TimeoutError) as exc:
+            if before_request:
+                before_request()
+            with urlopen(request, timeout=30) as response:
+                return read(response)
+        except (URLError, TimeoutError, HTTPException) as exc:
             if attempt == 2 or (isinstance(exc, HTTPError) and exc.code not in (429, 500, 502, 503, 504)):
                 raise
             time.sleep(2 ** attempt)
+
+
+def entrez_json(endpoint, *, before_request=None, post=False, **params):
+    result = request_entrez(endpoint, {'db': 'gds', 'retmode': 'json', **params}, json.load,
+                            before_request=before_request, post=post)
+    if result.get('error') or result.get('ERROR'):
+        raise ValueError(f'NCBI {endpoint} returned {result.get("error") or result["ERROR"]}')
+    return result
 
 
 def search_accessions(query):
@@ -1471,11 +2047,17 @@ def main():
 
     samples_parser = commands.add_parser("samples", help="Export GSM sample metadata to CSV.")
     samples_parser.add_argument("gse", nargs="*", metavar="GSE", help="One or more study accessions.")
-    samples_parser.add_argument("--catalog", type=Path, help="CSV containing a gse column instead of accessions on the command line.")
-    samples_parser.add_argument("--output", type=Path, default=DEFAULT_SAMPLE_OUTPUT,
-                        help="Path for the generated CSV (default: geo_sample_metadata_by_gse.csv).")
+    samples_parser.add_argument("--catalog", type=Path,
+                                help="CSV with a gse column. With --seq-type-only, supplies study designs.")
+    samples_parser.add_argument("--output", type=Path,
+                        help="Sample CSV path. Defaults to geo_sample_metadata_by_gse.csv for exports and geo_sample_metadata.csv for backfills.")
     samples_parser.add_argument("--merge", action="store_true",
                                 help="Merge by GSM into the existing output CSV, preserving its fields.")
+    backfills = samples_parser.add_mutually_exclusive_group()
+    backfills.add_argument("--biosample-only", action="store_true",
+                           help="Backfill SAMN accessions and material in an existing sample CSV.")
+    backfills.add_argument("--seq-type-only", action="store_true",
+                           help="Backfill seq_type from saved metadata and GEO extraction protocols.")
     samples_parser.add_argument("--limit", type=int, help="Maximum number of uncached studies to fetch this run.")
     samples_parser.add_argument("--dry-run", action="store_true", help="Validate and count studies without fetching or writing.")
     samples_parser.set_defaults(handler=run_samples, command_parser=samples_parser)
