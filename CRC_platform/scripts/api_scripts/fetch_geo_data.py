@@ -48,7 +48,7 @@ The download command supports batches, a manifest, and disk and file size limits
 #     fetch_study retrieves the GSE and verifies that all its GSMs were returned.
 #     field_values merges distinct nonblank values for an exported field.
 #     cached_biosamples resolves and checkpoints batches of BioSample records.
-#     classify_seq_type assigns bulk, single-cell, or unknown from the assay metadata.
+#     classify_seq_type uses sample assay metadata and study designs to assign sequencing types.
 #     read_sample_export loads an existing sample CSV and checks its GSM identifiers.
 #     export_samples combines checkpoint records and writes one row per GSM.
 #     backfill_biosamples enriches the GSMs already in a sample CSV.
@@ -158,9 +158,23 @@ EXTRACT_PROTOCOLS = ("extract_protocol_ch1", "extract_protocol_ch2")
 RNA_SEQ_STRATEGIES = {"rnaseq", "scrnaseq", "bulkrnaseq", "singlecellrnaseq"}
 SINGLE_CELL_SEQ = "single_cell_rna_seq"
 BULK_SEQ = "bulk_rna_seq"
+RIBO_SEQ = "ribo_seq"
 UNKNOWN_SEQ = "unknown"
-SEQ_TYPES = {SINGLE_CELL_SEQ, BULK_SEQ, UNKNOWN_SEQ}
+SEQ_TYPES = (SINGLE_CELL_SEQ, BULK_SEQ, RIBO_SEQ, UNKNOWN_SEQ)
 RNA_SEQ = re.compile(r"\brna\s*seq(?:uencing)?\b")
+RIBO_SEQ_STRATEGIES = {"riboseq", "ribosequencing", "ribosomeprofiling", "ribosomefootprinting"}
+RIBO_SEQ_TERMS = (
+    r"ribo[ .]*(?:seq(?:uencing)?|prof(?:iling)?)"
+    r"|ribosom(?:e|al) (?:profiling|footprinting|protected (?:m?rna )?fragments?)"
+)
+RIBO_SEQ_METHOD = re.compile(rf"\b(?:{RIBO_SEQ_TERMS})\b")
+RIBO_SEQ_DESCRIPTION = re.compile(rf"(?:{RIBO_SEQ_TERMS})(?: \(rpfs?\)| librar(?:y|ies))?")
+RIBO_SEQ_LIBRARY = re.compile(
+    rf"\b(?:library strategy|library type|molecule subtype|material)\s*:\s*(?:{RIBO_SEQ_TERMS}|rpfs?)\b"
+)
+RIBO_SEQ_INPUT_TITLE = re.compile(r"ribo[-_ ]?seq_(?:rna|input)(?:_|$)", re.I)
+RIBO_SEQ_INPUT_LIBRARY = re.compile(r"\b(?:library type|material)\s*:\s*(?:input|total m?rna)\b")
+OTHER_FOOTPRINTING_ASSAY = re.compile(r"\b(?:disome|trisome|polysome)\s*(?:seq(?:uencing)?|profiling)\b")
 SINGLE_CELL_RNA = re.compile(
     r"\b(?:sc\s*rna\s*seq(?:uencing)?|single cell(?: [35](?:['′]| prime)?)? "
     r"(?:rna\s*seq(?:uencing)?|transcriptom\w*|gene expression))\b"
@@ -745,6 +759,28 @@ def normalize_seq_text(text):
     return re.sub(r"[\s_\-\u2010-\u2015]+", " ", text).strip()
 
 
+def is_ribo_seq(row, strategy):
+    if strategy in RIBO_SEQ_STRATEGIES:
+        return True
+    if strategy not in {"rnaseq", "other"}:
+        return False
+    raw_title = row.get("title", "")
+    title = normalize_seq_text(raw_title)
+    characteristics = normalize_seq_text(row.get("characteristics", ""))
+    if (RNA_SEQ.search(title) or OTHER_FOOTPRINTING_ASSAY.search(title)
+            or RIBO_SEQ_INPUT_TITLE.match(raw_title) or RIBO_SEQ_INPUT_LIBRARY.search(characteristics)):
+        return False
+    # Whole assay labels distinguish this library from shared filenames and methods.
+    return bool(
+        (RIBO_SEQ_METHOD.search(title) and not DESIGN_REFERENCE.search(title))
+        or RIBO_SEQ_LIBRARY.search(characteristics)
+        or any(RIBO_SEQ_DESCRIPTION.fullmatch(normalize_seq_text(line).rstrip("."))
+               for line in row.get("description", "").splitlines())
+        or any(RIBO_SEQ_LIBRARY.fullmatch(normalize_seq_text(line).rstrip("."))
+               for line in row.get("data_processing", "").splitlines() if ":" in line)
+    )
+
+
 def study_seq_type(designs):
     evidence = set()
     for design in designs:
@@ -763,6 +799,8 @@ def study_seq_type(designs):
 def classify_seq_type(row, protocol="", designs=(), *, allow_fallback=True):
     """Classify from GSM evidence, study design, then the transcriptomic bulk default."""
     strategy = rna_seq_strategy(row)
+    if is_ribo_seq(row, strategy):
+        return RIBO_SEQ
     if strategy not in RNA_SEQ_STRATEGIES:
         return UNKNOWN_SEQ
 
@@ -1101,7 +1139,7 @@ def label_seq_types(rows, protocols, designs, *, selected=None):
             row["seq_type"] = measured
             if measured == UNKNOWN_SEQ and rna_seq_strategy(row) in RNA_SEQ_STRATEGIES:
                 unresolved.append((row, protocol, gses, notes))
-        if measured != UNKNOWN_SEQ:
+        if measured in (BULK_SEQ, SINGLE_CELL_SEQ):
             for gse in gses:
                 observed[gse].add(measured)
     # Only sample evidence can rule out a fallback for other GSMs in its study.
@@ -1225,7 +1263,7 @@ def backfill_seq_types(args, pace):
             write_sample_export(output, list(dict.fromkeys([*columns, "seq_type"])), rows)
     counts = Counter(row["seq_type"] for row in rows.values())
     print(f"Saved {len(rows):,} GSMs to {output}.")
-    for seq_type in (SINGLE_CELL_SEQ, BULK_SEQ, UNKNOWN_SEQ):
+    for seq_type in SEQ_TYPES:
         print(f"  {seq_type} {counts[seq_type]:,}")
     return 0
 

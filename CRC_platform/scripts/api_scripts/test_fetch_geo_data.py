@@ -287,6 +287,38 @@ class BioSampleExportTests(unittest.TestCase):
 
 
 class SequencingTypeTests(unittest.TestCase):
+    def test_ribo_seq_uses_sample_evidence(self):
+        base = {'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'}
+        for fields in (
+            {'title': 'Cycloheximide treated HCT116', 'description': 'RIBO-seq\nHCT116_CHX_1'},
+            {'library_strategy': 'Ribo-Seq'},
+            {'characteristics': 'material: ribosome-protected fragments,treatment: PBS'},
+            {'library_strategy': 'OTHER', 'data_processing': 'Library strategy: Ribo-seq\nReads were aligned.'},
+        ):
+            with self.subTest(fields=fields):
+                self.assertEqual(geo.classify_seq_type({**base, **fields}), geo.RIBO_SEQ)
+
+        shared = 'For Ribo-seq experiments, reads were mapped using STAR.'
+        self.assertEqual(geo.classify_seq_type({**base, 'title': 'Bulk RNA-seq control',
+                                               'data_processing': shared}), geo.BULK_SEQ)
+        self.assertEqual(geo.classify_seq_type({**base, 'title': 'Disome-seq', 'library_strategy': 'OTHER',
+                                               'data_processing': 'Library strategy: Ribo-Seq'}), geo.UNKNOWN_SEQ)
+        for fields in (
+            {'title': 'WT_Ctrl_IN_rep1', 'characteristics': 'material: Input,treatment: PBS',
+             'description': 'Ribo_Seq_HCT116.csv'},
+            {'title': 'Riboseq_RNA_APCdef_shCTR_rep1', 'data_processing': 'Library strategy: Ribo-seq'},
+            {'description': 'Ribo_Seq_HCT116.csv'},
+        ):
+            with self.subTest(fields=fields):
+                self.assertNotEqual(geo.classify_seq_type({**base, **fields}), geo.RIBO_SEQ)
+
+    def test_ribo_seq_in_shared_study_allows_bulk_fallback(self):
+        base = {'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic', 'gse_ids': '["GSE1"]'}
+        rows = {'GSM1': {**base, 'description': 'Ribo-seq'}, 'GSM2': dict(base)}
+        geo.label_seq_types(rows, {}, {})
+        self.assertEqual(rows['GSM1']['seq_type'], geo.RIBO_SEQ)
+        self.assertEqual(rows['GSM2']['seq_type'], geo.BULK_SEQ)
+
     def test_classifies_explicit_rna_methods_and_leaves_other_assays_unknown(self):
         example = {'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'}
         cases = [
