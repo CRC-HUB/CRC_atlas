@@ -25,9 +25,13 @@ function Donut({items, total, label}: {items: {label: string; count: number}[]; 
   </div>;
 }
 
-export default function Overview({studies, error, loading}: {studies: Study[]; error?: string; loading: boolean}) {
+export default function Overview({studies, uniqueSampleCount, error, loading}: {
+  studies: Study[];
+  uniqueSampleCount: number | string;
+  error?: string;
+  loading: boolean;
+}) {
   const charts = useMemo(() => overviewStats(studies), [studies]);
-  const samples = studies.reduce((sum, study) => sum + (Number(study.sample_count) || 0), 0);
   const human = studies.filter(study => speciesForStudy(study).includes('Homo sapiens')).length;
 
   return <div className="metadata-overview">
@@ -39,7 +43,7 @@ export default function Overview({studies, error, loading}: {studies: Study[]; e
       : <>
         <div className="metrics">
           <MetricCard label="Total studies" value={studies.length} icon={Database} note="In the saved collection"/>
-          <MetricCard label="Reported samples" value={samples} icon={FlaskConical} tone="indigo" note="Across all studies"/>
+          <MetricCard label="Unique samples" value={uniqueSampleCount} icon={FlaskConical} tone="indigo" note="One per saved GEO sample ID"/>
           <MetricCard label="Human studies" value={human} icon={Dna} tone="amber" note="Includes mixed-species studies"/>
         </div>
         <div className={`overview-grid${charts.length === 4 ? ' overview-grid--four' : ''}`}>{charts.map(chart =>

@@ -141,6 +141,16 @@ def studies():
         return jsonify(error='Unable to load the study collection.'), 500
 
 
+@app.get('/api/samples/count')
+def sample_count():
+    try:
+        with closing(open_geo_db(SAMPLES_DB)) as db:
+            return jsonify(unique_samples=db.execute("SELECT COUNT(*) FROM samples").fetchone()[0])
+    except sqlite3.Error as error:
+        app.logger.error('GEO sample count query failed: %s', error)
+        return jsonify(error='The GEO sample count could not be read.'), 503
+
+
 @app.get('/api/similarity')
 def similarity():
     try:

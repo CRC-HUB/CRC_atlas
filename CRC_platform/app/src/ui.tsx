@@ -24,7 +24,7 @@ export function PageHeader({title, description, className = '', aside, eyebrow}:
 
 export function MetricCard({label, value, note, icon: Icon, tone = 'teal'}: {
   label: string;
-  value: number;
+  value: number | string;
   note?: string;
   icon: LucideIcon;
   tone?: 'teal' | 'indigo' | 'amber';

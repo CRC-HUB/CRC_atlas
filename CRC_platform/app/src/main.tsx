@@ -36,6 +36,9 @@ function App() {
   const [tableSearch, setTableSearch] = useState('');
   const [sampleVersion, setSampleVersion] = useState(0);
   const catalog = useResource<Study[]>('/api/studies', 'Could not load the study collection');
+  const sampleCount = useResource<{unique_samples: number}>('/api/samples/count', 'Could not load the unique sample count');
+  const uniqueSampleCount = sampleCount.status === 'ready' ? sampleCount.data.unique_samples
+    : sampleCount.status === 'error' ? '—' : '…';
   const studies = catalog.status === 'ready' ? catalog.data : noStudies;
   const catalogError = catalog.status === 'error' ? catalog.error : undefined;
   const catalogLoading = catalog.status === 'loading';
@@ -122,7 +125,10 @@ function App() {
       }}>Skip to content</a>
       {!hideWorkspace && <WorkspaceNavigation active={view} onNavigate={navigate}/>}
       <main className="content" id="workspace" tabIndex={-1}>
-        <div hidden={view !== 'collection'}><StudyCollection studies={studies} loading={catalogLoading} error={catalogError} onOpenStudy={openDrawer}/></div>
+        <div hidden={view !== 'collection'}>
+          <StudyCollection studies={studies} uniqueSampleCount={uniqueSampleCount}
+            loading={catalogLoading} error={catalogError} onOpenStudy={openDrawer}/>
+        </div>
         {!hideWorkspace && <Suspense fallback={routeLoading}>
           {view === 'map' && <>
             <PageHeader title="Similarity map" className="workspace-heading"
@@ -131,7 +137,8 @@ function App() {
               : catalogLoading ? <Status kind="loading" title="Loading the study collection"/>
               : <SimilarityMap studies={studies} onOpenStudy={openDrawer}/>}
           </>}
-          {view === 'overview' && <Overview studies={studies} error={catalogError} loading={catalogLoading}/>}
+          {view === 'overview' && <Overview studies={studies} uniqueSampleCount={uniqueSampleCount}
+            error={catalogError} loading={catalogLoading}/>}
           {view === 'cell-lines' && !isCellLinesSubpage && <CellLines/>}
           {showCohortSelection && <CohortSelection/>}
           {showDrugResponsePrediction && <DrugResponsePrediction/>}

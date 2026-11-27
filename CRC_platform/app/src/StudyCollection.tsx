@@ -10,8 +10,9 @@ const FileReview = lazy(() => import('./FileReview'));
 const pageSize = 10;
 const defaults = {search: '', species: '', strategy: '', minimum: '', maximum: ''};
 
-export default function StudyCollection({studies, loading, error, onOpenStudy}: {
+export default function StudyCollection({studies, uniqueSampleCount, loading, error, onOpenStudy}: {
   studies: Study[];
+  uniqueSampleCount: number | string;
   loading: boolean;
   error?: string;
   onOpenStudy: (study: Study) => void;
@@ -68,8 +69,7 @@ export default function StudyCollection({studies, loading, error, onOpenStudy}: 
       <LandingHero onSearch={focusSearch}/>
       {!loading && !error && <div className="metrics">
         <MetricCard label="Curated studies" value={studies.length} icon={Database} note="GEO series in this atlas"/>
-        <MetricCard label="Reported samples" value={studies.reduce((sum, study) => sum + (Number(study.sample_count) || 0), 0)}
-          icon={FlaskConical} tone="indigo" note="Across all collected studies"/>
+        <MetricCard label="Unique samples" value={uniqueSampleCount} icon={FlaskConical} tone="indigo" note="One per saved GEO sample ID"/>
         <MetricCard label="Human studies" value={rows.filter(row => row.species.includes('Homo sapiens')).length}
           icon={Dna} tone="amber" note="Includes mixed-species studies"/>
       </div>}
