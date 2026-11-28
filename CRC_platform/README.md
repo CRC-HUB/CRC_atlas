@@ -6,7 +6,7 @@ The [Atlas app](app/README.md#start) displays saved GEO studies and sample metad
 
 The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. Study and sample records can be retrieved from NCBI GEO with [`fetch_geo_data.py`](scripts/api_scripts/fetch_geo_data.py).
 
-The curated catalog contains 1,676 studies and 32,786 distinct GSMs. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The sample export includes `sample_class`, `cohort_group`, `biosample`, `biological_material`, and `seq_type`. Eleven legacy extraction and provenance columns were archived locally.
+The curated catalog contains 1,347 studies and 25,326 distinct GSMs. The catalog audit removed studies without a configured CRC phrase or with explicit non-colorectal cancer evidence. Species and experiment type mismatches from the audit remain in the catalog. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The sample export includes `sample_class`, `cohort_group`, `biosample`, `biological_material`, and `seq_type`. Eleven legacy extraction and provenance columns were archived locally.
 
 Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/geo_search.yaml) to configure the species, assay, and search phrases. The following search merges up to 10 matching studies that are missing from the existing catalog.
 
@@ -14,6 +14,10 @@ Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/ge
 python -m pip install -r scripts/api_scripts/requirements.txt
 python scripts/api_scripts/fetch_geo_data.py search --config scripts/api_scripts/geo_search.yaml --limit 10 --merge --output Geo_studies_metadata.csv
 ```
+
+The search checks the Series title for the configured phrases first. A matching title completes the relevance check. The fallback accepts a configured phrase or the `CRC` abbreviation in the overall design or linked sample metadata when looking for colorectal cancer. It excludes the Series if a sample has an explicit non-colorectal cancer label. Explicit normal or non-tumor specimen labels take precedence over the donor's cancer diagnosis. A sample labeled as cirrhotic liver from a hepatocellular carcinoma patient still provides evidence of a non-colorectal cancer cohort. The sample check reads titles, source names, characteristics, and descriptions for phrase matches.
+
+To audit an existing catalog, run `python scripts/api_scripts/fetch_geo_data.py search --audit --input Geo_studies_metadata.csv`. The audit checks the saved Series fields and sample metadata, fetches sample records from GEO when the saved membership is incomplete, and reports excluded and unverified studies. Use `--output` with a new filename to save the report as a CSV.
 
 Supply the GSE accessions from the appended rows to merge their sample records. Replace the example accession with one or more of the newly added accessions.
 

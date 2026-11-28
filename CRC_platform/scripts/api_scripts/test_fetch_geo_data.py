@@ -1,4 +1,4 @@
-"""Regression tests for GEO sample exports and count evidence (no network)."""
+"""Regression tests for GEO study discovery, sample exports, and count evidence (no network)."""
 
 from contextlib import closing
 import csv
@@ -23,6 +23,166 @@ def metadata(series_files=(), descriptions=(), sample_files=()):
     lines.extend(f'!Sample_supplementary_file = https://ftp.ncbi.nlm.nih.gov/{name}'
                  for name in sample_files)
     return '\n'.join(lines)
+
+
+class StudyDiscoveryTests(unittest.TestCase):
+    def test_sample_cancer_labels_distinguish_other_primaries_from_crc(self):
+        cases = [
+            ({'title': ['Sample_001, Breast cancer, biopsy']}, 'breast cancer'),
+            ({'title': ['Appendiceal adenocarcinoma biopsy']}, 'appendiceal adenocarcinoma'),
+            ({'source_name_ch1': ['Squamous Cell Carcinoma of Lung']}, 'carcinoma of lung'),
+            ({'characteristics_ch1': ['tissue: bone, primary tumor: Prostate adenocarcinoma']},
+             'prostate adenocarcinoma'),
+            ({'characteristics_ch1': ['cancer type: Lung']}, 'Lung'),
+            ({'characteristics_ch1': ['primary tumor: PDAC']}, 'PDAC'),
+            ({'characteristics_ch1': ['cell type: Chronic myeloid leukemia']}, 'leukemia'),
+            ({'characteristics_ch1': ['diagnosis: metastatic colorectal cancer to the liver']}, ''),
+            ({'source_name_ch1': ['liver adenocarcinoma metastasis from colorectal cancer']}, ''),
+            ({'title': ['Normal colon control'], 'description': ['Compared with breast cancer data.']}, ''),
+            ({'title': ['Biopsy from breast cancer patient'],
+              'characteristics_ch1': ['cancer type: Breast', 'tissue: adjacent normal tissue']}, ''),
+            ({'title': ['Hepatocytes from patients with hepatocellular carcinoma '
+                        'accompanied by cirrhosis (representing cirrhotic liver tissue)'],
+              'source_name_ch1': ['Liver']}, 'hepatocellular carcinoma'),
+            ({'source_name_ch1': ['Cirrhotic liver tissue'],
+              'characteristics_ch1': ['disease: hepatocellular carcinoma']}, 'hepatocellular carcinoma'),
+            ({'title': ['Hepatocytes from a patient with hepatocellular carcinoma (representing healthy liver tissue)']}, ''),
+            ({'title': ['HeLa untreated control'],
+              'characteristics_ch1': ['cell type: cervical adenocarcinoma']}, 'cervical adenocarcinoma'),
+            ({'source_name_ch1': ['Brain Metastasis'],
+              'characteristics_ch1': ['primary tumor: Breast Cancer', 'group: Normal weighted']}, 'breast cancer'),
+            ({'title': ['Hepatocellular carcinoma in cirrhotic liver']}, 'hepatocellular carcinoma'),
+            ({'source_name_ch1': ['liver'], 'characteristics_ch1': ['diagnosis: colorectal liver metastasis']}, ''),
+            ({'title': ['Colorectal tumor, no history of breast cancer']}, ''),
+            ({'characteristics_ch1': ['history of cancer: melanoma', 'diagnosis: colon adenocarcinoma']}, ''),
+            ({'characteristics_ch1': ['histologic type: normal appendiceal epithelium']}, ''),
+            ({'title': ['Tumor sample 1']}, ''),
+        ]
+        for sample, expected in cases:
+            with self.subTest(sample=sample):
+                self.assertEqual(geo.other_cancer_label(sample), expected)
+
+    def test_fallback_recognizes_crc_and_excludes_appendiceal_histology(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        row = {'title': 'Single-cell RNA sequencing of appendiceal adenocarcinoma', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling',
+               'geo_overall_design': 'Three patients with peritoneal metastases from AA and one from CRC.'}
+        samples = {
+            'GSM10161468': {'title': ['Grade 2.5 Mucinous AA'],
+                            'characteristics_ch1': ['histologic type: Mucinous appendiceal']},
+            'GSM10161469': {'title': ['Grade 3 Goblet cell AA'],
+                            'characteristics_ch1': ['histologic type: Goblet cell appendiceal']},
+        }
+        phrases = geo.study_search_phrases(config)
+        for gsm, sample in samples.items():
+            with self.subTest(gsm=gsm):
+                result = geo.screen_study(row, config, phrases, lambda: {gsm: sample})
+                self.assertEqual(result[:3], ('excluded', 'non_colorectal_cancer', gsm))
+                self.assertIn('appendiceal', result[3])
+        generic = {'GSM10161470': {'title': ['Biopsy']}}
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: generic)[0], 'eligible')
+        row['title'] = 'CRC and AA study'
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: samples)[:2],
+                         ('excluded', 'non_colorectal_cancer'))
+
+    def test_search_checks_title_first_and_screens_samples_on_fallback(self):
+        assay = 'Expression profiling by high throughput sequencing'
+        config = {'species': 'Homo sapiens', 'assay': assay, 'search_terms': ['colorectal cancer']}
+        series_records = {
+            'GSE1': ('A mixed cohort', 'Colorectal cancer and breast cancer biopsies', ('GSM1', 'GSM2')),
+            'GSE2': ('A biopsy cohort', 'Tumor biopsies', ('GSM3',)),
+            'GSE3': ('COLORECTAL-Cancer study', 'Cancer biopsies', ('GSM4',)),
+            'GSE4': ('A treatment study', 'Biopsies from colorectal cancer patients', ('GSM5',)),
+            'GSE5': ('An expression study', 'Tumor biopsies', ('GSM6',)),
+            'GSE6': ('Colorectal cancer by array', 'Tumor biopsies', ('GSM7',)),
+        }
+
+        def series(gse, before_request=None):
+            title, design, gsm_ids = series_records[gse]
+            experiment_type = 'Expression profiling by array' if gse == 'GSE6' else assay
+            return '\n'.join([
+                f'^SERIES = {gse}', f'!Series_title = {title}', f'!Series_type = {experiment_type}',
+                '!Series_sample_organism = Homo sapiens', f'!Series_overall_design = {design}',
+                *(f'!Series_sample_id = {gsm}' for gsm in gsm_ids),
+            ])
+
+        metadata_by_gse = {
+            'GSE1': ('^SAMPLE = GSM1\n!Sample_title = Colorectal cancer\n'
+                     '^SAMPLE = GSM2\n!Sample_title = Biopsy\n!Sample_characteristics_ch1 = diagnosis: Breast cancer'),
+            'GSE2': '^SAMPLE = GSM3\n!Sample_title = Tumor sample 1',
+            'GSE4': '^SAMPLE = GSM5\n!Sample_title = Normal colon control',
+            'GSE5': ('^SAMPLE = GSM6\n!Sample_title = Liver metastasis\n'
+                     '!Sample_characteristics_ch1 = diagnosis: metastatic colorectal cancer'),
+        }
+        accessions = ('GSE6', 'GSE1', 'GSE2', 'GSE3', 'GSE4', 'GSE5')
+        with TemporaryDirectory() as root:
+            output = Path(root) / 'catalog.csv'
+            command = ['fetch_geo_data.py', 'search', '--limit', '3', '--output', str(output)]
+            with patch('sys.argv', command), patch.object(geo, 'load_search_config', return_value=config), patch.object(
+                geo, 'search_accessions', return_value=iter(accessions)
+            ), patch.object(geo, 'fetch_geo_series', side_effect=series) as fetch_series, patch.object(
+                geo, 'request_geo_text', side_effect=lambda gse, *_: metadata_by_gse[gse]
+            ) as request_samples:
+                self.assertEqual(geo.main(), 0)
+            self.assertCountEqual([call.args[0] for call in fetch_series.call_args_list], accessions)
+            self.assertCountEqual([call.args[:2] for call in request_samples.call_args_list],
+                                  [(gse, 'gsm') for gse in metadata_by_gse])
+            with output.open(encoding='utf-8-sig', newline='') as stream:
+                self.assertEqual([row['gse'] for row in csv.DictReader(stream)], ['GSE3', 'GSE4', 'GSE5'])
+
+    def test_audit_reports_exclusions_and_unverified_studies_without_editing_inputs(self):
+        assay = 'Expression profiling by high throughput sequencing'
+        config = {'species': 'Homo sapiens', 'assay': assay, 'search_terms': ['colorectal cancer']}
+        base = dict(title='Biopsies', sample_count='1', geo_overall_design='Tissue profiling',
+                    geo_species='Homo sapiens', geo_experiment_type=assay)
+        studies = [
+            dict(base, gse='GSE1', title='Colorectal cancer'),
+            dict(base, gse='GSE2', geo_overall_design='Colorectal cancer and other cancers'),
+            dict(base, gse='GSE3'),
+            dict(base, gse='GSE4'),
+            dict(base, gse='GSE5'),
+            dict(base, gse='GSE6', title='Colorectal cancer', geo_experiment_type='Expression profiling by array'),
+        ]
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            samples = Path(root) / 'samples.csv'
+            report = Path(root) / 'report.csv'
+            with catalog.open('w', encoding='utf-8-sig', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=geo.FIELDS)
+                writer.writeheader()
+                writer.writerows(studies)
+            samples.write_text(
+                'gsm,gse_ids,title,source_name,characteristics,description\n'
+                'GSM2,"[""GSE2""]",Biopsy,,diagnosis: Breast cancer,\n'
+                'GSM5,"[""GSE5""]",Tumor sample 1,,,\n', encoding='utf-8-sig',
+            )
+            originals = catalog.read_bytes(), samples.read_bytes()
+
+            def fetch_missing(gse, pace):
+                if gse == 'GSE3':
+                    return {'GSM3': {'title': ['Colorectal cancer biopsy']}}, ''
+                self.assertEqual(gse, 'GSE4')
+                raise ValueError('GEO returned incomplete sample metadata')
+
+            command = ['fetch_geo_data.py', 'search', '--audit', '--input', str(catalog),
+                       '--sample-metadata', str(samples), '--output', str(report)]
+            with patch('sys.argv', command), patch.object(geo, 'load_search_config', return_value=config), patch.object(
+                geo, 'fetch_study', side_effect=fetch_missing
+            ) as fetch:
+                self.assertEqual(geo.main(), 0)
+            self.assertCountEqual([call.args[0] for call in fetch.call_args_list], ['GSE3', 'GSE4'])
+            with report.open(encoding='utf-8-sig', newline='') as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual([(r['gse'], r['status'], r['reason'], r['gsm']) for r in rows], [
+                ('GSE2', 'excluded', 'non_colorectal_cancer', 'GSM2'),
+                ('GSE4', 'unverified', 'sample_metadata_unavailable', ''),
+                ('GSE5', 'excluded', 'no_search_phrase', ''),
+                ('GSE6', 'excluded', 'assay_mismatch', ''),
+            ])
+            self.assertIn('breast cancer', rows[0]['detail'])
+            with self.assertRaises(FileExistsError):
+                geo.audit_catalog(catalog, samples, config, catalog)
+            self.assertEqual((catalog.read_bytes(), samples.read_bytes()), originals)
 
 
 class CountEvidenceTests(unittest.TestCase):

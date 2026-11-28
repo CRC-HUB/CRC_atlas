@@ -2,6 +2,7 @@
 
 Examples, run from CRC_platform:
   python scripts/api_scripts/fetch_geo_data.py search --config scripts/api_scripts/geo_search.yaml --limit 10
+  python scripts/api_scripts/fetch_geo_data.py search --audit --input Geo_studies_metadata.csv
   python scripts/api_scripts/fetch_geo_data.py files GSE350441
   python scripts/api_scripts/fetch_geo_data.py files GSE350441 --download-counts
   python scripts/api_scripts/fetch_geo_data.py files --classify-csv catalog.csv
@@ -20,7 +21,7 @@ The download command supports batches, a manifest, and disk and file size limits
 # Inputs and outputs by command
 #   search finds studies through NCBI Entrez using geo_search.yaml or another
 #   YAML file supplied with --config. It can also retrieve a list of GSEs
-#   or enrich an existing CSV with GEO study designs or experiment types.
+#   or audit an existing catalog, or enrich it with GEO study designs or experiment types.
 #   samples takes GSEs or a catalog CSV. It writes one row per unique GSM in
 #   geo_sample_metadata_by_gse.csv by default and keeps a SQLite checkpoint.
 #   With --merge, its output is an existing CSV to update by GSM.
@@ -65,7 +66,8 @@ The download command supports batches, a manifest, and disk and file size limits
 #     study_row builds a catalog row from the series record.
 #     enrich_overall_design adds GEO study designs to an existing CSV.
 #     enrich_experiment_types fills GEO experiment types for selected rows.
-#     retrieve_studies applies exclusions, eligibility checks, and the limit.
+#     screen_study applies the same eligibility rules to discovery and catalog audits.
+#     retrieve_studies fills the requested quota of eligible studies.
 #     save_results writes a new catalog or merges updates into an existing one.
 #     run_search selects catalog retrieval or enrichment.
 #   Bulk downloads
@@ -269,6 +271,45 @@ EXPORT_FIELDS = {
     "molecule": ("molecule_ch1", "molecule_ch2"),
 }
 GEO_FIELDS = {"series_id", "relation", *EXTRACT_PROTOCOLS} | {key for keys in EXPORT_FIELDS.values() for key in keys}
+SAMPLE_SEARCH_FIELDS = ("title", *EXPORT_FIELDS["source_name"], *EXPORT_FIELDS["characteristics"], "description")
+PRIMARY_CANCER_FIELDS = {"cancer type", "primary cancer", "primary tumor", "primary tumour"}
+HISTOLOGY_FIELDS = {"histology", "histologic type", "histological type"}
+SPECIMEN_STATUS_FIELDS = {
+    "diagnosis", "disease", "disease state", "group", "sample type", "sample status", "sample group", "tissue",
+    "tissue type", "tumor status", "tumour status",
+}
+SAMPLE_DIAGNOSIS_FIELDS = PRIMARY_CANCER_FIELDS | HISTOLOGY_FIELDS | {
+    "diagnosis", "primary diagnosis", "disease", "disease state", "cell type", "tissue", "tumor", "tumour",
+    "tumor type", "tumour type", "group",
+}
+NON_CRC_CANCER_SITE = (
+    r"adrenal|adrenocortical|anal|appendiceal|appendix|bile duct|bladder|brain|breast|cervical|endometrial|esophageal|oesophageal"
+    r"|gallbladder|gastric|gastroesophageal|head and neck|hepatobiliary|hepatocellular|kidney|liver|lung|mammary|oral"
+    r"|ovarian|ovary|pancreas|pancreatic|prostate|renal|salivary|skin|stomach|testicular|thyroid"
+    r"|urothelial|uterine|vaginal|vulvar"
+)
+MALIGNANCY = r"adenocarcinoma|carcinoma|cancer|sarcoma"
+NON_CRC_CANCER = re.compile(
+    rf"\b(?:(?:{NON_CRC_CANCER_SITE}) "
+    rf"(?:(?:clear cell|ductal|lobular|squamous cell|non small cell|small cell|serous|papillary|cell) )?"
+    rf"(?:{MALIGNANCY})|(?:{MALIGNANCY}) of (?:the )?(?:{NON_CRC_CANCER_SITE})"
+    r"|cholangiocarcinoma|glioblastoma|leuk(?:a?e)mia|lymphoma|melanoma|mesothelioma|myeloma"
+    r"|neuroblastoma|osteosarcoma|retinoblastoma)\b"
+)
+NON_CRC_CANCER_TYPE = re.compile(rf"(?:{NON_CRC_CANCER_SITE}|gbm|hcc|nsclc|pdac|sclc)")
+APPENDICEAL_TUMOR_HISTOLOGY = re.compile(r"(?:mucinous|goblet cell) appendiceal")
+CANCER_HISTORY_OR_NEGATION = re.compile(
+    r"\b(?:history of|no(?: evidence of)?|without|negative for) (?:\w+ ){0,2}$"
+)
+CRC_ORIGIN = re.compile(r"(?: metastas(?:is|es))? (?:from (?:a |the )?|of )(?:colorectal|colonic|colon|rectal|crc)\b")
+NON_TUMOR_STATUS = (
+    r"(?:adjacent normal|normal adjacent|normal(?: control)?|healthy(?: control| donor)?|benign"
+    r"|non ?(?:tumou?r(?:ous)?|cancer(?:ous)?|malignant|neoplastic))"
+)
+NON_TUMOR_SPECIMEN = re.compile(NON_TUMOR_STATUS)
+NON_TUMOR_TISSUE = re.compile(
+    rf"\b{NON_TUMOR_STATUS} (?:\w+ ){{0,2}}(?:tissue|mucosa|epithelium)\b"
+)
 
 
 def series_matrices(accession, *, refresh=False, timeout=45):
@@ -728,8 +769,9 @@ def parse_samples(text, expected):
     return {gsm: record for gsm, record in by_sample.items() if record.get("title")}
 
 
-def fetch_study(gse, pace):
-    series = geo_metadata(gse, series_only=True, timeout=45, before_request=pace)
+def fetch_study(gse, pace, *, series=None):
+    if series is None:
+        series = geo_metadata(gse, series_only=True, timeout=45, before_request=pace)
     design = "\n".join(series_values(series, "overall_design"))
     expected = {gsm.upper() for gsm in SERIES_SAMPLE.findall(series)}
     if not expected:
@@ -1571,8 +1613,7 @@ def search_accessions(query):
             yield accession
 
 
-def study_row(accession, before_request=None):
-    record = fetch_geo_series(accession, before_request=before_request)
+def study_row(accession, record):
     sample_ids = set(series_values(record, 'sample_id'))
     return {
         'gse': accession,
@@ -1583,6 +1624,86 @@ def study_row(accession, before_request=None):
         'geo_overall_design': '\n'.join(series_values(record, 'overall_design')),
         'geo_species': '; '.join(dict.fromkeys(series_values(record, 'sample_organism'))),
     }
+
+
+def is_non_tumor_specimen(value):
+    text = normalize_seq_text(value)
+    return bool(NON_TUMOR_SPECIMEN.fullmatch(text) or NON_TUMOR_TISSUE.search(text))
+
+
+def other_cancer_label(sample):
+    """Find explicit evidence of a non-CRC cancer in a sample's own metadata."""
+    labels = field_values(sample, ("title", *EXPORT_FIELDS["source_name"])).splitlines()
+    if any(is_non_tumor_specimen(label) for label in labels):
+        return ""
+    primary_label = ""
+    for value in field_values(sample, EXPORT_FIELDS["characteristics"]).splitlines():
+        for characteristic in re.split(r"[,;](?=\s*[\w /_-]+:)", value):
+            key, _, label = characteristic.partition(":")
+            name = normalize_seq_text(key)
+            if name in SPECIMEN_STATUS_FIELDS and is_non_tumor_specimen(label):
+                return ""
+            normalized_label = normalize_seq_text(label)
+            if ((name in PRIMARY_CANCER_FIELDS and NON_CRC_CANCER_TYPE.fullmatch(normalized_label))
+                    or (name in HISTOLOGY_FIELDS and APPENDICEAL_TUMOR_HISTOLOGY.fullmatch(normalized_label))):
+                primary_label = primary_label or label.strip()
+            if name in SAMPLE_DIAGNOSIS_FIELDS:
+                labels.append(label)
+
+    if primary_label:
+        return primary_label
+    for label in labels:
+        text = normalize_seq_text(label)
+        for match in NON_CRC_CANCER.finditer(text):
+            if not (CANCER_HISTORY_OR_NEGATION.search(text[:match.start()])
+                    or CRC_ORIGIN.match(text, match.end())):
+                return match[0]
+    return ""
+
+
+def study_search_phrases(config):
+    if config is None:
+        return None, None
+    terms = [normalize_seq_text(term) or term.casefold() for term in config['search_terms']]
+
+    def compile_phrases(values):
+        phrases = '|'.join(map(re.escape, values))
+        return re.compile(rf'(?<!\w)(?<!non )(?:{phrases})(?!\w)')
+
+    title_phrase = compile_phrases(terms)
+    crc_terms = {'colorectal cancer', 'colorectal carcinoma', 'colorectal adenocarcinoma'}
+    fallback_phrase = compile_phrases([*terms, 'crc']) if crc_terms.intersection(terms) else title_phrase
+    return title_phrase, fallback_phrase
+
+
+def screen_study(row, config, phrases, load_samples):
+    """Return status, reason, evidence GSM, and detail for a catalog candidate."""
+    if config is not None:
+        species = {value.strip().casefold() for value in row['geo_species'].split(';')}
+        types = {value.strip().casefold() for value in row['geo_experiment_type'].split(';')}
+        if species != {config['species'].casefold()}:
+            detail = f"Expected {config['species']} only. Saved species: {row['geo_species'] or 'unreported'}."
+            return 'excluded', 'species_mismatch', '', detail
+        if config['assay'].casefold() not in types:
+            detail = f"Expected {config['assay']}. Saved experiment type: {row['geo_experiment_type'] or 'unreported'}."
+            return 'excluded', 'assay_mismatch', '', detail
+    title_phrase, fallback_phrase = phrases
+    if title_phrase is not None and title_phrase.search(normalize_seq_text(row['title'])):
+        return 'eligible', 'series_title_match', '', ''
+    relevant = fallback_phrase is None or bool(fallback_phrase.search(normalize_seq_text(row['geo_overall_design'])))
+    try:
+        samples = load_samples()
+    except (OSError, HTTPException, ValueError) as exc:
+        return 'unverified', 'sample_metadata_unavailable', '', f'Could not verify sample metadata: {exc}'
+    for gsm, sample in samples.items():
+        if label := other_cancer_label(sample):
+            return 'excluded', 'non_colorectal_cancer', gsm, f'Excluded because {gsm} is annotated as {label}.'
+        if fallback_phrase is not None and not relevant:
+            relevant = any(fallback_phrase.search(normalize_seq_text(value))
+                           for value in field_values(sample, SAMPLE_SEARCH_FIELDS).splitlines())
+    if not relevant:
+        return 'excluded', 'no_search_phrase', '', 'No search phrase found in the Series title, design, or samples.'
+    return 'eligible', 'sample_screen_passed', '', ''
 
 
 def enrich_overall_design(input_path, output_path):
@@ -1665,27 +1786,22 @@ def retrieve_studies(accessions, excluded, limit, *, config=None):
                 seen.add(accession)
                 yield accession
 
-    lock = Lock()
-    next_request = 0.0
-
-    def pace_requests():
-        nonlocal next_request
-        with lock:
-            time.sleep(max(0, next_request - time.monotonic()))
-            next_request = time.monotonic() + 0.4
+    pace_requests = sample_request_pacer()
+    phrases = study_search_phrases(config)
 
     def fetch(accession):
         try:
-            row = study_row(accession, before_request=pace_requests)
-        except (OSError, ValueError) as exc:
-            print(f'{accession}: could not retrieve the series record: {exc}', file=sys.stderr, flush=True)
+            series = fetch_geo_series(accession, before_request=pace_requests)
+            row = study_row(accession, series)
+        except (OSError, HTTPException, ValueError) as exc:
+            print(f'{accession}: could not retrieve the Series record: {exc}', file=sys.stderr, flush=True)
             return None
-        if config is not None:
-            species = {value.strip().casefold() for value in row['geo_species'].split(';')}
-            types = {value.strip().casefold() for value in row['geo_experiment_type'].split(';')}
-            if species != {config['species'].casefold()} or config['assay'].casefold() not in types:
-                return None
-        return row
+        status, reason, _, detail = screen_study(
+            row, config, phrases, lambda: fetch_study(accession, pace_requests, series=series)[0],
+        )
+        if detail and reason not in {'species_mismatch', 'assay_mismatch'}:
+            print(f'{accession}: {detail}', file=sys.stderr, flush=True)
+        return row if status == 'eligible' else None
 
     rows, attempted = [], 0
     candidates = new_accessions()
@@ -1730,7 +1846,92 @@ def save_results(path, rows, merge):
     return True
 
 
+AUDIT_FIELDS = ('gse', 'title', 'status', 'reason', 'gsm', 'detail')
+
+
+def audit_catalog(catalog, sample_csv, config, output=None):
+    """Replay post-discovery screening on saved Series and report exclusions and lookup gaps."""
+    if output is not None and output.exists():
+        raise FileExistsError(f'Audit output already exists: {output}. Choose a new report path.')
+    fields, rows = read_catalog_rows(catalog)
+    required = {'gse', 'title', 'sample_count', 'geo_species', 'geo_experiment_type', 'geo_overall_design'}
+    if missing := required - set(fields):
+        raise ValueError(f'{catalog} is missing audit columns: {", ".join(sorted(missing))}.')
+    accessions = {row['gse'] for row in rows}
+    if len(accessions) != len(rows) or any(not GSE.fullmatch(gse or '') for gse in accessions):
+        raise ValueError(f'{catalog} must contain unique GSE accessions.')
+
+    columns, saved_samples = read_sample_export(sample_csv)
+    sample_columns = {
+        name: keys[0] for name, keys in EXPORT_FIELDS.items() if keys[0] in SAMPLE_SEARCH_FIELDS
+    }
+    if missing := sample_columns.keys() - set(columns):
+        raise ValueError(f'{sample_csv} is missing audit columns: {", ".join(sorted(missing))}.')
+    by_study = defaultdict(dict)
+    for gsm, sample in saved_samples.items():
+        memberships = json.loads(sample['gse_ids'])
+        if not isinstance(memberships, list) or any(not isinstance(gse, str) or not GSE.fullmatch(gse)
+                                                    for gse in memberships):
+            raise ValueError(f'{sample_csv} has invalid study memberships for {gsm}.')
+        record = {key: sample[name].splitlines() for name, key in sample_columns.items()}
+        for gse in accessions.intersection(memberships):
+            by_study[gse][gsm] = record
+
+    pace = sample_request_pacer()
+    phrases = study_search_phrases(config)
+
+    def audit_row(row):
+        def samples_for_study():
+            saved = by_study.get(row['gse'], {})
+            expected = row['sample_count'].strip()
+            if expected.isdecimal() and int(expected) == len(saved) and all(s.get('title') for s in saved.values()):
+                return saved
+            return fetch_study(row['gse'], pace)[0]
+
+        status, reason, gsm, detail = screen_study(row, config, phrases, samples_for_study)
+        return dict(zip(AUDIT_FIELDS, (row['gse'], row['title'], status, reason, gsm, detail)))
+
+    findings = []
+    counts = Counter()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for index, result in enumerate(pool.map(audit_row, rows), 1):
+            counts[result['status']] += 1
+            if result['status'] != 'eligible':
+                findings.append(result)
+            if index % 250 == 0:
+                print(f'Audited {index:,} of {len(rows):,} studies.', file=sys.stderr, flush=True)
+
+    def write_findings(stream):
+        writer = csv.DictWriter(stream, fieldnames=AUDIT_FIELDS)
+        writer.writeheader()
+        writer.writerows(findings)
+
+    if output is None:
+        write_findings(sys.stdout)
+    else:
+        with output.open('x', encoding='utf-8-sig', newline='') as stream:
+            write_findings(stream)
+        print(f'Audit report saved to {output.resolve()}', file=sys.stderr)
+    print(f'Audited {len(rows):,} studies. {counts["eligible"]:,} eligible, {counts["excluded"]:,} excluded, '
+          f'{counts["unverified"]:,} unverified.', file=sys.stderr)
+    return 0
+
+
 def run_search(args, parser):
+    if args.audit:
+        if args.overall_design or args.experiment_types or args.accession_file:
+            parser.error('--audit uses --input for a study catalog and --config for the search rules')
+        if args.merge or args.exclude_csv or args.limit is not None:
+            parser.error('--audit screens the full input catalog and cannot be combined with --merge, --exclude-csv, or --limit')
+        try:
+            config = load_search_config(args.config or DEFAULT_SEARCH_CONFIG)
+            return audit_catalog(args.input or STUDY_CATALOG, args.sample_metadata or SAMPLE_METADATA, config, args.output)
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f'GEO audit failed: {exc}', file=sys.stderr)
+            return 1
+    if args.sample_metadata:
+        parser.error('--sample-metadata is only supported with --audit')
+
     if args.overall_design or args.experiment_types:
         if args.merge or args.exclude_csv or args.limit is not None:
             parser.error('--merge, --exclude-csv, and --limit apply to catalog retrieval only')
@@ -1742,7 +1943,7 @@ def run_search(args, parser):
             return 1
 
     if args.input:
-        parser.error('--input requires --overall-design or --experiment-types')
+        parser.error('--input requires --audit, --overall-design, or --experiment-types')
     limit = 10 if args.limit is None else args.limit
     output = args.output or DEFAULT_CATALOG
     if not 1 <= limit <= 10000:
@@ -2101,17 +2302,20 @@ def main():
     samples_parser.set_defaults(handler=run_samples, command_parser=samples_parser)
     files_parser.set_defaults(handler=run_files, command_parser=files_parser)
 
-    search_parser = commands.add_parser("search", help="Find GEO studies or enrich a catalog.")
+    search_parser = commands.add_parser("search", help="Find GEO studies or audit or enrich a catalog.")
     modes = search_parser.add_mutually_exclusive_group()
     modes.add_argument('--config', type=Path, help=f'YAML discovery settings (default: {DEFAULT_SEARCH_CONFIG.name} beside the script)')
     modes.add_argument('--accession-file', type=Path, help='Fetch these whitespace-separated GSE accessions instead of searching')
     modes.add_argument('--overall-design', action='store_true', help='Add GEO overall design to an existing CSV')
     modes.add_argument('--experiment-types', action='store_true',
                        help='Add GEO experiment types for PEPHub rows with missing genome builds')
-    search_parser.add_argument('--input', type=Path, help=f'CSV to enrich (default: {DEFAULT_ENRICHMENT_INPUT})')
+    search_parser.add_argument('--audit', action='store_true', help='Report which studies in a saved catalog would be excluded.')
+    search_parser.add_argument('--input', type=Path, help='Study CSV to audit or enrich.')
+    search_parser.add_argument('--sample-metadata', type=Path,
+                               help='Saved GSM CSV for an audit (default: geo_sample_metadata.csv).')
     search_parser.add_argument('--limit', type=int, help='Target number of eligible new studies when searching (default: 10)')
     search_parser.add_argument('--output', type=Path,
-                        help=f'CSV path (default: {DEFAULT_CATALOG}, or {DEFAULT_ENRICHMENT_OUTPUT} for enrichment)')
+                        help=f'CSV path (default: {DEFAULT_CATALOG}, {DEFAULT_ENRICHMENT_OUTPUT} for enrichment, or stdout for audit)')
     search_parser.add_argument('--exclude-csv', type=Path, help='Skip every GSE already listed in this CSV')
     search_parser.add_argument('--merge', action='store_true', help='Add new accessions to the existing output CSV')
     search_parser.set_defaults(handler=run_search, command_parser=search_parser)
