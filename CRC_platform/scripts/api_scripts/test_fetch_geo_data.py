@@ -33,6 +33,9 @@ class StudyDiscoveryTests(unittest.TestCase):
             ({'source_name_ch1': ['Squamous Cell Carcinoma of Lung']}, 'carcinoma of lung'),
             ({'characteristics_ch1': ['tissue: bone, primary tumor: Prostate adenocarcinoma']},
              'prostate adenocarcinoma'),
+            ({'source_name_ch1': ['PC3 DM'],
+              'characteristics_ch1': ['cell line: PC3 DM', 'cell type: Prostatic adenocarcinoma']},
+             'prostatic adenocarcinoma'),
             ({'characteristics_ch1': ['cancer type: Lung']}, 'Lung'),
             ({'characteristics_ch1': ['primary tumor: PDAC']}, 'PDAC'),
             ({'characteristics_ch1': ['cell type: Chronic myeloid leukemia']}, 'leukemia'),
@@ -85,16 +88,48 @@ class StudyDiscoveryTests(unittest.TestCase):
         self.assertEqual(geo.screen_study(row, config, phrases, lambda: samples)[:2],
                          ('excluded', 'non_colorectal_cancer'))
 
+    def test_disease_cohort_screen_preserves_normal_controls(self):
+        for sample, expected in (
+            ({'characteristics_ch1': ['clinical condition: Crohn\u2019s disease']}, 'crohn\u2019s disease'),
+            ({'title': ['Rectal ulcerative colitis sample']}, 'ulcerative colitis'),
+            ({'characteristics_ch1': ['disease state: UC']}, 'ulcerative colitis'),
+            ({'characteristics_ch1': ['tissue: non-inflamed colon', 'clinical condition: Crohn disease']},
+             'crohn disease'),
+            ({'title': ['Non-IBD control'], 'characteristics_ch1': ['clinical condition: control']}, ''),
+            ({'source_name_ch1': ['Normal colon'], 'characteristics_ch1': ['history of disease: Crohn disease']}, ''),
+            ({'title': ['Adjacent normal tissue'], 'characteristics_ch1': ['diagnosis: no ulcerative colitis']}, ''),
+            ({'characteristics_ch1': ['diagnosis: ulcerative colitis-associated colorectal cancer']}, ''),
+            ({'title': ['Colorectal cancer biopsy'], 'description': ['Compared with ulcerative colitis data.']}, ''),
+        ):
+            with self.subTest(sample=sample):
+                self.assertEqual(geo.other_disease_label(sample), expected)
+
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        row = {'title': 'Colorectal cancer profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': 'Tumor and adjacent normal biopsies.'}
+        phrases = geo.study_search_phrases(config)
+        controls = {'GSM1': {'title': ['Adjacent normal colon tissue']}, 'GSM2': {'title': ['Colorectal cancer biopsy']}}
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: controls)[0], 'eligible')
+        mixed = {**controls, 'GSM3': {'characteristics_ch1': ['clinical condition: ulcerative colitis']}}
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: mixed)[:3],
+                         ('excluded', 'non_crc_disease_cohort', 'GSM3'))
+        row['geo_overall_design'] = 'Biopsies from patients with Crohn disease and matched normal tissues were profiled.'
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: controls)[:3],
+                         ('excluded', 'non_crc_disease_cohort', ''))
+        row['geo_overall_design'] = 'Healthy control samples were collected from patients with diverticulitis.'
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: controls)[0], 'eligible')
+
     def test_search_checks_title_first_and_screens_samples_on_fallback(self):
         assay = 'Expression profiling by high throughput sequencing'
         config = {'species': 'Homo sapiens', 'assay': assay, 'search_terms': ['colorectal cancer']}
         series_records = {
             'GSE1': ('A mixed cohort', 'Colorectal cancer and breast cancer biopsies', ('GSM1', 'GSM2')),
             'GSE2': ('A biopsy cohort', 'Tumor biopsies', ('GSM3',)),
-            'GSE3': ('COLORECTAL-Cancer study', 'Cancer biopsies', ('GSM4',)),
-            'GSE4': ('A treatment study', 'Biopsies from colorectal cancer patients', ('GSM5',)),
+            'GSE3': ('COLORECTAL-Cancer study by single-cell RNA-seq', 'Cancer biopsies', ('GSM4',)),
+            'GSE4': ('A treatment study', 'Bulk RNA-seq of biopsies from colorectal cancer patients', ('GSM5',)),
             'GSE5': ('An expression study', 'Tumor biopsies', ('GSM6',)),
             'GSE6': ('Colorectal cancer by array', 'Tumor biopsies', ('GSM7',)),
+            'GSE7': ('Colorectal cancer expression study', 'Tumor biopsies', ('GSM8',)),
         }
 
         def series(gse, before_request=None):
@@ -110,14 +145,20 @@ class StudyDiscoveryTests(unittest.TestCase):
             'GSE1': ('^SAMPLE = GSM1\n!Sample_title = Colorectal cancer\n'
                      '^SAMPLE = GSM2\n!Sample_title = Biopsy\n!Sample_characteristics_ch1 = diagnosis: Breast cancer'),
             'GSE2': '^SAMPLE = GSM3\n!Sample_title = Tumor sample 1',
+            'GSE3': ('^SAMPLE = GSM4\n!Sample_title = Treated tumor biopsy\n'
+                     '!Sample_characteristics_ch1 = treatment: pembrolizumab'),
             'GSE4': '^SAMPLE = GSM5\n!Sample_title = Normal colon control',
             'GSE5': ('^SAMPLE = GSM6\n!Sample_title = Liver metastasis\n'
-                     '!Sample_characteristics_ch1 = diagnosis: metastatic colorectal cancer'),
+                     '!Sample_characteristics_ch1 = diagnosis: metastatic colorectal cancer\n'
+                     '!Sample_library_strategy = RNA-Seq\n!Sample_library_source = transcriptomic'),
+            'GSE7': ('^SAMPLE = GSM8\n!Sample_title = Tumor sample 1\n'
+                     '!Sample_source_name_ch1 = HCT116\n'
+                     '!Sample_library_source = transcriptomic single cell'),
         }
-        accessions = ('GSE6', 'GSE1', 'GSE2', 'GSE3', 'GSE4', 'GSE5')
+        accessions = ('GSE6', 'GSE1', 'GSE2', 'GSE3', 'GSE4', 'GSE5', 'GSE7')
         with TemporaryDirectory() as root:
             output = Path(root) / 'catalog.csv'
-            command = ['fetch_geo_data.py', 'search', '--limit', '3', '--output', str(output)]
+            command = ['fetch_geo_data.py', 'search', '--limit', '4', '--output', str(output)]
             with patch('sys.argv', command), patch.object(geo, 'load_search_config', return_value=config), patch.object(
                 geo, 'search_accessions', return_value=iter(accessions)
             ), patch.object(geo, 'fetch_geo_series', side_effect=series) as fetch_series, patch.object(
@@ -128,7 +169,297 @@ class StudyDiscoveryTests(unittest.TestCase):
             self.assertCountEqual([call.args[:2] for call in request_samples.call_args_list],
                                   [(gse, 'gsm') for gse in metadata_by_gse])
             with output.open(encoding='utf-8-sig', newline='') as stream:
-                self.assertEqual([row['gse'] for row in csv.DictReader(stream)], ['GSE3', 'GSE4', 'GSE5'])
+                self.assertEqual([(row['gse'], row['seq_type'], row['contain_treatment'], row['contain_cell_lines'])
+                                  for row in csv.DictReader(stream)], [
+                    ('GSE3', geo.SINGLE_CELL_SEQ, 'True', 'False'), ('GSE4', geo.CATALOG_BULK_SEQ, 'False', 'False'),
+                    ('GSE5', geo.CATALOG_BULK_SEQ, 'False', 'False'), ('GSE7', geo.SINGLE_CELL_SEQ, 'False', 'True'),
+                ])
+
+    def test_crc_screen_requires_focus_beyond_cell_line_origin(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling',
+                  'search_terms': ['colorectal cancer', 'colorectal carcinoma', 'colon cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Human promoter directionality', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': 'HCT116 cells were profiled.'}
+        cell_lines = {'GSM1': {'source_name_ch1': ['HCT116'], 'characteristics_ch1': [
+            'cell line: HCT116, cell type: colorectal carcinoma',
+        ]}, 'GSM2': {'source_name_ch1': ['HEK293T']}}
+
+        for extra in ({}, {'title': 'Promoter profiling in colorectal cancer cell lines'},
+                      {'title': 'Promoter profiling using colon cancer cells'},
+                      {'geo_overall_design': 'HCT116 (colorectal cancer) was profiled.'}):
+            with self.subTest(extra=extra):
+                result = geo.screen_study({**row, **extra}, config, phrases, lambda: cell_lines,
+                                          load_summary=lambda: 'Patients with colorectal cancer often receive chemotherapy. '
+                                          'We mapped transcription.')
+                self.assertEqual(result[:2], ('excluded', 'crc_cell_line_only'))
+
+        for summary in (
+            'We investigated the contribution of a transcription factor to colorectal cancer.',
+            'This study investigates how colon cancer cells respond to genotoxic 5FU treatment.',
+        ):
+            with self.subTest(summary=summary):
+                result = geo.screen_study(row, config, phrases, lambda: cell_lines, load_summary=lambda: summary)
+                self.assertEqual(result[:2], ('eligible', 'series_summary_match'))
+
+        biopsies = {**cell_lines, 'GSM3': {'title': ['Patient biopsy'],
+                                         'characteristics_ch1': ['cell type: colorectal carcinoma cells']}}
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: biopsies)[0], 'eligible')
+        for title in ('Comparing oxaliplatin-resistant colorectal cancer cell lines',
+                      'RNA-seq of colorectal cancer cell lines treated with oxaliplatin',
+                      'Transcriptomic profiling of parental and radioresistant colorectal cancer cell lines'):
+            with self.subTest(title=title):
+                result = geo.screen_study({**row, 'title': title}, config, phrases, lambda: cell_lines)
+                self.assertEqual(result[:2], ('eligible', 'series_title_match'))
+
+    def test_treatment_classification_excludes_controls_and_library_preparation(self):
+        for label in ('untreated', 'treated with PBS', 'DMSO vehicle', '0.1% DMSO', 'PRAISE', 'CMC+,RA3+,DA3+',
+                      'fresh frozen', 'cultured in DMEM'):
+            with self.subTest(label=label):
+                self.assertFalse(geo.sample_has_treatment({'characteristics': f'treatment: {label}'}))
+        self.assertTrue(geo.sample_has_treatment({'characteristics': 'cell line: RKO, treatment: irinotecan'}))
+        self.assertTrue(geo.treatment_in_text('We treated HCT116 cells with 0.5 µM oxaliplatin.'))
+        self.assertTrue(geo.treatment_in_text('RNA-seq of HCT116 cells with or without PHGDH knockout.'))
+        self.assertFalse(geo.treatment_in_text('Patients received a histologically confirmed diagnosis.'))
+        self.assertFalse(geo.treatment_in_text('No patients received neoadjuvant chemotherapy.'))
+        self.assertFalse(geo.treatment_in_text('Extracted RNA was treated with bisulfite before sequencing.'))
+
+    def test_search_treatment_backfill_uses_saved_samples_and_geo_summary(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            samples = Path(root) / 'samples.csv'
+            catalog.write_text(
+                'gse,title,geo_overall_design,seq_type\n'
+                'GSE1,Tissue profiling,Patients received neoadjuvant chemotherapy.,rna_seq_bulk\n'
+                'GSE2,Tissue profiling,Cell line profiling.,rna_seq_bulk\n'
+                'GSE3,Tissue profiling,Cell line profiling.,rna_seq_bulk\n'
+                'GSE4,Tissue profiling,Adjacent normal controls and tumor biopsies.,pseudouridine_seq\n',
+                encoding='utf-8',
+            )
+            samples.write_text(
+                'gsm,gse_ids,characteristics\n'
+                'GSM1,GSE2,treatment: irinotecan\n'
+                'GSM2,GSE4,treatment: PRAISE\n',
+                encoding='utf-8',
+            )
+            fields, before = geo.read_catalog_rows(catalog)
+            summaries = {'GSE3': 'Patients received a single dose of pembrolizumab.',
+                         'GSE4': 'Cells were observed without treatment.'}
+            command = ['fetch_geo_data.py', 'search', '--treatment-only', '--input', str(catalog),
+                       '--sample-metadata', str(samples)]
+            with patch('sys.argv', command), patch.object(geo, 'fetch_series_summaries',
+                                                         return_value=summaries) as lookup:
+                self.assertEqual(geo.main(), 0)
+            self.assertEqual(set(lookup.call_args.args[0]), {'GSE3', 'GSE4'})
+            new_fields, after = geo.read_catalog_rows(catalog)
+            self.assertEqual(new_fields, [*fields, 'contain_treatment'])
+            self.assertEqual([row.pop('contain_treatment') for row in after], ['True', 'True', 'True', 'False'])
+            self.assertEqual(after, before)
+
+    def test_cell_line_detection_uses_identity_and_ignores_mislabeled_tissue(self):
+        for sample in (
+            {'source_name': 'HCT-116'},
+            {'characteristics': 'cell line: ABC123'},
+            {'characteristics': 'cell type: immortalized epithelial cells'},
+            {'biological_material': 'SW620'},
+        ):
+            with self.subTest(sample=sample):
+                self.assertTrue(geo.sample_has_cell_line(sample))
+        for sample in (
+            {'source_name': 'Adjacent normal', 'characteristics': 'cell line: colorectum'},
+            {'title': 'Patient 1 metastasis', 'characteristics': 'cell line: patient 1'},
+            {'title': 'PDO MSK107Li cells', 'characteristics': 'cell line: MSK107Li'},
+            {'title': 'Primary colon fibroblast culture', 'source_name': 'Colon'},
+            {'title': 'Subcutaneous SW480 xenograft', 'source_name': 'Tumor tissue'},
+        ):
+            with self.subTest(sample=sample):
+                self.assertFalse(geo.sample_has_cell_line(sample))
+        self.assertFalse(geo.study_has_cell_lines(
+            {'title': 'Analysis of patient tissue'},
+            summary='We sequenced tumor biopsies. We validated the result in established cell lines.',
+        ))
+        self.assertTrue(geo.study_has_cell_lines({
+            'title': 'Gene expression profiles of tumors, colorectal cell lines, and organoids',
+        }))
+
+    def test_search_cell_line_backfill_preserves_other_study_flags(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            samples = Path(root) / 'samples.csv'
+            catalog.write_text(
+                'gse,title,geo_overall_design,contain_treatment\n'
+                'GSE1,Tissue profiling,Expression profiling.,True\n'
+                'GSE2,Tissue profiling,Expression profiling.,False\n'
+                'GSE3,Tissue profiling,Expression profiling.,True\n',
+                encoding='utf-8',
+            )
+            samples.write_text(
+                'gsm,gse_ids,source_name,characteristics\n'
+                'GSM1,GSE1,RKO,cell line: RKO\n'
+                'GSM2,GSE1,primary tumor,tissue: colon\n'
+                'GSM3,GSE3,adjacent normal,cell line: colorectum\n',
+                encoding='utf-8',
+            )
+            fields, before = geo.read_catalog_rows(catalog)
+            summaries = {'GSE2': 'We performed RNA-seq on established cell lines.',
+                         'GSE3': 'We sequenced patient biopsies.'}
+            command = ['fetch_geo_data.py', 'search', '--cell-lines-only', '--input', str(catalog),
+                       '--sample-metadata', str(samples)]
+            with patch('sys.argv', command), patch.object(geo, 'fetch_series_summaries',
+                                                         return_value=summaries) as lookup:
+                self.assertEqual(geo.main(), 0)
+            self.assertEqual(set(lookup.call_args.args[0]), {'GSE2', 'GSE3'})
+            new_fields, after = geo.read_catalog_rows(catalog)
+            self.assertEqual(new_fields, [*fields, 'contain_cell_lines'])
+            self.assertEqual([row.pop('contain_cell_lines') for row in after], ['True', 'True', 'False'])
+            self.assertEqual(after, before)
+
+    def test_sample_types_distinguish_specimen_from_disease_and_model_origin(self):
+        cases = (
+            ({'source_name': 'Normal liver tissue', 'characteristics': 'diagnosis: metastatic colorectal cancer'},
+             'normal_tissue'),
+            ({'source_name': 'primary rectal tumor', 'characteristics': 'diagnosis: metastatic colorectal cancer'},
+             'primary_tumor'),
+            ({'source_name': 'Colon', 'characteristics': 'tissue: Primary CRC total RNA'}, 'primary_tumor'),
+            ({'source_name': 'Liver', 'characteristics': 'sample type: metastasis'}, 'liver_metastasis'),
+            ({'source_name': 'Liver'}, ''),
+            ({'source_name': 'Tumor'}, 'tumor'),
+            ({'title': 'Patient-derived organoid from liver metastasis'}, 'organoid'),
+            ({'source_name': 'Colon', 'characteristics': 'disease state: Normal'}, 'normal_tissue'),
+            ({'source_name': 'Healthy biopsy sample'}, 'healthy_normal'),
+            ({'title': 'APC-mutant colonoid'}, 'organoid'),
+            ({'title': 'HCT116 xenograft'}, 'xenograft'),
+            ({'source_name': 'Colon', 'characteristics': 'cell line: HCA-7'}, 'cell_line'),
+            ({'source_name': 'Colorectal cancer',
+              'characteristics': 'disease state: primary colorectal cancer cell line'}, 'cell_line'),
+            ({'source_name': 'Colon adenocarcinoma', 'characteristics': 'cell line: CSF-1R- TAMs'},
+             'tumor'),
+            ({'source_name': 'CRC_colonic mucosa',
+              'characteristics': 'cell type: Human Intestinal Lymphatic Endothelial cells (HILEC)'},
+             'endothelial_cells'),
+            ({'source_name': 'Liver Sinusoidal Endothelial Cell (LSEC)',
+              'characteristics': 'treatment: conditioned medium from SW620 cells'}, 'endothelial_cells'),
+            ({'source_name': 'Primary dermal microvascular endothelial cells'}, 'endothelial_cells'),
+            ({'source_name': 'Primary tumor', 'characteristics': 'cell type: epithelial cells, endothelial cells'},
+             'primary_tumor'),
+            ({'source_name': 'Primary tumor', 'characteristics': 'cell type: epithelial and endothelial cells'},
+             'primary_tumor'),
+        )
+        for sample, expected in cases:
+            with self.subTest(sample=sample):
+                self.assertEqual(geo.sample_biological_type(sample), expected)
+
+    def test_sample_type_backfill_keeps_all_distinct_groups_in_one_study(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            samples = Path(root) / 'samples.csv'
+            catalog.write_text(
+                'gse,title,contain_cell_lines,geo_overall_design\n'
+                'GSE1,A mixed study,True,RNA was extracted from organoids.\n'
+                'GSE2,Isolated endothelial cells,False,Endothelial cells were isolated from colorectal cancers. '
+                'The cells were expanded for RNA sequencing.\n'
+                'GSE3,Unspecified tissue,False,Cell isolation kits were compared.\n'
+                'GSE4,No annotation,False,Cell isolation kits were compared.\n',
+                encoding='utf-8',
+            )
+            samples.write_text(
+                'gsm,gse_ids,source_name\n'
+                'GSM1,GSE1,Liver metastasis\n'
+                'GSM2,GSE1,Adjacent normal mucosa\n'
+                'GSM3,GSE1,Primary colorectal tumor\n'
+                'GSM4,GSE1,Liver metastasis\n'
+                'GSM5,GSE2,Colonic mucosa\n'
+                'GSM6,GSE3,Liver\n',
+                encoding='utf-8',
+            )
+            fields, before = geo.read_catalog_rows(catalog)
+            command = ['fetch_geo_data.py', 'search', '--sample-types-only', '--input', str(catalog),
+                       '--sample-metadata', str(samples)]
+            summaries = {
+                'GSE3': 'In this study, we developed a colon-cancer-tissue system for single-cell sequencing.',
+                'GSE4': 'Colorectal cancer remains common. Previously published tumor biopsies were profiled.',
+            }
+            with patch('sys.argv', command), patch.object(geo, 'fetch_series_summaries',
+                                                         return_value=summaries) as lookup:
+                self.assertEqual(geo.main(), 0)
+            self.assertEqual(set(lookup.call_args.args[0]), {'GSE3', 'GSE4'})
+            new_fields, after = geo.read_catalog_rows(catalog)
+            self.assertEqual(new_fields, [*fields, 'sample_types'])
+            self.assertEqual([r.pop('sample_types') for r in after], [
+                'adjacent_normal; biospecimen; liver_metastasis', 'endothelial_cells', 'biospecimen', 'unknown',
+            ])
+            self.assertEqual(after, before)
+
+    def test_sample_types_use_design_to_resolve_generic_tumor_annotation(self):
+        row = {'geo_overall_design': 'Total RNA was extracted from patient-derived organoids.'}
+        self.assertEqual(geo.catalog_sample_types(row, ('tumor',)), 'organoid')
+        self.assertEqual(geo.catalog_sample_types(row, ('normal_tissue',)), 'normal_tissue')
+        self.assertEqual(geo.catalog_sample_types(row, ('primary_tumor',)), 'biospecimen')
+        summary = 'We sequenced primary colon tumors.'
+        self.assertEqual(geo.catalog_sample_types(row, summary=summary), 'organoid')
+        self.assertEqual(geo.catalog_sample_types(row, ('liver_metastasis',), summary=summary), 'liver_metastasis')
+        self.assertEqual(geo.catalog_sample_types({
+            'geo_overall_design': 'Gene expression of primary CRC samples was profiled.',
+        }), 'biospecimen')
+
+    def test_sample_type_fallbacks_use_specimen_labels_instead_of_donor_diagnosis(self):
+        cases = (
+            ([{'source_name': 'Ileum', 'characteristics': 'disease state: Colon cancer'}],
+             '', '', 'intestinal_tissue'),
+            ([{'source_name': 'Liver'}, {'source_name': 'Colon'}],
+             'Tissue sections from pre- and post-progression biopsies were analyzed.', '', 'biospecimen'),
+            ([{'source_name': 'Colon', 'characteristics': 'sample: metastasis sample'},
+              {'source_name': 'Colon', 'characteristics': 'sample: tumor sample'}],
+             '', '', 'biospecimen; metastasis_unspecified'),
+            ([{'source_name': 'HT-29', 'characteristics': 'origin: Xenograft'}],
+             '', '', 'xenograft'),
+            ([{'source_name': 'Patient 1', 'characteristics': 't cell clone: DP8a clone A10'}],
+             'Gene expression of clones derived from the blood and colon.', '', 'immune_cells'),
+            ([{'source_name': 'Colon'}], '', 'Normal colorectal biopsies from adults were analyzed.', 'normal_tissue'),
+            ([{'source_name': 'HUVEC'}], 'RNA was extracted from co-cultured HUVECs and RKO cells.',
+             '', 'endothelial_cells'),
+        )
+        for samples, design, summary, expected in cases:
+            with self.subTest(expected=expected, samples=samples):
+                types = geo.sample_labels_for_study(samples)
+                self.assertEqual(geo.catalog_sample_types(
+                    {'geo_overall_design': design}, types, summary=summary, samples=samples), expected)
+
+    def test_study_merge_normalizes_legacy_biospecimen_labels(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            catalog.write_text(
+                'gse,sample_types\nGSE1,primary_tumor; liver_metastasis; tumor; cell_line\n',
+                encoding='utf-8',
+            )
+            row = {'gse': 'GSE2', 'geo_species': 'Homo sapiens', 'sample_types': 'organoid'}
+            self.assertTrue(geo.save_results(catalog, [row], merge=True))
+            _, studies = geo.read_catalog_rows(catalog)
+            self.assertEqual([study['sample_types'] for study in studies], [
+                'biospecimen; liver_metastasis; cell_line', 'organoid',
+            ])
+
+    def test_sample_type_backfill_reads_culture_protocols_before_summary(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            samples = Path(root) / 'samples.csv'
+            catalog.write_text(
+                'gse,title,geo_overall_design\n'
+                'GSE1,A colon cancer study,Human colorectal cancer cells were cultured for RNA sequencing.\n',
+                encoding='utf-8',
+            )
+            samples.write_text('gsm,gse_ids,source_name\nGSM1,GSE1,Colon\n', encoding='utf-8')
+            soft = (
+                '^SAMPLE = GSM1\n'
+                '!Sample_title = Sample 1\n'
+                '!Sample_treatment_protocol_ch1 = HCT116 cells were treated and profiled.\n'
+            )
+            with patch.object(geo, 'request_geo_text', return_value=soft) as request, \
+                    patch.object(geo, 'fetch_series_summaries') as lookup:
+                self.assertEqual(geo.backfill_study_sample_types(catalog, catalog, sample_csv=samples), 0)
+            self.assertEqual(request.call_args.args[:2], ('GSE1', 'gsm'))
+            lookup.assert_not_called()
+            self.assertEqual(geo.read_catalog_rows(catalog)[1][0]['sample_types'], 'cell_line')
 
     def test_audit_reports_exclusions_and_unverified_studies_without_editing_inputs(self):
         assay = 'Expression profiling by high throughput sequencing'
@@ -142,6 +473,7 @@ class StudyDiscoveryTests(unittest.TestCase):
             dict(base, gse='GSE4'),
             dict(base, gse='GSE5'),
             dict(base, gse='GSE6', title='Colorectal cancer', geo_experiment_type='Expression profiling by array'),
+            dict(base, gse='GSE7', title='Colorectal cancer and inflammatory disease'),
         ]
         with TemporaryDirectory() as root:
             catalog = Path(root) / 'catalog.csv'
@@ -153,8 +485,10 @@ class StudyDiscoveryTests(unittest.TestCase):
                 writer.writerows(studies)
             samples.write_text(
                 'gsm,gse_ids,title,source_name,characteristics,description\n'
+                'GSM1,"[""GSE1""]",Normal colon control,,,\n'
                 'GSM2,"[""GSE2""]",Biopsy,,diagnosis: Breast cancer,\n'
-                'GSM5,"[""GSE5""]",Tumor sample 1,,,\n', encoding='utf-8-sig',
+                'GSM5,"[""GSE5""]",Tumor sample 1,,,\n'
+                'GSM7,"[""GSE7""]",Biopsy,,clinical condition: Crohn disease,\n', encoding='utf-8-sig',
             )
             originals = catalog.read_bytes(), samples.read_bytes()
 
@@ -178,6 +512,7 @@ class StudyDiscoveryTests(unittest.TestCase):
                 ('GSE4', 'unverified', 'sample_metadata_unavailable', ''),
                 ('GSE5', 'excluded', 'no_search_phrase', ''),
                 ('GSE6', 'excluded', 'assay_mismatch', ''),
+                ('GSE7', 'excluded', 'non_crc_disease_cohort', 'GSM7'),
             ])
             self.assertIn('breast cancer', rows[0]['detail'])
             with self.assertRaises(FileExistsError):
@@ -549,6 +884,9 @@ class SequencingTypeTests(unittest.TestCase):
     def test_transcriptomic_bulk_default_respects_other_assay_evidence(self):
         row = {'library_strategy': 'RNA-Seq', 'library_source': ' Transcriptomic '}
         self.assertEqual(geo.classify_seq_type(row), geo.BULK_SEQ)
+        self.assertEqual(geo.classify_seq_type(row, 'Cellular barcoding was used to track tumor lineages.'),
+                         geo.BULK_SEQ)
+        self.assertEqual(geo.classify_seq_type(row, designs=['Polysome profiling of tumor cells.']), geo.BULK_SEQ)
         self.assertEqual(geo.classify_seq_type(row, designs=['Single-cell RNA-seq of matched tissue.']),
                          geo.SINGLE_CELL_SEQ)
         for fields in (
@@ -567,7 +905,7 @@ class SequencingTypeTests(unittest.TestCase):
     def test_bulk_default_does_not_override_study_or_neighboring_gsm_evidence(self):
         base = {'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic', 'gse_ids': '["GSE1"]'}
         rows = {'GSM1': {**base, 'seq_type': geo.BULK_SEQ}, 'GSM2': dict(base)}
-        geo.label_seq_types(rows, {}, {'GSE1': 'Single-cell RNA-seq of matched tissue.'}, selected={'GSM2'})
+        geo.label_seq_types(rows, {}, {'GSE1': ('Single-cell RNA-seq of matched tissue.', '')}, selected={'GSM2'})
         self.assertEqual(rows['GSM1']['seq_type'], geo.BULK_SEQ)
         self.assertEqual(rows['GSM2']['seq_type'], geo.SINGLE_CELL_SEQ)
 
@@ -595,9 +933,577 @@ class SequencingTypeTests(unittest.TestCase):
                 geo, 'request_geo_text', return_value=samples
             ), patch.object(geo, 'fetch_biosample_batch', return_value={'GSM1': ('', ''), 'GSM2': ('', '')}):
                 self.assertEqual(geo.main(), 0)
+            fields, _ = geo.read_sample_export(output)
+            self.assertNotIn('seq_type', fields)
+            backfill = ['fetch_geo_data.py', 'samples', '--seq-type-only', '--output', str(output)]
+            with patch('sys.argv', backfill), patch.object(geo, 'request_geo_text') as request:
+                self.assertEqual(geo.main(), 0)
+            request.assert_not_called()
             with output.open(encoding='utf-8-sig', newline='') as stream:
                 self.assertEqual({row['gsm']: row['seq_type'] for row in csv.DictReader(stream)},
                                  {'GSM1': geo.SINGLE_CELL_SEQ, 'GSM2': geo.UNKNOWN_SEQ})
+
+    def test_study_backfill_reads_title_and_design_without_requesting_geo(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            catalog.write_text(
+                'gse,title,geo_overall_design,note\n'
+                'GSE1,Single-cell RNA-seq of matched tissue,RNA-seq of matched tissue,first\n'
+                'GSE2,Profiling matched samples,Organoids were grown from single cells and processed for bulk RNA-seq.,second\n'
+                'GSE3,Single-cell RNA-seq of matched tissue,Bulk RNA-seq of matched tumors,third\n'
+                'GSE4,Transcriptomic profiling,RNA-sequencing of pooled RNA,fourth\n'
+                'GSE5,RNA sequencing of biopsies,Processed with Cell Ranger,fifth\n'
+                'GSE6,RNA sequencing and ribosome profiling of cells,Treated and control cells,sixth\n'
+                'GSE7,Profiling matched samples,Previously published RNA-seq of matched tumors,seventh\n'
+                'GSE8,RNA binding study,HITS-CLIP-seq profiling of IGF2BP3,eighth\n'
+                'GSE9,Translation study,RiboSeq was performed on HCT116 cells,ninth\n'
+                'GSE10,Profiling matched samples,Spatial RNA-seq using Visium,tenth\n'
+                'GSE11,A single-nucleus RNA-seq atlas,Processed using 3 prime snRNA-seq,eleventh\n'
+                'GSE12,Post-transcriptional regulation,MicroRNA sequencing was performed,twelfth\n'
+                'GSE13,Profiling matched samples,Previously published HITS-CLIP-seq,thirteenth\n'
+                'GSE14,Translation study,Ribo-seq and total cytoplasmic RNA (Total RNA) sequencing,fourteenth\n'
+                'GSE15,Translation study,Ribosome profiling and mRNA sequencing of HCT116 cells,fifteenth\n'
+                'GSE16,Expression profiling,Bulk RNA-seq of tumors,sixteenth\n'
+                'GSE17,RNA-sequencing of tumors,Gene expression of tumors,seventeenth\n'
+                'GSE18,Expression profiling,Gene expression of matched tumors,eighteenth\n'
+                'GSE19,Expression profiling [mRNA],Gene expression of matched tumors,nineteenth\n',
+                encoding='utf-8',
+            )
+            fields, original = geo.read_catalog_rows(catalog)
+            command = ['fetch_geo_data.py', 'search', '--seq-type-only', '--input', str(catalog)]
+            summaries = {
+                'GSE16': 'We performed HITS-CLIP-seq to identify RNA targets.',
+                'GSE17': 'We performed single-cell RNA sequencing of tumors.',
+                'GSE18': 'We performed HITS-CLIP-seq to identify RNA targets.',
+            }
+            with patch('sys.argv', command), patch.object(geo, 'fetch_series_summaries',
+                                                         return_value=summaries) as lookup:
+                self.assertEqual(geo.main(), 0)
+            lookup.assert_called_once()
+            self.assertEqual(set(lookup.call_args.args[0]), {'GSE5', 'GSE7', 'GSE13', 'GSE17', 'GSE18'})
+            self.assertEqual(
+                geo.catalog_seq_type({'title': 'Bulk RNA-seq of tumors'}, summary='Single-cell RNA-seq of tumors'),
+                geo.CATALOG_BULK_SEQ,
+            )
+            saved_fields, saved = geo.read_catalog_rows(catalog)
+            self.assertEqual(saved_fields, [*fields, 'seq_type'])
+            self.assertEqual([row.pop('seq_type') for row in saved], [
+                geo.SINGLE_CELL_SEQ, geo.CATALOG_BULK_SEQ, geo.SINGLE_CELL_SEQ, geo.CATALOG_BULK_SEQ,
+                geo.UNKNOWN_SEQ, 'rna_seq_bulk; ribo_seq', geo.UNKNOWN_SEQ,
+                'hits_clip_seq', geo.RIBO_SEQ, 'spatial_transcriptomics', 'single_nucleus_rna_seq',
+                'mirna_seq', geo.UNKNOWN_SEQ, 'rna_seq_bulk; ribo_seq', 'rna_seq_bulk; ribo_seq',
+                geo.CATALOG_BULK_SEQ, geo.SINGLE_CELL_SEQ, 'hits_clip_seq', geo.CATALOG_BULK_SEQ,
+            ])
+            self.assertEqual(saved, original)
+
+    def test_study_backfill_uses_sample_counts_before_requesting_summary(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            samples = Path(root) / 'samples.csv'
+            catalog.write_text(
+                'gse,title,sample_count,geo_overall_design\n'
+                'GSE1,Tumor expression profiling,1,\n'
+                'GSE2,Tumor expression profiling,2,\n'
+                'GSE3,Tumor expression profiling,1,\n'
+                'GSE4,Tumor expression profiling,1,\n'
+                'GSE5,Tumor expression profiling,1,\n'
+                'GSE6,Tumor expression profiling,1,\n',
+                encoding='utf-8',
+            )
+            samples.write_text(
+                'gsm,gse_ids,library_strategy,library_source,data_processing\n'
+                'GSM1,GSE1,RNA-Seq,transcriptomic,HTSeq produced gene counts for each sample.\n'
+                'GSM2,GSE2,RNA-Seq,transcriptomic,HTSeq produced gene counts for each sample.\n'
+                'GSM3,GSE3,RNA-Seq,transcriptomic,Cell Ranger produced per-cell counts.\n'
+                'GSM4,GSE4,RNA-Seq,other,FeatureCounts produced read counts for protein-coding genes in all samples.\n'
+                'GSM5,GSE5,RNA-Seq,other,FeatureCounts produced gene counts for each sample. Cell Ranger processed cells.\n'
+                'GSM6,GSE6,RNA-Seq,other,Reads were aligned to the reference genome.\n',
+                encoding='utf-8',
+            )
+            summaries = dict.fromkeys(('GSE2', 'GSE3', 'GSE5'), 'We performed single-cell RNA-seq.')
+            with patch.object(geo, 'fetch_series_summaries', return_value=summaries) as lookup:
+                self.assertEqual(geo.backfill_study_seq_types(catalog, catalog, sample_csv=samples), 0)
+            lookup.assert_called_once_with({'GSE2', 'GSE3', 'GSE5', 'GSE6'})
+            _, saved = geo.read_catalog_rows(catalog)
+            self.assertEqual([row['seq_type'] for row in saved], [
+                geo.CATALOG_BULK_SEQ, geo.SINGLE_CELL_SEQ, geo.SINGLE_CELL_SEQ,
+                geo.CATALOG_BULK_SEQ, geo.SINGLE_CELL_SEQ, geo.UNKNOWN_SEQ,
+            ])
+
+    def test_series_summary_lookup_matches_accessions_and_checks_missing_records(self):
+        indexed = {'result': {'uids': ['200000001'], '200000001': {
+            'accession': 'GSE1', 'summary': 'RNA expression in colon cancer',
+        }}}
+        with patch.object(geo, 'entrez_json', return_value=indexed) as batch, patch.object(
+            geo, 'fetch_geo_series', return_value='!Series_summary = Single-cell RNA-seq of tumors'
+        ) as fallback:
+            self.assertEqual(geo.fetch_series_summaries({'GSE1', 'GSE2'}), {
+                'GSE1': 'RNA expression in colon cancer', 'GSE2': 'Single-cell RNA-seq of tumors',
+            })
+        self.assertEqual(batch.call_args.kwargs['id'], '200000001,200000002')
+        self.assertEqual(fallback.call_args.args, ('GSE2',))
+
+    def test_ncounter_study_typing_uses_summary_and_saved_sample_metadata(self):
+        series = ('!Series_title = Targeted gene expression profiling\n'
+                  '!Series_summary = Expression measured using the NanoString nCounter panel')
+        self.assertEqual(geo.study_row('GSE1', series)['seq_type'], geo.NCOUNTER_SEQ)
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            catalog.write_text(
+                'gse,title,geo_overall_design\n'
+                'GSE1,Targeted gene expression profiling,Samples from matched tissue\n'
+                'GSE2,RNA-seq of matched tissue,nCounter analysis of companion samples\n'
+                'GSE3,NanoString CosMx profiling,Spatial transcriptomics of matched tissue\n'
+                'GSE4,Targeted gene expression profiling,Samples from matched tissue\n',
+                encoding='utf-8',
+            )
+            samples = Path(root) / 'samples.csv'
+            samples.write_text(
+                'gsm,gse_ids,library_strategy,description\n'
+                'GSM1,"[""GSE1""]",,NanoString nCounter panel\n'
+                'GSM2,"[""GSE2""]",RNA-Seq,NanoString nCounter panel used in companion study\n'
+                'GSM3,"[""GSE3""]",OTHER,NanoString CosMx spatial profiling\n'
+                'GSM4,"[""GSE4""]",,NanoString nCounter panel\n'
+                'GSM5,"[""GSE4""]",RNA-Seq,RNA-seq sample\n',
+                encoding='utf-8',
+            )
+            command = ['fetch_geo_data.py', 'search', '--seq-type-only', '--input', str(catalog),
+                       '--sample-metadata', str(samples)]
+            with patch('sys.argv', command), patch.object(geo, 'fetch_series_summaries', return_value={}):
+                self.assertEqual(geo.main(), 0)
+            _, rows = geo.read_catalog_rows(catalog)
+            self.assertEqual([row['seq_type'] for row in rows], [
+                geo.NCOUNTER_SEQ, geo.CATALOG_BULK_SEQ, 'spatial_transcriptomics', geo.UNKNOWN_SEQ,
+            ])
+
+    def test_study_library_typing_requires_agreement_and_respects_named_assays(self):
+        with TemporaryDirectory() as root:
+            catalog = Path(root) / 'catalog.csv'
+            catalog.write_text(
+                'gse,title,geo_overall_design,geo_summary\n'
+                'GSE1,Expression profiling,Treated and control tissues,Tissue profiling\n'
+                'GSE2,Expression profiling,Treated and control tissues,Tissue profiling\n'
+                'GSE3,Expression profiling,Bulk and single-cell RNA sequencing,Tissue profiling\n'
+                'GSE4,Expression profiling,Treated and control tissues,Single-cell RNA-seq\n'
+                'GSE5,Expression profiling,STAP-seq of cultured cells,Tissue profiling\n'
+                'GSE6,Expression profiling,CAGE library construction,Tissue profiling\n'
+                'GSE7,Expression profiling,Treated and control tissues,Tissue profiling\n'
+                'GSE8,Expression profiling,Chromium Flex assay,Spatial transcriptomics of companion samples\n'
+                'GSE9,Single-nucleus RNA-seq of tissues,Tissue profiling,Tissue profiling\n',
+                encoding='utf-8',
+            )
+            samples = Path(root) / 'samples.csv'
+            samples.write_text(
+                'gsm,gse_ids,library_strategy,library_source\n'
+                'GSM1,"[""GSE1""]",RNA-Seq,transcriptomic\n'
+                'GSM2,"[""GSE1""]",RNA-Seq,Transcriptomic\n'
+                'GSM3,"[""GSE2""]",RNA-Seq,transcriptomic\n'
+                'GSM4,"[""GSE2""]",RNA-Seq,transcriptomic single cell\n'
+                'GSM5,"[""GSE3""]",RNA-Seq,transcriptomic\n'
+                'GSM6,"[""GSE4""]",RNA-Seq,transcriptomic\n'
+                'GSM7,"[""GSE5""]",RNA-Seq,transcriptomic\n'
+                'GSM8,"[""GSE6""]",RNA-Seq,transcriptomic\n'
+                'GSM9,"[""GSE7""]",,Transcriptomic Single Cell\n'
+                'GSM10,"[""GSE8""]",RNA-Seq,transcriptomic single cell\n'
+                'GSM11,"[""GSE9""]",RNA-Seq,transcriptomic single cell\n',
+                encoding='utf-8',
+            )
+            with patch.object(geo, 'fetch_series_summaries') as lookup:
+                self.assertEqual(geo.backfill_study_seq_types(catalog, catalog, sample_csv=samples), 0)
+            lookup.assert_not_called()
+            _, rows = geo.read_catalog_rows(catalog)
+            self.assertEqual([row['seq_type'] for row in rows], [
+                geo.CATALOG_BULK_SEQ, geo.UNKNOWN_SEQ, geo.UNKNOWN_SEQ, geo.SINGLE_CELL_SEQ, 'stap_seq',
+                'CAGE',
+                geo.SINGLE_CELL_SEQ, geo.SINGLE_CELL_SEQ, geo.SINGLE_NUCLEUS_SEQ,
+            ])
+
+    def test_catalog_keeps_explicit_bulk_label_with_generic_rna_seq_mention(self):
+        row = {
+            'title': 'Expression profiling of cultured cells',
+            'geo_overall_design': ('We performed bulk RNA-seq under four conditions. '
+                                   'RNA-seq data were compared across conditions.'),
+        }
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), geo.CATALOG_BULK_SEQ)
+
+        row['geo_overall_design'] += ' We also performed single-cell RNA-seq.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), geo.UNKNOWN_SEQ)
+
+    def test_catalog_distinguishes_per_cell_line_and_culture_from_per_cell(self):
+        for design in (
+            'We harvested tumors from 3 mice per cell line for RNA-Seq analysis.',
+            'RNA-Seq yielded 50 M reads per cell culture sample library.',
+        ):
+            with self.subTest(design=design):
+                row = {'title': 'Transcriptome profiling', 'geo_overall_design': design}
+                self.assertEqual(
+                    geo.catalog_seq_type(row, sample_seq_type=geo.CATALOG_BULK_SEQ), geo.CATALOG_BULK_SEQ,
+                )
+
+                row['geo_overall_design'] += ' Read counts were reported per cell.'
+                self.assertEqual(
+                    geo.catalog_seq_type(row, sample_seq_type=geo.CATALOG_BULK_SEQ), geo.UNKNOWN_SEQ,
+                )
+
+    def test_catalog_uses_rna_seq_libraries_to_resolve_single_cell_sequencing(self):
+        sample_type = geo.sample_catalog_seq_type({'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'})
+        for row, summary in (
+            ({'title': 'Single-cell sequencing of tumor biopsies'}, ''),
+            ({'title': 'Expression profiling'}, 'We performed single cell sequencing on tumor biopsies.'),
+            ({'title': 'Expression profiling', 'geo_overall_design': 'Biopsies were collected for single cell sequencing.'}, ''),
+        ):
+            with self.subTest(row=row, summary=summary):
+                self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.UNKNOWN_SEQ)
+                self.assertEqual(
+                    geo.catalog_seq_type(row, summary=summary, sample_seq_type=sample_type), geo.SINGLE_CELL_SEQ,
+                )
+
+    def test_catalog_distinguishes_sample_preparation_from_single_cell_sequencing(self):
+        for design in (
+            'Each tissue was dissociated to obtain a single cell suspension.',
+            'RNA was extracted from each single-cell suspension.',
+            'The cultures included pooled cells and single cell clones.',
+            'RNA was extracted from each single-cell clone.',
+        ):
+            with self.subTest(design=design):
+                row = {'title': 'Expression profiling of tumor tissue', 'geo_overall_design': design}
+                self.assertEqual(
+                    geo.catalog_seq_type(row, sample_seq_type=geo.CATALOG_BULK_SEQ), geo.CATALOG_BULK_SEQ,
+                )
+                row['geo_overall_design'] += ' We performed single-cell RNA sequencing.'
+                self.assertEqual(
+                    geo.catalog_seq_type(row, sample_seq_type=geo.CATALOG_BULK_SEQ), geo.SINGLE_CELL_SEQ,
+                )
+
+    def test_catalog_cellular_barcoding_alone_allows_sample_bulk_evidence(self):
+        row = {'title': 'Expression profiling of tumors', 'geo_overall_design': 'mRNA profiles of tumor samples'}
+        summary = 'We used cellular barcoding to track tumor lineages.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.UNKNOWN_SEQ)
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary=summary, sample_seq_type=geo.CATALOG_BULK_SEQ),
+            geo.CATALOG_BULK_SEQ,
+        )
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary=summary + ' Cell Ranger generated a gene-by-cell matrix.',
+                                 sample_seq_type=geo.CATALOG_BULK_SEQ),
+            geo.UNKNOWN_SEQ,
+        )
+
+    def test_catalog_ignores_public_data_references_sentence_by_sentence(self):
+        row = {'title': 'Expression profiling of colon cancer cells'}
+        reference = 'We compared survival using publicly available single-cell RNA-seq data.'
+
+        self.assertEqual(geo.catalog_seq_type(row, summary=reference), geo.UNKNOWN_SEQ)
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary=reference + ' We performed RNA-seq on modified cell lines.'),
+            geo.CATALOG_BULK_SEQ,
+        )
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary='We performed TT-seq. ' + reference),
+            'tt_seq',
+        )
+        self.assertEqual(
+            geo.catalog_seq_type({**row, 'geo_overall_design': reference + ' We performed RNA-seq on cell lines.'}),
+            geo.CATALOG_BULK_SEQ,
+        )
+
+    def test_catalog_ignores_other_series_assays_in_summary(self):
+        row = {'gse': 'GSE1', 'title': 'Expression profiling of colon cancer cells'}
+        for summary in (
+            'We performed RNA-seq using an external ATAC-seq dataset for comparison.',
+            'We performed RNA-seq and compared the results with Ribo-seq data from GSE2.',
+            'We performed RNA-seq. The companion study used GRO-seq.',
+            'We performed RNA-seq. ChIP-seq data are available under GSE2.',
+            'RNA-seq data for this series are available under GSE1.',
+            'We generated bulk RNA-seq and analyzed single-cell RNA-seq from other cohorts.',
+        ):
+            with self.subTest(summary=summary):
+                self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.CATALOG_BULK_SEQ)
+
+    def test_catalog_uses_deposited_bulk_cohort_in_a_broader_rna_seq_analysis(self):
+        row = {'title': 'Transcriptomic profiling of primary and metastatic tumors'}
+        summary = ('We analyzed cohorts across multiple cancer types, studying single-cell and bulk RNA-seq data. '
+                   'We reproduced our findings using new, unpublished RNA-seq data from paired tumors.')
+        sample_type = geo.sample_catalog_seq_type({'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'})
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.UNKNOWN_SEQ)
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary=summary, sample_seq_type=sample_type), geo.CATALOG_BULK_SEQ,
+        )
+
+        mixed_summary = 'We profiled the same tumors using single-cell and bulk RNA-seq.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=mixed_summary, sample_seq_type=sample_type), geo.UNKNOWN_SEQ)
+
+    def test_catalog_uses_series_evidence_when_summary_mentions_methylation(self):
+        row = {
+            'title': 'RNA sequencing of tumor samples',
+            'geo_experiment_type': 'Expression profiling by high throughput sequencing',
+        }
+        summary = 'Results from RNA sequencing and whole-genome bisulfite sequencing were analyzed.'
+        sample_type = geo.sample_catalog_seq_type({'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'})
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.UNKNOWN_SEQ)
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary, sample_seq_type=sample_type), geo.CATALOG_BULK_SEQ)
+
+        row['geo_experiment_type'] += '; Methylation profiling by high throughput sequencing'
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary, sample_seq_type=sample_type), geo.UNKNOWN_SEQ)
+
+    def test_catalog_ignores_whole_genome_sequencing_in_a_related_bioproject(self):
+        row = {'title': 'Expression profiling of colon cancer cells'}
+        sample_type = geo.sample_catalog_seq_type({'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'})
+        for design in (
+            'We studied drug resistance.\nPRJNA738674 contains related data with whole genome sequencing of cell lines.',
+            'Whole-genome sequencing data are available in a separate BioProject PRJEB123.',
+        ):
+            with self.subTest(design=design):
+                self.assertEqual(
+                    geo.catalog_seq_type({**row, 'geo_overall_design': design}, sample_seq_type=sample_type),
+                    geo.CATALOG_BULK_SEQ,
+                )
+
+        row['geo_overall_design'] = 'We performed whole genome sequencing and deposited the data under PRJNA738674.'
+        self.assertEqual(geo.catalog_seq_type(row, sample_seq_type=sample_type), geo.UNKNOWN_SEQ)
+
+    def test_catalog_distinguishes_single_cell_deconvolution_from_sequencing(self):
+        row = {'title': 'Single-cell deconvolution of colon organoids'}
+        sample_type = geo.sample_catalog_seq_type({'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'})
+        self.assertEqual(geo.catalog_seq_type(row, sample_seq_type=sample_type), geo.CATALOG_BULK_SEQ)
+        self.assertEqual(
+            geo.catalog_seq_type(
+                row, summary='We deconvolved bulk RNA-seq using an external single-cell RNA-seq reference dataset.',
+            ),
+            geo.CATALOG_BULK_SEQ,
+        )
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary='We generated single-cell RNA-seq data from the organoids.'),
+            geo.SINGLE_CELL_SEQ,
+        )
+
+    def test_catalog_polysome_profiling_allows_transcriptomic_rna_seq_libraries(self):
+        row = {'title': 'Study of translation in colon cancer cells'}
+        summary = 'We performed polysome profiling. Total and polysomal RNA were measured by RNA sequencing.'
+        sample_type = geo.sample_catalog_seq_type({'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic'})
+
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.UNKNOWN_SEQ)
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary, sample_seq_type=sample_type), geo.CATALOG_BULK_SEQ)
+        self.assertEqual(
+            geo.catalog_seq_type(row, summary='We performed polysome profiling.', sample_seq_type=sample_type),
+            geo.CATALOG_BULK_SEQ,
+        )
+        self.assertEqual(
+            geo.catalog_seq_type({**row, 'title': 'Study of translation [Ribo-seq]'},
+                                 summary=summary, sample_seq_type=sample_type),
+            geo.RIBO_SEQ,
+        )
+
+    def test_cage_library_selection_takes_precedence_over_generic_rna_seq(self):
+        sample = {'library_strategy': 'RNA-Seq', 'library_source': 'transcriptomic', 'library_selection': 'CAGE'}
+        self.assertEqual(geo.sample_catalog_seq_type(sample), 'CAGE')
+        row = {'title': 'Expression profiling [RNA-seq]', 'geo_overall_design': 'RNA-seq of cultured cells'}
+        self.assertEqual(geo.catalog_seq_type(row, sample_seq_type='CAGE'), 'CAGE')
+        row = {'title': 'Expression profiling', 'geo_overall_design': 'Samples collected after cage changes'}
+        self.assertEqual(geo.catalog_seq_type(row, sample_seq_type=geo.CATALOG_BULK_SEQ), geo.CATALOG_BULK_SEQ)
+
+    def test_catalog_uses_specific_library_strategies_as_fallback(self):
+        for strategy, expected in (
+            ('miRNA-Seq', 'mirna_seq'), ('ncRNA-Seq', 'ncrna_seq'),
+            ('ssRNA-seq', 'ssrna_seq'), ('RIP-Seq', 'rip_seq'), ('Hi-C', 'hi_c'),
+            ('OTHER', geo.UNKNOWN_SEQ), ('RNA-Seq', geo.UNKNOWN_SEQ), ('', geo.UNKNOWN_SEQ),
+        ):
+            with self.subTest(strategy=strategy):
+                sample_type = geo.sample_catalog_seq_type({'library_strategy': strategy})
+                self.assertEqual(sample_type, expected)
+                row = {'title': 'RNA expression profiling'}
+                self.assertEqual(geo.catalog_seq_type(row, sample_seq_type=sample_type), expected)
+        row = {'title': 'HITS-CLIP-seq of colorectal cancer cells'}
+        self.assertEqual(geo.catalog_seq_type(row, sample_seq_type='rip_seq'), 'hits_clip_seq')
+
+    def test_catalog_types_joint_rna_and_protein_assays_as_multiomics(self):
+        row = {'title': 'Profiling colonic tissue', 'geo_overall_design': 'We performed ExCITE-seq.'}
+        self.assertEqual(geo.catalog_seq_type(row), geo.MULTIOMICS_SEQ)
+        row['geo_overall_design'] = 'Single-cell RNA-seq with CITE-seq and V(D)J profiling.'
+        self.assertEqual(
+            geo.catalog_seq_type(row, sample_seq_type=geo.SINGLE_CELL_SEQ), geo.MULTIOMICS_SEQ,
+        )
+        row['geo_overall_design'] = 'Tissues were analyzed.'
+        self.assertEqual(geo.catalog_seq_type(row, summary='We applied ExCITE-seq.'), geo.MULTIOMICS_SEQ)
+        row = {'title': 'CITE-seq of sorted cells',
+               'geo_overall_design': 'Specimens were labeled with HTO antibodies before scRNA-seq.'}
+        self.assertEqual(geo.catalog_seq_type(row), geo.SINGLE_CELL_SEQ)
+        sample = {'library_strategy': 'OTHER', 'data_processing': 'Raw ADT counts. Library strategy: CITE-seq'}
+        self.assertEqual(geo.sample_catalog_seq_type(sample), geo.MULTIOMICS_SEQ)
+        sample['data_processing'] = 'Features include genes and HTO. Library strategy: CITE-seq'
+        self.assertEqual(geo.sample_catalog_seq_type(sample), geo.UNKNOWN_SEQ)
+        row = {'title': 'Multi-omic study of organoids', 'geo_overall_design': 'Bulk RNA-seq of organoids.'}
+        self.assertEqual(geo.catalog_seq_type(row), geo.CATALOG_BULK_SEQ)
+
+    def test_catalog_recognizes_gro_seq_from_study_fields(self):
+        for title, summary, design in (
+            ('GRO-seq of matched samples', '', 'Run-on experiment in cultured cells'),
+            ('Transcription profiling', 'We performed GROseq in cultured cells.', ''),
+            ('Transcription profiling', '', 'Global run-on sequencing of matched samples'),
+        ):
+            row = {'title': title, 'geo_overall_design': design}
+            with self.subTest(title=title, summary=summary, design=design):
+                self.assertEqual(
+                    geo.catalog_seq_type(row, summary=summary, sample_seq_type=geo.CATALOG_BULK_SEQ),
+                    'gro_seq',
+                )
+        self.assertEqual(
+            geo.catalog_seq_type({'title': 'ChRO-seq of matched samples'}),
+            'chro_seq',
+        )
+
+    def test_catalog_derives_labels_from_explicit_assay_names(self):
+        for row, summary, expected in (
+            ({'title': 'POINT-seq of cultured cells'}, '', 'point_seq'),
+            ({'title': 'Transcription profiling', 'geo_overall_design': 'We performed DRUG-seq.'}, '', 'drug_seq'),
+            ({'title': 'Transcription profiling'}, 'We used TT-seq.', 'tt_seq'),
+            ({'title': 'Transcription profiling on an Illumina Next-Seq'}, '', geo.UNKNOWN_SEQ),
+            ({'title': 'POINT-seq and TT-seq comparison'}, '', geo.UNKNOWN_SEQ),
+            ({'title': 'CITE-seq of cells'}, '', geo.MULTIOMICS_SEQ),
+        ):
+            with self.subTest(row=row, summary=summary):
+                self.assertEqual(geo.catalog_seq_type(row, summary=summary), expected)
+
+    def test_catalog_recognizes_drop_seq_as_single_cell_rna_seq(self):
+        for row, summary in (
+            ({'title': 'Drop-seq of colorectal cancer cells'}, None),
+            ({'title': 'Transcriptome landscape of DNA-damage response at single-cell resolution',
+              'geo_overall_design': 'A total of 10 Drop-seq experiments were run.'}, None),
+            ({'title': 'Expression profiling'}, 'Libraries were prepared with Drop-seq.'),
+        ):
+            with self.subTest(row=row, summary=summary):
+                self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.SINGLE_CELL_SEQ)
+
+    def test_sample_library_strategy_can_be_recovered_from_processing_notes(self):
+        sample = {'library_strategy': 'OTHER', 'library_source': 'transcriptomic',
+                  'data_processing': 'Reads were aligned.\nLibrary strategy: Transient transcriptome sequencing (TT-seq)'}
+        self.assertEqual(geo.sample_catalog_seq_type(sample), 'tt_seq')
+        self.assertEqual(
+            geo.catalog_seq_type({'title': 'Expression profiling'}, sample_seq_type=geo.sample_catalog_seq_type(sample)),
+            'tt_seq',
+        )
+        self.assertEqual(geo.sample_catalog_seq_type({**sample, 'library_strategy': 'RIP-Seq'}), 'rip_seq')
+        self.assertEqual(geo.sample_catalog_seq_type({**sample, 'library_source': 'transcriptomic single cell'}),
+                         geo.SINGLE_CELL_SEQ)
+        self.assertEqual(geo.sample_catalog_seq_type({**sample, 'data_processing': '*library strategy: GeoMx DSP (RNA-seq)'}),
+                         'spatial_transcriptomics')
+        self.assertEqual(geo.sample_catalog_seq_type({**sample, 'data_processing': 'Library strategy = RNA-Seq'}),
+                         geo.CATALOG_BULK_SEQ)
+        self.assertEqual(geo.sample_catalog_seq_type({**sample, 'data_processing': 'Reads were compared against TT-seq.'}),
+                         geo.UNKNOWN_SEQ)
+        ribo = {**sample, 'data_processing': 'Library strategy: Ribo-seq'}
+        self.assertEqual(geo.sample_catalog_seq_type(ribo), geo.RIBO_SEQ)
+        self.assertEqual(geo.sample_catalog_seq_type({**ribo, 'title': 'Disome-seq replicate 1'}), geo.UNKNOWN_SEQ)
+        self.assertEqual(geo.sample_catalog_seq_type({**ribo, 'title': 'Riboseq_RNA_APCdef_rep1'}), geo.UNKNOWN_SEQ)
+
+    def test_catalog_keeps_separate_assays_in_the_same_series(self):
+        row = {'title': 'Expression profiling of cultured cells',
+               'geo_overall_design': 'mRNA and small-RNA profiles were generated by deep sequencing.'}
+        summary = 'We performed RNA-Seq and small RNA-Seq. Small RNA-Seq detected differentially expressed miRNAs.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), 'rna_seq_bulk; mirna_seq')
+        self.assertEqual(geo.catalog_seq_type(row), 'rna_seq_bulk; small_rna_seq')
+        row['geo_overall_design'] += ' A second comparison used RNA-seq and ChRO-seq.'
+        self.assertEqual(geo.catalog_seq_type(row), 'rna_seq_bulk; small_rna_seq; chro_seq')
+        row['geo_overall_design'] = 'Bulk RNA-seq of cultured cells.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), geo.CATALOG_BULK_SEQ)
+
+        library_types = geo.combine_study_library_types({geo.CATALOG_BULK_SEQ, 'mirna_seq'})
+        self.assertEqual(geo.catalog_seq_type(row, sample_seq_type=library_types), 'rna_seq_bulk; mirna_seq')
+        self.assertEqual(
+            geo.combine_study_library_types({geo.CATALOG_BULK_SEQ, geo.SINGLE_CELL_SEQ}),
+            geo.UNKNOWN_SEQ,
+        )
+        row = {'title': 'Translation in cultured cells', 'geo_overall_design':
+               'Ribosome profiling and mRNA sequening of treated and control cells.'}
+        self.assertEqual(geo.catalog_seq_type(row), 'rna_seq_bulk; ribo_seq')
+        row['geo_overall_design'] = 'We performed mRNA sequencing with matched ribosome profiling.'
+        self.assertEqual(geo.catalog_seq_type(row), 'rna_seq_bulk; ribo_seq')
+        row['geo_overall_design'] = (
+            'Riboseq (samples titled Riboseq_Ribo*) and corresponding RNA-seq '
+            '(samples titled Riboseq_RNA*) were performed.'
+        )
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), 'rna_seq_bulk; ribo_seq')
+        row['title'] = 'Translation in cultured cells [Ribo-seq]'
+        self.assertEqual(geo.catalog_seq_type(row), geo.RIBO_SEQ)
+        self.assertEqual(geo.combine_study_library_types({geo.CATALOG_BULK_SEQ, geo.RIBO_SEQ}),
+                         'rna_seq_bulk; ribo_seq')
+
+    def test_catalog_recognizes_ribo_seq_pairs_in_summary_or_with_a_cited_protocol(self):
+        row = {'title': 'Gene expression changes in cultured cells'}
+        summary = 'We used RNA sequencing and ribosome profiling in cultured cells.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), 'rna_seq_bulk; ribo_seq')
+        row['geo_overall_design'] = summary + ' We followed previously published protocols.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), 'rna_seq_bulk; ribo_seq')
+        row['geo_overall_design'] = 'We reanalyzed previously published RNA sequencing and ribosome profiling data.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), geo.UNKNOWN_SEQ)
+
+    def test_catalog_keeps_additional_assays_in_mixed_studies(self):
+        long_read = {'library_strategy': 'OTHER', 'library_source': 'transcriptomic',
+                     'description': 'ONT long-read sequencing\ntranscript_counts.txt'}
+        sample_types = geo.combine_study_library_types({
+            geo.CATALOG_BULK_SEQ, 'amplicon_seq', geo.sample_catalog_seq_type(long_read),
+        })
+        self.assertEqual(geo.sample_catalog_seq_type({**long_read, 'library_source': 'genomic'}), geo.UNKNOWN_SEQ)
+        for design, sample_type, expected in (
+            ('We performed RNAseq in cultured cells, as well as Ribo-seq and disome-seq.',
+             geo.UNKNOWN_SEQ, 'rna_seq_bulk; disome_seq; ribo_seq'),
+            ('We performed paired-end RNA-seq and whole exome sequencing.',
+             geo.CATALOG_BULK_SEQ, 'rna_seq_bulk; whole_exome_seq'),
+            ('We generated bulk RNAseq and m6Aseq libraries and performed single cell RNAseq.',
+             geo.CATALOG_BULK_SEQ, 'rna_seq_bulk; merip_seq; single_cell_rna_seq'),
+            ('We performed mRNA-seq, ONT long-read sequencing, and polysome-seq.',
+             sample_types, 'rna_seq_bulk; amplicon_seq; long_read_rna_seq; polysome_seq'),
+        ):
+            with self.subTest(design=design):
+                row = {'title': 'Expression profiling', 'geo_overall_design': design}
+                self.assertEqual(geo.catalog_seq_type(row, summary=None, sample_seq_type=sample_type), expected)
+
+    def test_catalog_recognizes_assay_aliases_and_mislabeled_array(self):
+        row = {'title': 'Expression profiling [QuantSeq]'}
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), 'quant_seq')
+        row['title'] = 'Expression profiling'
+        row['geo_overall_design'] = 'RNA was isolated for Quantseq (RNA-seq).'
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), 'quant_seq')
+        row['geo_overall_design'] = 'SLAMseq of treated and control cells.'
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), 'slam_seq')
+        row['geo_overall_design'] = 'The lncRNAs were detected by microarray.'
+        row['geo_experiment_type'] = 'Expression profiling by high throughput sequencing; Non-coding RNA profiling by array'
+        self.assertEqual(geo.catalog_seq_type(row, summary=None), 'microarray')
+
+    def test_catalog_recognizes_pseudouridine_sequencing_from_assay_text(self):
+        for design in ('We used pseudouridine sequencing.', 'RNA \u03c8 modification sequencing was performed.',
+                       'We generated \u03c8 sequencing data.'):
+            with self.subTest(design=design):
+                row = {'title': 'RNA pseudouridylation in colorectal cancer', 'geo_overall_design': design}
+                self.assertEqual(geo.catalog_seq_type(row, summary=None), 'pseudouridine_seq')
+
+        row['geo_overall_design'] = 'Treatment: PRAISE.'
+        self.assertEqual(geo.catalog_seq_type(row), geo.UNKNOWN_SEQ)
+
+    def test_catalog_keeps_mirna_seq_when_conclusion_uses_generic_rna_seq(self):
+        row = {'title': 'Next generation sequencing of cultured cells'}
+        conclusion = ' Conclusions: RNA-seq technology revealed differences between the cell lines.'
+        summary = 'Methods: We prepared a miRNA sequencing library.' + conclusion
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary, sample_seq_type=geo.CATALOG_BULK_SEQ),
+                         'mirna_seq')
+        self.assertEqual(geo.catalog_text_seq_type('we performed mirna sequencing (rna seq)'), 'mirna_seq')
+        summary = 'Methods: We performed mRNA sequencing and miRNA sequencing.' + conclusion
+        self.assertEqual(geo.catalog_seq_type(row, summary=summary), 'rna_seq_bulk; mirna_seq')
+
+    def test_catalog_uses_geo_array_type_when_assay_remains_unresolved(self):
+        row = {'title': 'Expression profiling of colorectal tissues'}
+        for experiment_type in (
+            'Expression profiling by array',
+            'Non-coding RNA profiling by array',
+            'Genome variation profiling by genome tiling array',
+        ):
+            with self.subTest(experiment_type=experiment_type):
+                row['geo_experiment_type'] = experiment_type
+                self.assertEqual(geo.catalog_seq_type(row), 'microarray')
+                self.assertEqual(geo.catalog_seq_type(row, summary='We performed single-cell RNA-seq.'),
+                                 geo.SINGLE_CELL_SEQ)
+        row['geo_experiment_type'] = 'Non-coding RNA profiling by high throughput sequencing'
+        self.assertEqual(geo.catalog_seq_type(row), geo.UNKNOWN_SEQ)
 
     def test_seq_type_backfill_preserves_rows_and_reuses_protocols(self):
         samples = ('^SAMPLE = GSM1\n!Sample_title = sample1\n'

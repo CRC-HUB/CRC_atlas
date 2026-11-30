@@ -1,834 +1,824 @@
 ﻿source,target,similarity,distance,shared_terms
+GSE289746,GSE288560,1.0,-0.0,mss msi; dr5; msi; oba01; dr5 targeting
 GSE154752,GSE154753,1.0,-0.0,cancer selective; novel natural; selective; natural; selective cytotoxicity
 GSE154752,GSE154754,1.0,-0.0,cancer selective; novel natural; selective; natural; selective cytotoxicity
 GSE154753,GSE154754,1.0,-0.0,cancer selective; novel natural; selective; natural; selective cytotoxicity
-GSE289746,GSE288560,1.0,0.0,mss msi; dr5; msi; oba01; dr5 targeting
-GSE246626,GSE246627,0.985039,0.014961,methionine; niacin; tryptophan; mice; tryptophan niacin
-GSE256049,GSE256061,0.977614,0.022386,methionine; niacin; tryptophan; tryptophan niacin; animal
-GSE246626,GSE256061,0.977558,0.022442,methionine; niacin; tryptophan; mice; tryptophan niacin
-GSE279151,GSE279150,0.974797,0.025203,pp1; tt seq; tt; vol; transcription promoting
-GSE246627,GSE256061,0.964066,0.035934,methionine; niacin; tryptophan; mice; tryptophan niacin
-GSE246626,GSE256049,0.962445,0.037555,methionine; niacin; mice; tryptophan; tryptophan niacin
-GSE86562,GSE86563,0.961309,0.038691,ffpe; ff; signature ff; ras pathway; pathway activation
-GSE311016,GSE312098,0.957119,0.042881,trop2; immu132; perk; advanced colorectal; catenin signaling
-GSE86562,GSE86564,0.953779,0.046221,ffpe; ff; signature ff; ras pathway; pathway activation
-GSE246627,GSE256049,0.949143,0.050857,methionine; niacin; mice; tryptophan; tryptophan niacin
-GSE254832,GSE254833,0.945189,0.054811,versus innately; silencing sensitive; sensitive versus; response regulation; regulation kras
-GSE283752,GSE254832,0.943391,0.056609,versus innately; silencing sensitive; sensitive versus; response regulation; regulation kras
-GSE77032,GSE77034,0.939747,0.060253,vitamin aza; cells vitamin; untreated cells; compared untreated; cdr combination
-GSE86563,GSE86564,0.937852,0.062148,ffpe; ff; signature ff; ras pathway; pathway activation
-GSE274027,GSE274028,0.936615,0.063385,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
-GSE269880,GSE269881,0.936611,0.063389,tretinoin; encorafenib binimetinib; binimetinib; encorafenib; tretinoin synergistically
-GSE235917,GSE235919,0.93322,0.06678,tremelimumab chemotherapy; tremelimumab; ras mutated; phase 1b; mutated metastatic
-GSE283752,GSE254833,0.930748,0.069252,versus innately; silencing sensitive; sensitive versus; response regulation; regulation kras
-GSE250117,GSE250118,0.930649,0.069351,kras inhibition; transcriptional performance; performance colorectal; organization transcriptional; inhibition impacts
-GSE237458,GSE237459,0.927429,0.072571,sympk; terminate extragenic; terminate; synergizes symplekin; symplekin pnuts
-GSE282967,GSE274150,0.925215,0.074785,hj; rnasea free; rnasea; derivative hj; data novel
-GSE242091,GSE240900,0.922852,0.077148,mnps; phagocytes mnps; phagocytes; mononuclear phagocytes; mnps single
-GSE146310,GSE146311,0.918743,0.081257,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE280383,GSE280384,0.916603,0.083397,plasma; seq plasma; vesicles unique; used liquid; unique cargo
-GSE146310,GSE146312,0.912281,0.087719,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE249954,GSE250118,0.910712,0.089288,kras inhibition; transcriptional performance; performance colorectal; organization transcriptional; inhibition impacts
-GSE123957,GSE123958,0.909346,0.090654,mitotic; mta1; synchronized; tumorigenesis orchestrating; transition tumorigenesis
-GSE236690,GSE236688,0.906529,0.093471,tracking increasing; tracking; potential different; patterns tracking; increasing metastatic
-GSE262672,GSE262670,0.904704,0.095296,tool stratification; tool; stratification colorectal; stratification; samples march2024
-GSE278406,GSE278405,0.903625,0.096375,sic; trem1 mono; trem1; tissue infiltration; radiotherapy rectal
-GSE274076,GSE274079,0.903011,0.096989,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
-GSE262671,GSE262670,0.900206,0.099794,tool stratification; tool; stratification colorectal; stratification; samples march2024
-GSE280254,GSE280367,0.899389,0.100611,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
-GSE249954,GSE250117,0.898941,0.101059,kras inhibition; transcriptional performance; performance colorectal; organization transcriptional; inhibition impacts
-GSE150716,GSE150717,0.892179,0.107821,zmat3 splicing; variants crc; splicing oncogenic; regulator inhibits; protein zmat3
-GSE274027,GSE274079,0.890642,0.109358,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
-GSE274027,GSE274076,0.883095,0.116905,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
-GSE233354,GSE233356,0.882853,0.117147,trna; trmt6 mediated; translational checkpoint; serves translational; modification serves
-GSE185744,GSE185745,0.880217,0.119783,sox9; sox9 blocks; program mediated; mediated sox9; like program
-GSE289424,GSE289214,0.87374,0.12626,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE146311,GSE146312,0.87334,0.12666,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE281918,GSE281917,0.871746,0.128254,mucinous colorectal; mucinous; ca usa; molecular characteristics; identify molecular
-GSE312194,GSE312195,0.86439,0.13561,suppression protein; mtor associated; induces axin1; cancer mtor; axin1 loss
-GSE227379,GSE227609,0.864102,0.135898,senescence colorectal; reversing persistent; reversing; persistent endoplasmic; inositol hexaphosphate
-GSE264718,GSE264499,0.863836,0.136164,widespread termination; termination mammalian; rich dna; mammalian rna; ii rich
-GSE266745,GSE266748,0.863153,0.136847,gata6; regulator gene; novel regulator; genome colorectal; gene gata6
-GSE189212,GSE205787,0.860813,0.139187,profile ras; derived spheroids; spheroid lines; raf wild; ras raf
-GSE179462,GSE201363,0.859702,0.140298,dbc1; writers kmt2d; writers; regulator enhancer; positive regulator
-GSE338052,GSE338053,0.857974,0.142026,yy1; yy1 p53; yy1 dkk4; sensitivity yy1; p53 yy1
-GSE274028,GSE274079,0.853747,0.146253,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
-GSE154927,GSE154930,0.852629,0.147371,underlies local; plasticity underlies; local invasion; invasion distant; distant metastasis
-GSE262672,GSE262671,0.852187,0.147813,tool stratification; tool; stratification colorectal; stratification; samples march2024
-GSE243260,GSE243262,0.852124,0.147876,transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9; ints11
-GSE233356,GSE233358,0.850628,0.149372,trmt6 mediated; translational checkpoint; serves translational; modification serves; mediated trna
-GSE116631,GSE149370,0.850265,0.149735,brafv600e; caco2; synthetically lethal; synthetically; shsfpq
-GSE274028,GSE274076,0.846512,0.153488,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
-GSE161083,GSE182465,0.834718,0.165282,pou5f1b; transposon activated; pou5f1b promotes; activated pou5f1b; transposon
-GSE300623,GSE300621,0.832219,0.167781,qqx; dtp; underlying folfoxiri; tumors qqx; insight mechanisms
-GSE282048,GSE276573,0.826424,0.173576,transduced colorectal; ornithine decarboxylase; ornithine; extended application; enrichment ornithine
-GSE233354,GSE233358,0.823257,0.176743,trna; trmt6 mediated; translational checkpoint; serves translational; modification serves
-GSE207419,GSE228291,0.817851,0.182149,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
-GSE289583,GSE289582,0.817245,0.182755,underlie efficacy; underlie; tumor features; regorafenib ipilimumab; mss metastatic
-GSE266747,GSE266748,0.81296,0.18704,gata6; regulator gene; novel regulator; genome colorectal; gene gata6
-GSE254956,GSE211267,0.808228,0.191772,shtrim21; wt shtrim21; genes wt; analysis differentially; expressed genes
-GSE125248,GSE125250,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125248,GSE125251,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125248,GSE125252,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125250,GSE125251,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125250,GSE125252,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125251,GSE125252,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125247,GSE125248,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125247,GSE125250,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125247,GSE125251,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE125247,GSE125252,0.80399,0.19601,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
-GSE243262,GSE243265,0.801853,0.198147,transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9; ints11
-GSE289482,GSE289424,0.801391,0.198609,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE186587,GSE218999,0.7934,0.2066,plasma multi; omics nucleic; landscape gastrointestinal; gastrointestinal cancer; acid landscape
-GSE308548,GSE308582,0.790676,0.209324,monocytes; program encountering; monocytes acquire; il1b program; il1b
-GSE243260,GSE243265,0.789587,0.210413,transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9; ints11
-GSE207417,GSE228293,0.788726,0.211274,coding; wdr82; zc3h4; zc3h4 ars2; wdr82 coordinate
-GSE266745,GSE266747,0.78773,0.21227,gata6; regulator gene; novel regulator; genome colorectal; gene gata6
-GSE50760,GSE80606,0.785916,0.214084,study rna; profiling study; usa according; ca usa; ca
-GSE243262,GSE243264,0.781899,0.218101,ints11; transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9
-GSE288874,GSE287585,0.780837,0.219163,initiating cells; cics; cancer initiating; initiating; susceptibiliy immune
-GSE171543,GSE171560,0.772633,0.227367,cells escape; late apoptosis; escape late; late; escape
-GSE274325,GSE274326,0.772532,0.227468,migration rna; stabilization collective; preventing tight; preventing; modulates colorectal
-GSE119866,GSE129950,0.771981,0.228019,lncrna; transcription modification; stabilizing specifying; specifying transcription; specifying
-GSE217758,GSE232209,0.771435,0.228565,treated tankyrase; tankyrase inhibitors; tankyrase; expression data; derived cells
-GSE237624,GSE237623,0.770112,0.229888,induction; prodifferantiation; induction cdx2; differentiation therapy; cdx2 differentiation
-GSE243260,GSE243264,0.769938,0.230062,ints11; transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9
-GSE289482,GSE289214,0.769674,0.230326,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE144001,GSE144004,0.766275,0.233725,giardia; human caco; wb trohozoites; trohozoites; intestinalis wb
-GSE280254,GSE280383,0.762238,0.237762,diagnostics mirna; mirna; vesicles unique; used liquid; unique cargo
-GSE243264,GSE243265,0.761516,0.238484,ints11; transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9
-GSE338309,GSE338197,0.759039,0.240961,pabpc; replacement; variant; pabpc1; using degron
-GSE146310,GSE146314,0.75434,0.24566,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE283029,GSE282967,0.753872,0.246128,rnasea free; rnasea; group treated; free pipette; free
-GSE305020,GSE305039,0.748386,0.251614,ckap2l; stat3 areg; smoking promotes; egfr axis; ckap2l stat3
-GSE280367,GSE280384,0.746359,0.253641,diagnostics rna; vesicles unique; used liquid; unique cargo; secrete vesicles
-GSE203518,GSE203519,0.745825,0.254175,splicing cdc14b; spindle dynamics; matrin3 regulates; matrin3; dynamics controlling
-GSE297603,GSE297595,0.739429,0.260571,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
-GSE283029,GSE274150,0.734195,0.265805,rnasea free; rnasea; group treated; free pipette; free
-GSE237625,GSE237623,0.731399,0.268601,induction; prodifferantiation; induction cdx2; differentiation therapy; cdx2 differentiation
-GSE145428,GSE145429,0.72983,0.27017,therapeutic outcome; targeting fibroblasts; stiffness targeting; reducing metastases; metastases stiffness
-GSE237625,GSE237624,0.727885,0.272115,induction; prodifferantiation; induction cdx2; differentiation therapy; cdx2 differentiation
-GSE281509,GSE281504,0.72716,0.27284,cd4; cite seq; cite; seq cd4; runx2 bhlhe40
-GSE267502,GSE267501,0.72605,0.27395,inhibitor p53; polymerase inhibitor; adenocarcinoma cells; colon adenocarcinoma; hct116 colon
-GSE146313,GSE146314,0.726028,0.273972,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE314194,GSE289971,0.725741,0.274259,suppresses anti; rna accumulation; methylation suppresses; inhibiting double; cancers inhibiting
-GSE146310,GSE146313,0.720968,0.279032,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE77031,GSE77032,0.714393,0.285607,untreated cells; compared untreated; cdr combination; cdr; aza cdr
-GSE112565,GSE112568,0.713127,0.286873,signaling colon; profiling estrogen; estrogen signaling; line crc; estrogen
-GSE297054,GSE333618,0.71018,0.28982,tumor architecture; heterogeneity evolves; evolves tumor; evolves; disease outcome
-GSE278412,GSE171543,0.695892,0.304108,late apoptosis; escape late; late; escape; apoptosis
-GSE207419,GSE207420,0.691728,0.308272,ars2; zc3h4; coding; zc3h4 ars2; wdr82 coordinate
-GSE287741,GSE268709,0.691695,0.308305,kat2a; kat2a knockdown; crispri based; crc 3d; based kat2a
-GSE146311,GSE146313,0.690193,0.309807,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE274321,GSE274325,0.688214,0.311786,stabilization collective; preventing tight; preventing; modulates colorectal; metastasis preventing
-GSE256268,GSE259422,0.687514,0.312486,plasma extracellular; vesicles enables; transcriptome molecular; specific transcriptome; reliable annotation
-GSE207418,GSE207420,0.687266,0.312734,ars2; zc3h4; coding; zc3h4 ars2; wdr82 coordinate
-GSE146311,GSE146314,0.686371,0.313629,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE146312,GSE146313,0.685339,0.314661,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE207417,GSE207420,0.684242,0.315758,ars2; coding; zc3h4; wdr82; zc3h4 ars2
-GSE207418,GSE207419,0.683836,0.316164,zc3h4; coding; zc3h4 ars2; wdr82 coordinate; wdr82
-GSE146312,GSE146314,0.681544,0.318456,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
-GSE290001,GSE290002,0.681518,0.318482,selectivity; cdk8; selectivity activity; inhibitor selectivity; confirmation cdk8
-GSE207417,GSE207419,0.68088,0.31912,coding; zc3h4; wdr82; zc3h4 ars2; wdr82 coordinate
-GSE207417,GSE207418,0.675571,0.324429,coding; zc3h4; wdr82; zc3h4 ars2; wdr82 coordinate
-GSE77031,GSE77034,0.675229,0.324771,untreated cells; compared untreated; cdr combination; cdr; aza cdr
-GSE300639,GSE200272,0.674963,0.325037,treated rko; cells transcriptomes; analysis control; rko cells; rko
-GSE280367,GSE280383,0.664884,0.335116,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
-GSE50760,GSE107422,0.661797,0.338203,profiling study; usa according; ca usa; ca; according manufacturer
-GSE222202,GSE222300,0.661317,0.338683,targeted immunotherapies; provides clinical; profiling provides; molecular profiling; insights targeted
-GSE280254,GSE280384,0.66078,0.33922,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
-GSE309233,GSE309346,0.658553,0.341447,signaling nodes; plasticity cancer; pi3k mapk; nodes divergent; mapk signaling
-GSE207420,GSE228291,0.657162,0.342838,ars2; coding; zc3h4; zc3h4 ars2; wdr82 coordinate
-GSE168602,GSE183859,0.656881,0.343119,selumetinib; ccnb1; profiling treatment; cells selumetinib; stained
-GSE287252,GSE254956,0.656138,0.343862,genes wt; analysis differentially; rko cells; rko; expressed genes
-GSE278412,GSE171560,0.656033,0.343967,late apoptosis; escape late; late; escape; apoptosis
-GSE278103,GSE249536,0.654918,0.345082,uhrf1; aid; dnmt1; uhrf1 aid; dnmt1 aid
-GSE285503,GSE285505,0.653268,0.346732,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
-GSE311632,GSE311338,0.652432,0.347568,peristaltic; peristaltic forces; forces drive; drive tumor; forces
-GSE211831,GSE218999,0.650798,0.349202,plasma multi; omics nucleic; landscape gastrointestinal; gastrointestinal cancer; acid landscape
-GSE288874,GSE287597,0.650454,0.349546,initiating cells; cancer initiating; initiating; responses rna; susceptibiliy immune
-GSE186587,GSE211831,0.645075,0.354925,plasma; plasma multi; omics nucleic; landscape gastrointestinal; gastrointestinal cancer
-GSE289481,GSE289214,0.643343,0.356657,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE80606,GSE107422,0.643203,0.356797,profiling study; usa according; ca usa; ca; according manufacturer
-GSE207420,GSE228293,0.642398,0.357602,ars2; coding; zc3h4; zc3h4 ars2; wdr82 coordinate
-GSE105094,GSE110649,0.641227,0.358773,hke3; tgf alpha; stimulation tgf; alpha; stimulation
-GSE236692,GSE236691,0.640314,0.359686,e3; cc14; knock clone; e3 colon; cc14 primary
-GSE274321,GSE274326,0.639354,0.360646,stabilization collective; preventing tight; preventing; modulates colorectal; metastasis preventing
-GSE297602,GSE297595,0.636795,0.363205,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
-GSE189486,GSE189558,0.634244,0.365756,wt overexpression; oe colorectal; wildtype wt; overexpression oe; oe
-GSE255300,GSE207949,0.631013,0.368987,regulatory chromatin; rebalancing gene; rebalancing; promotes rebalancing; global decay
-GSE159351,GSE215815,0.63032,0.36968,glucose deprivation; glucose; deprivation induced; deprivation; induced gene
-GSE207418,GSE228291,0.628781,0.371219,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
-GSE207417,GSE228291,0.626682,0.373318,coding; wdr82; zc3h4; zc3h4 ars2; wdr82 coordinate
-GSE224869,GSE224870,0.62157,0.37843,dab2ip; effects dab2ip; effects; using ngs; selection recovery
-GSE327329,GSE326794,0.620656,0.379344,fbxw7; igf2bp3; stabilization m6a; refractoriness fbxw7; refractoriness
-GSE201660,GSE201778,0.619027,0.380973,vcp; vcp gene; progression hct116; expression colorectal; cancer progression
-GSE289214,GSE289024,0.618216,0.381784,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE161083,GSE182466,0.61726,0.38274,pou5f1b; transposon activated; pou5f1b promotes; activated pou5f1b; transposon
-GSE311262,GSE151069,0.616777,0.383223,engineered; nod; 3d engineered; derived xenograft; xenograft
-GSE207419,GSE228293,0.61209,0.38791,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
-GSE228260,GSE216380,0.611096,0.388904,tcf transcription; tcf; targeting catenin; study helicon; peptide targeting
-GSE223118,GSE223119,0.606279,0.393721,cysteine; reprogramming crucial; metabolism reprogramming; induced cysteine; hypoxia induced
-GSE207418,GSE228293,0.60568,0.39432,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
-GSE101386,GSE154646,0.601047,0.398953,various colon; analysis various; various; tet2; tet2 encodes
-GSE120065,GSE121454,0.599237,0.400763,transcriptome portrait; portrait colorectal; portrait; organoid single; comprehensive transcriptome
-GSE228291,GSE228293,0.598999,0.401001,coding; zc3h4 ars2; wdr82 coordinate; wdr82; termination opposed
-GSE270765,GSE270767,0.597596,0.402404,program epidermal; keratinocyte; healing program; epidermal keratinocyte; disseminated tumor
-GSE289424,GSE289024,0.59694,0.40306,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE292288,GSE206515,0.596218,0.403782,iκbα; κb independent; separation function; separation; reveal nf
-GSE128465,GSE139406,0.593788,0.406212,mrna splicing; regulates mrna; 116 stably; orf; hct 116
-GSE289481,GSE289424,0.58894,0.41106,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE253120,GSE253012,0.587713,0.412287,zones cancer; zones; widespread transcriptional; transcriptional readthrough; replication zones
-GSE244968,GSE247632,0.585861,0.414139,cancerous tissues; tissues corresponding; corresponding non; non cancerous; cancerous
-GSE282212,GSE267502,0.582135,0.417865,polymerase inhibitor; rna polymerase; polymerase; inhibitor; microm bmh
-GSE182465,GSE182466,0.581752,0.418248,pou5f1b; transposon activated; pou5f1b promotes; activated pou5f1b; transposon
-GSE282212,GSE267501,0.575886,0.424114,polymerase inhibitor; rna polymerase; polymerase; inhibitor; microm bmh
-GSE308653,GSE308699,0.57509,0.42491,yap driven; therapies metastatic; tead induced; stemness tead; resistance krasg12c
-GSE251666,GSE251665,0.572165,0.427835,utr spliced; spliced transcripts; expression utr; spliced; utr
-GSE297603,GSE297602,0.568892,0.431108,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
-GSE216381,GSE216380,0.562303,0.437697,tcf transcription; tcf; targeting catenin; study helicon; peptide targeting
-GSE248867,GSE249870,0.552741,0.447259,tnf; tnf induced; induced ht; cells apoptosis; apoptosis
-GSE289482,GSE289024,0.550608,0.449392,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE272487,GSE272488,0.549909,0.450091,supermeres; cell supermeres; secreted carriers; extracellular small; carriers extracellular
-GSE297604,GSE297602,0.549492,0.450508,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
-GSE287252,GSE211267,0.548835,0.451165,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
-GSE277845,GSE211267,0.545901,0.454099,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
-GSE297604,GSE297595,0.545857,0.454143,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
-GSE125453,GSE189194,0.544862,0.455138,martx; martx toxin; toxin; vibrio; effector
-GSE289482,GSE289481,0.544431,0.455569,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE200129,GSE200130,0.542727,0.457273,revealing harnessing; revealing; metastases engineered; harnessing cd39; engineered cells
-GSE287585,GSE287597,0.542299,0.457701,initiating cells; cancer initiating; initiating; susceptibiliy immune; susceptibiliy
-GSE289480,GSE289214,0.536262,0.463738,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE114012,GSE114013,0.533281,0.466719,identifying; kit; using deseq; truseq library; tested using
-GSE312194,GSE312196,0.530328,0.469672,suppression protein; mtor associated; induces axin1; cancer mtor; axin1 loss
-GSE312195,GSE312196,0.525644,0.474356,suppression protein; mtor associated; induces axin1; cancer mtor; axin1 loss
-GSE289480,GSE289424,0.525356,0.474644,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE254956,GSE277845,0.523215,0.476785,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
-GSE300639,GSE85522,0.522312,0.477688,cells transcriptomes; analysis control; rko cells; rko; transcriptomes
-GSE85522,GSE200272,0.522312,0.477688,cells transcriptomes; analysis control; rko cells; rko; transcriptomes
-GSE216380,GSE216379,0.522108,0.477892,helicon; tcf transcription; tcf; targeting catenin; study helicon
-GSE297604,GSE297603,0.5191,0.4809,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
-GSE287252,GSE277845,0.515963,0.484037,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
-GSE228260,GSE216381,0.51504,0.48496,tcf transcription; tcf; targeting catenin; study helicon; peptide targeting
-GSE289217,GSE289213,0.513485,0.486515,alterations gene; profiling induced; alterations; knockdown hct116; knockdown
-GSE278411,GSE236692,0.503577,0.496423,e3; clone e3; clone; primary culture; cells primary
-GSE301000,GSE282212,0.501783,0.498217,inhibitor hct116; polymerase inhibitor; rna polymerase; polymerase; inhibitor
-GSE289482,GSE289480,0.500864,0.499136,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE56788,GSE57871,0.496325,0.503675,vorinostat; vorinostat resistant; following gene; analysis vorinostat; gene knockdown
-GSE150523,GSE150524,0.494175,0.505825,treated cells; reporter cells; nmd reporter; hours replicates; hct116 nmd
-GSE236692,GSE236688,0.493443,0.506557,cc14; cc14 primary; cancer cc14; primary culture; culture
-GSE289481,GSE289024,0.482013,0.517987,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE250117,GSE254833,0.476694,0.523306,cells ls174t; ls174t; kras; silenced cells; kras inhibition
-GSE186791,GSE210045,0.473923,0.526077,mettl14 knockdown; control mettl14; mettl14; seq control; profiling rna
-GSE149783,GSE149867,0.468111,0.531889,regulated genes; genes colorectal; regulated; sirna; sirna transfection
-GSE254009,GSE253012,0.467436,0.532564,nelf; zones cancer; zones; widespread transcriptional; transcriptional readthrough
-GSE216381,GSE216379,0.463562,0.536438,helicon; tcf transcription; tcf; targeting catenin; study helicon
-GSE300639,GSE98508,0.46234,0.53766,treated rko; analysis control; rko; transcriptomes; generation sequencing
-GSE98508,GSE200272,0.46234,0.53766,treated rko; analysis control; rko; transcriptomes; generation sequencing
-GSE278412,GSE278411,0.4596,0.5404,clone; primary culture; illumina 2500; 2500 machine; using illimina
-GSE236692,GSE171543,0.458135,0.541865,cc14; cells cc14; 4000 machine; colon cancer; harvested total
-GSE160515,GSE182830,0.457509,0.542491,retention analysis; expression intron; retention; intron retention; human cells
-GSE289481,GSE289480,0.456714,0.543286,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE336415,GSE336416,0.456432,0.543568,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE278411,GSE236691,0.456002,0.543998,e3; clone e3; clone; primary culture; ko
-GSE196006,GSE251845,0.455324,0.544676,onset colorectal; early onset; onset; early; tumors patient
-GSE336319,GSE336415,0.450013,0.549987,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE281917,GSE50760,0.449652,0.550348,ca usa; ca; usa; illumina ca; usa according
-GSE283752,GSE250118,0.448733,0.551267,kras; silenced cells; cells sw480; kras inhibition; silenced
-GSE254009,GSE253120,0.444348,0.555652,nelf; zones cancer; zones; widespread transcriptional; transcriptional readthrough
-GSE228260,GSE216379,0.442705,0.557295,helicon; tcf transcription; tcf; targeting catenin; study helicon
-GSE249954,GSE254832,0.442467,0.557533,kras; silenced cells; kras inhibition; silenced; cells hct116
-GSE190350,GSE201344,0.439666,0.560334,hrt18 cells; hrt18; a549; throughput sequencing; cells infected
-GSE250118,GSE254832,0.439043,0.560957,kras; silenced cells; kras inhibition; silenced; different
-GSE85522,GSE98508,0.438659,0.561341,analysis control; rko; transcriptomes; generation sequencing; sequencing analysis
-GSE250118,GSE254833,0.437181,0.562819,kras; silenced cells; kras inhibition; silenced; ls174t
-GSE250117,GSE254832,0.436073,0.563927,kras; silenced cells; kras inhibition; silenced; ls174t
-GSE236691,GSE236688,0.434839,0.565161,cc14; cc14 primary; cancer cc14; primary culture; culture
-GSE236688,GSE171543,0.432226,0.567774,cc14; 4000 machine; using illimina; illimina truseq; illimina
-GSE165900,GSE201344,0.431875,0.568125,shaan virus; shaan; infected shaan; hrt18; virus
-GSE302902,GSE302900,0.431726,0.568274,density neutrophils; neutrophils; density; neutrophils hdns; high density
-GSE336415,GSE336417,0.430809,0.569191,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE281918,GSE50760,0.425025,0.574975,ca usa; ca; usa; illumina ca; usa according
-GSE278411,GSE171560,0.423821,0.576179,illumina 2500; 2500 machine; using illimina; illimina truseq; illimina
-GSE278411,GSE236688,0.423735,0.576265,primary culture; culture; using illimina; illimina truseq; illimina
-GSE249954,GSE254833,0.422103,0.577897,kras; silenced cells; kras inhibition; silenced; ls174t
-GSE140792,GSE179294,0.420711,0.579289,knockdown colorectal; identification differential; differential expressed; identification; expressed genes
-GSE283752,GSE250117,0.420621,0.579379,kras; silenced cells; kras inhibition; silenced; ls174t
-GSE278411,GSE236690,0.420048,0.579952,primary culture; culture; using illimina; illimina truseq; illimina
-GSE78459,GSE78684,0.419469,0.580531,seq ht; ht 29; 29; ht; www encodeproject
-GSE278411,GSE171543,0.418579,0.581421,using illimina; illimina truseq; illimina; truseq protocols; triplicates libraries
-GSE281917,GSE80606,0.417845,0.582155,ca usa; ca; usa; illumina ca; usa according
-GSE342379,GSE310477,0.415336,0.584664,taf10; reverses colon; regulator reverses; normal like; inhibition corrupted
-GSE280312,GSE280315,0.414215,0.585785,cycles; cycles read; 10 cycles; using high; definition spatial
-GSE278412,GSE236692,0.412914,0.587086,clone; cc14; primary culture; harvested total; truseq protocols
-GSE236690,GSE171543,0.412848,0.587152,4000 machine; using illimina; illimina truseq; illimina; truseq protocols
-GSE281918,GSE80606,0.412785,0.587215,ca usa; ca; usa; colorectal cancers; illumina ca
-GSE336415,GSE336564,0.412499,0.587501,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE267911,GSE246781,0.409947,0.590053,olaparib; kat2b; sensitivity colorectal; sensitivity; versus olaparib
-GSE283752,GSE249954,0.408898,0.591102,kras; silenced cells; kras inhibition; silenced; different
-GSE236692,GSE171560,0.402029,0.597971,cc14; cells cc14; colon cancer; harvested total; truseq protocols
-GSE278412,GSE236688,0.401887,0.598113,primary culture; cc14; metastatic; using illimina; illimina truseq
-GSE281917,GSE107422,0.401247,0.598753,ca usa; ca; usa; illumina ca; usa according
-GSE236692,GSE236690,0.40054,0.59946,primary culture; culture; primary; 4000 machine; clonal
-GSE281918,GSE107422,0.397839,0.602161,ca usa; ca; usa; colorectal cancers; illumina ca
-GSE289480,GSE289024,0.395998,0.604002,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
-GSE336319,GSE336564,0.39115,0.60885,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE278412,GSE236690,0.384223,0.615777,primary culture; metastatic; using illimina; illimina truseq; illimina
-GSE280314,GSE280315,0.383666,0.616334,ffpe tissue; sections; using high; definition spatial; characterization immune
-GSE236691,GSE171543,0.382024,0.617976,cc14; cells cc14; 4000 machine; colon cancer; truseq protocols
-GSE236688,GSE171560,0.380567,0.619433,cc14; using illimina; illimina truseq; illimina; truseq protocols
-GSE245351,GSE127934,0.37777,0.62223,anova; methods; followed; wheeler aligner; wheeler
-GSE336319,GSE336416,0.374848,0.625152,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE336416,GSE336564,0.365065,0.634935,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE280313,GSE280315,0.363042,0.636958,spatial; spatial gene; visium; using high; definition spatial
-GSE284806,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284818,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284818,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284821,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284821,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284821,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284827,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284827,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284827,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284827,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284831,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284831,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284831,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284831,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284831,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284858,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284858,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284858,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284858,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284858,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284870,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284870,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284870,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284870,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284870,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284874,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284874,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284874,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284874,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284874,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284880,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284880,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284880,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284880,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284880,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284883,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284883,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284883,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284883,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284883,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284885,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284885,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284885,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284885,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284885,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284890,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284890,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284890,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284890,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284890,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284895,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284895,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284895,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284895,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284895,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284906,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284906,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284906,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284906,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284906,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284964,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284964,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284964,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284964,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284964,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284970,GSE175056,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284970,GSE284806,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284970,GSE284818,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284970,GSE284821,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE284970,GSE284827,0.361852,0.638148,seq hct116; total rna; total; www encodeproject; org
-GSE78195,GSE144002,0.360537,0.639463,sequencing facilitates; facilitates quantitative; quantitative analysis; analysis colorectal; facilitates
-GSE274061,GSE188711,0.359704,0.640296,sided; sided colorectal; left sided; right; right sided
-GSE169211,GSE190435,0.358419,0.641581,analysis wild; sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates
-GSE126504,GSE144002,0.356314,0.643686,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE141805,GSE191257,0.355033,0.644967,nucleatum; fusobacterium nucleatum; fusobacterium; colorectal carcinogenesis; carcinogenesis
-GSE132008,GSE144164,0.354805,0.645195,sgrnas; sgrnas used; sgrnas sgrnas; received lentivirus; lentivirus cas9
-GSE236691,GSE236690,0.353118,0.646882,primary culture; culture; primary; 4000 machine; clonal
-GSE268709,GSE246881,0.350876,0.649124,kat2a; transcriptomic changes; transduction sgrna; performed biologically; kat2a experiment
-GSE333925,GSE189212,0.340747,0.659253,raf wild; ras raf; raf; spheroid lines; ras
-GSE247502,GSE169211,0.338604,0.661396,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE159351,GSE216006,0.333225,0.666775,induced gene; induced; expression genome; wide expression; genome wide
-GSE280311,GSE280313,0.33162,0.66838,spatial; using high; definition spatial; characterization immune; spatial profiling
-GSE336319,GSE336417,0.330847,0.669153,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE273567,GSE288951,0.330745,0.669255,underlies poor; secretory iga; prognosis fusobacterium; infected colorectal; iga dysfunction
-GSE287741,GSE246881,0.330465,0.669535,kat2a; transcriptomic changes; transduction sgrna; performed biologically; kat2a experiment
-GSE333925,GSE205787,0.327079,0.672921,raf wild; ras raf; raf; spheroid lines; ras
-GSE294300,GSE261012,0.325368,0.674632,profiles cells; cell gene; scrna seq; scrna; cells primary
-GSE171611,GSE173549,0.323446,0.676554,fusobacterium nucleatum; nucleatum; fusobacterium; nucleatum promotes; axis
-GSE312983,GSE333907,0.323301,0.676699,early onset; onset; onset colorectal; early; www ncbi
-GSE302922,GSE302921,0.323175,0.676825,trial encorafenib; stable brafv600e; nivolumab microsatellite; cetuximab nivolumab; cancer dataset
-GSE180282,GSE192489,0.322913,0.677087,vprbp; gene silencing; phosphorylation; silencing; knocked colon
-GSE336417,GSE336564,0.322862,0.677138,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE247502,GSE190435,0.322384,0.677616,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE126504,GSE157894,0.32052,0.67948,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
-GSE259373,GSE259370,0.318441,0.681559,cc; cc cr; mir; mir 125b; mir 100
-GSE215815,GSE216006,0.314459,0.685541,induced gene; induced; expression genome; profiling induced; wide expression
-GSE109607,GSE223195,0.312403,0.687597,mechanistic insights; insights anti; cancer properties; anti cancer; mechanistic
-GSE301000,GSE267502,0.312072,0.687928,polymerase inhibitor; rna polymerase; polymerase; inhibitor; bmh 21
-GSE280311,GSE280315,0.310123,0.689877,spatial; ffpe; sections; using high; definition spatial
-GSE280311,GSE280314,0.308752,0.691248,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE301000,GSE267501,0.308721,0.691279,polymerase inhibitor; rna polymerase; polymerase; inhibitor; bmh 21
-GSE280311,GSE280312,0.305711,0.694289,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE316027,GSE278406,0.305696,0.694304,sic; macrophages; rectal cancer; rectal; immune
-GSE196006,GSE213092,0.30477,0.69523,onset colorectal; onset; early onset; early; colorectal cancer
-GSE336416,GSE336417,0.301742,0.698258,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
-GSE126504,GSE157951,0.301183,0.698817,cells transcriptomes; sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates
-GSE254890,GSE254891,0.299895,0.700105,rsc; cbc; tumor microenvironments; sw480 rsc; sw480 cbc
-GSE144002,GSE169211,0.29764,0.70236,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE126504,GSE169211,0.296306,0.703694,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE157951,GSE169211,0.296091,0.703909,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; transcriptomes rna
-GSE126504,GSE161186,0.295038,0.704962,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE281413,GSE213092,0.291405,0.708595,onset; onset colorectal; early onset; early; tissues
-GSE157951,GSE190435,0.286133,0.713867,ko hct116; sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates
-GSE247502,GSE157951,0.28311,0.71689,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE316027,GSE278405,0.282831,0.717169,sic; macrophages; rectal cancer; rectal; immune
-GSE161349,GSE162104,0.282806,0.717194,cd44v6; mutational background; mutational; different mutational; rnaseq
-GSE174650,GSE207398,0.280722,0.719278,colon organoids; insights early; insights; early; cancer analysis
-GSE275190,GSE275553,0.279177,0.720823,emt signaling; emt; derivative; inhibits; novel
-GSE201660,GSE218378,0.279054,0.720946,effect overexpression; overexpression; effect; hct116 cells; gene expression
-GSE280312,GSE280313,0.27674,0.72326,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE84902,GSE147111,0.27632,0.72368,ajuba; protein ajuba; lim protein; lim; ajuba promotes
-GSE78684,GSE90944,0.274335,0.725665,seq ht; ht 29; 29; ht; rna seq
-GSE181537,GSE235850,0.273482,0.726518,profiling circular; circular; circular rnas; potential; rnas
-GSE175056,GSE219877,0.271667,0.728333,total rna; total; www encodeproject; org; encodeproject org
-GSE284806,GSE219877,0.271667,0.728333,total rna; total; www encodeproject; org; encodeproject org
-GSE284818,GSE219877,0.271667,0.728333,total rna; total; www encodeproject; org; encodeproject org
-GSE284821,GSE219877,0.271667,0.728333,total rna; total; www encodeproject; org; encodeproject org
-GSE284827,GSE219877,0.271667,0.728333,total rna; total; www encodeproject; org; encodeproject org
-GSE157951,GSE161186,0.271444,0.728556,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE144002,GSE161186,0.267482,0.732518,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE310477,GSE266086,0.266746,0.733254,reverses colon; regulator reverses; normal like; inhibition corrupted; embryonic developmental
-GSE247502,GSE126504,0.265736,0.734264,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE157894,GSE161186,0.265048,0.734952,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
-GSE78459,GSE90944,0.263745,0.736255,seq ht; ht 29; 29; ht; rna seq
-GSE157894,GSE169211,0.262243,0.737757,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
-GSE247502,GSE144002,0.261969,0.738031,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE144002,GSE157894,0.261672,0.738328,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE251845,GSE213092,0.261047,0.738953,onset colorectal; onset; early onset; early; colorectal cancer
-GSE284806,GSE78684,0.259611,0.740389,total rna; total; www encodeproject; org; encodeproject org
-GSE284818,GSE78684,0.259611,0.740389,total rna; total; www encodeproject; org; encodeproject org
-GSE78684,GSE175056,0.259611,0.740389,total rna; total; www encodeproject; org; encodeproject org
-GSE295155,GSE192372,0.258853,0.741147,transcriptome profiling; profiling hct116; hct116 cells; fbs 37; collected subjected
-GSE326101,GSE267401,0.258808,0.741192,spatial; spatial transcriptomics; transcriptomics; formalin fixed; formalin
-GSE78195,GSE169211,0.25862,0.74138,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE247502,GSE157894,0.257421,0.742579,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
-GSE247502,GSE161186,0.256548,0.743452,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE280188,GSE275553,0.25547,0.74453,derivative; pathway order; pathway; role mechanism; dmso cells
-GSE282213,GSE282212,0.255354,0.744646,using biological; seq analysis; hct116 cells; sequencing rna; hct116
-GSE283052,GSE267401,0.254729,0.745271,spatial; spatial transcriptomics; transcriptomics; tissues; cancer tissues
-GSE78195,GSE126504,0.253884,0.746116,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE308833,GSE205630,0.252214,0.747786,effect depletion; expression hct116; depletion; effect; cells effect
-GSE176475,GSE179294,0.251417,0.748583,identification differential; differential expressed; identification; expressed genes; differential
-GSE201660,GSE209869,0.250495,0.749505,effect overexpression; expression colorectal; overexpression; effect; cells effect
-GSE95513,GSE179294,0.250005,0.749995,identification differential; differential expressed; identification; expressed genes; differential
-GSE85522,GSE126504,0.249942,0.750058,cells transcriptomes; transcriptomes; generation sequencing; generation; transcriptomes generation
-GSE85522,GSE145407,0.248962,0.751038,transcriptomes; generation sequencing; generation; illumina hiseq2000; hiseq2000
-GSE78195,GSE161186,0.248568,0.751432,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE231559,GSE236696,0.248413,0.751587,profile single; cell level; expression profile; level; tissues
-GSE270613,GSE180480,0.248225,0.751775,organotypic colorectal; organotypic; derived organotypic; patient derived; patient
-GSE159352,GSE216006,0.248082,0.751918,induced gene; induced; wide expression; genome wide; wide
-GSE236003,GSE283654,0.247924,0.752076,shnc; sequencing instrument; instrument bgi; 6000 sequencing; rna preparation
-GSE280312,GSE280314,0.247553,0.752447,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE342379,GSE266086,0.246579,0.753421,reverses colon; regulator reverses; normal like; inhibition corrupted; embryonic developmental
-GSE173549,GSE191257,0.246509,0.753491,nucleatum; nucleatum promotes; fusobacterium nucleatum; fusobacterium; promotes colorectal
-GSE302491,GSE283654,0.246087,0.753913,shrna harvested; rna preparation; preparation total; groups shnc; china experimental
-GSE336637,GSE348945,0.244318,0.755682,tissue sample; profiling paired; paired colorectal; adjacent; cancer adjacent
-GSE247502,GSE78195,0.242684,0.757316,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE312260,GSE231559,0.24094,0.75906,profile single; cell level; expression profile; level; profile
-GSE144164,GSE150523,0.240498,0.759502,cells method; condition biological; biological samples; method rna; used experiments
-GSE140792,GSE176475,0.239671,0.760329,identification differential; differential expressed; identification; expressed genes; differential
-GSE141805,GSE245617,0.239668,0.760332,fn; fusobacterium nucleatum; nucleatum; fusobacterium; colorectal carcinogenesis
-GSE280313,GSE280314,0.238908,0.761092,using high; definition spatial; characterization immune; spatial profiling; populations tumor
-GSE90944,GSE141805,0.23818,0.76182,nucleatum; nucleatum treatment; treatment; seq performed; cancer cells
-GSE95513,GSE140792,0.237943,0.762057,identification differential; differential expressed; identification; expressed genes; differential
-GSE352606,GSE196900,0.237392,0.762608,resistant hct116; drug resistant; parental fu; parental; resistant
-GSE301000,GSE157951,0.236575,0.763425,tp53 ko; tp53; ko; ko cells; hct116
-GSE193936,GSE193937,0.235672,0.764328,cells human; seq analyses; human colon; analyses; colon cancer
-GSE126504,GSE190435,0.235492,0.764508,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE144002,GSE190435,0.235364,0.764636,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
-GSE271802,GSE285901,0.233872,0.766128,metabolic reprogramming; suppresses colorectal; metabolic; suppresses; reprogramming
-GSE89729,GSE126504,0.23261,0.76739,quantitative analysis; quantitative; transcriptomes; generation sequencing; generation
-GSE236003,GSE302491,0.232143,0.767857,chemoresistance; ferroptosis; chemoresistance colorectal; shnc; rna preparation
-GSE207398,GSE213092,0.232138,0.767862,onset colorectal; onset; early onset; early; colorectal cancer
-GSE182257,GSE197576,0.230584,0.769416,seq itpr3; itpr3; knockout sw480; knockout; sw480
-GSE333629,GSE207521,0.228382,0.771618,locally advanced; locally; advanced rectal; neoadjuvant; advanced
-GSE228293,GSE243265,0.228306,0.771694,degron kd; transcriptional; dtag degron; transcript point; chromatin rna
-GSE144164,GSE150524,0.22728,0.77272,cells method; condition biological; biological samples; method rna; used experiments
-GSE330797,GSE231559,0.226581,0.773419,cancer crc; crc gene; single cell; single; crc
-GSE141805,GSE175593,0.222958,0.777042,nucleatum; fusobacterium nucleatum; fusobacterium
-GSE110009,GSE120065,0.222956,0.777044,single cell; single; cell transcriptome; transcriptome; generated generation
-GSE83687,GSE166925,0.221825,0.778175,bowel; inflammatory bowel; bowel disease; inflammatory; disease
-GSE207417,GSE243265,0.220929,0.779071,point seq; point; transcriptional; transcript point; chromatin rna
-GSE209869,GSE218378,0.220296,0.779704,effect overexpression; overexpression; effect; cells performed; cells effect
-GSE184040,GSE211267,0.219727,0.780273,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE126504,GSE200272,0.219726,0.780274,cells transcriptomes; transcriptomes; generation sequencing; generation; transcriptomes generation
-GSE300639,GSE126504,0.219726,0.780274,cells transcriptomes; transcriptomes; generation sequencing; generation; transcriptomes generation
-GSE308833,GSE203236,0.219642,0.780358,effect depletion; depletion; effect; cells effect; cancer cells
-GSE85522,GSE89729,0.219004,0.780996,transcriptomes; generation sequencing; generation; illumina hiseq2000; hiseq2000
-GSE120065,GSE140897,0.218148,0.781852,organoid; single cell; single; cell rna; derived
-GSE207709,GSE201778,0.21661,0.78339,progression; effect; data hct116; hct116 cells; comparative gene
-GSE121621,GSE141805,0.215346,0.784654,colorectal carcinogenesis; carcinogenesis; performed hct116; hct116 colorectal; seq performed
-GSE228293,GSE243262,0.214689,0.785311,dtag; transcriptional; dtag degron; transcript point; chromatin rna
-GSE207417,GSE243262,0.21461,0.78539,point seq; point; transcriptional; transcript point; chromatin rna
-GSE210384,GSE211267,0.214604,0.785396,seq analysis; kd derivatives; cells kd; derivatives; analysis
-GSE89729,GSE144002,0.213819,0.786181,quantitative analysis; quantitative; generation sequencing; generation; generated deep
-GSE90944,GSE131575,0.211728,0.788272,29 colorectal; ht 29; 29; ht; seq ht
-GSE228293,GSE243260,0.211404,0.788596,dtag; transcriptional; dtag degron; transcript point; chromatin rna
-GSE207417,GSE243260,0.211327,0.788673,point seq; point; transcriptional; transcript point; chromatin rna
-GSE116521,GSE211267,0.211116,0.788884,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE141805,GSE173549,0.210976,0.789024,fusobacterium nucleatum; nucleatum; fusobacterium; colorectal; colorectal cancer
-GSE299943,GSE159504,0.210535,0.789465,xl; bcl xl; bcl; cancer bcl; colorectal cancer
-GSE113218,GSE130152,0.209822,0.790178,fragilis; bacteroides fragilis; bacteroides; treatment; rna seq
-GSE276336,GSE327697,0.208848,0.791152,mesenchymal transition; epithelial mesenchymal; transition; ht 29; 29
-GSE296969,GSE240900,0.208706,0.791294,cell level; level; mononuclear; using scrna; single cell
-GSE171611,GSE191257,0.208665,0.791335,nucleatum; nucleatum promotes; fusobacterium nucleatum; fusobacterium; promotes colorectal
-GSE189558,GSE147456,0.20824,0.79176,transcriptome analysis; examination cell; cell types; cancer transcriptome; cancer examination
-GSE291524,GSE155354,0.207214,0.792786,fetal; poor prognosis; type colorectal; poor; signature
-GSE159351,GSE159352,0.207067,0.792933,induced gene; wide expression; induced; genome wide; wide
-GSE240339,GSE213092,0.206961,0.793039,onset colorectal; onset; early onset; early; colorectal
-GSE207521,GSE226034,0.206445,0.793555,locally advanced; locally; advanced rectal; advanced; rectal cancer
-GSE188433,GSE259422,0.206241,0.793759,plasma extracellular; extracellular; plasma; extracellular vesicles; vesicles
-GSE207709,GSE201660,0.206154,0.793846,progression; effect; data hct116; hct116 cells; comparative gene
-GSE254956,GSE184040,0.205963,0.794037,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE89729,GSE145407,0.20577,0.79423,transcriptomes; generation sequencing; generation; illumina hiseq2000; hiseq2000
-GSE240900,GSE231559,0.205742,0.794258,cell level; expression profile; level; profile; single cell
-GSE254956,GSE210384,0.205685,0.794315,seq analysis; kd derivatives; cells kd; derivatives; analysis
-GSE302045,GSE303377,0.204238,0.795762,open; submitting personally; submitting; submitted geo; open access
-GSE130152,GSE141805,0.203141,0.796859,colorectal carcinogenesis; carcinogenesis; carcinogenesis rna; seq performed; colorectal
-GSE287252,GSE184040,0.203109,0.796891,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE89729,GSE161186,0.202898,0.797102,quantitative analysis; quantitative; cells generation; transcriptomes; generation sequencing
-GSE287252,GSE210384,0.202835,0.797165,seq analysis; kd derivatives; cells kd; derivatives; analysis
-GSE336637,GSE315534,0.202565,0.797435,matched adjacent; tumor tissues; adjacent non; adjacent; non tumor
-GSE154930,GSE192877,0.202481,0.797519,phenotypic plasticity; phenotypic; plasticity; colon cancer; rnaseq profiles
-GSE254956,GSE116521,0.202343,0.797657,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE154927,GSE192877,0.202166,0.797834,phenotypic plasticity; phenotypic; plasticity; colon cancer; rnaseq profiles
-GSE277845,GSE184040,0.202023,0.797977,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE314768,GSE138647,0.202014,0.797986,oxaliplatin resistant; oxaliplatin; resistant; resistant hct116; cells oxaliplatin
-GSE302045,GSE280384,0.201996,0.798004,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE277845,GSE210384,0.20175,0.79825,seq analysis; kd derivatives; cells kd; derivatives; analysis
-GSE335811,GSE271350,0.201576,0.798424,fibroblasts promote; associated fibroblasts; cancer associated; fibroblasts; promote
-GSE302045,GSE318268,0.201429,0.798571,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE280756,GSE79249,0.201313,0.798687,rnas regulated; rnas; regulated; regulated p53; p53
-GSE296969,GSE242091,0.201008,0.798992,cell level; level; mononuclear; using scrna; single cell
-GSE210384,GSE213535,0.200662,0.799338,sw480 cells; kd derivatives; cells kd; comparative gene; analysis rna
-GSE145407,GSE186371,0.200433,0.799567,hct116 cell; lines mrna; cell lines; lines; profiles hct116
-GSE287252,GSE116521,0.199538,0.800462,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE222769,GSE241699,0.199246,0.800754,causal; variants; risk; data performed; samples crc
-GSE267502,GSE137155,0.198772,0.801228,p53 null; null; null hct116; p53; 21
-GSE299400,GSE108621,0.198624,0.801376,ht 29; 29; ht; 29 cells; cells
-GSE277845,GSE116521,0.198471,0.801529,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE242091,GSE231559,0.198153,0.801847,cell level; expression profile; level; profile; single cell
-GSE121621,GSE191257,0.197806,0.802194,colorectal carcinogenesis; carcinogenesis; promotes colorectal; promotes; seq performed
-GSE228293,GSE243264,0.196908,0.803092,dtag; transcriptional; dtag degron; transcript point; chromatin rna
-GSE236701,GSE218378,0.196741,0.803259,expression hct116; effect; gene expression; gene; profiling analysis
-GSE132519,GSE197535,0.196657,0.803343,transfected; line hct116; hct116 transfected; human colon; cell line
-GSE207417,GSE243264,0.196655,0.803345,point seq; point; transcriptional; transcript point; chromatin rna
-GSE302045,GSE280383,0.196061,0.803939,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE342684,GSE179464,0.195951,0.804049,rnf43; rnf43 g659fs; g659fs; mtor; pi3k
-GSE248094,GSE254249,0.195719,0.804281,gsa human; gsa; publicly; publicly available; ngdc cncb
-GSE319745,GSE244518,0.195492,0.804508,hypermethylation; series contains; seq series; grown rna; derivatives lacking
-GSE292281,GSE203236,0.195104,0.804896,effect depletion; expression colorectal; depletion; effect; gene expression
-GSE297086,GSE141805,0.195104,0.804896,fusobacterium nucleatum; nucleatum; fusobacterium; fn; colorectal
-GSE121621,GSE130012,0.194984,0.805016,carcinogenesis; promotes; performed hct116; hct116 colorectal; seq performed
-GSE314194,GSE87400,0.194981,0.805019,alu repeats; alu; repeats; rna; rna seq
-GSE111741,GSE140198,0.194653,0.805347,polr1d; analysis colorectal; seq analysis; negative control; cancer cell
-GSE98508,GSE145407,0.194494,0.805506,transcriptomes; generation sequencing; generation; control; generated deep
-GSE190826,GSE156281,0.19379,0.80621,rca; rectal; rectal cancer; complete; rca patients
-GSE203236,GSE205630,0.193186,0.806814,effect depletion; depletion; effect; gene expression; cells effect
-GSE104178,GSE139402,0.193156,0.806844,long non; non coding; coding; long; non
-GSE284806,GSE78459,0.193154,0.806846,www encodeproject; org; encodeproject org; encodeproject; www
-GSE284818,GSE78459,0.193154,0.806846,www encodeproject; org; encodeproject org; encodeproject; www
-GSE78459,GSE175056,0.193154,0.806846,www encodeproject; org; encodeproject org; encodeproject; www
-GSE305039,GSE163396,0.192522,0.807478,promotes progression; stat3; progression colorectal; progression; promotes
-GSE284657,GSE106920,0.192371,0.807629,promotes liver; liver metastasis; metastasis colorectal; liver; metastasis
-GSE207378,GSE147334,0.192324,0.807676,shnc respectively; respectively using; knocked hct116; compared shnc; cells differences
-GSE294639,GSE150261,0.191858,0.808142,phgdh; cells phgdh; profiling; cells
-GSE275190,GSE280188,0.190975,0.809025,derivative; role mechanism; dmso cells; treatment performed; order investigate
-GSE215093,GSE141805,0.190849,0.809151,fusobacterium nucleatum; nucleatum; fusobacterium; fn; colorectal
-GSE268979,GSE327697,0.190721,0.809279,promote epithelial; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
-GSE171468,GSE186111,0.190648,0.809352,wide maps; maps; genome wide; wide; genome
-GSE106920,GSE185331,0.19025,0.80975,metastasis colorectal; liver metastasis; liver; cancer rna; metastasis
-GSE141805,GSE181337,0.189198,0.810802,nucleatum; fusobacterium nucleatum; fusobacterium; colorectal; colorectal cancer
-GSE221240,GSE235850,0.18869,0.81131,circular; circular rnas; rnas; analysis rna; profiling
-GSE333907,GSE213092,0.188362,0.811638,onset; onset colorectal; early onset; early; profiling
-GSE95605,GSE140198,0.188256,0.811744,lines ht29; ht29 sw480; ht29; sw480; cell lines
-GSE302045,GSE315534,0.188083,0.811917,primary colorectal; submitting personally; submitting; submitted geo; open access
-GSE283230,GSE164730,0.187416,0.812584,sting; cgas sting; cgas; role; cancer
-GSE281413,GSE196006,0.187399,0.812601,onset; onset colorectal; early onset; early; matched
-GSE308448,GSE207270,0.187053,0.812947,sars cov; cov; sars; caco; infection
-GSE201778,GSE229613,0.18676,0.81324,effect; cells comparative; data hct116; hct116 cells; comparative gene
-GSE303377,GSE280384,0.186732,0.813268,open; submitting personally; submitting; submitted geo; open access
-GSE301220,GSE268122,0.186618,0.813382,underlying mechanism; underlying; elucidate underlying; includes biological; group includes
-GSE141805,GSE171611,0.186227,0.813773,fusobacterium nucleatum; nucleatum; fusobacterium; cancer cells; colorectal
-GSE188433,GSE277272,0.185836,0.814164,vesicles colorectal; extracellular; extracellular vesicles; vesicles; rnas
-GSE292601,GSE302045,0.185625,0.814375,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE158559,GSE190609,0.185316,0.814684,molecular subtype; subtype; molecular; tissue; colorectal cancer
-GSE126504,GSE266220,0.18518,0.81482,sw480 cells; analysis sw480; sw480; profiles sw480; generated deep
-GSE109308,GSE207398,0.184863,0.815137,polyposis; adenomatous polyposis; polyposis patients; adenomatous; normal colon
-GSE108621,GSE200023,0.184653,0.815347,29 cells; ht 29; 29; ht; profiling
-GSE141805,GSE150309,0.184573,0.815427,fusobacterium nucleatum; nucleatum; fusobacterium; hct116 colorectal; colorectal
-GSE186791,GSE227315,0.184099,0.815901,hct116 human; human colon; colon cancer; human; colon
-GSE330797,GSE74333,0.184089,0.815911,transcriptomics analysis; transcriptomics; analysis; gene; gene expression
-GSE330797,GSE302903,0.183751,0.816249,cancer crc; single cell; single; crc; cell
-GSE190826,GSE333629,0.183119,0.816881,neoadjuvant; neoadjuvant therapy; rectal; rectal cancer; pcr
-GSE333629,GSE226034,0.18278,0.81722,locally advanced; locally; advanced rectal; advanced; rectal cancer
-GSE145407,GSE200272,0.182275,0.817725,transcriptomes; generation sequencing; generation; control; generated deep
-GSE300639,GSE145407,0.182275,0.817725,transcriptomes; generation sequencing; generation; control; generated deep
-GSE196006,GSE207398,0.182112,0.817888,onset colorectal; early onset; onset; early; analysis
-GSE130482,GSE186791,0.181678,0.818322,profiling rna; knockdown; expression profiling; gene expression; profiling
-GSE352606,GSE314768,0.181388,0.818612,resistant hct116; resistant; transcriptomic profiling; cells transcriptomic; transcriptomic
-GSE303377,GSE280383,0.181246,0.818754,open; submitting personally; submitting; submitted geo; open access
-GSE282213,GSE267502,0.180196,0.819804,using biological; seq analysis; sequencing rna; hct116; performed using
-GSE302045,GSE302917,0.179879,0.820121,files; submitting personally; submitting; submitted geo; open access
-GSE316039,GSE348945,0.179683,0.820317,tissue; paired; reads; adjacent; tissue samples
-GSE158559,GSE152430,0.179422,0.820578,molecular subtype; subtype; molecular; cancer
-GSE302903,GSE231559,0.179379,0.820621,cancer crc; single cell; tissues; single; crc
-GSE280384,GSE318268,0.178839,0.821161,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE309532,GSE326923,0.178606,0.821394,catenin signaling; wnt catenin; catenin; wnt; signaling
-GSE303377,GSE318268,0.17859,0.82141,open; submitting personally; submitting; submitted geo; open access
-GSE352606,GSE118490,0.178521,0.821479,resistant hct116; parental; resistant; hct116 colorectal; transcriptomic
-GSE165900,GSE190350,0.178417,0.821583,hrt18; a549; hrt18 cells; cells infected; infected
-GSE282213,GSE267501,0.178261,0.821739,using biological; seq analysis; sequencing rna; hct116; performed using
-GSE81601,GSE124526,0.178094,0.821906,noncoding rna; long noncoding; noncoding; long; regulates
-GSE325868,GSE302045,0.17784,0.82216,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE314987,GSE161963,0.17774,0.82226,κb signaling; κb; nf κb; nf; signaling pathway
-GSE121149,GSE200023,0.177568,0.822432,29 cells; ht 29; 29; ht; cells rna
-GSE299400,GSE200023,0.177255,0.822745,29 cells; ht 29; 29; ht; transcriptome
-GSE274288,GSE233326,0.177139,0.822861,expression rko; rko cells; rko; effect; cells effect
-GSE298084,GSE278406,0.177051,0.822949,peripheral blood; peripheral; blood; macrophages; blood mononuclear
-GSE200407,GSE260661,0.177037,0.822963,folfox chemotherapy; folfox; chemotherapy; colorectal cancer; colorectal
-GSE95513,GSE176475,0.176944,0.823056,identification differential; differential expressed; identification; expressed genes; differential
-GSE57961,GSE185055,0.176603,0.823397,2d 3d; 3d; expression profiles; 2d; profiles colorectal
-GSE320366,GSE90944,0.176474,0.823526,29 colorectal; ht 29; 29; ht; cancer cells
-GSE81194,GSE105094,0.17646,0.82354,hke3; hct116 hke3; rna sequencing; sequencing; cell lines
-GSE315534,GSE302903,0.176379,0.823621,tumor tissues; cell rna; single cell; single; tissues
-GSE313035,GSE264145,0.176123,0.823877,tumor immunity; anti tumor; immunity; anti; tumor
-GSE173606,GSE104178,0.176023,0.823977,coding rna; non coding; coding; non; colorectal cancer
-GSE305020,GSE163396,0.175997,0.824003,promotes progression; stat3; progression colorectal; progression; promotes
-GSE283052,GSE302903,0.175831,0.824169,tumor tissues; 12; tissues; tumor; colorectal cancer
-GSE159352,GSE215815,0.175619,0.824381,induced gene; induced; wide expression; genome wide; wide
-GSE201660,GSE211267,0.175554,0.824446,hct116 cells; cells comparative; data hct116; hct116; comparative gene
-GSE294300,GSE315534,0.175526,0.824474,primary colorectal; adjacent normal; adjacent; single cell; single
-GSE276336,GSE223243,0.175406,0.824594,zeb1; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
-GSE289217,GSE282213,0.175188,0.824812,knockdown hct116; knockdown; hct116 cells; hct116; sirna
-GSE312983,GSE213092,0.17468,0.82532,onset colorectal; onset; early onset; early; colorectal cancer
-GSE201778,GSE211267,0.174529,0.825471,hct116 cells; cells comparative; data hct116; hct116; comparative gene
-GSE327697,GSE327705,0.174454,0.825546,mast cells; mast; lad2; cancer cells; cells
-GSE335811,GSE200660,0.174203,0.825797,associated fibroblasts; cancer associated; fibroblasts; associated; primary
-GSE98508,GSE126504,0.174026,0.825974,transcriptomes; generation sequencing; generation; transcriptomes generation; generated deep
-GSE90944,GSE108621,0.173939,0.826061,ht 29; 29; ht; cells
-GSE85522,GSE121842,0.173518,0.826482,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
-GSE311274,GSE326923,0.173446,0.826554,activating; signaling pathway; promotes colorectal; cancer progression; pathway
-GSE262785,GSE205547,0.173068,0.826932,catenin pathway; catenin; wnt catenin; wnt; pathway
-GSE201660,GSE229613,0.17292,0.82708,effect; cells comparative; data hct116; hct116 cells; comparative gene
-GSE280383,GSE318268,0.172841,0.827159,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE78684,GSE200023,0.172509,0.827491,ht 29; 29; ht; total rna; total
-GSE158559,GSE256268,0.172221,0.827779,molecular subtype; subtype; molecular; cancer
-GSE308833,GSE292281,0.17168,0.82832,effect depletion; depletion; effect; gene expression; gene
-GSE275454,GSE243955,0.171669,0.828331,pd l1; enhances pd; l1; pd; l1 expression
-GSE326566,GSE218378,0.171478,0.828522,effect overexpression; overexpression; effect; cells effect; gene expression
-GSE314768,GSE118490,0.171342,0.828658,resistant; resistant hct116; cells transcriptomic; transcriptomic; parental
-GSE201660,GSE205630,0.171165,0.828835,effect; cells comparative; gene expression; cells effect; gene
-GSE305039,GSE201107,0.171115,0.828885,promotes progression; progression colorectal; progression; promotes; type hct116
-GSE276336,GSE278226,0.170951,0.829049,transition colorectal; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
-GSE280932,GSE139402,0.170566,0.829434,long non; non coding; coding; long; cancer long
-GSE201660,GSE203236,0.170528,0.829472,expression colorectal; effect; gene expression; cells effect; gene
-GSE271690,GSE302903,0.17046,0.82954,single cell; tumor tissues; single; tissues; cell rna
-GSE205366,GSE211267,0.17024,0.82976,kd derivatives; cells kd; data hct116; derivatives; kd
-GSE300002,GSE275021,0.170131,0.829869,study comprises; simultaneously sample; sampled simultaneously; global transcriptomic; comprises biological
-GSE326566,GSE201660,0.170083,0.829917,effect overexpression; overexpression; effect; overexpressing; cells effect
-GSE300319,GSE237458,0.170019,0.829981,extragenic transcription; extragenic; zc3h4; restrictor; transcription
-GSE205630,GSE218378,0.16996,0.83004,expression hct116; effect; gene expression; cells effect; gene
-GSE281413,GSE207398,0.169903,0.830097,onset; onset colorectal; early onset; early; normal colon
-GSE240900,GSE156453,0.169854,0.830146,profile human; human intestinal; intestinal; expression profile; profile
-GSE175593,GSE181337,0.1698,0.8302,nucleatum; fusobacterium nucleatum; fusobacterium; pbs group; pbs
-GSE300319,GSE237459,0.169636,0.830364,extragenic transcription; extragenic; zc3h4; restrictor; transcription
-GSE280932,GSE104178,0.169484,0.830516,long non; coding rna; non coding; coding; long
-GSE104178,GSE169722,0.16931,0.83069,long non; coding rna; non coding; coding; long
-GSE118105,GSE161186,0.169124,0.830876,negative control; quantitative analysis; negative; quantitative; generation sequencing
-GSE156221,GSE158164,0.169023,0.830977,cancer activity; anti cancer; activity; anti; cancer
-GSE295048,GSE196900,0.16898,0.83102,hct116 sw480; parental; sw480; resistant; cell lines
-GSE211267,GSE213535,0.168953,0.831047,kd derivatives; cells kd; comparative gene; analysis rna; comparative
-GSE287213,GSE192376,0.168624,0.831376,mm; tris hcl; tris; mm tris; mm mgcl2
-GSE289217,GSE186791,0.168301,0.831699,knockdown hct116; knockdown; expression profiling; profiling; hct116
-GSE200023,GSE201660,0.168255,0.831745,overexpressing; control vector; overexpression; profiling analysis; gene expression
-GSE232193,GSE218378,0.168,0.832,overexpression; effect; gene expression; obtained rna; gene
-GSE188433,GSE256268,0.167979,0.832021,plasma extracellular; extracellular; plasma; extracellular vesicles; vesicles
-GSE342684,GSE201107,0.167823,0.832177,cancer pi3k; akt mtor; pi3k akt; mtor; akt
-GSE268979,GSE226584,0.167703,0.832297,pten; pten kd; ezh2; kd; kd ev
-GSE289213,GSE95605,0.167585,0.832415,as1; as1 knockdown; knockdown; rna
-GSE308833,GSE218378,0.167524,0.832476,expression hct116; effect; cells effect; gene expression; gene
-GSE110009,GSE140897,0.167407,0.832593,single cell; cell transcriptome; single; cell rna; colon cancer
-GSE308448,GSE217504,0.167291,0.832709,sars cov; cov; sars; caco; caco cells
-GSE149262,GSE243230,0.167246,0.832754,il; il 22; 22; ml il; ml
-GSE201778,GSE205630,0.16704,0.83296,effect; cells comparative; gene expression; cells effect; gene
-GSE292601,GSE280384,0.166782,0.833218,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE335693,GSE139924,0.166764,0.833236,pik3ca mutant; pik3ca; mutant colorectal; mutant; cancer rna
-GSE254956,GSE233326,0.166583,0.833417,rko cells; rko; cells comparative; cells; comparative gene
-GSE303377,GSE302917,0.166353,0.833647,open; files; submitting personally; submitting; submitted geo
-GSE292601,GSE318268,0.166194,0.833806,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE201778,GSE203236,0.166178,0.833822,expression colorectal; effect; gene expression; cells effect; gene
-GSE314768,GSE299428,0.166167,0.833833,oxaliplatin resistant; resistant hct116; oxaliplatin; dose; resistant
-GSE200407,GSE272456,0.166125,0.833875,chemotherapy sensitivity; sensitivity; chemotherapy; colorectal cancer; colorectal
-GSE308020,GSE174519,0.165487,0.834513,node metastasis; node; lymph node; lymph; iii
-GSE118105,GSE144259,0.165486,0.834514,low; trimmed adaptor; low complexity; complexity low; adaptor sequence
-GSE303880,GSE302045,0.165465,0.834535,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE121621,GSE130152,0.165458,0.834542,colorectal carcinogenesis; carcinogenesis; seq performed; colorectal; cancer cells
-GSE289034,GSE104836,0.165246,0.834754,lncrnas; expressed lncrnas; lncrna; differentially expressed; differentially
-GSE327697,GSE200023,0.165109,0.834891,29 cells; ht 29; 29; ht; profiling analysis
-GSE271350,GSE200660,0.165089,0.834911,associated fibroblasts; cancer associated; fibroblasts; associated; cancer
-GSE289499,GSE266390,0.165042,0.834958,adenoma; carcinoma; 10 adenoma; adenoma patients; adenoma carcinoma
-GSE292601,GSE303377,0.164884,0.835116,open; submitting personally; submitting; submitted geo; open access
-GSE140198,GSE144002,0.164817,0.835183,analysis colorectal; sw480; cancer cell; illumina nextseq; cell lines
-GSE181537,GSE221240,0.164809,0.835191,circular rnas; circular; rnas; circrna expression; circrna
-GSE335811,GSE302903,0.164769,0.835231,tissues 12; cell rna; 12; single cell; tissues
-GSE294300,GSE120065,0.164556,0.835444,single cell; single; adjacent normal; adjacent; tumor adjacent
-GSE276336,GSE178862,0.164545,0.835455,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
-GSE302903,GSE140897,0.16454,0.83546,cell rna; single cell; single; rna sequencing; sequencing
-GSE276336,GSE108621,0.164409,0.835591,ht 29; 29; ht; 29 cell; cell
-GSE186791,GSE229613,0.164379,0.835621,profiling rna; colon cancer; colon; cancer cells; expression profiling
-GSE287252,GSE233326,0.164274,0.835726,rko cells; rko; cells comparative; cells; comparative gene
-GSE313035,GSE289818,0.164108,0.835892,tumor immunity; anti tumor; immunity; anti; tumor
-GSE280384,GSE302917,0.163949,0.836051,files; submitting personally; submitting; submitted geo; open access
-GSE311294,GSE283052,0.163875,0.836125,spatial transcriptomics; spatial; transcriptomics; visium; colorectal cancer
-GSE119866,GSE121621,0.163826,0.836174,colorectal carcinogenesis; carcinogenesis; promotes colorectal; promotes; seq rna
-GSE242091,GSE156453,0.163588,0.836412,profile human; human intestinal; intestinal; expression profile; profile
-GSE271043,GSE276336,0.163486,0.836514,transition colorectal; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
-GSE175593,GSE191257,0.163404,0.836596,nucleatum; fusobacterium nucleatum; fusobacterium
-GSE123416,GSE198630,0.163388,0.836612,cells presence; presence; presence absence; absence; cancer cells
-GSE344100,GSE185055,0.163014,0.836986,2d; 3d; culture; gene expression; gene
-GSE311796,GSE247632,0.162983,0.837017,merip seq; merip; rna m6a; m6a; seq
-GSE318268,GSE302917,0.162555,0.837445,files; submitting personally; submitting; submitted geo; open access
-GSE169567,GSE186791,0.162535,0.837465,hct116 human; human colon; colon cancer; human; colon
-GSE289971,GSE87400,0.162521,0.837479,alu repeats; alu; repeats; rna; rna seq
-GSE302045,GSE309239,0.162379,0.837621,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE312260,GSE236696,0.162163,0.837837,profile single; cell level; expression profile; level; profile
-GSE188433,GSE327705,0.162046,0.837954,extracellular; extracellular vesicle; vesicle; extracellular vesicles; vesicles
-GSE347194,GSE310036,0.16204,0.83796,ht29 colorectal; transcriptomic profiling; ht29; control biological; transcriptomic
-GSE254956,GSE213535,0.161931,0.838069,kd derivatives; cells kd; comparative gene; analysis rna; comparative
-GSE110989,GSE132519,0.161917,0.838083,high throughput; throughput; high; throughput sequencing; cancer cell
-GSE301380,GSE130234,0.161858,0.838142,profile caco; caco; expression profile; caco cells; profile
-GSE309895,GSE313035,0.161846,0.838154,tumor immunity; anti tumor; immunity; anti; oxaliplatin
-GSE283816,GSE245839,0.161798,0.838202,traps; neutrophil extracellular; extracellular traps; neutrophil; extracellular
-GSE281413,GSE251845,0.161356,0.838644,onset; onset colorectal; early onset; early; matched
-GSE289424,GSE136040,0.161334,0.838666,response rna; regulates; reticulum; endoplasmic reticulum; endoplasmic
-GSE292601,GSE280383,0.161205,0.838795,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE130012,GSE141805,0.161077,0.838923,carcinogenesis; performed hct116; hct116 colorectal; seq performed; colorectal
-GSE289217,GSE216006,0.160769,0.839231,profiling induced; induced; expression profiling; gene expression; expression
-GSE263463,GSE246045,0.160683,0.839317,hdac inhibitors; hdac; inhibitors; saha; profiling analysis
-GSE85522,GSE186371,0.16034,0.83966,hnrnpk; mrna profiles; profiles; mrna; cells
-GSE158559,GSE259422,0.160323,0.839677,molecular subtype; subtype; molecular; cancer; colorectal
-GSE298346,GSE205366,0.160302,0.839698,damage repair; dna damage; damage; repair; dna
-GSE270300,GSE240900,0.159697,0.840303,facs analyzed; isolated fluorescence; fluorescence activated; sorting facs; fluorescence
-GSE287252,GSE213535,0.159687,0.840313,kd derivatives; cells kd; comparative gene; analysis rna; comparative
-GSE140897,GSE167395,0.159346,0.840654,derived colon; derived; colon cancer; colon; cancer
-GSE136040,GSE227609,0.159292,0.840708,reticulum stress; reticulum; endoplasmic reticulum; endoplasmic; stress
-GSE136040,GSE227379,0.159262,0.840738,reticulum stress; reticulum; endoplasmic reticulum; endoplasmic; stress
-GSE333907,GSE330465,0.15915,0.84085,cohort; controlled access; access personally; samples available; samples
-GSE309172,GSE185055,0.158978,0.841022,profiles colorectal; expression profiles; crc cell; profiles; cell lines
-GSE277845,GSE213535,0.158833,0.841167,kd derivatives; cells kd; comparative gene; analysis rna; comparative
-GSE301483,GSE299400,0.158753,0.841247,29 cells; ht 29; 29; ht; transcriptome
-GSE299400,GSE90944,0.158737,0.841263,ht 29; 29; ht; cells
-GSE274079,GSE290123,0.158688,0.841312,trmt61a; m1a; ribo seq; ribo; merip seq
-GSE299428,GSE196900,0.158559,0.841441,hct116 sw480; resistant hct116; resistant; drug; sw480
-GSE280383,GSE302917,0.158493,0.841507,files; submitting personally; submitting; submitted geo; open access
-GSE233358,GSE290123,0.158444,0.841556,trmt6; trna; m1a; trna m1a; ribo
-GSE126504,GSE160661,0.158324,0.841676,sw480 cells; analysis sw480; sw480; analysis; cells
-GSE252571,GSE125248,0.158158,0.841842,compare gene; compare; colon cancer; colon; gene expression
-GSE252571,GSE125250,0.158158,0.841842,compare gene; compare; colon cancer; colon; gene expression
-GSE252571,GSE125251,0.158158,0.841842,compare gene; compare; colon cancer; colon; gene expression
-GSE252571,GSE125252,0.158158,0.841842,compare gene; compare; colon cancer; colon; gene expression
-GSE252571,GSE125247,0.158158,0.841842,compare gene; compare; colon cancer; colon; gene expression
-GSE78684,GSE108621,0.158031,0.841969,ht 29; 29; ht
-GSE207709,GSE229613,0.158028,0.841972,effect; data hct116; comparative gene; comparative; seq data
-GSE245341,GSE201660,0.157938,0.842062,cancer progression; progression; data hct116; hct116 cells; comparative gene
-GSE240339,GSE196006,0.157803,0.842197,onset colorectal; early onset; onset; early; profiles
-GSE263463,GSE158164,0.157759,0.842241,hdac; hdac inhibitors; inhibitors; cancer; treated
-GSE248094,GSE245552,0.157625,0.842375,accession; isolated primary; human accession; archive human; deposited genome
-GSE121842,GSE200272,0.157601,0.842399,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
-GSE300639,GSE121842,0.157601,0.842399,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
-GSE150309,GSE191257,0.157329,0.842671,nucleatum; m6a; fusobacterium nucleatum; fusobacterium; colorectal
-GSE190826,GSE207521,0.15727,0.84273,resistance neoadjuvant; neoadjuvant; rectal; rectal cancer; locally advanced
-GSE298084,GSE278405,0.157199,0.842801,peripheral blood; peripheral; blood; macrophages; blood mononuclear
-GSE245552,GSE178862,0.157181,0.842819,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
-GSE303377,GSE315534,0.157156,0.842844,open; submitting personally; submitting; submitted geo; open access
-GSE290622,GSE207521,0.157085,0.842915,locally advanced; locally; advanced rectal; advanced; rectal cancer
-GSE345612,GSE185055,0.157044,0.842956,2d; 3d; conditions; cancer cells; profiles
-GSE245341,GSE201778,0.157016,0.842984,cancer progression; progression; data hct116; hct116 cells; comparative gene
-GSE156451,GSE184040,0.156753,0.843247,wide analysis; genome wide; wide; genome; seq genome
-GSE182086,GSE184125,0.156717,0.843283,molecule inhibitor; small molecule; molecule; small; inhibitor
-GSE108621,GSE121149,0.156507,0.843493,ht 29; 29; ht; 29 cells; cells
-GSE270298,GSE236701,0.156484,0.843516,kat7; hct116 cell; profiling analysis; using data; performed gene
-GSE303444,GSE174519,0.156382,0.843618,mismatch repair; mismatch; repair; repair deficient; deficient
-GSE98508,GSE121842,0.156358,0.843642,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
-GSE301483,GSE108621,0.156345,0.843655,29 cells; ht 29; 29; ht; cells
-GSE254956,GSE232678,0.156338,0.843662,rko cells; rko; wt; expression profiling; profiling
-GSE289213,GSE282213,0.15633,0.84367,knockdown hct116; knockdown; hct116 cells; hct116; sirna
-GSE296656,GSE183977,0.156133,0.843867,ht29 treated; line ht29; ht29; seq human; untreated
-GSE284019,GSE140792,0.155943,0.844057,lovo; expressed genes; lovo cells; cells lovo; expressed
-GSE163396,GSE220040,0.155919,0.844081,regulating stat3; stat3; regulating; promotes; colorectal cancer
-GSE85522,GSE128257,0.155807,0.844193,rko cells; rko; sequencing using; deep sequencing; deep
-GSE85522,GSE164492,0.155795,0.844205,analysis control; generation sequencing; sequencing analysis; generation; control
-GSE169567,GSE227315,0.155788,0.844212,hct116 human; human colon; colon cancer; hct116; human
-GSE149426,GSE218378,0.155747,0.844253,expression hct116; overexpression; hct116 cells; gene expression; gene
-GSE325868,GSE280384,0.155208,0.844792,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE173606,GSE189366,0.154945,0.845055,drug resistance; non coding; coding; resistance; drug
-GSE251845,GSE207398,0.154828,0.845172,onset colorectal; early onset; onset; early; patients
-GSE110009,GSE154930,0.154493,0.845507,cancer single; single cell; single; colon cancer; profiles colon
-GSE173549,GSE175593,0.154466,0.845534,nucleatum; fusobacterium nucleatum; fusobacterium; examination
-GSE264582,GSE210384,0.154396,0.845604,nat10; human colorectal; human; profiling analysis; expression profiling
-GSE301000,GSE282213,0.15424,0.84576,using biological; seq analysis; sequencing rna; hct116; performed using
-GSE129231,GSE180042,0.15423,0.84577,transcriptome wide; wide identification; identification; wide; transcriptome
-GSE287252,GSE232678,0.154172,0.845828,rko cells; rko; wt; expression profiling; profiling
-GSE116521,GSE184040,0.154093,0.845907,analysis differentially; expressed genes; differentially expressed; differentially; expressed
-GSE330797,GSE311294,0.154074,0.845926,transcriptomics analysis; transcriptomics; cancer crc; analysis; crc
-GSE233354,GSE290123,0.153994,0.846006,trna; trmt6; m1a; trna m1a; m1a modification
-GSE270300,GSE242091,0.153806,0.846194,facs analyzed; isolated fluorescence; fluorescence activated; sorting facs; fluorescence
-GSE118490,GSE118548,0.153744,0.846256,trametinib; transcriptomic analysis; carcinoma; transcriptomic; analysis
-GSE107605,GSE270759,0.153729,0.846271,oncogenic kras; kras; oncogenic; cell lines; lines
-GSE280313,GSE267401,0.153697,0.846303,spatial; cytassist; visium cytassist; spatial profiling; visium
-GSE205366,GSE207521,0.153631,0.846369,damage repair; dna damage; damage; repair; dna
-GSE152430,GSE190609,0.153415,0.846585,molecular subtype; consensus molecular; consensus; subtype; molecular
-GSE326923,GSE158445,0.153396,0.846604,catenin signaling; wnt catenin; signaling pathway; catenin; wnt
-GSE314194,GSE77031,0.153257,0.846743,double stranded; stranded rna; double; stranded; rna
-GSE181337,GSE191257,0.153165,0.846835,nucleatum; fusobacterium nucleatum; fusobacterium; cocultured; colorectal
-GSE232193,GSE236701,0.153,0.847,effect knockdown; knockdown; effect; gene expression; gene
-GSE310282,GSE197906,0.152926,0.847074,tregs; propria; lamina propria; lamina; derived
-GSE264499,GSE228293,0.152882,0.847118,xrn2; termination; dtag; xrn2 dtag; rna polymerase
-GSE271043,GSE278226,0.152722,0.847278,transition colorectal; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
-GSE325868,GSE318268,0.152599,0.847401,submitting personally; submitting; submitted geo; open access; geo concerns
-GSE289214,GSE136040,0.152403,0.847597,regulates; reticulum; endoplasmic reticulum; endoplasmic; response
-GSE305538,GSE315534,0.152175,0.847825,matched; tissues; matched adjacent; normal tissues; tissues matched
-GSE267401,GSE220148,0.152129,0.847871,transcriptomics colorectal; transcriptomics; cancer tissues; tissues; colorectal cancer
-GSE311796,GSE274076,0.152047,0.847953,merip seq; merip; cancer merip; seq; colorectal cancer
-GSE152430,GSE256268,0.151729,0.848271,molecular subtype; subtype; cms; molecular; consensus molecular
-GSE327697,GSE178862,0.151707,0.848293,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
-GSE314768,GSE304295,0.151677,0.848323,oxaliplatin; resistant; profiling oxaliplatin; oxaliplatin resistant; resistant hct116
-GSE302903,GSE120065,0.151667,0.848333,single cell; cell rna; single; tissues; patients
-GSE325868,GSE303377,0.151509,0.848491,open; submitting personally; submitting; submitted geo; open access
-GSE188433,GSE198804,0.151472,0.848528,vesicles colorectal; extracellular; extracellular vesicles; vesicles; using
-GSE284019,GSE184040,0.151442,0.848558,expressed genes; differentially expressed; differentially; expressed; genes
-GSE223243,GSE178862,0.151278,0.848722,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
-GSE245351,GSE110009,0.151144,0.848856,primary metastatic; landscape primary; landscape; metastatic; primary
-GSE138574,GSE182086,0.151084,0.848916,small molecule; molecule; small; treatment; hct116 cells
-GSE140897,GSE163974,0.151066,0.848934,cancer stem; stem; single cell; single; transcriptome
-GSE196006,GSE253106,0.151027,0.848973,early onset; onset; early; transcriptome analysis; transcriptome
-GSE233356,GSE290123,0.15089,0.84911,trmt6; trna; m1a; trna m1a; m1a modification
-GSE262670,GSE278692,0.150622,0.849378,submitter states; states missing; missing raw; files patient; missing
-GSE311294,GSE267401,0.150518,0.849482,spatial transcriptomics; spatial; transcriptomics; visium; colorectal cancer
-GSE122761,GSE176062,0.150313,0.849687,ug total; harvested using; construction sequencing; rna harvested; ug
-GSE289213,GSE186791,0.150183,0.849817,knockdown hct116; knockdown; expression profiling; profiling; hct116
+GSE246626,GSE246627,0.985032,0.014968,methionine; niacin; tryptophan; mice; tryptophan niacin
+GSE256049,GSE256061,0.977634,0.022366,methionine; niacin; tryptophan; tryptophan niacin; animal
+GSE246626,GSE256061,0.977559,0.022441,methionine; niacin; tryptophan; mice; tryptophan niacin
+GSE279151,GSE279150,0.974853,0.025147,pp1; tt seq; tt; vol; transcription promoting
+GSE246627,GSE256061,0.964092,0.035908,methionine; niacin; tryptophan; mice; tryptophan niacin
+GSE246626,GSE256049,0.96246,0.03754,methionine; niacin; tryptophan; mice; tryptophan niacin
+GSE86562,GSE86563,0.960548,0.039452,ffpe; ff; signature ff; ras pathway; pathway activation
+GSE311016,GSE312098,0.957089,0.042911,trop2; immu132; perk; advanced colorectal; catenin signaling
+GSE86562,GSE86564,0.953793,0.046207,ffpe; ff; signature ff; ras pathway; pathway activation
+GSE246627,GSE256049,0.949184,0.050816,methionine; niacin; tryptophan; mice; tryptophan niacin
+GSE254832,GSE254833,0.94523,0.05477,versus innately; silencing sensitive; sensitive versus; response regulation; regulation kras
+GSE283752,GSE254832,0.943443,0.056557,versus innately; silencing sensitive; sensitive versus; response regulation; regulation kras
+GSE77032,GSE77034,0.939518,0.060482,vitamin aza; cells vitamin; untreated cells; compared untreated; cdr combination
+GSE86563,GSE86564,0.937119,0.062881,ffpe; ff; signature ff; ras pathway; pathway activation
+GSE269880,GSE269881,0.936704,0.063296,tretinoin; encorafenib binimetinib; binimetinib; encorafenib; tretinoin synergistically
+GSE274027,GSE274028,0.936414,0.063586,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
+GSE235917,GSE235919,0.933276,0.066724,tremelimumab chemotherapy; tremelimumab; ras mutated; phase 1b; mutated metastatic
+GSE283752,GSE254833,0.930798,0.069202,versus innately; silencing sensitive; sensitive versus; response regulation; regulation kras
+GSE250117,GSE250118,0.930691,0.069309,kras inhibition; transcriptional performance; performance colorectal; organization transcriptional; inhibition impacts
+GSE282967,GSE274150,0.925286,0.074714,hj; rnasea free; rnasea; derivative hj; data novel
+GSE242091,GSE240900,0.922579,0.077421,mnps; phagocytes mnps; phagocytes; mononuclear phagocytes; mnps single
+GSE146310,GSE146311,0.918433,0.081567,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE280383,GSE280384,0.916644,0.083356,plasma; seq plasma; vesicles unique; used liquid; unique cargo
+GSE146310,GSE146312,0.912249,0.087751,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE249954,GSE250118,0.910771,0.089229,kras inhibition; transcriptional performance; performance colorectal; organization transcriptional; inhibition impacts
+GSE123957,GSE123958,0.909453,0.090547,mitotic; mta1; synchronized; tumorigenesis orchestrating; transition tumorigenesis
+GSE236690,GSE236688,0.906579,0.093421,tracking increasing; tracking; potential different; patterns tracking; increasing metastatic
+GSE262672,GSE262670,0.904677,0.095323,tool stratification; tool; stratification colorectal; stratification; samples march2024
+GSE278406,GSE278405,0.903647,0.096353,sic; trem1 mono; trem1; tissue infiltration; radiotherapy rectal
+GSE274076,GSE274079,0.903086,0.096914,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
+GSE262671,GSE262670,0.900171,0.099829,tool stratification; tool; stratification colorectal; stratification; samples march2024
+GSE280254,GSE280367,0.899443,0.100557,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE249954,GSE250117,0.898989,0.101011,kras inhibition; transcriptional performance; performance colorectal; organization transcriptional; inhibition impacts
+GSE150716,GSE150717,0.892315,0.107685,zmat3 splicing; variants crc; splicing oncogenic; regulator inhibits; protein zmat3
+GSE274027,GSE274079,0.890718,0.109282,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
+GSE274027,GSE274076,0.883176,0.116824,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
+GSE233354,GSE233356,0.882828,0.117172,trna; trmt6 mediated; translational checkpoint; serves translational; modification serves
+GSE185744,GSE185745,0.88019,0.11981,sox9; sox9 blocks; program mediated; mediated sox9; like program
+GSE146311,GSE146312,0.87303,0.12697,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE281918,GSE281917,0.871858,0.128142,mucinous colorectal; mucinous; ca usa; molecular characteristics; identify molecular
+GSE289424,GSE289214,0.871675,0.128325,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE312194,GSE312195,0.864351,0.135649,suppression protein; mtor associated; induces axin1; cancer mtor; axin1 loss
+GSE264718,GSE264499,0.864164,0.135836,widespread termination; termination mammalian; rich dna; mammalian rna; ii rich
+GSE227379,GSE227609,0.862881,0.137119,senescence colorectal; reversing persistent; reversing; persistent endoplasmic; inositol hexaphosphate
+GSE189212,GSE205787,0.860521,0.139479,profile ras; derived spheroids; spheroid lines; raf wild; ras raf
+GSE179462,GSE201363,0.860281,0.139719,dbc1; writers kmt2d; writers; regulator enhancer; positive regulator
+GSE243260,GSE243262,0.858072,0.141928,transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9; ints11
+GSE338052,GSE338053,0.858036,0.141964,yy1; yy1 p53; yy1 dkk4; sensitivity yy1; p53 yy1
+GSE274028,GSE274079,0.853605,0.146395,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
+GSE154927,GSE154930,0.852706,0.147294,underlies local; plasticity underlies; local invasion; invasion distant; distant metastasis
+GSE262672,GSE262671,0.852144,0.147856,tool stratification; tool; stratification colorectal; stratification; samples march2024
+GSE233356,GSE233358,0.85063,0.14937,trmt6 mediated; translational checkpoint; serves translational; modification serves; mediated trna
+GSE116631,GSE149370,0.850574,0.149426,brafv600e; caco2; synthetically lethal; synthetically; shsfpq
+GSE274028,GSE274076,0.846377,0.153623,trmt61a; trmt61a induces; target colorectal; signaling therapeutic; rna m1a
+GSE161083,GSE182465,0.834332,0.165668,pou5f1b; transposon activated; pou5f1b promotes; activated pou5f1b; transposon
+GSE300623,GSE300621,0.832156,0.167844,qqx; dtp; underlying folfoxiri; tumors qqx; insight mechanisms
+GSE282048,GSE276573,0.826646,0.173354,transduced colorectal; ornithine decarboxylase; ornithine; extended application; enrichment ornithine
+GSE233354,GSE233358,0.823248,0.176752,trna; trmt6 mediated; translational checkpoint; serves translational; modification serves
+GSE289583,GSE289582,0.817376,0.182624,underlie efficacy; underlie; tumor features; regorafenib ipilimumab; mss metastatic
+GSE207419,GSE228291,0.816616,0.183384,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
+GSE243262,GSE243265,0.809146,0.190854,transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9; ints11
+GSE254956,GSE211267,0.808045,0.191955,shtrim21; wt shtrim21; genes wt; analysis differentially; expressed genes
+GSE125247,GSE125248,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125247,GSE125250,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125247,GSE125251,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125247,GSE125252,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125248,GSE125250,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125248,GSE125251,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125248,GSE125252,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125250,GSE125251,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125250,GSE125252,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE125251,GSE125252,0.803873,0.196127,p16ink4a; p16ink4a positive; positive negative; negative colon; expression p16ink4a
+GSE289482,GSE289424,0.801281,0.198719,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE243260,GSE243265,0.797263,0.202737,transcriptional initiation; promoter directionality; opposing activities; ints11 cdk9; ints11
+GSE186587,GSE218999,0.793613,0.206387,plasma multi; omics nucleic; landscape gastrointestinal; gastrointestinal cancer; acid landscape
+GSE308548,GSE308582,0.790679,0.209321,monocytes; program encountering; monocytes acquire; il1b program; il1b
+GSE207417,GSE228293,0.789266,0.210734,coding; wdr82; zc3h4; zc3h4 ars2; wdr82 coordinate
+GSE50760,GSE80606,0.786,0.214,study rna; profiling study; usa according; ca usa; ca
+GSE288874,GSE287585,0.78091,0.21909,initiating cells; cics; cancer initiating; initiating; susceptibiliy immune
+GSE274325,GSE274326,0.772519,0.227481,migration rna; stabilization collective; preventing tight; preventing; modulates colorectal
+GSE171543,GSE171560,0.772468,0.227532,cells escape; late apoptosis; escape late; late; escape
+GSE119866,GSE129950,0.772099,0.227901,lncrna; transcription modification; stabilizing specifying; specifying transcription; specifying
+GSE217758,GSE232209,0.771423,0.228577,treated tankyrase; tankyrase inhibitors; tankyrase; expression data; derived cells
+GSE237624,GSE237623,0.770204,0.229796,induction; prodifferantiation; induction cdx2; differentiation therapy; cdx2 differentiation
+GSE289482,GSE289214,0.767671,0.232329,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE144001,GSE144004,0.76621,0.23379,giardia; human caco; wb trohozoites; trohozoites; intestinalis wb
+GSE280254,GSE280383,0.76222,0.23778,diagnostics mirna; mirna; vesicles unique; used liquid; unique cargo
+GSE338309,GSE338197,0.759165,0.240835,pabpc; replacement; pabpc1; variant; using degron
+GSE146310,GSE146314,0.754318,0.245682,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE283029,GSE282967,0.754001,0.245999,rnasea free; rnasea; group treated; free pipette; free
+GSE305020,GSE305039,0.748572,0.251428,ckap2l; stat3 areg; smoking promotes; egfr axis; ckap2l stat3
+GSE280367,GSE280384,0.746351,0.253649,diagnostics rna; vesicles unique; used liquid; unique cargo; secrete vesicles
+GSE203518,GSE203519,0.74612,0.25388,splicing cdc14b; spindle dynamics; matrin3 regulates; matrin3; dynamics controlling
+GSE297603,GSE297595,0.741278,0.258722,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
+GSE283029,GSE274150,0.734341,0.265659,rnasea free; rnasea; group treated; free pipette; free
+GSE237625,GSE237623,0.731539,0.268461,induction; prodifferantiation; induction cdx2; differentiation therapy; cdx2 differentiation
+GSE145428,GSE145429,0.729792,0.270208,therapeutic outcome; targeting fibroblasts; stiffness targeting; reducing metastases; metastases stiffness
+GSE237625,GSE237624,0.727964,0.272036,induction; prodifferantiation; induction cdx2; differentiation therapy; cdx2 differentiation
+GSE281509,GSE281504,0.727375,0.272625,cd4; cite seq; cite; seq cd4; runx2 bhlhe40
+GSE267502,GSE267501,0.726124,0.273876,inhibitor p53; polymerase inhibitor; adenocarcinoma cells; colon adenocarcinoma; hct116 colon
+GSE146313,GSE146314,0.725938,0.274062,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE314194,GSE289971,0.725642,0.274358,suppresses anti; rna accumulation; methylation suppresses; inhibiting double; cancers inhibiting
+GSE146310,GSE146313,0.720927,0.279073,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE77031,GSE77032,0.714487,0.285513,untreated cells; compared untreated; cdr combination; cdr; aza cdr
+GSE112565,GSE112568,0.713074,0.286926,signaling colon; profiling estrogen; estrogen signaling; line crc; estrogen
+GSE297054,GSE333618,0.7103,0.2897,tumor architecture; heterogeneity evolves; evolves tumor; evolves; disease outcome
+GSE278412,GSE171543,0.696137,0.303863,late apoptosis; escape late; late; escape; apoptosis
+GSE207419,GSE207420,0.692638,0.307362,zc3h4; ars2; coding; zc3h4 ars2; wdr82 coordinate
+GSE287741,GSE268709,0.691917,0.308083,kat2a; kat2a knockdown; crispri based; crc 3d; based kat2a
+GSE146311,GSE146313,0.689934,0.310066,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE274321,GSE274325,0.688227,0.311773,stabilization collective; preventing tight; preventing; modulates colorectal; metastasis preventing
+GSE207418,GSE207420,0.68802,0.31198,zc3h4; ars2; coding; zc3h4 ars2; wdr82 coordinate
+GSE256268,GSE259422,0.687443,0.312557,plasma extracellular; vesicles enables; transcriptome molecular; specific transcriptome; reliable annotation
+GSE146311,GSE146314,0.686118,0.313882,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE146312,GSE146313,0.685288,0.314712,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE207418,GSE207419,0.684741,0.315259,zc3h4; coding; zc3h4 ars2; wdr82 coordinate; wdr82
+GSE207417,GSE207420,0.682726,0.317274,ars2; zc3h4; coding; wdr82; zc3h4 ars2
+GSE146312,GSE146314,0.681498,0.318502,vsig; transmembrane protein; restricted ig; protein vsig; metastatic heterogeneity
+GSE290001,GSE290002,0.681379,0.318621,selectivity; cdk8; selectivity activity; inhibitor selectivity; confirmation cdk8
+GSE207417,GSE207419,0.679527,0.320473,zc3h4; coding; wdr82; zc3h4 ars2; wdr82 coordinate
+GSE300639,GSE200272,0.675541,0.324459,treated rko; cells transcriptomes; analysis control; rko cells; rko
+GSE77031,GSE77034,0.675152,0.324848,untreated cells; compared untreated; cdr combination; cdr; aza cdr
+GSE207417,GSE207418,0.674062,0.325938,zc3h4; coding; wdr82; zc3h4 ars2; wdr82 coordinate
+GSE280367,GSE280383,0.664916,0.335084,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE50760,GSE107422,0.66178,0.33822,profiling study; usa according; ca usa; ca; according manufacturer
+GSE222202,GSE222300,0.661202,0.338798,targeted immunotherapies; provides clinical; profiling provides; molecular profiling; insights targeted
+GSE280254,GSE280384,0.660815,0.339185,vesicles unique; used liquid; unique cargo; secrete vesicles; mesenchymal colorectal
+GSE309233,GSE309346,0.658566,0.341434,signaling nodes; plasticity cancer; pi3k mapk; nodes divergent; mapk signaling
+GSE168602,GSE183859,0.657093,0.342907,selumetinib; ccnb1; profiling treatment; cells selumetinib; stained
+GSE207420,GSE228291,0.656568,0.343432,ars2; coding; zc3h4; zc3h4 ars2; wdr82 coordinate
+GSE278103,GSE249536,0.656175,0.343825,uhrf1; aid; dnmt1; uhrf1 aid; dnmt1 aid
+GSE287252,GSE254956,0.6561,0.3439,genes wt; analysis differentially; rko cells; rko; expressed genes
+GSE278412,GSE171560,0.655986,0.344014,late apoptosis; escape late; late; escape; apoptosis
+GSE285503,GSE285505,0.653548,0.346452,thrombospondin shapes; thrombospondin; shapes immune; shapes; invasive fronts
+GSE311632,GSE311338,0.652524,0.347476,peristaltic; peristaltic forces; forces drive; drive tumor; forces
+GSE288874,GSE287597,0.650652,0.349348,initiating cells; cancer initiating; initiating; responses rna; susceptibiliy immune
+GSE211831,GSE218999,0.649776,0.350224,plasma multi; omics nucleic; landscape gastrointestinal; gastrointestinal cancer; acid landscape
+GSE186587,GSE211831,0.644027,0.355973,plasma; plasma multi; omics nucleic; landscape gastrointestinal; gastrointestinal cancer
+GSE80606,GSE107422,0.643298,0.356702,profiling study; usa according; ca usa; ca; according manufacturer
+GSE207420,GSE228293,0.641893,0.358107,ars2; coding; zc3h4; zc3h4 ars2; wdr82 coordinate
+GSE105094,GSE110649,0.641209,0.358791,hke3; tgf alpha; stimulation tgf; alpha; stimulation
+GSE289481,GSE289214,0.640362,0.359638,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE236692,GSE236691,0.639957,0.360043,e3; cc14; knock clone; e3 colon; cc14 primary
+GSE274321,GSE274326,0.639375,0.360625,stabilization collective; preventing tight; preventing; modulates colorectal; metastasis preventing
+GSE297602,GSE297595,0.639326,0.360674,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
+GSE189486,GSE189558,0.634491,0.365509,wt overexpression; oe colorectal; wildtype wt; overexpression oe; oe
+GSE159351,GSE215815,0.630726,0.369274,glucose deprivation; glucose; deprivation induced; deprivation; induced gene
+GSE255300,GSE207949,0.630533,0.369467,regulatory chromatin; rebalancing gene; rebalancing; promotes rebalancing; global decay
+GSE207418,GSE228291,0.628275,0.371725,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
+GSE207417,GSE228291,0.624176,0.375824,coding; wdr82; zc3h4; zc3h4 ars2; wdr82 coordinate
+GSE224869,GSE224870,0.621533,0.378467,dab2ip; effects dab2ip; effects; using ngs; selection recovery
+GSE327329,GSE326794,0.620043,0.379957,fbxw7; igf2bp3; stabilization m6a; refractoriness fbxw7; refractoriness
+GSE201660,GSE201778,0.618936,0.381064,vcp; vcp gene; progression hct116; expression colorectal; cancer progression
+GSE161083,GSE182466,0.617074,0.382926,pou5f1b; transposon activated; pou5f1b promotes; activated pou5f1b; transposon
+GSE311262,GSE151069,0.616628,0.383372,engineered; nod; 3d engineered; derived xenograft; xenograft
+GSE289214,GSE289024,0.614767,0.385233,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE228260,GSE216380,0.61156,0.38844,tcf transcription; tcf; targeting catenin; study helicon; peptide targeting
+GSE207419,GSE228293,0.61148,0.38852,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
+GSE223118,GSE223119,0.606101,0.393899,cysteine; reprogramming crucial; metabolism reprogramming; induced cysteine; hypoxia induced
+GSE207418,GSE228293,0.604906,0.395094,coding; zc3h4; zc3h4 ars2; wdr82 coordinate; wdr82
+GSE101386,GSE154646,0.601061,0.398939,various colon; analysis various; various; tet2; tet2 encodes
+GSE120065,GSE121454,0.599192,0.400808,transcriptome portrait; portrait colorectal; portrait; organoid single; comprehensive transcriptome
+GSE270765,GSE270767,0.597417,0.402583,program epidermal; keratinocyte; healing program; epidermal keratinocyte; disseminated tumor
+GSE228291,GSE228293,0.597117,0.402883,coding; zc3h4 ars2; wdr82 coordinate; wdr82; termination opposed
+GSE292288,GSE206515,0.596262,0.403738,iκbα; κb independent; separation function; separation; reveal nf
+GSE289424,GSE289024,0.595107,0.404893,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE128465,GSE139406,0.595005,0.404995,mrna splicing; regulates mrna; 116 stably; orf; hct 116
+GSE289481,GSE289424,0.587694,0.412306,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE253120,GSE253012,0.587132,0.412868,zones cancer; zones; widespread transcriptional; transcriptional readthrough; replication zones
+GSE244968,GSE247632,0.585802,0.414198,cancerous tissues; tissues corresponding; corresponding non; non cancerous; cancerous
+GSE282212,GSE267502,0.582455,0.417545,polymerase inhibitor; rna polymerase; polymerase; inhibitor; microm bmh
+GSE182465,GSE182466,0.581311,0.418689,pou5f1b; transposon activated; pou5f1b promotes; activated pou5f1b; transposon
+GSE282212,GSE267501,0.576194,0.423806,polymerase inhibitor; rna polymerase; polymerase; inhibitor; microm bmh
+GSE308653,GSE308699,0.574997,0.425003,yap driven; therapies metastatic; tead induced; stemness tead; resistance krasg12c
+GSE251666,GSE251665,0.572149,0.427851,utr spliced; spliced transcripts; expression utr; spliced; utr
+GSE297603,GSE297602,0.571792,0.428208,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
+GSE216381,GSE216380,0.56225,0.43775,tcf transcription; tcf; targeting catenin; study helicon; peptide targeting
+GSE248867,GSE249870,0.553382,0.446618,tnf; tnf induced; induced ht; cells apoptosis; apoptosis
+GSE297604,GSE297602,0.55118,0.44882,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
+GSE272487,GSE272488,0.549565,0.450435,supermeres; cell supermeres; secreted carriers; extracellular small; carriers extracellular
+GSE289482,GSE289024,0.549014,0.450986,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE287252,GSE211267,0.548593,0.451407,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
+GSE297604,GSE297595,0.547561,0.452439,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
+GSE277845,GSE211267,0.545778,0.454222,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
+GSE125453,GSE189194,0.54487,0.45513,martx; martx toxin; toxin; vibrio; effector
+GSE289482,GSE289481,0.543371,0.456629,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE200129,GSE200130,0.542916,0.457084,revealing harnessing; revealing; metastases engineered; harnessing cd39; engineered cells
+GSE287585,GSE287597,0.542477,0.457523,initiating cells; cancer initiating; initiating; susceptibiliy immune; susceptibiliy
+GSE289480,GSE289214,0.535016,0.464984,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE114012,GSE114013,0.533422,0.466578,identifying; kit; using deseq; truseq library; tested using
+GSE312194,GSE312196,0.52997,0.47003,suppression protein; mtor associated; induces axin1; cancer mtor; axin1 loss
+GSE289480,GSE289424,0.525435,0.474565,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE312195,GSE312196,0.525294,0.474706,suppression protein; mtor associated; induces axin1; cancer mtor; axin1 loss
+GSE300639,GSE85522,0.523385,0.476615,cells transcriptomes; analysis control; rko cells; rko; transcriptomes
+GSE85522,GSE200272,0.523385,0.476615,cells transcriptomes; analysis control; rko cells; rko; transcriptomes
+GSE254956,GSE277845,0.523008,0.476992,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
+GSE216380,GSE216379,0.522544,0.477456,helicon; tcf transcription; tcf; targeting catenin; study helicon
+GSE297604,GSE297603,0.520915,0.479085,verification transcription; transcription integrator; sequential verification; sequential; integrator restrictor
+GSE287252,GSE277845,0.515748,0.484252,genes wt; analysis differentially; expressed genes; differentially expressed; differentially
+GSE228260,GSE216381,0.515009,0.484991,tcf transcription; tcf; targeting catenin; study helicon; peptide targeting
+GSE289217,GSE289213,0.513309,0.486691,alterations gene; profiling induced; alterations; knockdown hct116; knockdown
+GSE278411,GSE236692,0.503687,0.496313,e3; clone e3; clone; primary culture; cells primary
+GSE301000,GSE282212,0.501643,0.498357,inhibitor hct116; polymerase inhibitor; rna polymerase; polymerase; inhibitor
+GSE289482,GSE289480,0.500711,0.499289,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE56788,GSE57871,0.496297,0.503703,vorinostat; vorinostat resistant; following gene; analysis vorinostat; gene knockdown
+GSE150523,GSE150524,0.494235,0.505765,treated cells; reporter cells; nmd reporter; hours replicates; hct116 nmd
+GSE236692,GSE236688,0.493651,0.506349,cc14 primary; cancer cc14; cc14; primary culture; culture
+GSE289481,GSE289024,0.47966,0.52034,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE250117,GSE254833,0.476301,0.523699,cells ls174t; ls174t; kras; silenced cells; kras inhibition
+GSE186791,GSE210045,0.473807,0.526193,mettl14 knockdown; control mettl14; mettl14; seq control; profiling rna
+GSE149783,GSE149867,0.468173,0.531827,regulated genes; genes colorectal; regulated; sirna; sirna transfection
+GSE254009,GSE253012,0.466232,0.533768,nelf; zones cancer; zones; widespread transcriptional; transcriptional readthrough
+GSE216381,GSE216379,0.463719,0.536281,helicon; tcf transcription; tcf; targeting catenin; study helicon
+GSE300639,GSE98508,0.46342,0.53658,treated rko; analysis control; rko; transcriptomes; generation sequencing
+GSE98508,GSE200272,0.46342,0.53658,treated rko; analysis control; rko; transcriptomes; generation sequencing
+GSE278412,GSE278411,0.459762,0.540238,clone; primary culture; illumina 2500; 2500 machine; using illimina
+GSE236692,GSE171543,0.458639,0.541361,cc14; cells cc14; 4000 machine; colon cancer; harvested total
+GSE160515,GSE182830,0.457322,0.542678,retention analysis; expression intron; retention; intron retention; human cells
+GSE278411,GSE236691,0.456133,0.543867,e3; clone e3; clone; primary culture; ko
+GSE336415,GSE336416,0.455803,0.544197,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE289481,GSE289480,0.455715,0.544285,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE196006,GSE251845,0.45506,0.54494,onset colorectal; early onset; onset; early; tumors patient
+GSE281917,GSE50760,0.449742,0.550258,ca usa; ca; usa; illumina ca; usa according
+GSE336319,GSE336415,0.449265,0.550735,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE283752,GSE250118,0.448345,0.551655,kras; silenced cells; cells sw480; kras inhibition; silenced
+GSE228260,GSE216379,0.443167,0.556833,helicon; tcf transcription; tcf; targeting catenin; study helicon
+GSE254009,GSE253120,0.442107,0.557893,nelf; zones cancer; zones; widespread transcriptional; transcriptional readthrough
+GSE249954,GSE254832,0.442086,0.557914,kras; silenced cells; kras inhibition; silenced; cells hct116
+GSE85522,GSE98508,0.439927,0.560073,analysis control; rko; transcriptomes; generation sequencing; sequencing analysis
+GSE190350,GSE201344,0.43956,0.56044,hrt18 cells; hrt18; a549; throughput sequencing; cells infected
+GSE250118,GSE254832,0.438671,0.561329,kras; silenced cells; kras inhibition; silenced; different
+GSE250118,GSE254833,0.436811,0.563189,kras; silenced cells; kras inhibition; silenced; ls174t
+GSE250117,GSE254832,0.435703,0.564297,kras; silenced cells; kras inhibition; silenced; ls174t
+GSE236691,GSE236688,0.434855,0.565145,cc14 primary; cancer cc14; cc14; primary culture; culture
+GSE236688,GSE171543,0.432549,0.567451,cc14; 4000 machine; using illimina; illimina truseq; illimina
+GSE302902,GSE302900,0.431683,0.568317,density neutrophils; neutrophils; density; neutrophils hdns; high density
+GSE165900,GSE201344,0.431652,0.568348,shaan virus; shaan; infected shaan; hrt18; virus
+GSE336415,GSE336417,0.430374,0.569626,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE281918,GSE50760,0.425103,0.574897,ca usa; ca; usa; illumina ca; usa according
+GSE278411,GSE236688,0.424018,0.575982,primary culture; culture; using illimina; illimina truseq; illimina
+GSE278411,GSE171560,0.423914,0.576086,illumina 2500; 2500 machine; using illimina; illimina truseq; illimina
+GSE249954,GSE254833,0.421751,0.578249,kras; silenced cells; kras inhibition; silenced; ls174t
+GSE140792,GSE179294,0.420512,0.579488,knockdown colorectal; identification differential; differential expressed; identification; expressed genes
+GSE278411,GSE236690,0.420325,0.579675,primary culture; culture; using illimina; illimina truseq; illimina
+GSE283752,GSE250117,0.420272,0.579728,kras; silenced cells; kras inhibition; silenced; ls174t
+GSE78459,GSE78684,0.420144,0.579856,seq ht; ht 29; 29; ht; www encodeproject
+GSE278411,GSE171543,0.418867,0.581133,using illimina; illimina truseq; illimina; truseq protocols; triplicates libraries
+GSE281917,GSE80606,0.417995,0.582005,ca usa; ca; usa; illumina ca; usa according
+GSE342379,GSE310477,0.415566,0.584434,taf10; reverses colon; regulator reverses; normal like; inhibition corrupted
+GSE280312,GSE280315,0.414347,0.585653,cycles; cycles read; 10 cycles; using high; definition spatial
+GSE278412,GSE236692,0.413384,0.586616,clone; cc14; primary culture; harvested total; truseq protocols
+GSE236690,GSE171543,0.413183,0.586817,4000 machine; using illimina; illimina truseq; illimina; truseq protocols
+GSE281918,GSE80606,0.412987,0.587013,ca usa; ca; usa; colorectal cancers; illumina ca
+GSE336415,GSE336564,0.412351,0.587649,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE267911,GSE246781,0.411137,0.588863,olaparib; kat2b; sensitivity colorectal; sensitivity; versus olaparib
+GSE283752,GSE249954,0.408565,0.591435,kras; silenced cells; kras inhibition; silenced; different
+GSE236692,GSE171560,0.402356,0.597644,cc14; cells cc14; colon cancer; harvested total; truseq protocols
+GSE278412,GSE236688,0.402257,0.597743,primary culture; cc14; metastatic; using illimina; illimina truseq
+GSE281917,GSE107422,0.401342,0.598658,ca usa; ca; usa; illumina ca; usa according
+GSE236692,GSE236690,0.400815,0.599185,primary culture; culture; primary; 4000 machine; clonal
+GSE281918,GSE107422,0.397979,0.602021,ca usa; ca; usa; colorectal cancers; illumina ca
+GSE289480,GSE289024,0.394755,0.605245,igf2bp3; rna metabolism; metabolism unfolded; igf2bp3 regulates; regulates rna
+GSE336319,GSE336564,0.390504,0.609496,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE278412,GSE236690,0.384602,0.615398,primary culture; metastatic; using illimina; illimina truseq; illimina
+GSE280314,GSE280315,0.383807,0.616193,ffpe tissue; sections; using high; definition spatial; characterization immune
+GSE236691,GSE171543,0.382077,0.617923,cc14; cells cc14; 4000 machine; colon cancer; truseq protocols
+GSE236688,GSE171560,0.380775,0.619225,cc14; using illimina; illimina truseq; illimina; truseq protocols
+GSE245351,GSE127934,0.377695,0.622305,anova; methods; followed; wheeler aligner; wheeler
+GSE336319,GSE336416,0.373751,0.626249,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE336416,GSE336564,0.364488,0.635512,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE280313,GSE280315,0.362931,0.637069,spatial; spatial gene; visium; using high; definition spatial
+GSE284806,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284818,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284818,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284821,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284821,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284821,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284827,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284827,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284827,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284827,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284831,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284831,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284831,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284831,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284831,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284858,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284858,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284858,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284858,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284858,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284870,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284870,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284870,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284870,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284870,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284874,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284874,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284874,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284874,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284874,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284880,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284880,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284880,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284880,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284880,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284883,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284883,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284883,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284883,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284883,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284885,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284885,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284885,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284885,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284885,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284890,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284890,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284890,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284890,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284890,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284895,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284895,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284895,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284895,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284895,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284906,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284906,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284906,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284906,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284906,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284964,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284964,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284964,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284964,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284964,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284970,GSE175056,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284970,GSE284806,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284970,GSE284818,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284970,GSE284821,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE284970,GSE284827,0.361738,0.638262,seq hct116; total rna; total; www encodeproject; org
+GSE78195,GSE144002,0.360298,0.639702,sequencing facilitates; facilitates quantitative; quantitative analysis; analysis colorectal; facilitates
+GSE274061,GSE188711,0.359741,0.640259,sided; sided colorectal; left sided; right; right sided
+GSE169211,GSE190435,0.3582,0.6418,analysis wild; sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates
+GSE132008,GSE144164,0.356505,0.643495,sgrnas; sgrnas used; sgrnas sgrnas; received lentivirus; lentivirus cas9
+GSE126504,GSE144002,0.355856,0.644144,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE141805,GSE191257,0.354883,0.645117,nucleatum; fusobacterium nucleatum; fusobacterium; colorectal carcinogenesis; carcinogenesis
+GSE236691,GSE236690,0.353224,0.646776,primary culture; culture; primary; 4000 machine; clonal
+GSE268709,GSE246881,0.350756,0.649244,kat2a; transcriptomic changes; transduction sgrna; performed biologically; kat2a experiment
+GSE333925,GSE189212,0.340613,0.659387,raf wild; ras raf; raf; spheroid lines; ras
+GSE247502,GSE169211,0.338628,0.661372,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE159351,GSE216006,0.334617,0.665383,induced gene; induced; expression genome; wide expression; genome wide
+GSE280311,GSE280313,0.331651,0.668349,spatial; using high; definition spatial; characterization immune; spatial profiling
+GSE273567,GSE288951,0.330577,0.669423,underlies poor; secretory iga; prognosis fusobacterium; infected colorectal; iga dysfunction
+GSE287741,GSE246881,0.330413,0.669587,kat2a; transcriptomic changes; transduction sgrna; performed biologically; kat2a experiment
+GSE336319,GSE336417,0.330047,0.669953,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE333925,GSE205787,0.326848,0.673152,raf wild; ras raf; raf; spheroid lines; ras
+GSE294300,GSE261012,0.325141,0.674859,profiles cells; cell gene; scrna seq; scrna; cells primary
+GSE302922,GSE302921,0.323942,0.676058,trial encorafenib; stable brafv600e; nivolumab microsatellite; cetuximab nivolumab; cancer dataset
+GSE171611,GSE173549,0.323574,0.676426,fusobacterium nucleatum; nucleatum; fusobacterium; nucleatum promotes; axis
+GSE180282,GSE192489,0.323158,0.676842,vprbp; gene silencing; phosphorylation; silencing; knocked colon
+GSE312983,GSE333907,0.323056,0.676944,early onset; onset; onset colorectal; early; www ncbi
+GSE336417,GSE336564,0.322497,0.677503,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE247502,GSE190435,0.322242,0.677758,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; ko
+GSE126504,GSE157894,0.320372,0.679628,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
+GSE259373,GSE259370,0.319046,0.680954,cc; cc cr; mir; cr; mir 125b
+GSE215815,GSE216006,0.315527,0.684473,induced gene; induced; expression genome; profiling induced; wide expression
+GSE109607,GSE223195,0.312311,0.687689,mechanistic insights; insights anti; cancer properties; anti cancer; mechanistic
+GSE301000,GSE267502,0.31216,0.68784,polymerase inhibitor; rna polymerase; polymerase; inhibitor; bmh 21
+GSE280311,GSE280315,0.310253,0.689747,spatial; ffpe; sections; using high; definition spatial
+GSE301000,GSE267501,0.308804,0.691196,polymerase inhibitor; rna polymerase; polymerase; inhibitor; bmh 21
+GSE280311,GSE280314,0.308787,0.691213,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE316027,GSE278406,0.305719,0.694281,sic; macrophages; rectal cancer; rectal; immune
+GSE280311,GSE280312,0.305567,0.694433,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE196006,GSE213092,0.304608,0.695392,onset colorectal; onset; early onset; early; colorectal cancer
+GSE336416,GSE336417,0.301041,0.698959,zfp36l2; zfp36l2 orchestrates; stress adaptive; regeneration colorectal; plasticity intestinal
+GSE126504,GSE157951,0.30082,0.69918,cells transcriptomes; sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates
+GSE254890,GSE254891,0.299819,0.700181,rsc; cbc; tumor microenvironments; sw480 rsc; sw480 cbc
+GSE144002,GSE169211,0.297243,0.702757,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE126504,GSE169211,0.296082,0.703918,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE157951,GSE169211,0.296049,0.703951,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; transcriptomes rna
+GSE126504,GSE161186,0.294875,0.705125,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE281413,GSE213092,0.291186,0.708814,onset; onset colorectal; early onset; early; tissues
+GSE157951,GSE190435,0.287019,0.712981,ko hct116; sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates
+GSE247502,GSE157951,0.283109,0.716891,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; ko
+GSE316027,GSE278405,0.282865,0.717135,sic; macrophages; rectal cancer; rectal; immune
+GSE161349,GSE162104,0.282735,0.717265,cd44v6; mutational background; mutational; different mutational; rnaseq
+GSE174650,GSE207398,0.280587,0.719413,colon organoids; insights early; insights; early; cancer analysis
+GSE201660,GSE218378,0.2789,0.7211,effect overexpression; overexpression; effect; hct116 cells; gene expression
+GSE275190,GSE275553,0.278337,0.721663,emt signaling; emt; derivative; inhibits; novel
+GSE280312,GSE280313,0.276714,0.723286,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE84902,GSE147111,0.276244,0.723756,ajuba; protein ajuba; lim protein; lim; ajuba promotes
+GSE78684,GSE90944,0.275399,0.724601,seq ht; ht 29; 29; ht; rna seq
+GSE181537,GSE235850,0.273234,0.726766,profiling circular; circular; circular rnas; potential; rnas
+GSE175056,GSE219877,0.271252,0.728748,total rna; total; www encodeproject; org; encodeproject org
+GSE284806,GSE219877,0.271252,0.728748,total rna; total; www encodeproject; org; encodeproject org
+GSE284818,GSE219877,0.271252,0.728748,total rna; total; www encodeproject; org; encodeproject org
+GSE284821,GSE219877,0.271252,0.728748,total rna; total; www encodeproject; org; encodeproject org
+GSE284827,GSE219877,0.271252,0.728748,total rna; total; www encodeproject; org; encodeproject org
+GSE157951,GSE161186,0.271088,0.728912,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE144002,GSE161186,0.267193,0.732807,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE310477,GSE266086,0.266922,0.733078,reverses colon; regulator reverses; normal like; inhibition corrupted; embryonic developmental
+GSE247502,GSE126504,0.265557,0.734443,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE157894,GSE161186,0.264905,0.735095,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
+GSE78459,GSE90944,0.264774,0.735226,seq ht; ht 29; 29; ht; rna seq
+GSE157894,GSE169211,0.262042,0.737958,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
+GSE247502,GSE144002,0.261617,0.738383,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE144002,GSE157894,0.261352,0.738648,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE251845,GSE213092,0.261018,0.738982,onset colorectal; onset; early onset; early; colorectal cancer
+GSE284806,GSE78684,0.259019,0.740981,total rna; total; www encodeproject; org; encodeproject org
+GSE284818,GSE78684,0.259019,0.740981,total rna; total; www encodeproject; org; encodeproject org
+GSE78684,GSE175056,0.259019,0.740981,total rna; total; www encodeproject; org; encodeproject org
+GSE295155,GSE192372,0.258885,0.741115,transcriptome profiling; profiling hct116; hct116 cells; fbs 37; collected subjected
+GSE326101,GSE267401,0.258613,0.741387,spatial; spatial transcriptomics; transcriptomics; formalin fixed; formalin
+GSE78195,GSE169211,0.258462,0.741538,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE247502,GSE157894,0.257213,0.742787,sequencing facilitates; facilitates quantitative; quantitative analysis; transcriptomes; facilitates
+GSE247502,GSE161186,0.256366,0.743634,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE280188,GSE275553,0.255518,0.744482,derivative; pathway order; role mechanism; dmso cells; pathway
+GSE282213,GSE282212,0.255216,0.744784,seq analysis; using biological; hct116 cells; sequencing rna; hct116
+GSE283052,GSE267401,0.25447,0.74553,spatial; spatial transcriptomics; transcriptomics; tissues; cancer tissues
+GSE78195,GSE126504,0.253781,0.746219,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE308833,GSE205630,0.252096,0.747904,effect depletion; expression hct116; depletion; effect; cells effect
+GSE176475,GSE179294,0.251265,0.748735,identification differential; differential expressed; identification; expressed genes; differential
+GSE201660,GSE209869,0.250325,0.749675,effect overexpression; expression colorectal; overexpression; effect; cells effect
+GSE95513,GSE179294,0.249873,0.750127,identification differential; differential expressed; identification; expressed genes; differential
+GSE85522,GSE126504,0.249432,0.750568,cells transcriptomes; transcriptomes; generation sequencing; generation; transcriptomes generation
+GSE159352,GSE216006,0.24939,0.75061,induced gene; induced; wide expression; genome wide; wide
+GSE78195,GSE161186,0.248454,0.751546,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE85522,GSE145407,0.248293,0.751707,transcriptomes; generation sequencing; generation; illumina hiseq2000; hiseq2000
+GSE231559,GSE236696,0.24804,0.75196,profile single; cell level; expression profile; level; tissues
+GSE236003,GSE283654,0.247907,0.752093,shnc; sequencing instrument; instrument bgi; 6000 sequencing; rna preparation
+GSE270613,GSE180480,0.24758,0.75242,organotypic colorectal; organotypic; derived organotypic; patient derived; patient
+GSE280312,GSE280314,0.247462,0.752538,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE342379,GSE266086,0.246737,0.753263,reverses colon; regulator reverses; normal like; inhibition corrupted; embryonic developmental
+GSE173549,GSE191257,0.24642,0.75358,nucleatum; nucleatum promotes; fusobacterium nucleatum; fusobacterium; promotes colorectal
+GSE302491,GSE283654,0.246172,0.753828,shrna harvested; rna preparation; preparation total; groups shnc; china experimental
+GSE336637,GSE348945,0.244184,0.755816,tissue sample; profiling paired; paired colorectal; adjacent; cancer adjacent
+GSE247502,GSE78195,0.242509,0.757491,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE312260,GSE231559,0.240808,0.759192,profile single; cell level; expression profile; level; profile
+GSE144164,GSE150523,0.240006,0.759994,cells method; condition biological; biological samples; method rna; used experiments
+GSE141805,GSE245617,0.23955,0.76045,fn; fusobacterium nucleatum; nucleatum; fusobacterium; colorectal carcinogenesis
+GSE140792,GSE176475,0.239541,0.760459,identification differential; differential expressed; identification; expressed genes; differential
+GSE280313,GSE280314,0.238929,0.761071,using high; definition spatial; characterization immune; spatial profiling; populations tumor
+GSE90944,GSE141805,0.238037,0.761963,nucleatum; nucleatum treatment; treatment; seq performed; cancer cells
+GSE95513,GSE140792,0.237833,0.762167,identification differential; differential expressed; identification; expressed genes; differential
+GSE352606,GSE196900,0.237258,0.762742,resistant hct116; drug resistant; parental fu; parental; resistant
+GSE301000,GSE157951,0.23713,0.76287,tp53 ko; tp53; ko; ko cells; hct116
+GSE193936,GSE193937,0.23556,0.76444,cells human; seq analyses; human colon; analyses; colon cancer
+GSE126504,GSE190435,0.235197,0.764803,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE144002,GSE190435,0.234904,0.765096,sequencing facilitates; facilitates quantitative; quantitative analysis; facilitates; quantitative
+GSE271802,GSE285901,0.23435,0.76565,metabolic reprogramming; suppresses colorectal; metabolic; suppresses; reprogramming
+GSE236003,GSE302491,0.233176,0.766824,chemoresistance; ferroptosis; chemoresistance colorectal; shnc; rna preparation
+GSE89729,GSE126504,0.232427,0.767573,quantitative analysis; quantitative; transcriptomes; generation sequencing; generation
+GSE207398,GSE213092,0.23209,0.76791,onset colorectal; onset; early onset; early; colorectal cancer
+GSE182257,GSE197576,0.231001,0.768999,seq itpr3; itpr3; knockout sw480; knockout; sw480
+GSE228293,GSE243265,0.229414,0.770586,degron kd; transcriptional; dtag degron; transcript point; chromatin rna
+GSE333629,GSE207521,0.228091,0.771909,locally advanced; locally; advanced rectal; neoadjuvant; advanced
+GSE144164,GSE150524,0.226809,0.773191,cells method; condition biological; biological samples; method rna; used experiments
+GSE330797,GSE231559,0.226369,0.773631,cancer crc; crc gene; single cell; single; crc
+GSE110009,GSE120065,0.222879,0.777121,single cell; single; cell transcriptome; transcriptome; generated generation
+GSE141805,GSE175593,0.222606,0.777394,nucleatum; fusobacterium nucleatum; fusobacterium
+GSE207417,GSE243265,0.221636,0.778364,point seq; point; transcriptional; transcript point; chromatin rna
+GSE209869,GSE218378,0.220494,0.779506,effect overexpression; overexpression; effect; cells performed; cells effect
+GSE308833,GSE203236,0.219571,0.780429,effect depletion; depletion; effect; cells effect; gene expression
+GSE126504,GSE200272,0.219339,0.780661,cells transcriptomes; transcriptomes; generation sequencing; generation; transcriptomes generation
+GSE300639,GSE126504,0.219339,0.780661,cells transcriptomes; transcriptomes; generation sequencing; generation; transcriptomes generation
+GSE184040,GSE211267,0.219296,0.780704,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE85522,GSE89729,0.21849,0.78151,transcriptomes; generation sequencing; generation; illumina hiseq2000; hiseq2000
+GSE120065,GSE140897,0.217922,0.782078,organoid; single cell; single; cell rna; derived
+GSE207709,GSE201778,0.216468,0.783532,progression; effect; data hct116; hct116 cells; comparative gene
+GSE228293,GSE243262,0.216217,0.783783,dtag; transcriptional; dtag degron; transcript point; chromatin rna
+GSE207417,GSE243262,0.215278,0.784722,point seq; point; transcriptional; transcript point; chromatin rna
+GSE121621,GSE141805,0.215178,0.784822,colorectal carcinogenesis; carcinogenesis; performed hct116; hct116 colorectal; seq performed
+GSE210384,GSE211267,0.214609,0.785391,seq analysis; kd derivatives; cells kd; derivatives; analysis
+GSE89729,GSE144002,0.213509,0.786491,quantitative analysis; quantitative; generation sequencing; generation; generated deep
+GSE228293,GSE243260,0.213042,0.786958,dtag; transcriptional; dtag degron; transcript point; chromatin rna
+GSE90944,GSE131575,0.212383,0.787617,29 colorectal; ht 29; 29; ht; seq ht
+GSE207417,GSE243260,0.212116,0.787884,point seq; point; transcriptional; transcript point; chromatin rna
+GSE116521,GSE211267,0.211003,0.788997,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE141805,GSE173549,0.210836,0.789164,fusobacterium nucleatum; nucleatum; fusobacterium; colorectal; colorectal cancer
+GSE299943,GSE159504,0.210228,0.789772,xl; bcl xl; bcl; cancer bcl; colorectal cancer
+GSE113218,GSE130152,0.209804,0.790196,fragilis; bacteroides fragilis; bacteroides; treatment; rna seq
+GSE189558,GSE147456,0.20927,0.79073,transcriptome analysis; examination cell; cell types; cancer transcriptome; cancer examination
+GSE276336,GSE327697,0.209127,0.790873,mesenchymal transition; epithelial mesenchymal; transition; ht 29; 29
+GSE171611,GSE191257,0.208593,0.791407,nucleatum; nucleatum promotes; fusobacterium nucleatum; fusobacterium; promotes colorectal
+GSE159351,GSE159352,0.208304,0.791696,induced gene; wide expression; induced; genome wide; wide
+GSE296969,GSE240900,0.207385,0.792615,cell level; level; mononuclear; using scrna; single cell
+GSE291524,GSE155354,0.207059,0.792941,fetal; poor prognosis; type colorectal; poor; signature
+GSE240339,GSE213092,0.206771,0.793229,onset colorectal; onset; early onset; early; colorectal
+GSE207521,GSE226034,0.206268,0.793732,locally advanced; locally; advanced rectal; advanced; rectal cancer
+GSE188433,GSE259422,0.206116,0.793884,plasma extracellular; extracellular; plasma; extracellular vesicles; vesicles
+GSE207709,GSE201660,0.206063,0.793937,progression; effect; data hct116; hct116 cells; comparative gene
+GSE240900,GSE231559,0.205688,0.794312,cell level; expression profile; level; profile; single cell
+GSE254956,GSE210384,0.205656,0.794344,seq analysis; kd derivatives; cells kd; derivatives; analysis
+GSE254956,GSE184040,0.205518,0.794482,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE89729,GSE145407,0.20549,0.79451,transcriptomes; generation sequencing; generation; illumina hiseq2000; hiseq2000
+GSE302045,GSE303377,0.204208,0.795792,open; submitting personally; submitting; submitted geo; open access
+GSE130152,GSE141805,0.203085,0.796915,colorectal carcinogenesis; carcinogenesis; carcinogenesis rna; seq performed; colorectal
+GSE314768,GSE138647,0.202993,0.797007,oxaliplatin resistant; oxaliplatin; resistant; resistant hct116; cells oxaliplatin
+GSE287252,GSE210384,0.202801,0.797199,seq analysis; kd derivatives; cells kd; derivatives; analysis
+GSE89729,GSE161186,0.202775,0.797225,quantitative analysis; quantitative; cells generation; transcriptomes; generation sequencing
+GSE287252,GSE184040,0.202665,0.797335,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE336637,GSE315534,0.202393,0.797607,matched adjacent; tumor tissues; adjacent non; adjacent; non tumor
+GSE154930,GSE192877,0.202296,0.797704,phenotypic plasticity; phenotypic; plasticity; colon cancer; rnaseq profiles
+GSE254956,GSE116521,0.202199,0.797801,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE302045,GSE280384,0.202094,0.797906,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE154927,GSE192877,0.201966,0.798034,phenotypic plasticity; phenotypic; plasticity; colon cancer; rnaseq profiles
+GSE277845,GSE210384,0.201761,0.798239,seq analysis; kd derivatives; cells kd; derivatives; analysis
+GSE277845,GSE184040,0.201625,0.798375,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE335811,GSE271350,0.201307,0.798693,fibroblasts promote; associated fibroblasts; cancer associated; fibroblasts; promote
+GSE302045,GSE318268,0.201198,0.798802,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE145407,GSE186371,0.201159,0.798841,hct116 cell; lines mrna; cell lines; lines; profiles hct116
+GSE280756,GSE79249,0.201096,0.798904,rnas regulated; rnas; regulated; regulated p53; p53
+GSE210384,GSE213535,0.200385,0.799615,sw480 cells; kd derivatives; cells kd; comparative gene; analysis rna
+GSE299400,GSE108621,0.199694,0.800306,ht 29; 29; ht; 29 cells; cells
+GSE296969,GSE242091,0.199679,0.800321,cell level; level; mononuclear; using scrna; single cell
+GSE287252,GSE116521,0.199393,0.800607,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE222769,GSE241699,0.199039,0.800961,causal; variants; risk; data performed; samples crc
+GSE267502,GSE137155,0.198677,0.801323,p53 null; null; null hct116; p53; 21
+GSE277845,GSE116521,0.19837,0.80163,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE242091,GSE231559,0.198045,0.801955,cell level; expression profile; level; profile; single cell
+GSE121621,GSE191257,0.197726,0.802274,colorectal carcinogenesis; carcinogenesis; promotes colorectal; promotes; seq performed
+GSE236701,GSE218378,0.196539,0.803461,expression hct116; effect; gene expression; gene; profiling analysis
+GSE132519,GSE197535,0.196499,0.803501,transfected; line hct116; hct116 transfected; human colon; cell line
+GSE302045,GSE280383,0.196159,0.803841,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE342684,GSE179464,0.195859,0.804141,rnf43; rnf43 g659fs; g659fs; mtor; pi3k
+GSE319745,GSE244518,0.19543,0.80457,hypermethylation; series contains; seq series; grown rna; derivatives lacking
+GSE297086,GSE141805,0.194997,0.805003,fusobacterium nucleatum; nucleatum; fusobacterium; fn; colorectal
+GSE292281,GSE203236,0.19494,0.80506,effect depletion; expression colorectal; depletion; effect; gene expression
+GSE314194,GSE87400,0.194938,0.805062,alu repeats; alu; repeats; rna; rna seq
+GSE121621,GSE130012,0.194933,0.805067,carcinogenesis; promotes; performed hct116; hct116 colorectal; seq performed
+GSE248094,GSE254249,0.19491,0.80509,gsa human; gsa; publicly; publicly available; ngdc cncb
+GSE111741,GSE140198,0.194608,0.805392,polr1d; analysis colorectal; seq analysis; negative control; cancer cell
+GSE190826,GSE156281,0.194102,0.805898,rca; rectal; rectal cancer; complete; rca patients
+GSE98508,GSE145407,0.19401,0.80599,transcriptomes; generation sequencing; generation; control; generated deep
+GSE104178,GSE139402,0.193203,0.806797,long non; non coding; coding; long; non
+GSE203236,GSE205630,0.193066,0.806934,effect depletion; depletion; effect; gene expression; cells effect
+GSE284806,GSE78459,0.192817,0.807183,www encodeproject; org; encodeproject org; encodeproject; www
+GSE284818,GSE78459,0.192817,0.807183,www encodeproject; org; encodeproject org; encodeproject; www
+GSE78459,GSE175056,0.192817,0.807183,www encodeproject; org; encodeproject org; encodeproject; www
+GSE171468,GSE186111,0.192738,0.807262,wide maps; maps; genome wide; wide; genome
+GSE305039,GSE163396,0.192337,0.807663,promotes progression; stat3; progression colorectal; progression; promotes
+GSE284657,GSE106920,0.192191,0.807809,promotes liver; liver metastasis; metastasis colorectal; liver; metastasis
+GSE207378,GSE147334,0.191582,0.808418,shnc respectively; respectively using; knocked hct116; compared shnc; cells differences
+GSE294639,GSE150261,0.191404,0.808596,phgdh; cells phgdh; profiling; cells
+GSE215093,GSE141805,0.190725,0.809275,fusobacterium nucleatum; nucleatum; fusobacterium; fn; colorectal
+GSE268979,GSE327697,0.190548,0.809452,promote epithelial; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
+GSE275190,GSE280188,0.19028,0.80972,derivative; role mechanism; dmso cells; treatment performed; order investigate
+GSE106920,GSE185331,0.189636,0.810364,metastasis colorectal; liver metastasis; liver; cancer rna; metastasis
+GSE141805,GSE181337,0.189047,0.810953,nucleatum; fusobacterium nucleatum; fusobacterium; colorectal; colorectal cancer
+GSE221240,GSE235850,0.188576,0.811424,circular; circular rnas; rnas; analysis rna; profiling
+GSE95605,GSE140198,0.188346,0.811654,lines ht29; ht29 sw480; ht29; sw480; cell lines
+GSE333907,GSE213092,0.188261,0.811739,onset; onset colorectal; early onset; early; profiling
+GSE302045,GSE315534,0.188165,0.811835,primary colorectal; submitting personally; submitting; submitted geo; open access
+GSE281413,GSE196006,0.187171,0.812829,onset; onset colorectal; early onset; early; matched
+GSE308448,GSE207270,0.186889,0.813111,sars cov; cov; sars; caco; infection
+GSE303377,GSE280384,0.186802,0.813198,open; submitting personally; submitting; submitted geo; open access
+GSE201778,GSE229613,0.186652,0.813348,effect; cells comparative; data hct116; hct116 cells; comparative gene
+GSE301220,GSE268122,0.186492,0.813508,underlying mechanism; underlying; elucidate underlying; includes biological; group includes
+GSE141805,GSE171611,0.186105,0.813895,fusobacterium nucleatum; nucleatum; fusobacterium; cancer cells; colorectal
+GSE188433,GSE277272,0.185707,0.814293,vesicles colorectal; extracellular; extracellular vesicles; vesicles; rnas
+GSE108621,GSE200023,0.185546,0.814454,29 cells; ht 29; 29; ht; profiling
+GSE292601,GSE302045,0.185505,0.814495,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE158559,GSE190609,0.185187,0.814813,molecular subtype; subtype; molecular; tissue; colorectal cancer
+GSE126504,GSE266220,0.184988,0.815012,sw480 cells; analysis sw480; sw480; profiles sw480; generated deep
+GSE109308,GSE207398,0.184833,0.815167,polyposis; adenomatous polyposis; polyposis patients; adenomatous; normal colon
+GSE141805,GSE150309,0.184414,0.815586,fusobacterium nucleatum; nucleatum; fusobacterium; hct116 colorectal; colorectal
+GSE330797,GSE74333,0.184147,0.815853,transcriptomics analysis; transcriptomics; analysis; gene; gene expression
+GSE186791,GSE227315,0.183783,0.816217,hct116 human; human colon; colon cancer; human; colon
+GSE330797,GSE302903,0.183559,0.816441,cancer crc; single cell; single; crc; cell
+GSE190826,GSE333629,0.183265,0.816735,neoadjuvant; neoadjuvant therapy; rectal; rectal cancer; pcr
+GSE333629,GSE226034,0.182621,0.817379,locally advanced; locally; advanced rectal; advanced; rectal cancer
+GSE196006,GSE207398,0.182022,0.817978,onset colorectal; early onset; onset; early; analysis
+GSE145407,GSE200272,0.1818,0.8182,transcriptomes; generation sequencing; generation; control; generated deep
+GSE300639,GSE145407,0.1818,0.8182,transcriptomes; generation sequencing; generation; control; generated deep
+GSE130482,GSE186791,0.181587,0.818413,profiling rna; knockdown; expression profiling; gene expression; profiling
+GSE303377,GSE280383,0.181317,0.818683,open; submitting personally; submitting; submitted geo; open access
+GSE352606,GSE314768,0.181052,0.818948,resistant hct116; resistant; transcriptomic profiling; cells transcriptomic; transcriptomic
+GSE282213,GSE267502,0.180148,0.819852,seq analysis; using biological; sequencing rna; hct116; performed using
+GSE302045,GSE302917,0.179905,0.820095,files; submitting personally; submitting; submitted geo; open access
+GSE316039,GSE348945,0.179761,0.820239,tissue; paired; reads; adjacent; tissue samples
+GSE158559,GSE152430,0.179243,0.820757,molecular subtype; subtype; molecular; cancer
+GSE302903,GSE231559,0.179199,0.820801,cancer crc; single cell; tissues; single; crc
+GSE280384,GSE318268,0.178606,0.821394,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE309532,GSE326923,0.178564,0.821436,catenin signaling; wnt catenin; catenin; wnt; signaling
+GSE352606,GSE118490,0.178378,0.821622,resistant hct116; parental; resistant; hct116 colorectal; transcriptomic
+GSE81601,GSE124526,0.178325,0.821675,noncoding rna; long noncoding; noncoding; long; regulates
+GSE165900,GSE190350,0.178286,0.821714,hrt18; hrt18 cells; a549; cells infected; infected
+GSE303377,GSE318268,0.178245,0.821755,open; submitting personally; submitting; submitted geo; open access
+GSE282213,GSE267501,0.178212,0.821788,seq analysis; using biological; sequencing rna; hct116; performed using
+GSE299400,GSE200023,0.178176,0.821824,29 cells; ht 29; 29; ht; transcriptome
+GSE121149,GSE200023,0.178057,0.821943,29 cells; ht 29; 29; ht; cells rna
+GSE325868,GSE302045,0.177925,0.822075,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE314987,GSE161963,0.17769,0.82231,κb signaling; κb; nf κb; nf; signaling pathway
+GSE274288,GSE233326,0.177267,0.822733,expression rko; rko cells; rko; effect; cells effect
+GSE57961,GSE185055,0.177088,0.822912,2d 3d; 3d; expression profiles; 2d; profiles colorectal
+GSE200407,GSE260661,0.177058,0.822942,folfox chemotherapy; folfox; chemotherapy; colorectal cancer; colorectal
+GSE320366,GSE90944,0.176971,0.823029,29 colorectal; ht 29; 29; ht; cancer cells
+GSE298084,GSE278406,0.17697,0.82303,peripheral blood; peripheral; blood; macrophages; blood mononuclear
+GSE95513,GSE176475,0.176838,0.823162,identification differential; differential expressed; identification; expressed genes; differential
+GSE159352,GSE215815,0.176636,0.823364,induced gene; induced; wide expression; genome wide; wide
+GSE81194,GSE105094,0.176345,0.823655,hke3; hct116 hke3; rna sequencing; sequencing; cell lines
+GSE315534,GSE302903,0.176179,0.823821,tumor tissues; cell rna; single cell; single; tissues
+GSE313035,GSE264145,0.175836,0.824164,tumor immunity; anti tumor; immunity; anti; tumor
+GSE305020,GSE163396,0.175825,0.824175,promotes progression; stat3; progression colorectal; progression; promotes
+GSE173606,GSE104178,0.17577,0.82423,coding rna; non coding; coding; non; colorectal cancer
+GSE283052,GSE302903,0.175688,0.824312,tumor tissues; 12; tissues; tumor; colorectal cancer
+GSE201660,GSE211267,0.17556,0.82444,hct116 cells; cells comparative; data hct116; hct116; comparative gene
+GSE294300,GSE315534,0.175428,0.824572,primary colorectal; adjacent normal; adjacent; single cell; single
+GSE90944,GSE108621,0.175218,0.824782,ht 29; 29; ht; cells
+GSE276336,GSE223243,0.175077,0.824923,zeb1; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
+GSE289217,GSE282213,0.17499,0.82501,knockdown hct116; knockdown; hct116 cells; hct116; sirna
+GSE201778,GSE211267,0.17452,0.82548,hct116 cells; cells comparative; data hct116; hct116; comparative gene
+GSE312983,GSE213092,0.174425,0.825575,onset colorectal; onset; early onset; early; colorectal cancer
+GSE327697,GSE327705,0.17437,0.82563,mast cells; mast; lad2; cancer cells; cells
+GSE335811,GSE200660,0.173964,0.826036,associated fibroblasts; cancer associated; fibroblasts; associated; primary
+GSE98508,GSE126504,0.173673,0.826327,transcriptomes; generation sequencing; generation; transcriptomes generation; generated deep
+GSE311274,GSE326923,0.173385,0.826615,activating; signaling pathway; promotes colorectal; cancer progression; pathway
+GSE78684,GSE200023,0.1733,0.8267,ht 29; 29; ht; total rna; total
+GSE85522,GSE121842,0.172996,0.827004,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
+GSE262785,GSE205547,0.172894,0.827106,catenin pathway; catenin; wnt catenin; wnt; pathway
+GSE201660,GSE229613,0.17287,0.82713,effect; cells comparative; data hct116; hct116 cells; comparative gene
+GSE280383,GSE318268,0.172622,0.827378,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE158559,GSE256268,0.172127,0.827873,molecular subtype; subtype; molecular; cancer
+GSE275454,GSE243955,0.171954,0.828046,pd l1; enhances pd; l1; pd; l1 expression
+GSE308833,GSE292281,0.171544,0.828456,effect depletion; depletion; effect; gene expression; gene
+GSE326566,GSE218378,0.171363,0.828637,effect overexpression; overexpression; effect; cells effect; gene expression
+GSE201660,GSE205630,0.171137,0.828863,effect; cells comparative; gene expression; cells effect; gene
+GSE314768,GSE118490,0.171019,0.828981,resistant; resistant hct116; cells transcriptomic; transcriptomic; parental
+GSE305039,GSE201107,0.170852,0.829148,promotes progression; progression colorectal; progression; promotes; type hct116
+GSE280932,GSE139402,0.170685,0.829315,long non; non coding; coding; long; cancer long
+GSE276336,GSE278226,0.170667,0.829333,transition colorectal; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
+GSE201660,GSE203236,0.170462,0.829538,expression colorectal; effect; gene expression; cells effect; gene
+GSE271690,GSE302903,0.17023,0.82977,single cell; tumor tissues; single; tissues; cell rna
+GSE205366,GSE211267,0.170156,0.829844,kd derivatives; cells kd; data hct116; derivatives; kd
+GSE300002,GSE275021,0.170083,0.829917,study comprises; simultaneously sample; sampled simultaneously; global transcriptomic; comprises biological
+GSE326566,GSE201660,0.170004,0.829996,effect overexpression; overexpression; effect; overexpressing; cells effect
+GSE240900,GSE156453,0.169898,0.830102,profile human; human intestinal; intestinal; expression profile; profile
+GSE205630,GSE218378,0.16984,0.83016,expression hct116; effect; gene expression; cells effect; gene
+GSE281413,GSE207398,0.1698,0.8302,onset; onset colorectal; early onset; early; normal colon
+GSE175593,GSE181337,0.169677,0.830323,nucleatum; fusobacterium nucleatum; fusobacterium; pbs group; pbs
+GSE280932,GSE104178,0.169479,0.830521,long non; coding rna; non coding; coding; long
+GSE104178,GSE169722,0.169362,0.830638,long non; coding rna; non coding; coding; long
+GSE295048,GSE196900,0.168993,0.831007,hct116 sw480; parental; sw480; resistant; cell lines
+GSE118105,GSE161186,0.168961,0.831039,negative control; quantitative analysis; negative; quantitative; generation sequencing
+GSE156221,GSE158164,0.168951,0.831049,cancer activity; anti cancer; activity; anti; cancer
+GSE211267,GSE213535,0.168811,0.831189,kd derivatives; cells kd; comparative gene; analysis rna; comparative
+GSE287213,GSE192376,0.16856,0.83144,mm; tris hcl; tris; mm tris; mm mgcl2
+GSE289217,GSE186791,0.168192,0.831808,knockdown hct116; knockdown; expression profiling; profiling; hct116
+GSE200023,GSE201660,0.168111,0.831889,overexpressing; control vector; overexpression; profiling analysis; gene expression
+GSE188433,GSE256268,0.167874,0.832126,plasma extracellular; extracellular; plasma; extracellular vesicles; vesicles
+GSE232193,GSE218378,0.167709,0.832291,overexpression; effect; gene expression; obtained rna; gene
+GSE342684,GSE201107,0.167671,0.832329,cancer pi3k; akt mtor; pi3k akt; mtor; akt
+GSE268979,GSE226584,0.167629,0.832371,pten; pten kd; ezh2; kd; kd ev
+GSE289213,GSE95605,0.167512,0.832488,as1; as1 knockdown; knockdown; rna
+GSE308833,GSE218378,0.167448,0.832552,expression hct116; effect; cells effect; gene expression; gene
+GSE149262,GSE243230,0.167295,0.832705,il; il 22; 22; ml il; ml
+GSE110009,GSE140897,0.167272,0.832728,single cell; cell transcriptome; single; cell rna; colon cancer
+GSE308448,GSE217504,0.167171,0.832829,sars cov; cov; sars; caco; caco cells
+GSE201778,GSE205630,0.166997,0.833003,effect; cells comparative; gene expression; cells effect; gene
+GSE314768,GSE299428,0.16692,0.83308,oxaliplatin resistant; resistant hct116; oxaliplatin; dose; resistant
+GSE254956,GSE233326,0.16681,0.83319,rko cells; rko; cells comparative; cells; comparative gene
+GSE292601,GSE280384,0.166647,0.833353,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE335693,GSE139924,0.166605,0.833395,pik3ca mutant; pik3ca; mutant colorectal; mutant; cancer rna
+GSE303377,GSE302917,0.166295,0.833705,open; files; submitting personally; submitting; submitted geo
+GSE200407,GSE272456,0.166192,0.833808,chemotherapy sensitivity; sensitivity; chemotherapy; colorectal cancer; colorectal
+GSE201778,GSE203236,0.166097,0.833903,expression colorectal; effect; gene expression; cells effect; gene
+GSE292601,GSE318268,0.165776,0.834224,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE327697,GSE200023,0.165584,0.834416,29 cells; ht 29; 29; ht; profiling analysis
+GSE118105,GSE144259,0.165561,0.834439,low; trimmed adaptor; low complexity; complexity low; adaptor sequence
+GSE303880,GSE302045,0.165449,0.834551,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE308020,GSE174519,0.165346,0.834654,node metastasis; node; lymph node; lymph; iii
+GSE276336,GSE108621,0.165331,0.834669,ht 29; 29; ht; 29 cell; cell
+GSE121621,GSE130152,0.165281,0.834719,colorectal carcinogenesis; carcinogenesis; seq performed; colorectal; cancer cells
+GSE271350,GSE200660,0.165073,0.834927,associated fibroblasts; cancer associated; fibroblasts; associated; cancer
+GSE289034,GSE104836,0.165064,0.834936,lncrnas; expressed lncrnas; lncrna; differentially expressed; differentially
+GSE289499,GSE266390,0.165022,0.834978,adenoma; carcinoma; 10 adenoma; adenoma patients; adenoma carcinoma
+GSE140198,GSE144002,0.164796,0.835204,analysis colorectal; sw480; cancer cell; illumina nextseq; cell lines
+GSE181537,GSE221240,0.164679,0.835321,circular rnas; circular; rnas; circrna expression; circrna
+GSE292601,GSE303377,0.164648,0.835352,open; submitting personally; submitting; submitted geo; open access
+GSE335811,GSE302903,0.164495,0.835505,tissues 12; cell rna; 12; single cell; tissues
+GSE287252,GSE233326,0.164495,0.835505,rko cells; rko; cells comparative; cells; comparative gene
+GSE294300,GSE120065,0.164446,0.835554,single cell; single; adjacent normal; adjacent; tumor adjacent
+GSE186791,GSE229613,0.164378,0.835622,profiling rna; colon cancer; colon; cancer cells; expression profiling
+GSE302903,GSE140897,0.164259,0.835741,cell rna; single cell; single; rna sequencing; sequencing
+GSE276336,GSE178862,0.164207,0.835793,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
+GSE344100,GSE185055,0.16401,0.83599,2d; 3d; culture; gene expression; gene
+GSE280384,GSE302917,0.163962,0.836038,files; submitting personally; submitting; submitted geo; open access
+GSE313035,GSE289818,0.163874,0.836126,tumor immunity; anti tumor; immunity; anti; tumor
+GSE311294,GSE283052,0.163711,0.836289,spatial transcriptomics; spatial; transcriptomics; visium; colorectal cancer
+GSE123416,GSE198630,0.163676,0.836324,cells presence; presence; presence absence; absence; cancer cells
+GSE119866,GSE121621,0.163663,0.836337,colorectal carcinogenesis; carcinogenesis; promotes colorectal; promotes; seq rna
+GSE242091,GSE156453,0.163585,0.836415,profile human; human intestinal; intestinal; expression profile; profile
+GSE271043,GSE276336,0.16318,0.83682,transition colorectal; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
+GSE175593,GSE191257,0.163146,0.836854,nucleatum; fusobacterium nucleatum; fusobacterium
+GSE311796,GSE247632,0.16298,0.83702,merip seq; merip; rna m6a; m6a; seq
+GSE289971,GSE87400,0.162466,0.837534,alu repeats; alu; repeats; rna; rna seq
+GSE318268,GSE302917,0.162279,0.837721,files; submitting personally; submitting; submitted geo; open access
+GSE169567,GSE186791,0.162129,0.837871,hct116 human; human colon; colon cancer; human; colon
+GSE309895,GSE313035,0.162052,0.837948,tumor immunity; anti tumor; immunity; anti; oxaliplatin
+GSE302045,GSE309239,0.161976,0.838024,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE188433,GSE327705,0.161953,0.838047,extracellular; extracellular vesicle; vesicle; extracellular vesicles; vesicles
+GSE347194,GSE310036,0.161881,0.838119,ht29 colorectal; transcriptomic profiling; ht29; control biological; transcriptomic
+GSE312260,GSE236696,0.161841,0.838159,profile single; cell level; expression profile; level; profile
+GSE301380,GSE130234,0.161816,0.838184,profile caco; caco; expression profile; caco cells; profile
+GSE254956,GSE213535,0.161768,0.838232,kd derivatives; cells kd; comparative gene; analysis rna; comparative
+GSE110989,GSE132519,0.161707,0.838293,high throughput; throughput; high; throughput sequencing; cancer cell
+GSE283816,GSE245839,0.16167,0.83833,traps; neutrophil extracellular; extracellular traps; neutrophil; extracellular
+GSE289424,GSE136040,0.161626,0.838374,response rna; regulates; reticulum; endoplasmic reticulum; endoplasmic
+GSE281413,GSE251845,0.161212,0.838788,onset; onset colorectal; early onset; early; matched
+GSE292601,GSE280383,0.161081,0.838919,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE130012,GSE141805,0.160995,0.839005,carcinogenesis; performed hct116; hct116 colorectal; seq performed; colorectal
+GSE289217,GSE216006,0.160486,0.839514,profiling induced; induced; expression profiling; gene expression; expression
+GSE298346,GSE205366,0.160412,0.839588,damage repair; dna damage; damage; repair; dna
+GSE158559,GSE259422,0.160223,0.839777,molecular subtype; subtype; molecular; cancer; colorectal
+GSE263463,GSE246045,0.160162,0.839838,hdac inhibitors; hdac; inhibitors; saha; profiling analysis
+GSE85522,GSE186371,0.159966,0.840034,hnrnpk; mrna profiles; profiles; mrna; cells
+GSE299400,GSE90944,0.159923,0.840077,ht 29; 29; ht; cells
+GSE270300,GSE240900,0.159622,0.840378,facs analyzed; isolated fluorescence; fluorescence activated; sorting facs; fluorescence
+GSE301483,GSE299400,0.159571,0.840429,29 cells; ht 29; 29; ht; transcriptome
+GSE287252,GSE213535,0.159522,0.840478,kd derivatives; cells kd; comparative gene; analysis rna; comparative
+GSE78684,GSE108621,0.159296,0.840704,ht 29; 29; ht
+GSE333907,GSE330465,0.15923,0.84077,cohort; controlled access; access personally; samples available; samples
+GSE140897,GSE167395,0.159146,0.840854,derived colon; derived; colon cancer; colon; cancer
+GSE156451,GSE184040,0.159127,0.840873,wide analysis; genome wide; wide; genome; seq genome
+GSE136040,GSE227379,0.159102,0.840898,reticulum stress; reticulum; endoplasmic reticulum; endoplasmic; stress
+GSE136040,GSE227609,0.158928,0.841072,reticulum stress; reticulum; endoplasmic reticulum; endoplasmic; stress
+GSE309172,GSE185055,0.158747,0.841253,profiles colorectal; expression profiles; crc cell; profiles; cell lines
+GSE277845,GSE213535,0.158704,0.841296,kd derivatives; cells kd; comparative gene; analysis rna; comparative
+GSE274079,GSE290123,0.1586,0.8414,trmt61a; m1a; ribo seq; ribo; merip seq
+GSE280383,GSE302917,0.158512,0.841488,files; submitting personally; submitting; submitted geo; open access
+GSE299428,GSE196900,0.158333,0.841667,hct116 sw480; resistant hct116; resistant; drug; sw480
+GSE233358,GSE290123,0.158332,0.841668,trmt6; trna; m1a; trna m1a; ribo
+GSE126504,GSE160661,0.158195,0.841805,sw480 cells; analysis sw480; sw480; analysis; cells
+GSE252571,GSE125247,0.158141,0.841859,compare gene; compare; colon cancer; colon; gene expression
+GSE252571,GSE125248,0.158141,0.841859,compare gene; compare; colon cancer; colon; gene expression
+GSE252571,GSE125250,0.158141,0.841859,compare gene; compare; colon cancer; colon; gene expression
+GSE252571,GSE125251,0.158141,0.841859,compare gene; compare; colon cancer; colon; gene expression
+GSE252571,GSE125252,0.158141,0.841859,compare gene; compare; colon cancer; colon; gene expression
+GSE345612,GSE185055,0.158047,0.841953,2d; 3d; conditions; cancer cells; profiles
+GSE207709,GSE229613,0.157918,0.842082,effect; data hct116; comparative gene; comparative; seq data
+GSE245341,GSE201660,0.157863,0.842137,cancer progression; progression; data hct116; hct116 cells; comparative gene
+GSE240339,GSE196006,0.157562,0.842438,onset colorectal; early onset; onset; early; profiles
+GSE85522,GSE164492,0.1574,0.8426,analysis control; generation sequencing; sequencing analysis; generation; control
+GSE108621,GSE121149,0.157347,0.842653,ht 29; 29; ht; 29 cells; cells
+GSE263463,GSE158164,0.157282,0.842718,hdac; hdac inhibitors; inhibitors; cancer; treated
+GSE150309,GSE191257,0.157194,0.842806,nucleatum; m6a; fusobacterium nucleatum; fusobacterium; colorectal
+GSE121842,GSE200272,0.157166,0.842834,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
+GSE300639,GSE121842,0.157166,0.842834,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
+GSE303377,GSE315534,0.157165,0.842835,open; submitting personally; submitting; submitted geo; open access
+GSE298084,GSE278405,0.157146,0.842854,peripheral blood; peripheral; blood; macrophages; blood mononuclear
+GSE301483,GSE108621,0.157118,0.842882,29 cells; ht 29; 29; ht; cells
+GSE248094,GSE245552,0.157089,0.842911,accession; isolated primary; human accession; archive human; deposited genome
+GSE245552,GSE178862,0.157009,0.842991,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
+GSE190826,GSE207521,0.157006,0.842994,resistance neoadjuvant; neoadjuvant; rectal; rectal cancer; locally advanced
+GSE290622,GSE207521,0.157002,0.842998,locally advanced; locally; advanced rectal; advanced; rectal cancer
+GSE245341,GSE201778,0.156928,0.843072,cancer progression; progression; data hct116; hct116 cells; comparative gene
+GSE182086,GSE184125,0.1566,0.8434,molecule inhibitor; small molecule; molecule; small; inhibitor
+GSE270298,GSE236701,0.156553,0.843447,kat7; hct116 cell; profiling analysis; using data; performed gene
+GSE254956,GSE232678,0.156534,0.843466,rko cells; rko; wt; expression profiling; profiling
+GSE296656,GSE183977,0.156337,0.843663,ht29 treated; line ht29; ht29; seq human; untreated
+GSE303444,GSE174519,0.156305,0.843695,mismatch repair; mismatch; repair; repair deficient; deficient
+GSE289213,GSE282213,0.156149,0.843851,knockdown hct116; knockdown; hct116 cells; hct116; sirna
+GSE98508,GSE121842,0.155921,0.844079,transcriptomes; generation sequencing; sequencing analysis; generation; transcriptomes generation
+GSE284019,GSE140792,0.155877,0.844123,lovo; expressed genes; lovo cells; cells lovo; expressed
+GSE163396,GSE220040,0.155868,0.844132,regulating stat3; stat3; regulating; promotes; colorectal cancer
+GSE85522,GSE128257,0.155707,0.844293,rko cells; rko; sequencing using; deep sequencing; deep
+GSE149426,GSE218378,0.155583,0.844417,expression hct116; overexpression; hct116 cells; gene expression; gene
+GSE325868,GSE280384,0.155243,0.844757,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE169567,GSE227315,0.155214,0.844786,hct116 human; human colon; colon cancer; hct116; human
+GSE173606,GSE189366,0.155038,0.844962,drug resistance; non coding; coding; resistance; drug
+GSE129231,GSE180042,0.154922,0.845078,transcriptome wide; wide identification; wide; identification; transcriptome
+GSE251845,GSE207398,0.154816,0.845184,onset colorectal; early onset; onset; early; patients
+GSE287252,GSE232678,0.154361,0.845639,rko cells; rko; wt; expression profiling; profiling
+GSE110009,GSE154930,0.154338,0.845662,cancer single; single cell; single; colon cancer; profiles colon
+GSE264582,GSE210384,0.154223,0.845777,nat10; human colorectal; human; profiling analysis; expression profiling
+GSE173549,GSE175593,0.154173,0.845827,nucleatum; fusobacterium nucleatum; fusobacterium; examination
+GSE107605,GSE270759,0.154082,0.845918,oncogenic kras; kras; oncogenic; cell lines; lines
+GSE301000,GSE282213,0.154063,0.845937,seq analysis; using biological; sequencing rna; hct116; performed using
+GSE330797,GSE311294,0.153966,0.846034,transcriptomics analysis; transcriptomics; cancer crc; analysis; crc
+GSE233354,GSE290123,0.15389,0.84611,trna; trmt6; m1a; trna m1a; m1a modification
+GSE116521,GSE184040,0.153763,0.846237,analysis differentially; expressed genes; differentially expressed; differentially; expressed
+GSE205366,GSE207521,0.153714,0.846286,damage repair; dna damage; damage; repair; dna
+GSE270300,GSE242091,0.15369,0.84631,facs analyzed; isolated fluorescence; fluorescence activated; sorting facs; fluorescence
+GSE118490,GSE118548,0.153683,0.846317,trametinib; transcriptomic analysis; carcinoma; transcriptomic; analysis
+GSE280313,GSE267401,0.153659,0.846341,spatial; cytassist; visium cytassist; spatial profiling; visium
+GSE264499,GSE228293,0.153605,0.846395,xrn2; termination; dtag; xrn2 dtag; rna polymerase
+GSE326923,GSE158445,0.153296,0.846704,catenin signaling; wnt catenin; signaling pathway; catenin; wnt
+GSE152430,GSE190609,0.153236,0.846764,molecular subtype; consensus molecular; consensus; subtype; molecular
+GSE314194,GSE77031,0.153181,0.846819,double stranded; stranded rna; double; stranded; rna
+GSE181337,GSE191257,0.153042,0.846958,nucleatum; fusobacterium nucleatum; fusobacterium; cocultured; colorectal
+GSE314768,GSE304295,0.152922,0.847078,oxaliplatin; resistant; profiling oxaliplatin; oxaliplatin resistant; resistant hct116
+GSE310282,GSE197906,0.152815,0.847185,tregs; propria; lamina propria; lamina; derived
+GSE232193,GSE236701,0.152724,0.847276,effect knockdown; knockdown; effect; gene expression; gene
+GSE271043,GSE278226,0.152607,0.847393,transition colorectal; mesenchymal transition; epithelial mesenchymal; transition; mesenchymal
+GSE325868,GSE318268,0.152416,0.847584,submitting personally; submitting; submitted geo; open access; geo concerns
+GSE289214,GSE136040,0.152337,0.847663,regulates; reticulum; endoplasmic reticulum; endoplasmic; response
+GSE305538,GSE315534,0.152112,0.847888,matched; tissues; matched adjacent; tissues matched; normal tissues
+GSE267401,GSE220148,0.152026,0.847974,transcriptomics colorectal; transcriptomics; cancer tissues; tissues; colorectal cancer
+GSE311796,GSE274076,0.151987,0.848013,merip seq; merip; cancer merip; seq; colorectal cancer
+GSE152430,GSE256268,0.151651,0.848349,molecular subtype; subtype; cms; molecular; consensus molecular
+GSE327697,GSE178862,0.151562,0.848438,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
+GSE302903,GSE120065,0.151552,0.848448,single cell; cell rna; single; tissues; patients
+GSE325868,GSE303377,0.151471,0.848529,open; submitting personally; submitting; submitted geo; open access
+GSE196006,GSE253106,0.151365,0.848635,early onset; onset; early; transcriptome analysis; transcriptome
+GSE188433,GSE198804,0.151272,0.848728,vesicles colorectal; extracellular; extracellular vesicles; vesicles; using
+GSE150261,GSE241878,0.151252,0.848748,knockout gene; knockout; ko; gene expression; gene
+GSE223243,GSE178862,0.151167,0.848833,mesenchymal transition; epithelial mesenchymal; transition; mesenchymal; epithelial
+GSE284019,GSE184040,0.15115,0.84885,expressed genes; differentially expressed; differentially; expressed; genes
+GSE245351,GSE110009,0.151105,0.848895,primary metastatic; landscape primary; landscape; metastatic; primary
+GSE140897,GSE163974,0.15096,0.84904,cancer stem; stem; single cell; single; transcriptome
+GSE138574,GSE182086,0.15087,0.84913,small molecule; molecule; small; treatment; hct116 cells
+GSE233356,GSE290123,0.150785,0.849215,trmt6; trna; m1a; trna m1a; m1a modification
+GSE78684,GSE121149,0.150682,0.849318,ht 29; 29; ht; total rna; total
+GSE262670,GSE278692,0.150577,0.849423,submitter states; states missing; missing raw; files patient; missing
+GSE122761,GSE176062,0.150367,0.849633,ug total; harvested using; construction sequencing; rna harvested; ug
+GSE311294,GSE267401,0.1503,0.8497,spatial transcriptomics; spatial; transcriptomics; visium; colorectal cancer
+GSE305943,GSE243955,0.150108,0.849892,pd l1; l1; pd; enhances; inhibition
+GSE289213,GSE186791,0.150084,0.849916,knockdown hct116; knockdown; expression profiling; profiling; hct116

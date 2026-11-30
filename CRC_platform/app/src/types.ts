@@ -7,6 +7,10 @@ export interface Study {
   geo_experiment_type?: string;
   geo_release_status?: string;
   geo_overall_design?: string;
+  seq_type?: string;
+  sample_types?: string;
+  contain_treatment?: string | boolean;
+  contain_cell_lines?: string | boolean;
   pephub_description?: string;
   organism_sample_counts?: Record<string, unknown>;
   sample_library_strategy?: {

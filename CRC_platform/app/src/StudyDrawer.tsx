@@ -1,5 +1,5 @@
 import {ArrowUpRight, ExternalLink, RefreshCw, X} from 'lucide-react';
-import {speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
+import {catalogFlag, catalogLabel, catalogLabels, speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
 import {SampleTable} from './SampleTable';
 import {Dialog, Status} from './ui';
 import type {SampleRecord, SimilarityData, Study} from './types';
@@ -32,6 +32,10 @@ export default function StudyDrawer({study, samples, loading, error, tableSearch
       <dl className="detail-meta"><div><dt>Species</dt><dd>{speciesForStudy(study).join(', ') || 'Not reported'}</dd></div>
         <div><dt>Reported samples</dt><dd>{study.sample_count || 'Not reported'}</dd></div></dl>
       <div className="detail-block"><p><b>Experiment type</b> {strategiesForStudy(study).join(', ') || 'Not reported'}</p>
+        <p><b>Assay</b> {catalogLabels(study.seq_type).map(catalogLabel).join(', ') || 'Not reported'}</p>
+        <p><b>Sample types</b> {catalogLabels(study.sample_types).map(catalogLabel).join(', ') || 'Not reported'}</p>
+        <p><b>Treatment</b> {catalogFlag(study.contain_treatment)}</p>
+        <p><b>Cell lines</b> {catalogFlag(study.contain_cell_lines)}</p>
         <p><b>Release status</b> {study.geo_release_status || 'Not reported'}</p>
         {study.geo_overall_design && <details><summary>Overall design</summary><p className="study-design-text">{study.geo_overall_design}</p></details>}
       </div>

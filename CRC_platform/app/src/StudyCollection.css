@@ -1,9 +1,7 @@
 .study-intro {
   container-type: inline-size;
   display: grid;
-  grid-template-rows: 1fr auto;
   gap: clamp(14px, 1.1vw, 36px);
-  min-block-size: var(--workspace-visible-content);
   margin-bottom: 26px;
 }
 
@@ -50,10 +48,23 @@
 .study-catalog .search { padding-inline: .8em; gap: .6em; }
 .study-catalog .search svg { width: 1.2em; height: 1.2em; }
 .study-catalog .select { padding-inline: .6em; }
-.study-catalog .study-search-target > .select:not(.sample-bound) {
-  flex-basis: clamp(172px, 10.5cqw, 350px);
-}
-.study-catalog .sample-bound { flex-basis: clamp(100px, 6.1cqw, 205px); }
+.study-catalog .study-search-target { align-items: center; gap: 14px; }
+.study-catalog .study-search-target > .search { flex-basis: 100%; background: var(--surface-alt); }
+.discovery-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.discovery-fields .select { min-width: 0; gap: 4px; padding: .55em .85em; }
+.discovery-fields .select:focus-within { border-color: var(--accent); }
+.discovery-more { flex: 1 1 auto; color: var(--muted); }
+.discovery-more[open] { flex-basis: 100%; }
+.discovery-more summary { width: fit-content; cursor: pointer; font-weight: 620; }
+.discovery-more[open] summary { margin-bottom: 12px; }
+.selected-specimens { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; }
+.selected-specimens > span, .study-context { color: var(--muted); font-size: var(--catalog-small-size); }
+.selected-specimens button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px;
+  border: 1px solid #bbdcd2; border-radius: 20px; background: var(--accent-soft); color: var(--accent); }
+.selected-specimens button:hover { border-color: var(--accent); }
+.study-context { display: block; margin-top: 4px; font-weight: 400; }
+.study-catalog .study-table td:nth-child(2) { width: 46%; }
+.study-catalog .study-table td:nth-child(3) { width: 21%; }
 .study-catalog .study-table th,
 .study-catalog .study-table td { padding-block: .8em; }
 .study-catalog .study-table input[type="checkbox"] {
@@ -67,6 +78,6 @@
 .study-catalog .study-icon svg { width: clamp(17px, .98cqw, 32px); height: auto; }
 .study-catalog .study-title { max-inline-size: 66ch; }
 
-@media (max-width: 760px) {
-  .study-catalog .study-search-target > .select:not(.sample-bound) { flex-basis: 133px; }
+@container (max-width: 720px) {
+  .discovery-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -1,5 +1,32 @@
 import type {Study} from './types';
 
+export function catalogLabels(value?: string) {
+  return [...new Set((value || '').split(';').map(item => item.trim()).filter(Boolean))];
+}
+
+const displayNames: Record<string, string> = {
+  rna_seq_bulk: 'Bulk RNA-seq', single_cell_rna_seq: 'Single-cell RNA-seq',
+  single_nucleus_rna_seq: 'Single-nucleus RNA-seq', 'bulk_rna_seq(nCounter)': 'NanoString nCounter',
+  mirna_seq: 'miRNA-seq', small_rna_seq: 'Small RNA-seq', ncrna_seq: 'ncRNA-seq',
+  trna_seq: 'tRNA-seq', circrna_seq: 'circRNA-seq', long_read_rna_seq: 'Long-read RNA-seq',
+  cell_line: 'Cell line', healthy_normal: 'Healthy normal', adjacent_normal: 'Adjacent normal',
+  metastasis_unspecified: 'Metastasis (site unspecified)', multiomics: 'Multiomics',
+};
+
+export function catalogLabel(value: string) {
+  if (displayNames[value]) return displayNames[value];
+  const label = value.replace(/_seq$/, '-seq').replace(/_/g, ' ');
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+export function catalogFlag(value: Study['contain_treatment']) {
+  switch (String(value).trim().toLowerCase()) {
+    case 'true': return 'Yes';
+    case 'false': return 'None identified';
+    default: return 'Not reported';
+  }
+}
+
 export function titleForStudy(record: Study) {
   return (record.title || record.pephub_description || '').replace(/^Data from \[GEO[^\n]*\n/i, '').trim() || 'Untitled study';
 }

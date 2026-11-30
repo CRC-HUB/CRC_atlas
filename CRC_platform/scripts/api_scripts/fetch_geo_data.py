@@ -14,7 +14,7 @@ filenames and metadata and can include normalized values. The samples command
 writes one row per GSM with BioSample accessions and biological material.
 Use samples --merge --output CSV to add study samples to an existing table,
 or samples --biosample-only to backfill BioSample fields by GSM.
-Use samples --seq-type-only to add sequencing types to a saved sample CSV.
+Use search backfill options to label assay, treatment, cell-line, or sample types in a saved GEO catalog.
 The download command supports batches, a manifest, and disk and file size limits.
 """
 
@@ -26,7 +26,7 @@ The download command supports batches, a manifest, and disk and file size limits
 #   geo_sample_metadata_by_gse.csv by default and keeps a SQLite checkpoint.
 #   With --merge, its output is an existing CSV to update by GSM.
 #   With --biosample-only, it enriches the GSMs already saved in the sample CSV.
-#   With --seq-type-only, it labels saved GSMs using GEO methods and study designs.
+#   With --seq-type-only, it labels saved GSMs using GEO methods, Series titles, and study designs.
 #   files takes one GSE and lists supplementary and series matrix links. Its
 #   flags can screen one GSE or a catalog for count evidence, or download files.
 #   download takes GSEs or a CSV and saves files with download_manifest.csv.
@@ -157,6 +157,8 @@ SAMN = re.compile(r"\bSAMN\d+\b", re.I)
 BIOSAMPLE_FIELDS = ("biosample", "biological_material")
 BIOSAMPLE_BATCH_SIZE = 150
 EXTRACT_PROTOCOLS = ("extract_protocol_ch1", "extract_protocol_ch2")
+CELL_CULTURE_PROTOCOLS = ("growth_protocol_ch1", "growth_protocol_ch2",
+                          "treatment_protocol_ch1", "treatment_protocol_ch2")
 RNA_SEQ_STRATEGIES = {"rnaseq", "scrnaseq", "bulkrnaseq", "singlecellrnaseq"}
 SINGLE_CELL_SEQ = "single_cell_rna_seq"
 BULK_SEQ = "bulk_rna_seq"
@@ -176,12 +178,17 @@ RIBO_SEQ_LIBRARY = re.compile(
 )
 RIBO_SEQ_INPUT_TITLE = re.compile(r"ribo[-_ ]?seq_(?:rna|input)(?:_|$)", re.I)
 RIBO_SEQ_INPUT_LIBRARY = re.compile(r"\b(?:library type|material)\s*:\s*(?:input|total m?rna)\b")
-OTHER_FOOTPRINTING_ASSAY = re.compile(r"\b(?:disome|trisome|polysome)\s*(?:seq(?:uencing)?|profiling)\b")
+OTHER_FOOTPRINTING_ASSAY = re.compile(
+    r"\b(?:(?:disome|trisome)\s*(?:seq(?:uencing)?|profiling)|polysome\s*seq(?:uencing)?)\b"
+)
+POLYSOME_PROFILING = re.compile(r"\bpolysome\s*profiling\b")
 SINGLE_CELL_RNA = re.compile(
-    r"\b(?:sc\s*rna\s*seq(?:uencing)?|single cell(?: [35](?:['′]| prime)?)? "
+    r"\b(?:drop\s*seq|sc\s*rna\s*seq(?:uencing)?|single cell(?: [35](?:['′]| prime)?)? "
     r"(?:rna\s*seq(?:uencing)?|transcriptom\w*|gene expression))\b"
 )
-BULK_RNA = re.compile(r"\bbulk (?:rna\s*seq(?:uencing)?|transcriptom\w*)\b")
+BULK_RNA = re.compile(
+    r"\bbulk (?:(?:strand specific|rrna depleted),? )*(?:rna\s*seq(?:uencing)?|transcriptom\w*)\b"
+)
 SPATIAL_RNA_TERMS = (
     r"spatial (?:transcriptom\w*|rna\s*seq(?:uencing)?|gene expression)"
     r"|space\s*ranger|visium|geomx|cosmx|xenium|merfish|stereo\s*seq|slide\s*seq"
@@ -238,11 +245,16 @@ POOLED_CELL_CDNA = re.compile(
     r"(?:all (?:the )?|pooled |a pool of )cells\b(?! (?:individually|separately)\b)"
     r"[^.;]{0,150}\b(?:converted (?:to|into) (?:double stranded )?cdna|reverse transcribed)\b"
 )
-CELL_RESOLVED_CONTEXT = re.compile(r"\b(?:pseudo\s*bulk|individual cells?|each single cell|per cell)\b")
+SINGLE_CELL_PREPARATION_TERMS = r"(?:suspensions?|clones?)"
+CELL_RESOLVED_CONTEXT = re.compile(
+    rf"\b(?:pseudo\s*bulk|individual cells?|each single cell(?! {SINGLE_CELL_PREPARATION_TERMS}\b)"
+    r"|per cell(?!\s+(?:lines?|cultures?)\b))\b"
+)
 BULK_DEFAULT_BLOCKER = re.compile(
-    r"\b(?:single (?:cells?|nucle(?:us|i|ar))|(?:isolated|sorted) nuclei|cells (?:individually|separately)"
+    rf"\b(?:single (?:cells?(?! {SINGLE_CELL_PREPARATION_TERMS}\b)|nucle(?:us|i|ar))"
+    r"|(?:isolated|sorted) nuclei|cells (?:individually|separately)"
     r"|scrna|chromium|10x genomics"
-    r"|multiome|cite\s*seq|immune repertoire|ribosome profiling|polysome profiling"
+    r"|multiome|cite\s*seq|immune repertoire|ribosome profiling"
     r"|cut\s*(?:and\s*|&\s*)?(?:tag|run)|hi\s*c"
     r"|(?:(?:sc|sn)?atac|chip|bisulfite|tcr|bcr|v\s*d\s*j|small rna|mirna|ncrna|rip|ribo"
     r"|exome|whole genome)\s*seq(?:uencing)?)\b"
@@ -270,7 +282,9 @@ EXPORT_FIELDS = {
     "library_selection": ("library_selection",),
     "molecule": ("molecule_ch1", "molecule_ch2"),
 }
-GEO_FIELDS = {"series_id", "relation", *EXTRACT_PROTOCOLS} | {key for keys in EXPORT_FIELDS.values() for key in keys}
+GEO_FIELDS = {"series_id", "relation", *EXTRACT_PROTOCOLS, *CELL_CULTURE_PROTOCOLS} | {
+    key for keys in EXPORT_FIELDS.values() for key in keys
+}
 SAMPLE_SEARCH_FIELDS = ("title", *EXPORT_FIELDS["source_name"], *EXPORT_FIELDS["characteristics"], "description")
 PRIMARY_CANCER_FIELDS = {"cancer type", "primary cancer", "primary tumor", "primary tumour"}
 HISTOLOGY_FIELDS = {"histology", "histologic type", "histological type"}
@@ -285,7 +299,7 @@ SAMPLE_DIAGNOSIS_FIELDS = PRIMARY_CANCER_FIELDS | HISTOLOGY_FIELDS | {
 NON_CRC_CANCER_SITE = (
     r"adrenal|adrenocortical|anal|appendiceal|appendix|bile duct|bladder|brain|breast|cervical|endometrial|esophageal|oesophageal"
     r"|gallbladder|gastric|gastroesophageal|head and neck|hepatobiliary|hepatocellular|kidney|liver|lung|mammary|oral"
-    r"|ovarian|ovary|pancreas|pancreatic|prostate|renal|salivary|skin|stomach|testicular|thyroid"
+    r"|ovarian|ovary|pancreas|pancreatic|prostat(?:e|ic)|renal|salivary|skin|stomach|testicular|thyroid"
     r"|urothelial|uterine|vaginal|vulvar"
 )
 MALIGNANCY = r"adenocarcinoma|carcinoma|cancer|sarcoma"
@@ -300,6 +314,31 @@ NON_CRC_CANCER_TYPE = re.compile(rf"(?:{NON_CRC_CANCER_SITE}|gbm|hcc|nsclc|pdac|
 APPENDICEAL_TUMOR_HISTOLOGY = re.compile(r"(?:mucinous|goblet cell) appendiceal")
 CANCER_HISTORY_OR_NEGATION = re.compile(
     r"\b(?:history of|no(?: evidence of)?|without|negative for) (?:\w+ ){0,2}$"
+)
+CLINICAL_COHORT_FIELDS = {
+    'clinical condition', 'clinical diagnosis', 'diagnosis', 'disease', 'disease state', 'disease status',
+    'condition', 'phenotype',
+}
+DISEASE_COHORT_FIELDS = CLINICAL_COHORT_FIELDS | {'cohort', 'group', 'sample group', 'sample type', 'tissue', 'tissue type'}
+NON_CRC_DISEASE_TERMS = (
+    r"crohn(?:['\u2019]s|s)?(?: disease| colitis)?|ulcerative colitis|inflammatory bowel disease|ibd"
+    r"|(?:celiac|coeliac) disease|(?:microscopic|collagenous|lymphocytic|ischemic|infectious) colitis"
+    r"|colitis|diverticul(?:itis|ar disease)|irritable bowel syndrome|primary sclerosing cholangitis"
+)
+NON_CRC_DISEASE = re.compile(rf'\b(?:{NON_CRC_DISEASE_TERMS})\b')
+DISEASE_COHORT_ABBREVIATIONS = {'uc': 'ulcerative colitis', 'cd': "Crohn's disease"}
+DISEASE_CONTROL_CONTEXT = re.compile(r'^(?:(?:normal|healthy|unaffected|non ibd) (?:\w+ ){0,2})?controls?\b')
+DESIGN_CONTROL_SPECIMEN = re.compile(
+    r'\b(?:normal|healthy|unaffected|non (?:ibd|inflamed|tumou?rous)) '
+    r'(?:(?:controls?|colon|colonic|colorectal|bowel|intestinal|mucosal|tissue) ){0,2}$'
+)
+NON_DISEASE_CONTEXT = re.compile(r'\b(?:non|free of) $')
+DISEASE_ASSOCIATED_CRC = re.compile(
+    r' (?:associated|related) (?:\w+ ){0,2}(?:(?:colorectal|colon|rectal) (?:cancer|carcinoma|adenocarcinoma)|crc)\b'
+)
+DESIGN_DISEASE_COHORT = re.compile(
+    rf'\b(?:samples?|specimens?|biopsies) (?:(?:were )?(?:collected|obtained|isolated|taken) )?'
+    rf'(?:from|of) (?:\d+ )?(?:patients?|donors?|subjects?) (?:with|diagnosed with) (?P<disease>{NON_CRC_DISEASE_TERMS})\b'
 )
 CRC_ORIGIN = re.compile(r"(?: metastas(?:is|es))? (?:from (?:a |the )?|of )(?:colorectal|colonic|colon|rectal|crc)\b")
 NON_TUMOR_STATUS = (
@@ -772,16 +811,17 @@ def parse_samples(text, expected):
 def fetch_study(gse, pace, *, series=None):
     if series is None:
         series = geo_metadata(gse, series_only=True, timeout=45, before_request=pace)
+    title = "\n".join(series_values(series, "title"))
     design = "\n".join(series_values(series, "overall_design"))
     expected = {gsm.upper() for gsm in SERIES_SAMPLE.findall(series)}
     if not expected:
         if REANALYSIS.search(series) and not request_geo_text(gse, "gsm", 60, pace).strip():
-            return {}, design
+            return {}, (title, design)
         raise ValueError("GEO lists no sample accessions for this series.")
     usable = parse_samples(request_geo_text(gse, "gsm", 60, pace), expected)
     if usable.keys() != expected:
         raise ValueError(f"GEO returned metadata for {len(usable)} of {len(expected)} listed samples.")
-    return usable, design
+    return usable, (title, design)
 
 
 def field_values(record, keys):
@@ -809,7 +849,7 @@ def is_ribo_seq(row, strategy):
     raw_title = row.get("title", "")
     title = normalize_seq_text(raw_title)
     characteristics = normalize_seq_text(row.get("characteristics", ""))
-    if (RNA_SEQ.search(title) or OTHER_FOOTPRINTING_ASSAY.search(title)
+    if (RNA_SEQ.search(title) or OTHER_FOOTPRINTING_ASSAY.search(title) or POLYSOME_PROFILING.search(title)
             or RIBO_SEQ_INPUT_TITLE.match(raw_title) or RIBO_SEQ_INPUT_LIBRARY.search(characteristics)):
         return False
     # Whole assay labels distinguish this library from shared filenames and methods.
@@ -824,22 +864,25 @@ def is_ribo_seq(row, strategy):
 
 
 def study_seq_type(designs):
+    if any(OTHER_RNA_METHOD.search(text) or RIBO_SEQ_METHOD.search(text) or MIXED_RNA_METHODS.search(text)
+           for text in designs):
+        return UNKNOWN_SEQ
     evidence = set()
     for design in designs:
         single = bool(SINGLE_CELL_RNA.search(design))
         bulk = bool(BULK_RNA.search(design))
         if not (single or bulk):
             continue
-        untyped = RNA_SEQ.search(SINGLE_CELL_RNA.sub("", BULK_RNA.sub("", design)))
-        if (single == bulk or untyped or MIXED_RNA_METHODS.search(design)
-                or DESIGN_REFERENCE.search(design) or OTHER_RNA_METHOD.search(design)):
+        # Generic RNA-seq wording can refer back to an explicitly bulk assay.
+        single_with_untyped_rna = single and RNA_SEQ.search(SINGLE_CELL_RNA.sub("", design))
+        if single == bulk or single_with_untyped_rna or DESIGN_REFERENCE.search(design):
             return UNKNOWN_SEQ
         evidence.add(SINGLE_CELL_SEQ if single else BULK_SEQ)
     return evidence.pop() if len(evidence) == 1 else UNKNOWN_SEQ
 
 
 def classify_seq_type(row, protocol="", designs=(), *, allow_fallback=True):
-    """Classify from GSM evidence, study design, then the transcriptomic bulk default."""
+    """Classify from GSM evidence, Series metadata, then the transcriptomic bulk default."""
     strategy = rna_seq_strategy(row)
     if is_ribo_seq(row, strategy):
         return RIBO_SEQ
@@ -883,7 +926,7 @@ def classify_seq_type(row, protocol="", designs=(), *, allow_fallback=True):
         for sentence in sentences if RNA_INPUT_CONTEXT.search(sentence)
         for amount, unit in RNA_INPUT_AMOUNT.findall(sentence) + RNA_INPUT_AMOUNT_PAREN.findall(sentence)
     )
-    cell_resolved = CELL_BARCODES.search(methods) or CELL_RESOLVED_CONTEXT.search(methods)
+    cell_resolved = CELL_COUNTS.search(methods) or CELL_RESOLVED_CONTEXT.search(methods)
     sample_library = (CONVENTIONAL_CDNA_LIBRARY.search(assay_methods) and PER_SAMPLE_EXPRESSION.search(processing)
                       and not cell_resolved)
     pooled_cdna = POOLED_CELL_CDNA.search(assay_methods) and not cell_resolved
@@ -898,11 +941,13 @@ def classify_seq_type(row, protocol="", designs=(), *, allow_fallback=True):
     design_type = study_seq_type(designs)
     if design_type != UNKNOWN_SEQ:
         return design_type
+    if any(SINGLE_CELL_RNA.search(design) or BULK_RNA.search(design) for design in designs):
+        return UNKNOWN_SEQ
     if strategy == "rnaseq" and source == "transcriptomic":
         details = normalize_seq_text(f"{row.get('source_name', '')} {row.get('instrument_model', '')}")
         metadata = " ".join((sample_text, details, *designs))
         if not any(pattern.search(metadata) for pattern in (
-            BULK_DEFAULT_BLOCKER, OTHER_RNA_METHOD, CELL_BARCODES, CELL_COUNTS, CELL_RESOLVED_CONTEXT
+            BULK_DEFAULT_BLOCKER, OTHER_RNA_METHOD, CELL_COUNTS, CELL_RESOLVED_CONTEXT
         )):
             return BULK_SEQ
     return UNKNOWN_SEQ
@@ -914,6 +959,9 @@ def prepare_seq_type_cache(database):
     )""")
     database.execute("""CREATE TABLE IF NOT EXISTS study_design (
         gse TEXT PRIMARY KEY, overall_design TEXT NOT NULL
+    )""")
+    database.execute("""CREATE TABLE IF NOT EXISTS study_title (
+        gse TEXT PRIMARY KEY, title TEXT NOT NULL
     )""")
 
 
@@ -1153,18 +1201,24 @@ def read_study_samples(database, studies):
             yield gse, json.loads(row[0])
 
 
-def seq_type_study_designs(database, catalog=None):
+def seq_type_study_texts(catalog=None, *, database=None):
     source = catalog or STUDY_CATALOG
-    designs = {}
+    studies = {}
     if catalog is not None or source.is_file():
         _, rows = read_catalog_rows(source)
-        designs.update((row["gse"].strip().upper(), row["geo_overall_design"])
-                       for row in rows if row.get("gse") and row.get("geo_overall_design"))
-    designs.update(database.execute("SELECT gse, overall_design FROM study_design WHERE overall_design <> ''"))
-    return designs
+        studies.update((row["gse"].strip().upper(), (row.get("title", ""), row.get("geo_overall_design", "")))
+                       for row in rows if row.get("gse"))
+    if database is not None:
+        for gse, title, design in database.execute("""
+            SELECT study_design.gse, study_title.title, study_design.overall_design
+            FROM study_design LEFT JOIN study_title USING (gse)
+        """):
+            saved_title, saved_design = studies.get(gse, ("", ""))
+            studies[gse] = (title or saved_title, design or saved_design)
+    return studies
 
 
-def label_seq_types(rows, protocols, designs, *, selected=None):
+def label_seq_types(rows, protocols, study_texts, *, selected=None):
     update = {gsm for gsm, row in rows.items()
               if selected is None or gsm in selected or row.get("seq_type") not in SEQ_TYPES}
     affected_studies = {gse for gsm in update for gse in GSE.findall(rows[gsm]["gse_ids"])}
@@ -1174,7 +1228,7 @@ def label_seq_types(rows, protocols, designs, *, selected=None):
         gses = GSE.findall(row["gse_ids"])
         if gsm not in update and affected_studies.isdisjoint(gses):
             continue
-        notes = [designs[gse] for gse in gses if gse in designs]
+        notes = [text for gse in gses for text in study_texts.get(gse, ()) if text]
         protocol = protocols.get(gsm, "")
         measured = classify_seq_type(row, protocol, notes, allow_fallback=False)
         if gsm in update:
@@ -1228,7 +1282,7 @@ def export_samples(database, studies, output, pace, *, merge=False, catalog=None
         annotations, failed = resolve_geo_biosamples(database, links, legacy_memberships, annotations, pace)
 
     membership_fields = ("gse_ids", "queried_gse_ids")
-    columns = ["gsm", *membership_fields, *EXPORT_FIELDS, *BIOSAMPLE_FIELDS, "seq_type"]
+    columns = ["gsm", *membership_fields, *EXPORT_FIELDS, *BIOSAMPLE_FIELDS]
     with database:
         # Serialize writes to CSVs that share a checkpoint.
         database.execute("BEGIN IMMEDIATE")
@@ -1249,8 +1303,9 @@ def export_samples(database, studies, output, pace, *, merge=False, catalog=None
                 if not saved.get(field, "").strip():
                     saved[field] = field_values(record, keys)
             fill_biosample_fields(saved, annotations.get(gsm), links[gsm])
-        protocols = dict(database.execute("SELECT gsm, protocol FROM sample_extract_protocol"))
-        label_seq_types(rows, protocols, seq_type_study_designs(database, catalog), selected=samples)
+        if "seq_type" in existing_columns:
+            protocols = dict(database.execute("SELECT gsm, protocol FROM sample_extract_protocol"))
+            label_seq_types(rows, protocols, seq_type_study_texts(catalog, database=database), selected=samples)
         write_sample_export(output, columns, rows)
     return len(samples), failed
 
@@ -1300,8 +1355,8 @@ def backfill_seq_types(args, pace):
             database.execute("BEGIN IMMEDIATE")
             columns, rows = read_sample_export(output)
             protocols = dict(database.execute("SELECT gsm, protocol FROM sample_extract_protocol"))
-            designs = seq_type_study_designs(database, args.catalog)
-            label_seq_types(rows, protocols, designs)
+            study_texts = seq_type_study_texts(args.catalog, database=database)
+            label_seq_types(rows, protocols, study_texts)
             write_sample_export(output, list(dict.fromkeys([*columns, "seq_type"])), rows)
     counts = Counter(row["seq_type"] for row in rows.values())
     print(f"Saved {len(rows):,} GSMs to {output}.")
@@ -1341,7 +1396,7 @@ def cache_study_samples(db, studies, pace, *, limit=None, require_relations=Fals
         for i, future in enumerate(as_completed(futures), 1):
             gse = futures[future]
             try:
-                records, design = future.result()
+                records, (title, design) = future.result()
                 payload, error = json.dumps(records, ensure_ascii=False), None
                 complete.add(gse)
             except (OSError, HTTPException, ValueError) as exc:
@@ -1355,6 +1410,7 @@ def cache_study_samples(db, studies, pace, *, limit=None, require_relations=Fals
                 """, (gse, payload, error))
                 if payload is not None:
                     db.execute("INSERT OR REPLACE INTO study_design VALUES (?, ?)", (gse, design))
+                    db.execute("INSERT OR REPLACE INTO study_title VALUES (?, ?)", (gse, title))
                     db.executemany("""INSERT INTO sample_extract_protocol VALUES (?, ?)
                         ON CONFLICT(gsm) DO UPDATE SET protocol=excluded.protocol
                         WHERE excluded.protocol <> '' OR sample_extract_protocol.protocol = ''
@@ -1502,7 +1558,8 @@ DEFAULT_SEARCH_CONFIG = Path(__file__).resolve().with_name('geo_search.yaml')
 DEFAULT_CATALOG = Path('crc_geo_search_results.csv')
 DEFAULT_ENRICHMENT_INPUT = Path('pephub_colorectal_extended.csv')
 DEFAULT_ENRICHMENT_OUTPUT = Path('pephub_colorectal_geo_types.csv')
-FIELDS = ['gse', 'title', 'geo_release_status', 'sample_count', 'geo_experiment_type', 'geo_overall_design', 'geo_species']
+FIELDS = ['gse', 'title', 'geo_release_status', 'sample_count', 'geo_experiment_type', 'geo_overall_design', 'geo_species',
+          'seq_type', 'contain_treatment', 'contain_cell_lines', 'sample_types']
 
 
 def load_search_config(path):
@@ -1613,9 +1670,902 @@ def search_accessions(query):
             yield accession
 
 
-def study_row(accession, record):
+def fetch_series_summaries(accessions):
+    summaries = {}
+    pace = sample_request_pacer()
+    accessions = sorted(accessions)
+    for start in range(0, len(accessions), 100):
+        batch = set(accessions[start:start + 100])
+        # Entrez GEO Series UIDs use the Series number in the 200-million range.
+        ids = ','.join(str(200_000_000 + int(gse[3:])) for gse in sorted(batch))
+        result = entrez_json('esummary', id=ids, before_request=pace)['result']
+        for uid in result['uids']:
+            record = result[uid]
+            accession = record.get('accession', '').upper()
+            summary = record.get('summary')
+            if accession in batch and isinstance(summary, str):
+                summaries[accession] = summary
+
+    for accession in sorted(set(accessions) - summaries.keys()):
+        try:
+            record = fetch_geo_series(accession, before_request=pace)
+        except ValueError as exc:
+            print(f'{accession}: GEO Summary unavailable. {exc}', file=sys.stderr)
+        else:
+            summaries[accession] = '\n'.join(series_values(record, 'summary'))
+    print(f'Checked GEO Summary for {len(summaries):,}/{len(accessions):,} studies.', flush=True)
+    return summaries
+
+
+CAGE_SEQ = 'CAGE'
+CATALOG_RNA_ASSAY = re.compile(
+    r"\b(?:"
+    r"(?P<hits_clip_seq>hits\s*clip(?:\s*seq(?:uencing)?)?)"
+    r"|(?P<iclip_seq>iclip(?:\s*seq(?:uencing)?)?)"
+    r"|(?P<clip_seq>clip\s*seq(?:uencing)?)"
+    r"|(?P<chro_seq>chro\s*seq(?:uencing)?)"
+    r"|(?P<gro_seq>gro\s*seq(?:uencing)?|global (?:nuclear )?run on seq(?:uencing)?)"
+    rf"|(?P<{CAGE_SEQ}>cap analysis of gene expression|cage\s*seq(?:uencing)?|cage librar(?:y|ies))"
+    rf"|(?P<ribo_seq>{RIBO_SEQ_TERMS})"
+    r"|(?P<merip_seq>me\s*rip\s*seq(?:uencing)?)"
+    r"|(?P<rip_seq>rip\s*seq(?:uencing)?|rna immunoprecipitation sequencing)"
+    r"|(?P<single_nucleus_rna_seq>sn\s*rna\s*seq(?:uencing)?|single nucle(?:us|i|ar) "
+    r"(?:rna\s*seq(?:uencing)?|transcriptom\w*))"
+    rf"|(?P<spatial_transcriptomics>{SPATIAL_RNA_TERMS})"
+    r"|(?P<mirna_seq>(?:mirna|micro\s*rna)\s*seq(?:uencing)?\b(?:\s*\(rna\s*seq(?:uencing)?\))?)"
+    r"|(?P<pseudouridine_seq>(?:pseudouridine|pseudouridylation|\u03c8)\s*(?:modification\s+)?seq(?:uencing)?)"
+    r"|(?P<small_rna_seq>small rna\s*seq(?:uencing)?)"
+    r"|(?P<quant_seq>quant\s*seq(?:uencing)?\b(?:\s*\(rna\s*seq(?:uencing)?\))?)"
+    r"|(?P<slam_seq>slam\s*seq(?:uencing)?)"
+    r")(?!\w)"
+)
+CATALOG_RNA_SEQ = re.compile(r"\bm?rna(?: \([^()]*\))?\s*seq(?:uenc?ing)?\b")
+CATALOG_BULK_TITLE = re.compile(r"[\[(]\s*(?:m?rna\s*seq(?:uencing)?|mrna|[^\[\]()]*(?:\bbulk rna))\s*[\])]")
+SPATIAL_REGIONS = re.compile(r"\bregions? of interest\b")
+IMMUNE_REPERTOIRE_SEQ = re.compile(r"\b(?:tcr|bcr|v\s*d\s*j)\s*seq(?:uencing)?\b")
+MIXED_SPATIAL_RNA = re.compile(r"\b(?:single cell and spatial|spatial and single cell)\b")
+NCOUNTER_SEQ = 'bulk_rna_seq(nCounter)'
+SINGLE_NUCLEUS_SEQ = 'single_nucleus_rna_seq'
+CATALOG_BULK_SEQ = 'rna_seq_bulk'
+MULTIOMICS_SEQ = 'multiomics'
+MULTIOMICS_ASSAY = re.compile(
+    r"\b(?:(?:ex|ec|in)?cite\s*seq(?:uencing)?|cellular indexing of transcriptomes and epitopes)\b"
+)
+PROTEIN_FEATURES = re.compile(r"\b(?:adts?|antibody derived tags?|(?:surface )?protein (?:expression|profiling|counts?))\b")
+SAMPLE_HASHING = re.compile(r"\b(?:htos?|hashtag oligonucleotides?|cell hashing)\b")
+NCOUNTER_METHOD = re.compile(r"\b(?:ncounter|reporter code counts?|rcc files?)\b")
+CATALOG_LIBRARY_TYPES = {
+    'amplicon': 'amplicon_seq',
+    'ampliconsequencing': 'amplicon_seq',
+    'mirnaseq': 'mirna_seq',
+    'ncrnaseq': 'ncrna_seq',
+    'ssrnaseq': 'ssrna_seq',
+    'ripseq': 'rip_seq',
+    'groseq': 'gro_seq',
+    'hic': 'hi_c',
+}
+SEQ_TYPE_SEPARATOR = '; '
+LONG_READ_RNA_SEQ = 'long_read_rna_seq'
+SEPARATE_LIBRARY_TYPES = {CATALOG_BULK_SEQ, CAGE_SEQ, LONG_READ_RNA_SEQ, *CATALOG_LIBRARY_TYPES.values()}
+ADDITIONAL_STUDY_ASSAYS = re.compile(
+    r"\b(?:(?P<disome_seq>disome\s*seq(?:uencing)?)"
+    r"|(?P<polysome_seq>polysome\s*seq(?:uencing)?)"
+    rf"|(?P<{LONG_READ_RNA_SEQ}>(?:ont|(?:oxford )?nanopore) long read seq(?:uencing)?"
+    r"|long read rna\s*seq(?:uencing)?)"
+    r"|(?P<whole_exome_seq>whole exome\s*seq(?:uencing)?)"
+    r"|(?P<merip_seq>m6a\s*seq(?:uencing)?))\b"
+)
+MICROARRAY_METHOD = re.compile(r"\bmicroarray\b")
+PARENTHETICAL_SAMPLE_NAMES = re.compile(r"\(\s*samples? (?:titled|named|labell?ed|called) [^();]+\)")
+PAIRED_MRNA_SMALL_RNA = re.compile(
+    r"\bm?rna(?:\s*seq(?:uencing)?)?\s+(?:and|\+)\s+"
+    r"(?P<small>small rna|mirna|micro rna)(?:\s*seq(?:uencing)?| (?:profiles?|librar(?:y|ies)))\b"
+)
+PAIRED_MRNA_RIBO = re.compile(
+    rf"{RIBO_SEQ_METHOD.pattern}\s*(?:\band\b|\bwith\b|\+)\s*"
+    rf"(?:(?:bulk|matched|paired|complementary|corresponding|total|cytoplasmic)\s+)*{CATALOG_RNA_SEQ.pattern}"
+    rf"|{CATALOG_RNA_SEQ.pattern}\s*(?:\band\b|\bwith\b|\+)\s*"
+    rf"(?:(?:matched|paired|complementary|corresponding)\s+)*{RIBO_SEQ_METHOD.pattern}"
+)
+MIRNA_OUTPUT = re.compile(r"\bsmall rna\s*seq(?:uencing)?\b[^.;!?]{0,140}\b(?:mirnas?|micro rnas?)\b")
+
+
+def has_ncounter_evidence(text):
+    return bool(
+        NCOUNTER_METHOD.search(text)
+        or (re.search(r'\bnano\s*string\b', text) and re.search(r'\bnsolver\b', text))
+    )
+
+
+def catalog_text_seq_type(text):
+    if not text or DESIGN_REFERENCE.search(text) or MIXED_SPATIAL_RNA.search(text):
+        return UNKNOWN_SEQ
+    if MULTIOMICS_ASSAY.search(text):
+        return MULTIOMICS_SEQ
+    if has_ncounter_evidence(text) and not re.search(r'\bcompanion (?:study|studies|samples?|datasets?)\b', text):
+        if not any(pattern.search(text) for pattern in (
+            CATALOG_RNA_SEQ, CATALOG_RNA_ASSAY, SINGLE_CELL_RNA, BULK_RNA, OTHER_RNA_METHOD,
+        )):
+            return NCOUNTER_SEQ
+    named_assays = {match.lastgroup for match in CATALOG_RNA_ASSAY.finditer(text)}
+    if named_assays:
+        # Ignore generic RNA-seq words within the name of the matched assay.
+        remaining_text = CATALOG_RNA_ASSAY.sub(' ', text)
+        generic_rna_text = remaining_text
+        if named_assays == {'mirna_seq'}:
+            # A structured conclusion can refer to the methods' miRNA assay as RNA-seq.
+            before_conclusion = re.split(r'\bconclusions?\s*:', text, maxsplit=1)[0]
+            if CATALOG_RNA_ASSAY.search(before_conclusion):
+                generic_rna_text = CATALOG_RNA_ASSAY.sub(' ', before_conclusion)
+        if len(named_assays) == 1 and not CATALOG_RNA_SEQ.search(generic_rna_text) and not any(
+            pattern.search(remaining_text) for pattern in (
+                SINGLE_CELL_RNA, BULK_RNA, MIXED_RNA_METHODS, OTHER_FOOTPRINTING_ASSAY, POLYSOME_PROFILING,
+            )
+        ):
+            return named_assays.pop()
+        return UNKNOWN_SEQ
+    assay = study_seq_type((text,))
+    return CATALOG_BULK_SEQ if assay == BULK_SEQ else assay
+
+
+CATALOG_BULK_BLOCKERS = (
+    SINGLE_CELL_RNA, BULK_RNA, OTHER_RNA_METHOD, RIBO_SEQ_METHOD, OTHER_FOOTPRINTING_ASSAY,
+    MIXED_RNA_METHODS, BULK_DEFAULT_BLOCKER, SINGLE_CELL_LIBRARY, CELL_COUNTS,
+    CELL_RESOLVED_CONTEXT, CATALOG_RNA_ASSAY, MULTIOMICS_ASSAY,
+)
+
+
+def catalog_bulk_default(texts, *, sample_seq_type=UNKNOWN_SEQ):
+    return (
+        any(CATALOG_RNA_SEQ.search(text) and not DESIGN_REFERENCE.search(text) for text in texts)
+        and (sample_seq_type == CATALOG_BULK_SEQ or not any(POLYSOME_PROFILING.search(text) for text in texts))
+        and not any(pattern.search(text) for text in texts for pattern in CATALOG_BULK_BLOCKERS)
+    )
+
+
+def catalog_title_seq_type(raw_title):
+    title = normalize_seq_text(raw_title)
+    assay = catalog_text_seq_type(title)
+    if assay != UNKNOWN_SEQ:
+        return assay
+    if CATALOG_BULK_TITLE.search(title):
+        # A bracketed method label can identify the specific GEO subseries.
+        if catalog_bulk_default((CATALOG_BULK_TITLE.sub('rna seq', title),)):
+            return CATALOG_BULK_SEQ
+    return catalog_suffix_seq_type(raw_title, title)
+
+
+OTHER_NAMED_SEQUENCING = re.compile(
+    r"\b[a-z0-9]+[-_\u2010-\u2015]\s*seq(?:uencing)?\b"
+    r"|\b(?:cap analysis of gene expression|cage (?:assay|experiment|librar(?:y|ies)))\b",
+    re.I,
+)
+SEQ_ASSAY_NAME = re.compile(
+    r"(?<![a-z0-9])(?P<name>[a-z0-9]+(?:-[a-z0-9]+)*?)[-\u2010-\u2015]\s*seq\b",
+    re.I,
+)
+GENERIC_SEQ_NAMES = {
+    'rna', 'mrna', 'dna', 'cdna', 'transcriptome', 'genome',
+    'next', 'nova', 'hi', 'mi', 'i', 'mini',
+}
+
+
+def catalog_suffix_seq_type(raw_text, text):
+    if DESIGN_REFERENCE.search(text) or MIXED_SPATIAL_RNA.search(text):
+        return UNKNOWN_SEQ
+    if any(pattern.search(text) for pattern in (
+        CATALOG_RNA_SEQ, CATALOG_RNA_ASSAY, SINGLE_CELL_RNA, BULK_RNA, MULTIOMICS_ASSAY,
+    )):
+        return UNKNOWN_SEQ
+    names = {
+        name.replace('-', '_') for match in SEQ_ASSAY_NAME.finditer(raw_text)
+        if (name := match['name'].casefold()).rsplit('-', 1)[-1] not in GENERIC_SEQ_NAMES
+        and any(char.isalpha() for char in name)
+    }
+    return f'{names.pop()}_seq' if len(names) == 1 else UNKNOWN_SEQ
+
+
+ASSAY_WORD_SEPARATOR = r"[\s_\-\u2010-\u2015]"
+SINGLE_CELL_SEQUENCING_PHRASE = re.compile(
+    rf"\bsingle{ASSAY_WORD_SEPARATOR}+cell{ASSAY_WORD_SEPARATOR}+seq(?:uencing)?\b",
+    re.I,
+)
+WHOLE_GENOME_TERMS = rf"whole{ASSAY_WORD_SEPARATOR}+genome"
+WHOLE_GENOME_SEQ_TERMS = rf"{WHOLE_GENOME_TERMS}{ASSAY_WORD_SEPARATOR}*seq(?:uencing)?"
+CATALOG_ANALYSIS_CONTEXT = re.compile(
+    rf"\bsingle{ASSAY_WORD_SEPARATOR}+cell{ASSAY_WORD_SEPARATOR}+deconvolution\b"
+    r"|\bpreviously published (?=protocols?\b)"
+    rf"|\bexternal(?:ly generated)?\s+(?:single{ASSAY_WORD_SEPARATOR}+cell{ASSAY_WORD_SEPARATOR}+"
+    rf"|sc{ASSAY_WORD_SEPARATOR}*)rna{ASSAY_WORD_SEPARATOR}*seq(?:uencing)?\b"
+    r"(?:\s+reference (?:datasets?|atlas)\b)?"
+    rf"|\bPRJ(?:NA|EB|DB)\d+\s+(?:contains|provides)\s+(?:related|companion)\s+"
+    rf"data(?:sets?)?\s+(?:with|from|for)\s+{WHOLE_GENOME_SEQ_TERMS}\b"
+    rf"|\b{WHOLE_GENOME_SEQ_TERMS}\b\s+(?:data\s+)?(?:is|are|was|were)\s+"
+    r"(?:available|deposited|archived)\s+(?:in|under)\s+(?:a\s+)?(?:separate|companion|another)\s+BioProject\b",
+    re.I,
+)
+SUMMARY_EXTERNAL_DATA = re.compile(
+    r"\b(?:external(?:ly (?:generated|sourced))?|previously published|companion)\s+"
+    r"(?:[\w-]+\s+){0,6}(?:data(?:sets?)?|stud(?:y|ies)|cohorts?|atlas(?:es)?|(?:sub)?series)\b"
+    r"|\bother (?:patient )?cohorts?\b",
+    re.I,
+)
+SUMMARY_GEO_ACCESSION = re.compile(r"\bGSE\d+\b", re.I)
+SUMMARY_REFERENCE_CLAUSE = re.compile(
+    r"\b(?:using|alongside|against|compared (?:with|to|against)|"
+    r"(?:and|while) (?:we )?(?:used|downloaded|retrieved|compared|integrated|analy[sz]ed))\b",
+    re.I,
+)
+SUMMARY_BROAD_COHORT_ANALYSIS = re.compile(r"\bacross (?:multiple|several|different) (?:cancer types|(?:patient )?cohorts)\b")
+SUMMARY_NEW_RNA_SEQ = re.compile(
+    rf"\b(?:new(?:,?\s+unpublished)?|unpublished|newly (?:generated|sequenced))\s+{CATALOG_RNA_SEQ.pattern}"
+)
+BISULFITE_SUMMARY_ASSAY = re.compile(
+    rf"\b(?:(?:{WHOLE_GENOME_TERMS}{ASSAY_WORD_SEPARATOR}+)?bisulfite{ASSAY_WORD_SEPARATOR}*"
+    r"seq(?:uencing)?|wgbs)\b",
+    re.I,
+)
+
+
+def catalog_assay_text(text):
+    # Keep assay evidence beside mentions of analysis methods and reference data.
+    sentences = ' '.join(
+        sentence for sentence in re.split(r'(?<=[.!?])\s+', text)
+        if not re.search(r'\bpublicly\s+available\b', sentence, re.I)
+    )
+    return CATALOG_ANALYSIS_CONTEXT.sub(' ', sentences)
+
+
+def without_external_summary_references(summary, accession, *, sample_seq_type=UNKNOWN_SEQ):
+    summary = summary or ''
+    has_new_bulk_libraries = (
+        sample_seq_type == CATALOG_BULK_SEQ and SUMMARY_NEW_RNA_SEQ.search(normalize_seq_text(summary))
+    )
+    kept = []
+    for sentence in re.split(r'(?<=[.!?;])\s+', summary):
+        if has_new_bulk_libraries:
+            normalized = normalize_seq_text(sentence)
+            if (SUMMARY_BROAD_COHORT_ANALYSIS.search(normalized) and not SUMMARY_NEW_RNA_SEQ.search(normalized)
+                    and (MIXED_RNA_METHODS.search(normalized)
+                         or (SINGLE_CELL_RNA.search(normalized) and BULK_RNA.search(normalized)))):
+                # The separately described RNA-seq cohort agrees with the linked libraries.
+                continue
+        reference_starts = [match.start() for match in SUMMARY_EXTERNAL_DATA.finditer(sentence)]
+        reference_starts.extend(
+            match.start() for match in SUMMARY_GEO_ACCESSION.finditer(sentence)
+            if accession and match[0].upper() != accession
+        )
+        if reference_starts:
+            # Keep the study's own assay if the reference is in a following clause.
+            reference_start = min(reference_starts)
+            clause_start = max(
+                (match.start() for match in SUMMARY_REFERENCE_CLAUSE.finditer(sentence, 0, reference_start)),
+                default=0,
+            )
+            sentence = sentence[:clause_start].rstrip(' ,;')
+        if sentence:
+            kept.append(sentence)
+    return ' '.join(kept)
+
+
+def catalog_seq_texts(row, summary, *, sample_seq_type=UNKNOWN_SEQ):
+    title = catalog_assay_text(row.get('title') or '')
+    accession = (row.get('gse') or '').strip().upper()
+    summary = catalog_assay_text(without_external_summary_references(summary, accession, sample_seq_type=sample_seq_type))
+    design = catalog_assay_text(row.get('geo_overall_design') or '')
+    if (sample_seq_type == CATALOG_BULK_SEQ and CATALOG_RNA_SEQ.search(normalize_seq_text(title))
+            and row.get('geo_experiment_type', '').strip().casefold() == 'expression profiling by high throughput sequencing'):
+        # A shared summary may mention methylation assays belonging to companion Series.
+        summary = BISULFITE_SUMMARY_ASSAY.sub(' ', summary)
+    if sample_seq_type == CATALOG_BULK_SEQ:
+        # Transcriptomic RNA-Seq libraries supply the RNA context for this wording.
+        return tuple(SINGLE_CELL_SEQUENCING_PHRASE.sub('single cell RNA sequencing', text)
+                     for text in (title, summary, design))
+    return title, summary, design
+
+
+def allows_sample_bulk_fallback(texts):
+    if any(OTHER_NAMED_SEQUENCING.search(text) for text in texts):
+        return False
+    return not any(
+        has_ncounter_evidence(text) or any(
+            pattern.search(text) for pattern in (CATALOG_RNA_SEQ, *CATALOG_BULK_BLOCKERS)
+        )
+        for text in map(normalize_seq_text, texts)
+    )
+
+
+def catalog_paired_rna_types(title, design, summary, *, title_type=UNKNOWN_SEQ):
+    for text in (title, design):
+        if DESIGN_REFERENCE.search(text):
+            continue
+        if any(pattern.search(text) for pattern in (SINGLE_CELL_RNA, OTHER_RNA_METHOD, MULTIOMICS_ASSAY)):
+            continue
+        assay_text = PARENTHETICAL_SAMPLE_NAMES.sub(' ', text)
+        if (text == title or title_type == UNKNOWN_SEQ) and PAIRED_MRNA_RIBO.search(assay_text):
+            return SEQ_TYPE_SEPARATOR.join((CATALOG_BULK_SEQ, RIBO_SEQ))
+        match = PAIRED_MRNA_SMALL_RNA.search(assay_text)
+        if not match or not re.search(r"\bseq(?:uencing|uenced)?\b", assay_text):
+            continue
+        mentions_mirna = match['small'] != 'small rna' or MIRNA_OUTPUT.search(summary)
+        small_type = 'mirna_seq' if mentions_mirna else 'small_rna_seq'
+        extra_assays = {assay.lastgroup for assay in CATALOG_RNA_ASSAY.finditer(assay_text)} - {
+            'mirna_seq', 'small_rna_seq',
+        }
+        return SEQ_TYPE_SEPARATOR.join((CATALOG_BULK_SEQ, small_type, *sorted(extra_assays)))
+    return UNKNOWN_SEQ
+
+
+def catalog_mixed_rna_types(design, sample_seq_type):
+    assays = {match.lastgroup for match in ADDITIONAL_STUDY_ASSAYS.finditer(design)}
+    if not assays or DESIGN_REFERENCE.search(design):
+        return UNKNOWN_SEQ
+    sample_types = set(sample_seq_type.split(SEQ_TYPE_SEPARATOR))
+    remaining = SINGLE_CELL_RNA.sub(' ', ADDITIONAL_STUDY_ASSAYS.sub(' ', design))
+    ribo = RIBO_SEQ_METHOD.search(design)
+    paired_footprinting = ribo and 'disome_seq' in assays
+    if not BULK_RNA.search(remaining) and not (
+        (CATALOG_BULK_SEQ in sample_types or paired_footprinting) and CATALOG_RNA_SEQ.search(remaining)
+    ):
+        return UNKNOWN_SEQ
+    if SINGLE_CELL_RNA.search(design):
+        assays.add(SINGLE_CELL_SEQ)
+    if ribo:
+        assays.add(RIBO_SEQ)
+    assays.update(sample_types - {CATALOG_BULK_SEQ, UNKNOWN_SEQ})
+    return SEQ_TYPE_SEPARATOR.join((CATALOG_BULK_SEQ, *sorted(assays)))
+
+
+def catalog_seq_type(row, *, summary='', sample_seq_type=UNKNOWN_SEQ, sample_bulk_confirmed=False):
+    # None means the caller has not fetched the summary yet.
+    raw_title, _, raw_design = catalog_seq_texts(row, '', sample_seq_type=sample_seq_type)
+    title, design = map(normalize_seq_text, (raw_title, raw_design))
+    title_type = catalog_title_seq_type(raw_title)
+    if title_type == CAGE_SEQ:
+        return CAGE_SEQ
+
+    design_type = catalog_text_seq_type(design)
+    if design_type == UNKNOWN_SEQ and not BULK_DEFAULT_BLOCKER.search(design):
+        design_type = catalog_suffix_seq_type(raw_design, design)
+    if title_type == MULTIOMICS_SEQ:
+        # Hashing antibodies can identify pooled samples in scRNA-seq alone.
+        if (design_type == SINGLE_CELL_SEQ and SAMPLE_HASHING.search(design)
+                and not PROTEIN_FEATURES.search(design) and sample_seq_type != MULTIOMICS_SEQ):
+            return SINGLE_CELL_SEQ
+        return MULTIOMICS_SEQ
+    if title_type not in (UNKNOWN_SEQ, CATALOG_BULK_SEQ):
+        return title_type
+
+    # A generic RNA-seq title is compatible with several library types.
+    if title_type == CATALOG_BULK_SEQ and BULK_RNA.search(title) and SEQ_TYPE_SEPARATOR not in sample_seq_type:
+        return CATALOG_BULK_SEQ
+    mixed_rna_types = catalog_mixed_rna_types(design, sample_seq_type)
+    if mixed_rna_types != UNKNOWN_SEQ:
+        return mixed_rna_types
+    paired_rna_types = catalog_paired_rna_types(title, design, '', title_type=title_type)
+    if paired_rna_types != UNKNOWN_SEQ:
+        if SEQ_TYPE_SEPARATOR in sample_seq_type and 'mirna_seq' in sample_seq_type.split(SEQ_TYPE_SEPARATOR):
+            return sample_seq_type
+        if 'small_rna_seq' in paired_rna_types.split(SEQ_TYPE_SEPARATOR):
+            # The series text identifies two assays, but may leave the small-RNA subtype unresolved.
+            if summary is None:
+                return UNKNOWN_SEQ
+            cleaned_summary = catalog_seq_texts(row, summary, sample_seq_type=sample_seq_type)[1]
+            return catalog_paired_rna_types(title, design, normalize_seq_text(cleaned_summary), title_type=title_type)
+        return paired_rna_types
+    if SEQ_TYPE_SEPARATOR in sample_seq_type and design_type in (UNKNOWN_SEQ, CATALOG_BULK_SEQ):
+        return sample_seq_type
+    # Bulk counts from spatial regions still describe a spatial assay. Designs can also
+    # describe several assays, while the samples identify the ones in this Series.
+    bulk_design_ambiguous = design_type == CATALOG_BULK_SEQ and any(
+        pattern.search(design) for pattern in (SPATIAL_REGIONS, IMMUNE_REPERTOIRE_SEQ, SINGLE_CELL_LIBRARY, CELL_COUNTS)
+    )
+    other_experiment_type = 'other' in row.get('geo_experiment_type', '').casefold().split('; ')
+    single_cell_design_incomplete = design_type == SINGLE_CELL_SEQ and other_experiment_type
+    if design_type != UNKNOWN_SEQ and not (bulk_design_ambiguous or single_cell_design_incomplete):
+        return design_type
+    if sample_seq_type not in (UNKNOWN_SEQ, CATALOG_BULK_SEQ):
+        return sample_seq_type
+    if title_type == CATALOG_BULK_SEQ or (not bulk_design_ambiguous and catalog_bulk_default((design,))):
+        return CATALOG_BULK_SEQ
+    if sample_bulk_confirmed and sample_seq_type == CATALOG_BULK_SEQ and (
+        catalog_bulk_default((title, design), sample_seq_type=sample_seq_type)
+        or allows_sample_bulk_fallback((raw_title, raw_design))
+    ):
+        return CATALOG_BULK_SEQ
+    experiment_types = [kind.strip().casefold() for kind in row.get('geo_experiment_type', '').split(';')]
+    uses_array = any(kind.endswith((' profiling by array', ' profiling by genome tiling array'))
+                     for kind in experiment_types)
+    if (sample_seq_type == UNKNOWN_SEQ and MICROARRAY_METHOD.search(design)
+            and not CATALOG_RNA_SEQ.search(design) and not CATALOG_RNA_ASSAY.search(design)
+            and 'expression profiling by high throughput sequencing' in experiment_types
+            and uses_array):
+        return 'microarray'
+
+    if summary is None:
+        return UNKNOWN_SEQ
+    raw_texts = catalog_seq_texts(row, summary, sample_seq_type=sample_seq_type)
+    summary = normalize_seq_text(raw_texts[1])
+    paired_rna_types = catalog_paired_rna_types('', summary, summary)
+    if paired_rna_types != UNKNOWN_SEQ:
+        return paired_rna_types
+    summary_type = catalog_text_seq_type(summary)
+    if summary_type == UNKNOWN_SEQ:
+        summary_type = catalog_suffix_seq_type(raw_texts[1], summary)
+    if summary_type != UNKNOWN_SEQ:
+        return summary_type
+    if single_cell_design_incomplete:
+        return SINGLE_CELL_SEQ
+    texts = (title, summary, design)
+    if NCOUNTER_SEQ in (sample_seq_type, row.get('seq_type')) and not any(
+        pattern.search(text) for text in texts for pattern in (
+            CATALOG_RNA_SEQ, CATALOG_RNA_ASSAY, SINGLE_CELL_RNA, BULK_RNA, OTHER_RNA_METHOD, MULTIOMICS_ASSAY,
+        )
+    ):
+        return NCOUNTER_SEQ
+    if (catalog_bulk_default(texts, sample_seq_type=sample_seq_type)
+            or (sample_seq_type == CATALOG_BULK_SEQ and allows_sample_bulk_fallback(raw_texts))):
+        return CATALOG_BULK_SEQ
+    return 'microarray' if uses_array else UNKNOWN_SEQ
+
+
+STUDY_FLAG_SAMPLE_FIELDS = ('title', 'characteristics', 'description', 'source_name')
+TREATMENT_KEYS = {
+    'treatment', 'treatments', 'treatment group', 'treatment status', 'treated with', 'treatment before labelling',
+    'treatment after labelling', 'drug', 'compound', 'therapy', 'neoadjuvant therapy', 'chemotherapy',
+    'radiotherapy', 'stimulation', 'cytokine stimulation', 'chemical/cytokine treatment', 'transfection',
+    'knockdown', 'gene knockdown', 'knockout', 'crispr knockout', 'knock out and knock down',
+}
+UNTREATED_VALUE = re.compile(
+    r"^(?:no\b|not (?:treated|exposed|stimulated)\b|without\b|none\b|untreated\b|mock\b|"
+    r"un(?:induced|stimulated|infected|exposed)\b|(?:treatment )?na[i\u00ef]ve\b|"
+    r"pre (?:treatment|therapy|dose|tx|nac)\b|before (?:treatment|therapy|nac)\b|"
+    r"(?:(?:negative )?control|ctrl|vehicle|placebo|baseline|parental|wild ?type|wt|empty vector|"
+    r"non targeting|scrambl\w*|si ?control|sh ?control|water|saline)\b|"
+    r"(?:[\d.,]+\s*%\s*)?(?:dmso|pbs|etoh|ethanol)\b)"
+)
+TECHNICAL_TREATMENT = re.compile(
+    r"\b(?:praise|bisul(?:f|ph)ite|pseudouridine sequencing|\u03c8\s*seq|carbodiimide|cmc|"
+    r"dnase|rnase|proteinase k|trypsin|collagenase|trizol|crosslink\w*|"
+    r"formalin|ffpe|fresh frozen|rna extraction|library prep\w*)\b"
+)
+NON_INTERVENTION_VALUE = re.compile(
+    r"(?:na|n/a|nan|nd|ns|unknown|unreported|unavailable|not applicable|exp|pre|"
+    r"pdxo?|mixed samples|(?:total rna|rna from .+)|(?:neuro)?surgical removal|"
+    r"(?:[a-z]{2}\s+)?(?:ca|nl)\s*\d+|[\d.]+\s*(?:h(?:r|ours?)?|d(?:ays?)?|weeks?)?)"
+)
+ROUTINE_CONDITION = re.compile(
+    r"^(?:(?:with )?(?:dmem|rpmi)\b|(?:cultured|grown|maintained) (?:in|at|on)\b|"
+    r"(?:a |an )?(?:histologically confirmed )?(?:cancer )?diagnosis\b)"
+)
+TREATMENT_ACTION = re.compile(
+    r"\b(?:treated|stimulated|expos(?:ed|ing)|challenged|infected|transfected|transduced|dosed)"
+    r"\s+(?:[\w%+/]+\s+){0,5}?(?:with|to|by)\s+"
+    r"|\b(?:after|upon|following|during) treatment (?:with|of)\s+"
+    r"|\bco ?cultur(?:ed|ing) with\s+"
+    r"|\b(?:received|were given|were administered)\s+(?!from\b)"
+)
+DELIBERATE_PERTURBATION = re.compile(
+    r"\b(?:knock ?(?:down|out)|knocked (?:down|out)|overexpress\w*|degron mediated depletion|"
+    r"crispr[ia]? (?:(?:cas\d+ )?screen|perturbation)|treated and (?:untreated|control)|"
+    r"deoxygenated medium|"
+    r"irradiat\w*|heat shock\w*|(?:nutrient|arginine|leucine|glucose|serum) (?:deprivation|starvation)|"
+    r"(?:post|after|during|underwent) (?:neoadjuvant |adjuvant )?(?:chemo(?:radio)?therapy|radiotherapy|immunotherapy)|"
+    r"chemoradiation (?:treated|therapy)|(?:chemotherapy|radiotherapy|immunotherapy) treated)\b"
+)
+NEGATED_INTERVENTION = re.compile(r"\b(?:no|not|never|without|neither)(?: [\w']+){0,5}\s*$")
+
+
+def active_treatment(value):
+    value = normalize_seq_text(value).strip(' -.,()')
+    if TECHNICAL_TREATMENT.search(value):
+        return False
+    value = value.removeprefix('treated with ').removeprefix('or without ')
+    for part in re.split(r'\s*(?:\+|,\s+|\bor\b|\bversus\b)\s*', value):
+        if (part and not UNTREATED_VALUE.match(part) and not NON_INTERVENTION_VALUE.fullmatch(part)
+                and not ROUTINE_CONDITION.match(part)):
+            return True
+    return False
+
+
+def treatment_in_text(text):
+    for statement in re.split(r'(?<=[.!?])\s+|[\n;]+', text or ''):
+        statement = normalize_seq_text(statement).replace('with or without ', 'with ')
+        if not statement or TECHNICAL_TREATMENT.search(statement):
+            continue
+        for match in TREATMENT_ACTION.finditer(statement):
+            if (not NEGATED_INTERVENTION.search(statement[:match.start()])
+                    and active_treatment(statement[match.end():])):
+                return True
+        for match in DELIBERATE_PERTURBATION.finditer(statement):
+            if not NEGATED_INTERVENTION.search(statement[:match.start()]):
+                return True
+    return False
+
+
+def sample_has_treatment(sample):
+    for entry in re.split(r'\n|[,;](?=\s*[\w /_-]+:)', sample.get('characteristics') or ''):
+        key, sep, value = entry.partition(':')
+        if sep and normalize_seq_text(key) in TREATMENT_KEYS and active_treatment(value):
+            return True
+    return any(treatment_in_text(sample.get(field)) for field in ('title', 'description'))
+
+
+def study_has_treatment(row, *, summary=''):
+    return (treatment_in_text(row.get('title')) or treatment_in_text(row.get('geo_overall_design'))
+            or treatment_in_text(without_external_summary_references(summary, row.get('gse'))))
+
+
+CELL_LINE_FIELDS = {'cell line', 'cellline', 'cell line name'}
+CELL_LINE_SAMPLE_LABELS = CELL_LINE_FIELDS | {'cell type', 'sample type', 'source', 'disease state'}
+CELL_LINE_MENTION = re.compile(r'\b(?:cell lines?|immortali[sz]ed (?:\w+ ){0,3}(?:cells?|cultures?))\b')
+CELL_LINE_NAME = re.compile(
+    r'\b(?:hct\s*(?:116|15|8)|ht\s*(?:29|55|115)|sw\s*(?:48|480|620|837|948|1116|1463)|'
+    r'dld\s*1|colo\s*(?:205|320(?:dm|hsr)?|678)|caco\s*2|ls\s*(?:174t|180|513|1034)|'
+    r'rko|lovo|widr|t84|difi|gp5d|lim\s*\d+|ncm\s*460|fhc|ccd\s*841(?:\s*con)?|'
+    r'hca\s*7|hcp\s*1|mcf\s*7|hek\s*293t?|hek293ft|hela|a549|thp\s*1|cal\s*51|mc\s*38|ct\s*26)\b'
+)
+CELL_LINE_IDENTIFIER = re.compile(r'\b[a-z][a-z0-9]*\d+[a-z0-9]*\b')
+OTHER_SAMPLE_MODEL = re.compile(
+    r'\b(?:organoids?|pdxos?\d*|pdos?\d*|[cp]dx\d*|xenografts?|primary (?:cells?|cultures?)|'
+    r'biops(?:y|ies)|surgical specimens?|resected (?:tumou?rs?|tissues?))\b'
+)
+CELL_LINE_NEGATION = re.compile(r'\b(?:no|without|did not (?:use|include)) (?:established )?cell lines?\b')
+MIXED_CELL_LINE_MATERIAL = re.compile(
+    r'\bcell lines?(?:,| and\b| alongside\b)|\b(?:and|alongside) (?:\w+ ){0,4}cell lines?\b'
+)
+PROFILED_SAMPLE_CONTEXT = re.compile(
+    r'\b(?:rna\s*seq(?:uencing)?|transcriptom\w*|gene expression|microarray|sequenc\w*|'
+    r'(?:samples?|libraries|data(?:set)?) (?:from|of|included?|consisted of))\b'
+)
+
+
+def cell_line_in_text(text, *, require_profiling=False):
+    for statement in re.split(r'(?<=[.!?])\s+|[\n;]+', text or ''):
+        statement = normalize_seq_text(statement)
+        if CELL_LINE_NEGATION.search(statement):
+            continue
+        if OTHER_SAMPLE_MODEL.search(statement) and not MIXED_CELL_LINE_MATERIAL.search(statement):
+            continue
+        if require_profiling and not PROFILED_SAMPLE_CONTEXT.search(statement):
+            continue
+        if CELL_LINE_NAME.search(statement) or CELL_LINE_MENTION.search(statement):
+            return True
+    return False
+
+
+def sample_has_cell_line(sample):
+    labels = [sample.get(field) or '' for field in ('title', 'source_name', 'biological_material')]
+    characteristics = sample.get('characteristics') or ''
+    # GEO sometimes puts tissue and organoid names in the cell-line field.
+    if any(OTHER_SAMPLE_MODEL.search(normalize_seq_text(text)) for text in (*labels, characteristics)):
+        return False
+    for entry in re.split(r'\n|[,;](?=\s*[\w /_-]+:)', characteristics):
+        key, sep, value = entry.partition(':')
+        name = normalize_seq_text(key)
+        if sep and name in CELL_LINE_FIELDS and CELL_LINE_IDENTIFIER.search(normalize_seq_text(value)):
+            return True
+        if sep and name in CELL_LINE_SAMPLE_LABELS:
+            labels.append(value)
+    return any(cell_line_in_text(label) for label in labels)
+
+
+def study_has_cell_lines(row, *, summary=''):
+    return (cell_line_in_text(row.get('title'))
+            or cell_line_in_text(row.get('geo_overall_design'), require_profiling=True)
+            or cell_line_in_text(without_external_summary_references(summary, row.get('gse')),
+                                 require_profiling=True))
+
+
+STUDY_FLAGS = {
+    'contain_treatment': (study_has_treatment, sample_has_treatment),
+    'contain_cell_lines': (study_has_cell_lines, sample_has_cell_line),
+}
+
+
+SPECIMEN_FIELDS = {
+    'tissue', 'tissue type', 'tissue status', 'sample type', 'sample status', 'sample group', 'cell type', 'material',
+    'site', 'sample site', 'sampling site', 'organ', 'lesion type', 'metastasis', 'group', 'cancer',
+}
+ADDITIONAL_SPECIMEN_FIELDS = SPECIMEN_FIELDS | {
+    'sample', 'origin', 'condition', 'mixed samples', 'diagnosis', 'disease state', 'strain',
+}
+ADJACENT_SPECIMEN = re.compile(
+    rf'\b(?:(?:adjacent|matched|paired|corresponding) (?:\w+ ){{0,2}}{NON_TUMOR_STATUS}'
+    r'|normal (?:adjacent|counterpart)|matched adjacent (?:colonic|colorectal) segments?|paracancerous)\b'
+)
+PRIMARY_TUMOR_SPECIMEN = re.compile(
+    r'\bprimary (?:crc|(?:\w+ ){0,3}(?:tumou?rs?|cancers?|carcinomas?|adenocarcinomas?))\b'
+)
+METASTATIC_SPECIMEN = re.compile(r'\b(?<!non )(?<!no )(?<!without )(?:metasta(?:s\w*|tic)|crlm)\b')
+METASTASIS_SITES = {
+    'liver_metastasis': re.compile(r'\b(?:liver|hepatic(?! flexure)|crlm)\b'),
+    'lung_metastasis': re.compile(r'\b(?:lung|pulmonary)\b'),
+    'peritoneal_metastasis': re.compile(r'\bperitone(?:al|um)\b'),
+    'lymph_node_metastasis': re.compile(r'\b(?:lymph nodes?|nodal|lymphatic)\b'),
+}
+ORGANOID_SPECIMEN = re.compile(r'\b(?:organoids?|colonoids?|pdos?\d*)\b')
+XENOGRAFT_SPECIMEN = re.compile(r'\b(?:xenografts?|[cp]dxos?\d*|[cp]dx\d*)\b')
+PRIMARY_CULTURE_SPECIMEN = re.compile(r'\bprimary (?:cultures?|cultured|clutured)\b')
+BLOOD_SPECIMEN = re.compile(r'\b(?:blood|serum|plasma(?! cells?)|pbmcs?)\b')
+HEALTHY_SPECIMEN = re.compile(r'\bhealthy(?: controls?| donors?| tissues?| biops(?:y|ies)| colonic?| colorect\w*| normal)\b')
+TUMOR_SPECIMEN = re.compile(r'\b(?:tumou?rs?|(?:colorectal|colon|rectal) (?:cancer|carcinoma)|adenocarcinoma)\b')
+NORMAL_ANATOMIC_SPECIMEN = re.compile(r'\b(?:normal|non tumou?r(?:ous)?|non neoplastic) (?:colon|liver|lung)\b')
+STUDY_ORGANOID_MATERIAL = re.compile(r'\b(?:extracted|isolated|prepared) from (?:\w+ ){0,4}organoids?\b')
+STUDY_TISSUE_CELL_ISOLATION = re.compile(
+    r'\bcells?\b[^.\n]{0,70}\b(?:isolated|derived) from (?:\w+ ){0,4}'
+    r'(?:cancers?|tumou?rs?|tissues?|biopsies|mucosa|resections?|patients?)\b'
+)
+STUDY_CELL_EXPANSION = re.compile(r'\b(?:were|was|then) (?:then )?(?:expanded|cultured)\b')
+STUDY_PRIMARY_CELL_MATERIAL = re.compile(r'\bprimary (?:human )?(?:cafs|fibroblasts|endothelial cells)\b')
+STUDY_TUMOR_MATERIAL = re.compile(r'\b(?:surgically resected|collected|excised|fresh) tumou?rs?\b')
+SUMMARY_SPECIMEN_CONTEXT = re.compile(
+    r'\b(?:we (?:collected|compared|developed|examined|generated|isolated|performed|profiled|sequenced|used)'
+    r'|(?:samples?|specimens?|biopsies|tissues?|cells?|sequencing|profiling) (?:were|was) '
+    r'(?:collected|obtained|isolated|sequenced|profiled|performed))\b'
+)
+SUMMARY_TUMOR_TISSUE = re.compile(
+    r'\b(?:crc|(?:colorectal|colon|rectal) (?:cancer|carcinoma|adenocarcinoma|tumou?r)s?) '
+    r'(?:tissues?|specimens?|biopsies)\b|\btumou?r (?:tissues?|biopsies)\b'
+)
+SPECIMEN_DISEASE_LABELS = {'normal', 'healthy', 'non tumor', 'non tumorous', 'tumor', 'tumour', 'adenoma', 'crc'}
+SPECIMEN_CLASS_TYPES = {
+    'colorectal_adjacent_normal': 'adjacent_normal', 'healthy_colorectal': 'healthy_normal',
+    'colorectal_normal_unspecified': 'normal_tissue', 'normal_colorectal_organoid': 'organoid',
+    'crc_tumor': 'tumor',
+}
+BIOSPECIMEN_TYPES = {'biopsy', 'blood', 'colorectal_tissue', 'inflamed_tissue', 'primary_culture', 'primary_tumor', 'tumor'}
+SAMPLE_TYPE_ORDER = (
+    'adjacent_normal', 'healthy_normal', 'normal_tissue', 'biospecimen', 'liver_metastasis', 'lung_metastasis',
+    'peritoneal_metastasis', 'lymph_node_metastasis', 'metastasis_unspecified', 'adenoma', 'cell_line', 'organoid',
+    'xenograft', 'spheroid', 'immune_cells', 'endothelial_cells', 'intestinal_tissue',
+)
+SPHEROID_MATERIAL = re.compile(r'\b(?:spheroids?|(?:crc|cancer) sphere cells)\b')
+UNINVOLVED_MATERIAL = re.compile(
+    r'\b(?:unaffected|uninvolved|non tumou?r(?:ous)?|healthy|normal) '
+    r'(?:\w+ ){0,3}(?:colon|mucosae?|tissues?|biopsies|specimens?)\b'
+)
+INFLAMED_MATERIAL = re.compile(r'\b(?:inflamed|inflammatory) (?:\w+ ){0,2}(?:mucosae?|tissues?)\b')
+IMMUNE_MATERIAL = re.compile(
+    r'\b(?:t cells?|(?:cd4|cd8)\+ ?t\b|tregs?|regulatory t cells?|mononuclear phagocytes?|lymphocytes?|macrophages?)\b'
+)
+ENDOTHELIAL_MATERIAL = re.compile(
+    r'(?:huvecs?|hilecs?|lsecs?|'
+    r'(?:(?!(?:and|or|with|without|non|not|of|on) )\w+ ){0,6}endothelial cells?(?: \([a-z][a-z0-9]*\))?)'
+)
+STUDY_ENDOTHELIAL_MATERIAL = re.compile(
+    rf'(?:^|[.!?] ){ENDOTHELIAL_MATERIAL.pattern} (?:were|was) (?:isolated|sorted|purified|sequenced|profiled)\b'
+)
+BLOOD_CELL_ISOLATION = re.compile(
+    r'\b(?:isolated|sorted|cells?) [^.]{0,140}\bfrom (?:human )?(?:peripheral )?(?:blood|pbmcs?)\b'
+)
+NORMAL_BIOPSY_COLLECTION = re.compile(
+    r'\bnormal (?:colonic|colorectal|rectosigmoid) (?:biopsies|tissues?)\b[^.]{0,120}'
+    r'\b(?:were|was) (?:collected|taken|obtained|sampled|analy[sz]ed|sequenced|profiled)\b'
+)
+COLORECTAL_ANATOMY = re.compile(r'\b(?:colon|colonic|colorectal|rectum|rectal|rectosigmoid|cecum)\b')
+INTESTINAL_ANATOMY = re.compile(r'\b(?:ileum|ileal|jejunum|duodenum|intestinal|small bowel|gut)\b')
+BIOPSY_DESIGN = re.compile(
+    r'\b(?:tissue sections?|cells?|rna|samples?) (?:obtained |isolated )?from [^.]{0,80}\bbiopsies\b'
+    r'|\bbiopsies (?:were|was) (?:collected|obtained|analy[sz]ed|profiled|sequenced)\b'
+)
+ORGANOID_DESIGN = re.compile(r'\b(?:organoids?|colonoids?) (?:\w+ ){0,10}were (?:used|maintained|cultured|grown)\b|\borganoid model\b')
+TUMOR_BIOPSY_MATERIAL = re.compile(
+    r'\b(?<!non )(?:tumou?r (?:core )?(?:samples?|biopsies|tissues?|tmas?)|(?:archival )?colorectal cancer tissues?)\b'
+)
+CULTURED_CELL_DESIGN = re.compile(r'\bcells?\b[^.]{0,100}\b(?:were|was) cultured\b')
+CULTURE_PROTOCOL_CELL_LINE = re.compile(rf'{CELL_LINE_NAME.pattern} (?:\w+ ){{0,2}}cells?\b')
+# These publications identify the sequenced material more precisely than the GEO annotations.
+REVIEWED_SPECIMENS = {
+    'GSE183150': 'normal_tissue',  # https://pmc.ncbi.nlm.nih.gov/articles/PMC10618653/
+    'GSE285319': 'immune_cells',  # https://pmc.ncbi.nlm.nih.gov/articles/PMC13392197/
+}
+
+
+def sample_biological_type(sample):
+    labels = [sample.get(key) or '' for key in ('title', 'source_name', 'biological_material')]
+    cancer_status = ''
+    for entry in re.split(r'\n|[,;](?=\s*[\w /_-]+:)', sample.get('characteristics') or ''):
+        key, sep, value = entry.partition(':')
+        name = normalize_seq_text(key)
+        if sep and name == 'cancer':
+            cancer_status = normalize_seq_text(value)
+        elif sep and name in SPECIMEN_FIELDS:
+            labels.append(value)
+        elif sep and name in CELL_LINE_FIELDS and ENDOTHELIAL_MATERIAL.fullmatch(normalize_seq_text(value)):
+            labels.append(value)
+        elif (sep and name in ('disease state', 'disease stage')
+              and normalize_seq_text(value) in SPECIMEN_DISEASE_LABELS):
+            labels.append(value)
+    labels = [normalize_seq_text(label) for label in labels if label]
+    text = ' '.join(labels)
+    saved_type = SPECIMEN_CLASS_TYPES.get(sample.get('sample_class'), '')
+
+    for pattern, label in ((XENOGRAFT_SPECIMEN, 'xenograft'), (ORGANOID_SPECIMEN, 'organoid')):
+        if pattern.search(text):
+            return label
+    if any(ENDOTHELIAL_MATERIAL.fullmatch(label) for label in labels):
+        return 'endothelial_cells'
+    if PRIMARY_CULTURE_SPECIMEN.search(text):
+        return 'primary_culture'
+    if saved_type == 'organoid' or sample_has_cell_line(sample):
+        return saved_type if saved_type == 'organoid' else 'cell_line'
+    if BLOOD_SPECIMEN.search(text):
+        return 'blood'
+    if saved_type == 'adjacent_normal' or ADJACENT_SPECIMEN.search(text):
+        return 'adjacent_normal'
+    if saved_type == 'healthy_normal' or 'healthy' in labels or HEALTHY_SPECIMEN.search(text):
+        return 'healthy_normal'
+    if (saved_type == 'normal_tissue' or cancer_status == 'no' or NORMAL_ANATOMIC_SPECIMEN.search(text)
+            or any(is_non_tumor_specimen(label) for label in labels)):
+        return 'normal_tissue'
+    if PRIMARY_TUMOR_SPECIMEN.search(text):
+        return 'primary_tumor'
+    if METASTATIC_SPECIMEN.search(text):
+        return next((label for label, pattern in METASTASIS_SITES.items() if pattern.search(text)), 'metastasis_unspecified')
+    if re.search(r'\badenomas?\b', text):
+        return 'adenoma'
+    if TUMOR_SPECIMEN.search(text) or cancer_status == 'yes' or 'crc' in labels:
+        return 'tumor'
+    return saved_type
+
+
+def additional_sample_types(sample):
+    material = [sample.get('source_name') or '', sample.get('biological_material') or '']
+    labels = set()
+    characteristics = sample.get('characteristics') or ''
+    if re.search(r'(?:^|[\n,;])\s*t cell clone\s*:\s*\S', characteristics, re.IGNORECASE):
+        return {'immune_cells'}
+    if (re.search(r'(?:^|[\n,;])\s*sorted cell[_ ]number\s*:\s*\d', characteristics, re.IGNORECASE)
+            and IMMUNE_MATERIAL.search(normalize_seq_text(characteristics))):
+        return {'immune_cells'}
+    for entry in re.split(r'\n|[,;](?=\s*[\w /_-]+:)', characteristics):
+        key, sep, value = entry.partition(':')
+        name = normalize_seq_text(key)
+        text = normalize_seq_text(value)
+        if not sep or name not in ADDITIONAL_SPECIMEN_FIELDS:
+            continue
+        if name == 'sample':
+            label = sample_biological_type({'source_name': value})
+            if label:
+                labels.add(label)
+        if name == 'strain' and (CELL_LINE_NAME.search(text) or text.startswith('crc1 cpp ')):
+            labels.add('cell_line')
+        material.append(value)
+    material.extend((sample.get('description') or '').splitlines()[:2])
+    text = normalize_seq_text(' '.join(material))
+    for pattern, label in (
+        (XENOGRAFT_SPECIMEN, 'xenograft'), (SPHEROID_MATERIAL, 'spheroid'),
+        (INFLAMED_MATERIAL, 'inflamed_tissue'),
+    ):
+        if pattern.search(text):
+            labels.add(label)
+    if ADJACENT_SPECIMEN.search(text):
+        labels.add('adjacent_normal')
+    elif UNINVOLVED_MATERIAL.search(text):
+        labels.add('normal_tissue')
+    if not labels and (TUMOR_BIOPSY_MATERIAL.search(text) or re.match(r'^crc sample\b', text)):
+        labels.add('tumor')
+    return labels
+
+
+def sample_labels_for_study(samples):
+    labels = {sample_biological_type(sample) for sample in samples} - {''}
+    if labels:
+        return labels
+    return set().union(*(additional_sample_types(sample) for sample in samples))
+
+
+def broad_sample_types(samples, design):
+    # A donor's diagnosis does not identify the organ that was sampled.
+    sources = {normalize_seq_text(sample.get('source_name') or sample.get('biological_material') or '')
+               for sample in samples} - {''}
+    if sources and all(COLORECTAL_ANATOMY.search(source) for source in sources):
+        return {'colorectal_tissue'}
+    if sources and all(INTESTINAL_ANATOMY.search(source) for source in sources):
+        return {'intestinal_tissue'}
+    if BIOPSY_DESIGN.search(normalize_seq_text(design)):
+        return {'biopsy'}
+    return set()
+
+
+def sample_types_from_design(design):
+    text = normalize_seq_text(design)
+    if STUDY_ORGANOID_MATERIAL.search(text):
+        return {'organoid'}
+    if not PROFILED_SAMPLE_CONTEXT.search(text):
+        return set()
+    if STUDY_ENDOTHELIAL_MATERIAL.search(text):
+        return {'endothelial_cells'}
+    if (PRIMARY_CULTURE_SPECIMEN.search(text) or STUDY_PRIMARY_CELL_MATERIAL.search(text)
+            or (STUDY_TISSUE_CELL_ISOLATION.search(text) and STUDY_CELL_EXPANSION.search(text))):
+        return {'primary_culture'}
+    labels = set()
+    if ADJACENT_SPECIMEN.search(text):
+        labels.add('adjacent_normal')
+    if PRIMARY_TUMOR_SPECIMEN.search(text):
+        labels.add('primary_tumor')
+    elif STUDY_TUMOR_MATERIAL.search(text):
+        labels.add('tumor')
+    if cell_line_in_text(design, require_profiling=True):
+        labels.add('cell_line')
+    return labels
+
+
+def additional_design_types(design):
+    text = normalize_seq_text(design)
+    if ORGANOID_DESIGN.search(text):
+        return {'organoid'}
+    if BLOOD_CELL_ISOLATION.search(text):
+        return {'blood'}
+    labels = set()
+    if UNINVOLVED_MATERIAL.search(text):
+        labels.add('normal_tissue')
+    if TUMOR_BIOPSY_MATERIAL.search(text) or re.search(r'\b(?:colorectal cancer|crc) samples\b', text):
+        labels.add('tumor')
+    if IMMUNE_MATERIAL.search(text) and re.search(r'\b(?:sorted|isolated|clones?)\b', text):
+        labels.add('immune_cells')
+    return labels
+
+
+def sample_types_from_summary(summary, accession):
+    labels = set()
+    cleaned = without_external_summary_references(summary, accession)
+    for sentence in re.split(r'(?<=[.!?])\s+|\n+', cleaned):
+        text = normalize_seq_text(sentence)
+        if DESIGN_REFERENCE.search(text):
+            continue
+        if NORMAL_BIOPSY_COLLECTION.search(text):
+            labels.add('normal_tissue')
+        if not (SUMMARY_SPECIMEN_CONTEXT.search(text) and PROFILED_SAMPLE_CONTEXT.search(text)):
+            continue
+        evidence = sample_types_from_design(sentence)
+        if not evidence and SUMMARY_TUMOR_TISSUE.search(text):
+            evidence.add('tumor')
+        labels.update(evidence)
+    return labels
+
+
+def format_sample_types(labels):
+    labels = set(labels) - {'', UNKNOWN_SEQ}
+    if labels & BIOSPECIMEN_TYPES:
+        labels.difference_update(BIOSPECIMEN_TYPES)
+        labels.add('biospecimen')
+    ordered = [label for label in SAMPLE_TYPE_ORDER if label in labels]
+    ordered.extend(sorted(labels.difference(ordered)))
+    return SEQ_TYPE_SEPARATOR.join(ordered) or UNKNOWN_SEQ
+
+
+def catalog_sample_types(row, sample_types=(), *, summary=None, samples=()):
+    labels = set(sample_types) - {'', UNKNOWN_SEQ}
+    if labels <= {'tumor'}:
+        from_design = sample_types_from_design(row.get('geo_overall_design') or '')
+        if from_design & {'organoid', 'primary_culture', 'primary_tumor', 'cell_line', 'endothelial_cells'}:
+            labels.discard('tumor')
+        labels.update(from_design)
+    if not labels:
+        labels = additional_design_types(row.get('geo_overall_design') or '')
+    if not labels and summary:
+        labels = sample_types_from_summary(summary, row.get('gse'))
+    if not labels and summary is not None:
+        reviewed = REVIEWED_SPECIMENS.get(row.get('gse'))
+        labels = {reviewed} if reviewed else broad_sample_types(samples, row.get('geo_overall_design') or '')
+    return format_sample_types(labels)
+
+
+def protocols_identify_cell_lines(records):
+    if not records:
+        return False
+    for record in records:
+        protocol = normalize_seq_text(field_values(record, CELL_CULTURE_PROTOCOLS))
+        if not (CULTURE_PROTOCOL_CELL_LINE.search(protocol) and cell_line_in_text(protocol)):
+            return False
+    return True
+
+
+def study_row(accession, record, *, use_summary=True):
     sample_ids = set(series_values(record, 'sample_id'))
-    return {
+    row = {
         'gse': accession,
         'title': next(iter(series_values(record, 'title')), ''),
         'geo_release_status': next(iter(series_values(record, 'status')), ''),
@@ -1624,6 +2574,12 @@ def study_row(accession, record):
         'geo_overall_design': '\n'.join(series_values(record, 'overall_design')),
         'geo_species': '; '.join(dict.fromkeys(series_values(record, 'sample_organism'))),
     }
+    summary = '\n'.join(series_values(record, 'summary')) if use_summary else None
+    row['seq_type'] = catalog_seq_type(row, summary=summary)
+    for field, (classify_study, _) in STUDY_FLAGS.items():
+        row[field] = classify_study(row, summary=summary)
+    row['sample_types'] = catalog_sample_types(row, summary=summary)
+    return row
 
 
 def is_non_tumor_specimen(value):
@@ -1661,6 +2617,66 @@ def other_cancer_label(sample):
     return ""
 
 
+def other_disease_label(sample):
+    """Read a non-CRC disease from the specimen's cohort labels."""
+    labels = [('', label) for label in field_values(sample, ('title', *EXPORT_FIELDS['source_name'])).splitlines()]
+    for value in field_values(sample, EXPORT_FIELDS['characteristics']).splitlines():
+        for characteristic in re.split(r'[,;](?=\s*[\w /_-]+:)', value):
+            key, _, label = characteristic.partition(':')
+            name = normalize_seq_text(key)
+            if name in DISEASE_COHORT_FIELDS:
+                labels.append((name, label))
+
+    for field, label in labels:
+        text = normalize_seq_text(label)
+        if DISEASE_CONTROL_CONTEXT.match(text):
+            continue
+        abbreviation = DISEASE_COHORT_ABBREVIATIONS.get(text)
+        if abbreviation and field in CLINICAL_COHORT_FIELDS:
+            return abbreviation
+        for match in NON_CRC_DISEASE.finditer(text):
+            prefix = text[:match.start()]
+            if not (CANCER_HISTORY_OR_NEGATION.search(prefix) or NON_DISEASE_CONTEXT.search(prefix)
+                    or DISEASE_ASSOCIATED_CRC.match(text, match.end())):
+                return match[0]
+    return ''
+
+
+CRC_TOPIC_TERMS = r'(?:(?:colorectal|colonic|colon|rectal) (?:cancer|carcinoma|adenocarcinoma)|crc)'
+CRC_TOPIC = re.compile(rf'\b{CRC_TOPIC_TERMS}\b')
+CRC_CELL_LINE_ORIGIN = re.compile(
+    rf'\b{CRC_TOPIC_TERMS}(?: derived)? cell lines?\b'
+    rf'|\b(?:using|used) (?:human )?{CRC_TOPIC_TERMS}(?: derived)? cells\b'
+    rf'|{CELL_LINE_NAME.pattern}(?: cells?)?(?:\s*\(\s*|,\s*)(?:an? )?(?:human )?{CRC_TOPIC_TERMS}\b'
+    rf'|\b(?:cell lines?|{CELL_LINE_NAME.pattern}) (?:cells? )?(?:derived )?from (?:human )?{CRC_TOPIC_TERMS}\b'
+    rf'|\bcell line\s*:\s*(?:human )?{CRC_TOPIC_TERMS}\b'
+)
+CRC_CELL_ORIGIN = re.compile(
+    rf'\b{CRC_TOPIC_TERMS}(?: derived)? cells\b'
+    r'(?! (?:isolated |obtained |collected )?from (?:the )?(?:patients?|donors?|tumou?rs?|biopsies))'
+)
+CRC_CHEMOTHERAPY_TERMS = r'(?:chemotherap\w*|5\s*fu|5\s*fluorouracil|oxaliplatin|irinotecan)'
+CRC_DISEASE_OUTCOME = re.compile(
+    r'\b(?:tumou?r (?:growth|progression|invasion)|tumou?rigenesis|metastatic spread|antitumou?r efficacy|'
+    rf'(?:chemo|radio)resistan\w*|(?:drug|{CRC_CHEMOTHERAPY_TERMS}) (?:resistan\w*|sensitiv\w*)|'
+    r'(?:(?:resistan\w*|sensitiv\w*|respond\w*|response) to|treat(?:ed|ment) with) (?:[\w.]+ ){0,5}'
+    rf'{CRC_CHEMOTHERAPY_TERMS})\b'
+)
+CRC_SUMMARY_STUDY_CONTEXT = re.compile(
+    r'\b(?:we|our (?:study|results?|findings)|this study|purpose|aims?|objectives?|'
+    r'profiled|sequenced|collected|enrolled|recruited)\b'
+)
+
+
+def crc_study_topic(text, phrase, *, from_summary=False):
+    """Find disease evidence beyond the origin of a cultured cell line."""
+    topic = CRC_CELL_LINE_ORIGIN.sub(' ', text)
+    if from_summary:
+        topic = CRC_CELL_ORIGIN.sub(' ', topic)
+    return bool(phrase.search(topic)
+                or (phrase.search(text) and CRC_DISEASE_OUTCOME.search(text)))
+
+
 def study_search_phrases(config):
     if config is None:
         return None, None
@@ -1676,7 +2692,7 @@ def study_search_phrases(config):
     return title_phrase, fallback_phrase
 
 
-def screen_study(row, config, phrases, load_samples):
+def screen_study(row, config, phrases, load_samples, *, load_summary=None):
     """Return status, reason, evidence GSM, and detail for a catalog candidate."""
     if config is not None:
         species = {value.strip().casefold() for value in row['geo_species'].split(';')}
@@ -1688,9 +2704,22 @@ def screen_study(row, config, phrases, load_samples):
             detail = f"Expected {config['assay']}. Saved experiment type: {row['geo_experiment_type'] or 'unreported'}."
             return 'excluded', 'assay_mismatch', '', detail
     title_phrase, fallback_phrase = phrases
-    if title_phrase is not None and title_phrase.search(normalize_seq_text(row['title'])):
-        return 'eligible', 'series_title_match', '', ''
-    relevant = fallback_phrase is None or bool(fallback_phrase.search(normalize_seq_text(row['geo_overall_design'])))
+    title = normalize_seq_text(row['title'])
+    design = normalize_seq_text(row['geo_overall_design'])
+    title_match = title_phrase is not None and bool(title_phrase.search(title))
+    design_match = fallback_phrase is not None and bool(fallback_phrase.search(design))
+    screen_crc_models = config is not None and all(
+        CRC_TOPIC.fullmatch(normalize_seq_text(term)) for term in config['search_terms']
+    )
+    cell_line_match = False
+    if screen_crc_models:
+        if title_match and not crc_study_topic(title, title_phrase):
+            title_match = False
+            cell_line_match = True
+        if design_match and not crc_study_topic(design, fallback_phrase):
+            design_match = False
+            cell_line_match = True
+    relevant = title_match or design_match or fallback_phrase is None
     try:
         samples = load_samples()
     except (OSError, HTTPException, ValueError) as exc:
@@ -1698,12 +2727,42 @@ def screen_study(row, config, phrases, load_samples):
     for gsm, sample in samples.items():
         if label := other_cancer_label(sample):
             return 'excluded', 'non_colorectal_cancer', gsm, f'Excluded because {gsm} is annotated as {label}.'
+        if label := other_disease_label(sample):
+            return 'excluded', 'non_crc_disease_cohort', gsm, f'Excluded because {gsm} is annotated as {label}.'
         if fallback_phrase is not None and not relevant:
-            relevant = any(fallback_phrase.search(normalize_seq_text(value))
-                           for value in field_values(sample, SAMPLE_SEARCH_FIELDS).splitlines())
+            values = [normalize_seq_text(value) for value in field_values(sample, SAMPLE_SEARCH_FIELDS).splitlines()]
+            if not any(fallback_phrase.search(value) for value in values):
+                continue
+            if screen_crc_models:
+                specimen = {field: field_values(sample, EXPORT_FIELDS[field])
+                            for field in ('title', 'source_name', 'characteristics')}
+                if sample_has_cell_line(specimen) or not any(
+                    fallback_phrase.search(CRC_CELL_LINE_ORIGIN.sub(' ', value)) for value in values
+                ):
+                    cell_line_match = True
+                    continue
+            relevant = True
+    for sentence in re.split(r'(?<=[.!?])\s+|\n+', row['geo_overall_design']):
+        text = normalize_seq_text(sentence)
+        if match := DESIGN_DISEASE_COHORT.search(text):
+            if not (DESIGN_REFERENCE.search(text) or DESIGN_CONTROL_SPECIMEN.search(text[:match.start()])
+                    or DISEASE_ASSOCIATED_CRC.match(text, match.end())):
+                return 'excluded', 'non_crc_disease_cohort', '', f'Overall design identifies a {match["disease"]} cohort.'
+    if not relevant and cell_line_match:
+        try:
+            summary = load_summary() if load_summary is not None else row.get('geo_summary', '')
+        except (OSError, HTTPException, ValueError) as exc:
+            return 'unverified', 'study_summary_unavailable', '', f'Could not verify the study focus: {exc}'
+        summary = without_external_summary_references(summary, row.get('gse'))
+        for sentence in re.split(r'(?<=[.!?])\s+|[\n;]+', summary):
+            text = normalize_seq_text(sentence)
+            if CRC_SUMMARY_STUDY_CONTEXT.search(text) and crc_study_topic(text, fallback_phrase, from_summary=True):
+                return 'eligible', 'series_summary_match', '', ''
+        return ('excluded', 'crc_cell_line_only', '',
+                'CRC matches identify cell lines. The Series metadata gives no evidence of a CRC research focus.')
     if not relevant:
         return 'excluded', 'no_search_phrase', '', 'No search phrase found in the Series title, design, or samples.'
-    return 'eligible', 'sample_screen_passed', '', ''
+    return 'eligible', 'series_title_match' if title_match else 'sample_screen_passed', '', ''
 
 
 def enrich_overall_design(input_path, output_path):
@@ -1792,16 +2851,71 @@ def retrieve_studies(accessions, excluded, limit, *, config=None):
     def fetch(accession):
         try:
             series = fetch_geo_series(accession, before_request=pace_requests)
-            row = study_row(accession, series)
+            row = study_row(accession, series, use_summary=False)
         except (OSError, HTTPException, ValueError) as exc:
             print(f'{accession}: could not retrieve the Series record: {exc}', file=sys.stderr, flush=True)
             return None
-        status, reason, _, detail = screen_study(
-            row, config, phrases, lambda: fetch_study(accession, pace_requests, series=series)[0],
-        )
+        samples = None
+
+        def load_samples():
+            nonlocal samples
+            if samples is None:
+                samples, _ = fetch_study(accession, pace_requests, series=series)
+            return samples
+
+        summary = '\n'.join(series_values(series, 'summary'))
+        status, reason, _, detail = screen_study(row, config, phrases, load_samples, load_summary=lambda: summary)
         if detail and reason not in {'species_mismatch', 'assay_mismatch'}:
             print(f'{accession}: {detail}', file=sys.stderr, flush=True)
-        return row if status == 'eligible' else None
+        if status != 'eligible':
+            return None
+        if row['seq_type'] == UNKNOWN_SEQ:
+            sample_type = UNKNOWN_SEQ
+            bulk_confirmed = False
+            try:
+                expected_samples = load_samples()
+            except (OSError, HTTPException, ValueError) as exc:
+                print(f'{accession}: sample sequencing type could not be checked: {exc}',
+                      file=sys.stderr, flush=True)
+            else:
+                libraries = [
+                    {field: field_values(sample, EXPORT_FIELDS[field]) for field in SAMPLE_ASSAY_FIELDS}
+                    for sample in expected_samples.values()
+                ]
+                sample_type = combine_study_library_types({sample_catalog_seq_type(library) for library in libraries})
+                bulk_confirmed = len(libraries) == row['sample_count'] and all(has_bulk_sample_counts(s) for s in libraries)
+            seq_type = catalog_seq_type(row, summary=None, sample_seq_type=sample_type,
+                                        sample_bulk_confirmed=bulk_confirmed)
+            if seq_type == UNKNOWN_SEQ:
+                seq_type = catalog_seq_type(row, summary=summary, sample_seq_type=sample_type,
+                                            sample_bulk_confirmed=bulk_confirmed)
+            row['seq_type'] = seq_type
+        unresolved_flags = []
+        for field, (classify_study, classify_sample) in STUDY_FLAGS.items():
+            row[field] = row[field] or classify_study(row, summary=summary)
+            if not row[field]:
+                unresolved_flags.append((field, classify_sample))
+        sample_rows = []
+        try:
+            study_samples = load_samples()
+        except (OSError, HTTPException, ValueError) as exc:
+            print(f'{accession}: sample metadata could not be checked for sample types or flags: {exc}',
+                  file=sys.stderr, flush=True)
+        else:
+            sample_rows = [
+                {field: field_values(sample, EXPORT_FIELDS[field]) for field in STUDY_FLAG_SAMPLE_FIELDS}
+                for sample in study_samples.values()
+            ]
+        for field, classify_sample in unresolved_flags:
+            row[field] = any(classify_sample(sample) for sample in sample_rows)
+        labels = sample_labels_for_study(sample_rows)
+        row['sample_types'] = catalog_sample_types(row, labels, samples=sample_rows)
+        if row['sample_types'] == UNKNOWN_SEQ:
+            if (sample_rows and CULTURED_CELL_DESIGN.search(normalize_seq_text(row.get('geo_overall_design') or ''))
+                    and protocols_identify_cell_lines(study_samples.values())):
+                labels = {'cell_line'}
+            row['sample_types'] = catalog_sample_types(row, labels, summary=summary, samples=sample_rows)
+        return row
 
     rows, attempted = [], 0
     candidates = new_accessions()
@@ -1829,8 +2943,30 @@ def save_results(path, rows, merge):
             saved = by_accession.setdefault(row['gse'], row)
             if not (saved.get('geo_species') or '').strip():
                 saved['geo_species'] = row['geo_species']
+            for field in STUDY_FLAGS:
+                if saved.get(field) in ('', None):
+                    saved[field] = row.get(field)
+            if not saved.get('sample_types') or saved['sample_types'] == UNKNOWN_SEQ:
+                saved['sample_types'] = row.get('sample_types')
         rows = list(by_accession.values())
+        for row in rows:
+            if not row.get('seq_type'):
+                row['seq_type'] = catalog_seq_type(row)
+            elif row['seq_type'] == BULK_SEQ:
+                row['seq_type'] = CATALOG_BULK_SEQ
+            for field, (classify_study, _) in STUDY_FLAGS.items():
+                if row.get(field) in ('', None):
+                    row[field] = classify_study(row)
+            if not row.get('sample_types'):
+                row['sample_types'] = catalog_sample_types(row)
+            else:
+                labels = {label.strip() for label in row['sample_types'].split(';')}
+                if labels & BIOSPECIMEN_TYPES:
+                    row['sample_types'] = format_sample_types(labels)
+    return write_catalog(path, fields, rows)
 
+
+def write_catalog(path, fields, rows):
     with NamedTemporaryFile('w', encoding='utf-8-sig', newline='', dir=path.parent,
                             prefix=f'{path.stem}_staged_', suffix='.csv', delete=False) as handle:
         staged = Path(handle.name)
@@ -1844,6 +2980,251 @@ def save_results(path, rows, merge):
         return False
     print(f'Saved {len(rows)} rows to {path.resolve()}')
     return True
+
+
+SAMPLE_ASSAY_TEXT_FIELDS = ('title', 'description', 'characteristics', 'data_processing', 'instrument_model')
+SAMPLE_ASSAY_FIELDS = ('library_strategy', 'library_source', 'library_selection', *SAMPLE_ASSAY_TEXT_FIELDS)
+PROCESSING_LIBRARY_STRATEGY = re.compile(
+    r"^[ \t]*(?:[*-][ \t]*)?library[ _-]+strategy[ \t]*[:=][ \t]*(?P<strategy>[^\r\n]+)",
+    re.I | re.M,
+)
+GENE_COUNT_QUANTIFICATION = re.compile(r"\b(?:htseq(?: count)?|featurecounts|gene counts?)\b")
+SAMPLE_COUNT_OUTPUT = re.compile(
+    r"\bcounts?\b[^.;]{0,100}\b(?:per sample|(?:of|for) (?:each|every) sample|in all samples|samples in columns)\b"
+)
+CELL_LEVEL_OUTPUT = re.compile(r"\b(?:feature barcode|atac fragments?)\b")
+
+
+def bulk_sample_library(sample):
+    return (
+        rna_seq_strategy(sample) == 'rnaseq'
+        and normalize_seq_text(sample.get('library_source', '')) == 'transcriptomic'
+    )
+
+
+def has_bulk_sample_counts(sample):
+    source = normalize_seq_text(sample.get('library_source', ''))
+    if rna_seq_strategy(sample) != 'rnaseq' or source not in ('transcriptomic', 'other'):
+        return False
+    processing = normalize_seq_text(sample.get('data_processing', ''))
+    evidence = normalize_seq_text(' '.join(sample.get(field, '') for field in SAMPLE_ASSAY_TEXT_FIELDS))
+    return bool(
+        GENE_COUNT_QUANTIFICATION.search(processing)
+        and SAMPLE_COUNT_OUTPUT.search(processing)
+        and not any(pattern.search(evidence) for pattern in (
+            BULK_DEFAULT_BLOCKER, SINGLE_CELL_LIBRARY, CELL_COUNTS, CELL_RESOLVED_CONTEXT, CELL_LEVEL_OUTPUT,
+            RIBO_SEQ_METHOD, CATALOG_RNA_ASSAY, MULTIOMICS_ASSAY,
+        ))
+    )
+
+
+def processing_library_seq_type(sample, evidence):
+    strategies = PROCESSING_LIBRARY_STRATEGY.findall(sample.get('data_processing', ''))
+    if not strategies:
+        return UNKNOWN_SEQ
+    raw_title = sample.get('title', '')
+    title = normalize_seq_text(raw_title)
+    title_type = catalog_title_seq_type(raw_title)
+    labels = set()
+    for raw_strategy in strategies:
+        raw_strategy = raw_strategy.strip().rstrip('.')
+        strategy = normalize_seq_text(raw_strategy).removesuffix(' (rna seq)')
+        declared = {'library_strategy': raw_strategy, 'library_source': sample.get('library_source', '')}
+        label = CATALOG_LIBRARY_TYPES.get(rna_seq_strategy(declared), UNKNOWN_SEQ)
+        if label == UNKNOWN_SEQ:
+            if bulk_sample_library(declared):
+                label = CATALOG_BULK_SEQ
+            else:
+                label = catalog_text_seq_type(strategy)
+                if label == UNKNOWN_SEQ:
+                    label = catalog_suffix_seq_type(raw_strategy, strategy)
+        if label == MULTIOMICS_SEQ and not PROTEIN_FEATURES.search(evidence):
+            continue
+        if label == RIBO_SEQ and (
+            RNA_SEQ.search(title) or OTHER_FOOTPRINTING_ASSAY.search(title) or POLYSOME_PROFILING.search(title)
+            or RIBO_SEQ_INPUT_TITLE.match(raw_title)
+            or RIBO_SEQ_INPUT_LIBRARY.search(normalize_seq_text(sample.get('characteristics', '')))
+        ):
+            continue
+        if label != UNKNOWN_SEQ and title_type in (UNKNOWN_SEQ, label):
+            labels.add(label)
+    return next(iter(labels)) if len(labels) == 1 else UNKNOWN_SEQ
+
+
+def sample_catalog_seq_type(sample):
+    if normalize_seq_text(sample.get('library_selection', '')) == 'cage':
+        return CAGE_SEQ
+    evidence = normalize_seq_text(' '.join(sample.get(field, '') for field in SAMPLE_ASSAY_TEXT_FIELDS))
+    if MULTIOMICS_ASSAY.search(evidence) and PROTEIN_FEATURES.search(evidence):
+        return MULTIOMICS_SEQ
+    if normalize_seq_text(sample.get('library_source', '')) == 'transcriptomic single cell':
+        return SINGLE_CELL_SEQ
+    if bulk_sample_library(sample):
+        return CATALOG_BULK_SEQ
+    strategy = rna_seq_strategy(sample)
+    if strategy in ('', 'other') and has_ncounter_evidence(evidence):
+        return NCOUNTER_SEQ
+    if strategy in CATALOG_LIBRARY_TYPES:
+        return CATALOG_LIBRARY_TYPES[strategy]
+    processing_type = processing_library_seq_type(sample, evidence)
+    if processing_type == UNKNOWN_SEQ and has_bulk_sample_counts(sample):
+        return CATALOG_BULK_SEQ
+    if (processing_type == UNKNOWN_SEQ and strategy in ('', 'other')
+            and normalize_seq_text(sample.get('library_source', '')) == 'transcriptomic'):
+        # A standalone assay name in the sample description identifies that library.
+        for line in sample.get('description', '').splitlines():
+            assay = ADDITIONAL_STUDY_ASSAYS.fullmatch(normalize_seq_text(line))
+            if assay and assay.lastgroup == LONG_READ_RNA_SEQ:
+                return LONG_READ_RNA_SEQ
+    return processing_type
+
+
+def combine_study_library_types(types):
+    if len(types) == 1:
+        return next(iter(types))
+    if len(types) > 1 and (types <= SEPARATE_LIBRARY_TYPES or types == {CATALOG_BULK_SEQ, RIBO_SEQ}):
+        return SEQ_TYPE_SEPARATOR.join(sorted(types, key=lambda label: (label != CATALOG_BULK_SEQ, label)))
+    return UNKNOWN_SEQ
+
+
+def study_sample_seq_evidence(sample_csv):
+    _, samples = read_sample_export(sample_csv)
+    types_by_study = defaultdict(set)
+    sample_counts = Counter()
+    bulk_counts = Counter()
+    for sample in samples.values():
+        sample_type = sample_catalog_seq_type(sample)
+        bulk_confirmed = sample_type == CATALOG_BULK_SEQ and has_bulk_sample_counts(sample)
+        for accession in set(GSE.findall(sample['gse_ids'])):
+            types_by_study[accession].add(sample_type)
+            sample_counts[accession] += 1
+            bulk_counts[accession] += bool(bulk_confirmed)
+    return {
+        accession: (combine_study_library_types(types), sample_counts[accession], bulk_counts[accession])
+        for accession, types in types_by_study.items()
+    }
+
+
+def backfill_study_seq_types(source, output, *, sample_csv=None):
+    fields, rows = read_catalog_rows(source)
+    if not {'title', 'geo_overall_design'}.intersection(fields):
+        raise ValueError(f'{source} must have a title or geo_overall_design column')
+    sample_evidence = {}
+    if sample_csv is not None:
+        if sample_csv.resolve() == output.resolve():
+            raise ValueError('Choose a study output path separate from the sample metadata CSV')
+        sample_evidence = study_sample_seq_evidence(sample_csv)
+    summaries = {}
+    lookup = set()
+    unresolved = []
+    for row in rows:
+        accession = row['gse'].strip().upper()
+        if not GSE.fullmatch(accession):
+            raise ValueError(f'{source} contains an invalid accession: {accession!r}')
+        sample_type, sample_count, bulk_count = sample_evidence.get(accession, (UNKNOWN_SEQ, 0, 0))
+        confirmed = 0 < bulk_count == sample_count and row.get('sample_count', '').strip() == str(sample_count)
+        seq_type = catalog_seq_type(row, summary=None, sample_seq_type=sample_type, sample_bulk_confirmed=confirmed)
+        if seq_type != UNKNOWN_SEQ:
+            row['seq_type'] = seq_type
+            continue
+        unresolved.append((row, accession, sample_type, confirmed))
+        if row.get('geo_summary'):
+            summaries[accession] = row['geo_summary']
+        else:
+            lookup.add(accession)
+    if lookup:
+        print(f'Retrieving GEO Summary for {len(lookup):,} studies whose assay remains unresolved.', flush=True)
+        summaries.update(fetch_series_summaries(lookup))
+    for row, accession, sample_type, confirmed in unresolved:
+        row['seq_type'] = catalog_seq_type(
+            row, summary=summaries.get(accession, ''), sample_seq_type=sample_type, sample_bulk_confirmed=confirmed,
+        )
+    fields = list(dict.fromkeys([*fields, 'seq_type']))
+    return int(not write_catalog(output, fields, rows))
+
+
+def backfill_study_flag(source, output, field, *, sample_csv=None):
+    classify_study, classify_sample = STUDY_FLAGS[field]
+    fields, rows = read_catalog_rows(source)
+    if not {'title', 'geo_overall_design'}.intersection(fields):
+        raise ValueError(f'{source} must have a title or geo_overall_design column')
+    accessions = {(row['gse'] or '').strip().upper() for row in rows}
+    if len(accessions) != len(rows) or any(not GSE.fullmatch(gse) for gse in accessions):
+        raise ValueError(f'{source} must contain unique GSE accessions')
+
+    matched = set()
+    if sample_csv is not None:
+        if sample_csv.resolve() == output.resolve():
+            raise ValueError('Choose a study output path separate from the sample metadata CSV')
+        _, samples = read_sample_export(sample_csv)
+        for sample in samples.values():
+            memberships = accessions.intersection(GSE.findall(sample['gse_ids']))
+            if memberships - matched and classify_sample(sample):
+                matched.update(memberships)
+
+    unresolved = {}
+    for row in rows:
+        accession = row['gse'].strip().upper()
+        row[field] = accession in matched or classify_study(row, summary=row.get('geo_summary'))
+        if not row[field] and not row.get('geo_summary'):
+            unresolved[accession] = row
+    if unresolved:
+        print(f'Checking GEO summaries for {len(unresolved):,} studies without evidence for {field}.', flush=True)
+        summaries = fetch_series_summaries(unresolved)
+        if missing := unresolved.keys() - summaries.keys():
+            raise ValueError(f'GEO did not return {len(missing):,} requested summaries')
+        for accession, row in unresolved.items():
+            row[field] = classify_study(row, summary=summaries[accession])
+    fields = list(dict.fromkeys([*fields, field]))
+    return int(not write_catalog(output, fields, rows))
+
+
+def backfill_study_sample_types(source, output, *, sample_csv=None):
+    fields, rows = read_catalog_rows(source)
+    by_study = defaultdict(list)
+    if sample_csv is not None:
+        if sample_csv.resolve() == output.resolve():
+            raise ValueError('Choose a study output path separate from the sample metadata CSV')
+        _, samples = read_sample_export(sample_csv)
+        accessions = {row['gse'].strip().upper() for row in rows}
+        for sample in samples.values():
+            memberships = accessions.intersection(GSE.findall(sample['gse_ids']))
+            for accession in memberships:
+                by_study[accession].append(sample)
+    unresolved = {}
+    pace = sample_request_pacer()
+    for row in rows:
+        accession = row['gse'].strip().upper()
+        group = by_study[accession]
+        labels = sample_labels_for_study(group)
+        row['sample_types'] = catalog_sample_types(row, labels, samples=group)
+        if row['sample_types'] != UNKNOWN_SEQ:
+            continue
+        if CULTURED_CELL_DESIGN.search(normalize_seq_text(row.get('geo_overall_design') or '')):
+            if group:
+                expected = {sample['gsm'] for sample in group}
+                records = parse_samples(request_geo_text(accession, 'gsm', 60, pace), expected)
+                if records.keys() != expected:
+                    raise ValueError(f'{accession}: incomplete GEO sample metadata for checking cell-culture protocols')
+            else:
+                records, _ = fetch_study(accession, pace)
+            if protocols_identify_cell_lines(records.values()):
+                row['sample_types'] = 'cell_line'
+                continue
+        summary = row.get('geo_summary')
+        row['sample_types'] = catalog_sample_types(row, labels, summary=summary, samples=group)
+        if row['sample_types'] == UNKNOWN_SEQ and not summary:
+            unresolved[accession] = (row, labels)
+    if unresolved:
+        print(f'Checking GEO summaries for {len(unresolved):,} studies with unresolved sample types.', flush=True)
+        summaries = fetch_series_summaries(unresolved)
+        if missing := unresolved.keys() - summaries.keys():
+            raise ValueError(f'GEO did not return {len(missing):,} requested summaries')
+        for accession, (row, labels) in unresolved.items():
+            row['sample_types'] = catalog_sample_types(row, labels, summary=summaries[accession],
+                                                       samples=by_study[accession])
+    fields = list(dict.fromkeys([*fields, 'sample_types']))
+    return int(not write_catalog(output, fields, rows))
 
 
 AUDIT_FIELDS = ('gse', 'title', 'status', 'reason', 'gsm', 'detail')
@@ -1888,7 +3269,14 @@ def audit_catalog(catalog, sample_csv, config, output=None):
                 return saved
             return fetch_study(row['gse'], pace)[0]
 
-        status, reason, gsm, detail = screen_study(row, config, phrases, samples_for_study)
+        def summary_for_study():
+            if summary := row.get('geo_summary'):
+                return summary
+            series = fetch_geo_series(row['gse'], before_request=pace)
+            return '\n'.join(series_values(series, 'summary'))
+
+        status, reason, gsm, detail = screen_study(row, config, phrases, samples_for_study,
+                                                   load_summary=summary_for_study)
         return dict(zip(AUDIT_FIELDS, (row['gse'], row['title'], status, reason, gsm, detail)))
 
     findings = []
@@ -1918,6 +3306,28 @@ def audit_catalog(catalog, sample_csv, config, output=None):
 
 
 def run_search(args, parser):
+    mode, flag_field = next(((option, field) for enabled, option, field in (
+        (args.seq_type_only, '--seq-type-only', None),
+        (args.treatment_only, '--treatment-only', 'contain_treatment'),
+        (args.cell_lines_only, '--cell-lines-only', 'contain_cell_lines'),
+        (args.sample_types_only, '--sample-types-only', None),
+    ) if enabled), (None, None))
+    if mode:
+        if args.audit or args.merge or args.exclude_csv or args.limit is not None:
+            parser.error(f'{mode} uses --input and --output for a saved catalog and optional --sample-metadata')
+        try:
+            source = args.input or STUDY_CATALOG
+            sample_csv = args.sample_metadata
+            if sample_csv is None and source.resolve() == STUDY_CATALOG.resolve() and SAMPLE_METADATA.is_file():
+                sample_csv = SAMPLE_METADATA
+            if flag_field:
+                return backfill_study_flag(source, args.output or source, flag_field, sample_csv=sample_csv)
+            if args.sample_types_only:
+                return backfill_study_sample_types(source, args.output or source, sample_csv=sample_csv)
+            return backfill_study_seq_types(source, args.output or source, sample_csv=sample_csv)
+        except (OSError, ValueError, csv.Error) as exc:
+            print(f'GEO {mode} backfill failed: {exc}', file=sys.stderr)
+            return 1
     if args.audit:
         if args.overall_design or args.experiment_types or args.accession_file:
             parser.error('--audit uses --input for a study catalog and --config for the search rules')
@@ -1930,7 +3340,7 @@ def run_search(args, parser):
             print(f'GEO audit failed: {exc}', file=sys.stderr)
             return 1
     if args.sample_metadata:
-        parser.error('--sample-metadata is only supported with --audit')
+        parser.error('--sample-metadata requires --audit or a study label backfill option')
 
     if args.overall_design or args.experiment_types:
         if args.merge or args.exclude_csv or args.limit is not None:
@@ -1943,7 +3353,7 @@ def run_search(args, parser):
             return 1
 
     if args.input:
-        parser.error('--input requires --audit, --overall-design, or --experiment-types')
+        parser.error('--input requires --audit, --overall-design, --experiment-types, or a study label backfill option')
     limit = 10 if args.limit is None else args.limit
     output = args.output or DEFAULT_CATALOG
     if not 1 <= limit <= 10000:
@@ -2287,7 +3697,7 @@ def main():
     samples_parser = commands.add_parser("samples", help="Export GSM sample metadata to CSV.")
     samples_parser.add_argument("gse", nargs="*", metavar="GSE", help="One or more study accessions.")
     samples_parser.add_argument("--catalog", type=Path,
-                                help="CSV with a gse column. With --seq-type-only, supplies study designs.")
+                                help="CSV with a gse column. With --seq-type-only, supplies Series titles and designs.")
     samples_parser.add_argument("--output", type=Path,
                         help="Sample CSV path. Defaults to geo_sample_metadata_by_gse.csv for exports and geo_sample_metadata.csv for backfills.")
     samples_parser.add_argument("--merge", action="store_true",
@@ -2296,7 +3706,7 @@ def main():
     backfills.add_argument("--biosample-only", action="store_true",
                            help="Backfill SAMN accessions and material in an existing sample CSV.")
     backfills.add_argument("--seq-type-only", action="store_true",
-                           help="Backfill seq_type from saved metadata and GEO extraction protocols.")
+                           help="Explicitly backfill per-GSM types in a sample CSV.")
     samples_parser.add_argument("--limit", type=int, help="Maximum number of uncached studies to fetch this run.")
     samples_parser.add_argument("--dry-run", action="store_true", help="Validate and count studies without fetching or writing.")
     samples_parser.set_defaults(handler=run_samples, command_parser=samples_parser)
@@ -2307,12 +3717,20 @@ def main():
     modes.add_argument('--config', type=Path, help=f'YAML discovery settings (default: {DEFAULT_SEARCH_CONFIG.name} beside the script)')
     modes.add_argument('--accession-file', type=Path, help='Fetch these whitespace-separated GSE accessions instead of searching')
     modes.add_argument('--overall-design', action='store_true', help='Add GEO overall design to an existing CSV')
+    modes.add_argument('--seq-type-only', action='store_true',
+                       help='Backfill seq_type from Series title, GEO Summary, and Overall design, in place by default')
+    modes.add_argument('--treatment-only', action='store_true',
+                       help='Backfill contain_treatment from Series and sample metadata, in place by default')
+    modes.add_argument('--cell-lines-only', action='store_true',
+                       help='Backfill contain_cell_lines from Series and sample metadata, in place by default')
+    modes.add_argument('--sample-types-only', action='store_true',
+                       help='Backfill sample_types from sample metadata, study design, and GEO summary')
     modes.add_argument('--experiment-types', action='store_true',
                        help='Add GEO experiment types for PEPHub rows with missing genome builds')
     search_parser.add_argument('--audit', action='store_true', help='Report which studies in a saved catalog would be excluded.')
     search_parser.add_argument('--input', type=Path, help='Study CSV to audit or enrich.')
     search_parser.add_argument('--sample-metadata', type=Path,
-                               help='Saved GSM CSV for an audit (default: geo_sample_metadata.csv).')
+                               help='Saved GSM CSV for audit, study typing, or study flags.')
     search_parser.add_argument('--limit', type=int, help='Target number of eligible new studies when searching (default: 10)')
     search_parser.add_argument('--output', type=Path,
                         help=f'CSV path (default: {DEFAULT_CATALOG}, {DEFAULT_ENRICHMENT_OUTPUT} for enrichment, or stdout for audit)')
