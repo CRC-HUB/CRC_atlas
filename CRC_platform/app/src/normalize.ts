@@ -1,16 +1,12 @@
 import type {Study} from './types';
 
-export function catalogLabels(value?: string) {
+export function catalogLabels(value?: string | null) {
   return [...new Set((value || '').split(';').map(item => item.trim()).filter(Boolean))];
 }
 
 const displayNames: Record<string, string> = {
-  rna_seq_bulk: 'Bulk RNA-seq', single_cell_rna_seq: 'Single-cell RNA-seq',
-  single_nucleus_rna_seq: 'Single-nucleus RNA-seq', 'bulk_rna_seq(nCounter)': 'NanoString nCounter',
-  mirna_seq: 'miRNA-seq', small_rna_seq: 'Small RNA-seq', ncrna_seq: 'ncRNA-seq',
-  trna_seq: 'tRNA-seq', circrna_seq: 'circRNA-seq', long_read_rna_seq: 'Long-read RNA-seq',
   cell_line: 'Cell line', healthy_normal: 'Healthy normal', adjacent_normal: 'Adjacent normal',
-  metastasis_unspecified: 'Metastasis (site unspecified)', multiomics: 'Multiomics',
+  metastasis_unspecified: 'Metastasis (site unspecified)',
 };
 
 export function catalogLabel(value: string) {

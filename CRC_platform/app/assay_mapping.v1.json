@@ -1,0 +1,277 @@
+{
+  "version": "1.0.0",
+  "categories": {
+    "Bulk gene expression": [
+      "Bulk RNA-seq", "Strand-specific bulk RNA-seq", "Nuclear-fraction RNA-seq",
+      "Gene expression microarray", "NanoString nCounter (gene expression)", "QuantSeq", "DRUG-seq"
+    ],
+    "Single-cell transcriptomics": [
+      "Single-cell RNA-seq", "Single-nucleus RNA-seq", "Perturb-seq"
+    ],
+    "Spatial transcriptomics": [
+      "Visium", "Visium HD", "Xenium", "CosMx SMI", "GeoMx DSP", "Spatial transcriptomics (platform unspecified)"
+    ],
+    "Non-coding RNA profiling": [
+      "miRNA-seq", "Small RNA-seq", "ncRNA-seq", "circRNA-seq", "tRNA-seq",
+      "miRNA microarray", "lncRNA microarray", "NanoString nCounter (miRNA)"
+    ],
+    "Transcription dynamics": [
+      "CAGE", "POINT-seq", "GRO-seq", "ChRO-seq", "leChRO-seq", "Bru-seq", "EU-seq",
+      "TT-seq", "TTchem-seq", "STAP-seq", "Factory-seq", "Chromatin-associated RNA-seq"
+    ],
+    "RNA metabolism and modifications": [
+      "SLAM-seq", "4sU-seq", "MeRIP-seq", "Pseudouridine sequencing", "scDUAL-seq"
+    ],
+    "RNA–protein interactions": ["HITS-CLIP-seq", "RIP-seq", "HyperTRIBE"],
+    "Translatomics": ["Ribo-seq", "Disome-seq", "Polysome-seq"],
+    "Multi-omics": [
+      "CITE-seq", "ExCITE-seq", "Single-cell RNA-seq + TCR-seq",
+      "Bulk RNA-seq + whole-exome sequencing", "Single-cell RNA-seq + whole-genome sequencing",
+      "Multi-omics (components unspecified)"
+    ],
+    "Other or unclassified": [
+      "BCR sequencing", "TCR sequencing", "Cell-surface protein profiling",
+      "Whole-exome sequencing", "Whole-genome sequencing", "Array CGH",
+      "Double-stranded RNA-seq", "Amplicon sequencing", "Long-read RNA-seq",
+      "Assay not reported", "Unknown assay", "Unclassified assay"
+    ]
+  },
+  "fallbacks": {
+    "missing": "Assay not reported",
+    "unknown": "Unknown assay",
+    "unmapped": "Unclassified assay"
+  },
+  "labels": {
+    "rna_seq_bulk": {"type": "Bulk RNA-seq"},
+    "bulk_rna_seq": {"type": "Bulk RNA-seq"},
+    "ssrna_seq": {"type": "Strand-specific bulk RNA-seq"},
+    "nucrna_seq": {"type": "Nuclear-fraction RNA-seq"},
+    "microarray": {"type": "Gene expression microarray"},
+    "bulk_rna_seq(ncounter)": {"type": "NanoString nCounter (gene expression)"},
+    "quant_seq": {"type": "QuantSeq"},
+    "quantseq": {"type": "QuantSeq"},
+    "drug_seq": {"type": "DRUG-seq"},
+    "single_cell_rna_seq": {"type": "Single-cell RNA-seq"},
+    "single_cell_seq": {"type": "Single-cell RNA-seq"},
+    "scrna_seq": {"type": "Single-cell RNA-seq"},
+    "drop_seq": {"type": "Single-cell RNA-seq"},
+    "single_nucleus_rna_seq": {"type": "Single-nucleus RNA-seq"},
+    "snrna_seq": {"type": "Single-nucleus RNA-seq"},
+    "perturb_seq": {"type": "Perturb-seq"},
+    "spatial_transcriptomics": {"type": "Spatial transcriptomics (platform unspecified)"},
+    "mirna_seq": {"type": "miRNA-seq"},
+    "small_rna_seq": {"type": "Small RNA-seq"},
+    "ncrna_seq": {"type": "ncRNA-seq"},
+    "circrna_seq": {"type": "circRNA-seq"},
+    "trna_seq": {"type": "tRNA-seq"},
+    "cage": {"type": "CAGE"},
+    "point_seq": {"type": "POINT-seq"},
+    "spoint_seq": {"type": "POINT-seq"},
+    "gro_seq": {"type": "GRO-seq"},
+    "chro_seq": {"type": "ChRO-seq"},
+    "bru_seq": {"type": "Bru-seq"},
+    "eu_seq": {"type": "EU-seq"},
+    "tt_seq": {"type": "TT-seq"},
+    "ttchem_seq": {"type": "TTchem-seq"},
+    "stap_seq": {"type": "STAP-seq"},
+    "factory_seq": {"type": "Factory-seq"},
+    "chrrna_seq": {"type": "Chromatin-associated RNA-seq"},
+    "slam_seq": {"type": "SLAM-seq"},
+    "4su_seq": {"type": "4sU-seq"},
+    "merip_seq": {"type": "MeRIP-seq"},
+    "pseudouridine_seq": {"type": "Pseudouridine sequencing"},
+    "scdual_seq": {"type": "scDUAL-seq"},
+    "hits_clip_seq": {"type": "HITS-CLIP-seq"},
+    "rip_seq": {"type": "RIP-seq"},
+    "ribo_seq": {"type": "Ribo-seq"},
+    "disome_seq": {"type": "Disome-seq"},
+    "polysome_seq": {"type": "Polysome-seq"},
+    "multiomics": {"type": "Multi-omics (components unspecified)", "status": "partial"},
+    "multi_omics": {"type": "Multi-omics (components unspecified)", "status": "partial"},
+    "whole_exome_seq": {"type": "Whole-exome sequencing"},
+    "amplicon_seq": {"type": "Amplicon sequencing"},
+    "long_read_rna_seq": {
+      "type": "Long-read RNA-seq", "status": "partial",
+      "note": "The label identifies the sequencing technology. The biological resolution needs study-level evidence."
+    }
+  },
+  "studies": {
+    "GSE110009": {
+      "single_cell_rna_seq": {
+        "type": "Single-cell RNA-seq + whole-genome sequencing",
+        "components": ["Single-cell RNA-seq", "Whole-genome sequencing"],
+        "note": "The Series design pairs single-cell transcriptomes with bulk whole-genome sequencing. GEO sample GSM2976283 documents the genome sequencing."
+      }
+    },
+    "GSE137727": {
+      "rna_seq_bulk": {
+        "type": "Chromatin-associated RNA-seq", "components": ["Nuclear-fraction RNA-seq"],
+        "note": "The Series design and GSM titles identify separate chromatin-associated RNA and pooled nuclear RNA libraries."
+      }
+    },
+    "GSE155098": {
+      "merip_seq": {
+        "type": "MeRIP-seq",
+        "note": "GEO includes mouse MeRIP-seq and single-cell RNA-seq libraries. The saved human GSM records cover the bulk RNA-seq cohort."
+      }
+    },
+    "GSE157004": {
+      "whole_exome_seq": {
+        "type": "Bulk RNA-seq + whole-exome sequencing",
+        "components": ["Bulk RNA-seq", "Whole-exome sequencing"],
+        "note": "The Series describes both assays and lists RNA expression data and exome variant files."
+      }
+    },
+    "GSE188212": {
+      "chro_seq": {
+        "type": "leChRO-seq",
+        "note": "GEO documents leChRO-seq in HCT116 and small RNA-seq in mouse enteroids. The saved GSM records cover six human bulk RNA-seq libraries."
+      }
+    },
+    "GSE212156": {
+      "microarray": {
+        "type": "Gene expression microarray", "components": ["lncRNA microarray"],
+        "note": "GEO reports coding and non-coding expression profiling for the same dual-target lncRNA and mRNA array (GPL20115)."
+      }
+    },
+    "GSE219877": {
+      "bru_seq": {
+        "type": "Bulk RNA-seq",
+        "note": "The GEO sample titles and ENCODE ENCSR469WPG identify total RNA-seq. The metadata mentions Bru-seq as the comparison experiment."
+      }
+    },
+    "GSE236384": {
+      "multiomics": {
+        "type": "CITE-seq", "components": ["Single-cell RNA-seq", "Cell-surface protein profiling", "TCR sequencing"],
+        "note": "The Series and GSM descriptions identify single-cell RNA, CITE-seq surface antibodies, and alpha/beta and gamma/delta TCR libraries."
+      }
+    },
+    "GSE240339": {
+      "microarray": {
+        "type": "Array CGH",
+        "note": "The GEO deposit contains DNA copy-number arrays. The publication links whole-exome sequencing to a separate SRA BioProject."
+      }
+    },
+    "GSE248663": {
+      "bulk_rna_seq(ncounter)": {
+        "type": "NanoString nCounter (miRNA)",
+        "note": "The Series design describes a circulating miRNA panel."
+      }
+    },
+    "GSE254054": {
+      "spatial_transcriptomics": {"type": "GeoMx DSP", "note": "GSM descriptions and processing notes identify the GeoMx Cancer Transcriptome Atlas."}
+    },
+    "GSE267401": {
+      "spatial_transcriptomics": {"type": "Visium", "note": "The Series design names Visium CytAssist."}
+    },
+    "GSE271285": {
+      "spatial_transcriptomics": {"type": "GeoMx DSP", "note": "GSM descriptions and processing notes identify the NanoString GeoMx platform."}
+    },
+    "GSE278692": {
+      "multiomics": {
+        "type": "CITE-seq", "components": ["Single-cell RNA-seq", "Cell-surface protein profiling", "TCR sequencing"],
+        "note": "GEO documents gene expression and ADT outputs and reports TCR calls in the processed study object."
+      }
+    },
+    "GSE280312": {
+      "spatial_transcriptomics": {
+        "type": "Single-cell RNA-seq + TCR-seq", "components": ["Single-cell RNA-seq", "TCR sequencing"],
+        "note": "This V(D)J subseries contains 10x Chromium 5′ gene expression and TCR libraries. The spatial assays belong to companion subseries."
+      }
+    },
+    "GSE280313": {
+      "spatial_transcriptomics": {"type": "Visium", "note": "The Visium V2 subseries uses the CytAssist Spatial Gene Expression workflow."}
+    },
+    "GSE280314": {
+      "spatial_transcriptomics": {"type": "Xenium", "note": "The Series design identifies the Xenium In Situ workflow."}
+    },
+    "GSE280315": {
+      "spatial_transcriptomics": {"type": "Visium HD", "note": "The Series design and GSM outputs specifically identify Visium HD."}
+    },
+    "GSE281413": {
+      "spatial_transcriptomics": {"type": "GeoMx DSP", "note": "GSM processing notes identify GeoMx DSP RNA measurements from selected regions of interest."}
+    },
+    "GSE281504": {
+      "multiomics": {
+        "type": "CITE-seq", "components": ["Single-cell RNA-seq", "Cell-surface protein profiling", "TCR sequencing"],
+        "note": "The paper links its RNA, surface protein and TCR measurements to this CITE-seq series. GEO uses HTO wording for the feature-barcode libraries."
+      }
+    },
+    "GSE283052": {
+      "spatial_transcriptomics": {"type": "Visium", "note": "The Series design names Visium spatial expression analysis."}
+    },
+    "GSE285505": {
+      "spatial_transcriptomics": {"type": "Visium", "note": "GEO names Visium for this spatial subseries."}
+    },
+    "GSE287585": {
+      "bulk_rna_seq(ncounter)": {
+        "type": "NanoString nCounter (miRNA)",
+        "note": "The Series design describes nCounter profiling of miRNA from colorectal cancer-initiating cells."
+      }
+    },
+    "GSE289034": {
+      "microarray": {
+        "type": "lncRNA microarray",
+        "note": "The design and Arraystar platform GPL26963 identify an lncRNA microarray."
+      }
+    },
+    "GSE297674": {
+      "microarray": {
+        "type": "miRNA microarray",
+        "note": "The Series design specifies the Affymetrix miRNA 4.0 microarray."
+      }
+    },
+    "GSE303070": {
+      "spatial_transcriptomics": {"type": "CosMx SMI", "note": "The Series design names the CosMx 1,000-gene panel."}
+    },
+    "GSE303880": {
+      "multiomics": {
+        "type": "ExCITE-seq",
+        "components": ["Single-cell RNA-seq", "Cell-surface protein profiling", "TCR sequencing", "BCR sequencing"],
+        "note": "The Series and the study's ExCITE-seq methods document transcriptome, surface protein, TCR and BCR readouts."
+      }
+    },
+    "GSE308699": {
+      "spatial_transcriptomics": {"type": "Xenium", "note": "The title and GSM processing notes identify Xenium imaging."}
+    },
+    "GSE309239": {
+      "multiomics": {
+        "type": "CITE-seq", "components": ["Single-cell RNA-seq", "Cell-surface protein profiling"], "status": "partial",
+        "note": "GEX and ADT counts verify RNA and surface protein. The protocol mentions immune-receptor mapping, but the available Series metadata leaves receptor output unclear."
+      }
+    },
+    "GSE309625": {
+      "multiomics": {
+        "type": "CITE-seq", "components": ["Single-cell RNA-seq", "Cell-surface protein profiling", "TCR sequencing"],
+        "note": "GEO lists separate gene expression, cell-surface protein and TCR libraries."
+      }
+    },
+    "GSE311294": {
+      "spatial_transcriptomics": {"type": "Visium", "note": "The Series design specifies Visium v2."}
+    },
+    "GSE326101": {
+      "spatial_transcriptomics": {"type": "Visium", "note": "The design and GSM output descriptions identify 10x Visium."}
+    },
+    "GSE336416": {
+      "rna_seq_bulk": {
+        "type": "HyperTRIBE",
+        "note": "Bulk sequencing reads out RNA editing sites to identify ZFP36L2-bound transcripts in the HyperTRIBE assay."
+      }
+    },
+    "GSE342306": {
+      "ncrna_seq": {
+        "type": "Small RNA-seq",
+        "note": "The paper identifies this GEO deposit as small RNA sequencing for discovery. OM-sqPCR was the downstream validation method."
+      }
+    },
+    "GSE348495": {
+      "spatial_transcriptomics": {"type": "CosMx SMI", "note": "The Series design and GSM descriptions specify NanoString CosMx Spatial Molecular Imager."}
+    },
+    "GSE77031": {
+      "rna_seq_bulk": {
+        "type": "Double-stranded RNA-seq",
+        "note": "The Series and GSM processing describe sequencing of double-stranded RNA enriched by J2 antibody pull-down."
+      }
+    }
+  }
+}

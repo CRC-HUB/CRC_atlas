@@ -212,6 +212,12 @@ body:has(.drawer[open]) { overflow: hidden; }
 .detail-block, .drawer-related, .detail-section, .file-study { padding-block: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
 .detail-block p, .drawer-related p, .file-study p, .file-study summary { color: var(--muted); margin: 5px 0 9px; }
 .detail-block b { margin-right: 6px; color: var(--text); }
+.study-assay-details code { overflow-wrap: anywhere; white-space: pre-wrap; }
+.study-assay-details p { margin: 5px 0 9px; }
+.study-assay-details ul { display: grid; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+.study-assay-details li { padding: 0 0 0 10px; border-left: 2px solid var(--line); overflow-wrap: anywhere; }
+.assay-detail-category, .assay-detail-line { color: var(--muted); }
+.assay-detail-line { display: block; margin-top: 3px; }
 .study-design-text { white-space: pre-line; }
 .drawer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .geo-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 650; }

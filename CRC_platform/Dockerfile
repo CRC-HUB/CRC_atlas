@@ -17,7 +17,7 @@ FROM python:3.13-slim AS runtime
 WORKDIR /workspace
 COPY app/requirements.txt ./app/requirements.txt
 RUN python -m pip install --no-cache-dir -r app/requirements.txt
-COPY app/server.py app/cell_lines.py ./app/
+COPY app/server.py app/cell_lines.py app/assay_classification.py app/assay_mapping.v1.json ./app/
 COPY scripts/api_scripts/fetch_geo_data.py ./scripts/api_scripts/fetch_geo_data.py
 COPY --from=frontend /build/app/dist ./app/dist
 COPY --from=snapshot /build/app/data/ ./app/data/

@@ -212,6 +212,54 @@ class StudyDiscoveryTests(unittest.TestCase):
                 result = geo.screen_study({**row, 'title': title}, config, phrases, lambda: cell_lines)
                 self.assertEqual(result[:2], ('eligible', 'series_title_match'))
 
+    def test_crc_screen_recognizes_cell_line_comparisons_with_primary_tumors(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE90830', 'title': 'Expression profiling of cultured cells',
+               'geo_species': 'Homo sapiens', 'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        samples = {'GSM1': {'title': ['HCT116'], 'characteristics_ch1': [
+            'cell line: HCT116', 'cell type: colorectal cancer',
+        ]}}
+        cases = (
+            ({'title': 'Integrative proteogenomic characterization of colorectal cancer cell lines and primary tumors'},
+             '', 'series_title_match'),
+            ({'title': 'Comparison of CRC cell lines and primary tumors'}, '', 'series_title_match'),
+            ({'geo_overall_design': 'Comparison of primary tumour samples with paired colorectal cancer cell lines.'},
+             '', 'sample_screen_passed'),
+            ({}, 'Integrative analysis comparing colorectal cancer (CRC) cell lines to primary tumors.',
+             'series_summary_match'),
+            ({'title': 'An RNA-binding protein regulates oncogenic splicing in CRC'}, '', 'series_title_match'),
+            ({'title': 'Role of mitochondrial signaling in colorectal tumor progression'}, '', 'series_title_match'),
+            ({}, 'Our data identify a driver of gene expression in CRC.', 'series_summary_match'),
+        )
+        for fields, summary, reason in cases:
+            with self.subTest(fields=fields, summary=summary):
+                outcome = geo.screen_study({**row, **fields}, config, phrases, lambda: samples,
+                                           load_summary=lambda: summary)
+                self.assertEqual(outcome[:2], ('eligible', reason))
+
+        mixed = {**samples, 'GSM2': {'characteristics_ch1': ['cancer type: lung']}}
+        comparison, _, _ = cases[0]
+        self.assertEqual(geo.screen_study({**row, **comparison}, config, phrases, lambda: mixed)[:3],
+                         ('excluded', 'non_colorectal_cancer', 'GSM2'))
+
+    def test_crc_screen_ignores_prior_lab_work_and_cell_line_source_labels(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Sequencing workflow validation using colorectal cancer cell lines and primary tumors',
+               'geo_species': 'Homo sapiens', 'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        samples = {'GSM1': {'title': ['HCT116'], 'source_name_ch1': ['Colorectal cancer cell line']}}
+        for design, summary in (
+            ('', 'Prior studies reported a comparison of colorectal cancer cell lines and primary tumors. '
+                 'We evaluated a sequencing workflow.'),
+            ('RNA-seq of colorectal tumor cells HCT116.',
+             'We evaluated a sequencing workflow using colorectal cancer cell lines.'),
+        ):
+            with self.subTest(design=design, summary=summary):
+                result = geo.screen_study({**row, 'geo_overall_design': design}, config, phrases, lambda: samples,
+                                          load_summary=lambda: summary)
+                self.assertEqual(result[:2], ('excluded', 'crc_cell_line_only'))
+
     def test_treatment_classification_excludes_controls_and_library_preparation(self):
         for label in ('untreated', 'treated with PBS', 'DMSO vehicle', '0.1% DMSO', 'PRAISE', 'CMC+,RA3+,DA3+',
                       'fresh frozen', 'cultured in DMEM'):
@@ -518,6 +566,120 @@ class StudyDiscoveryTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 geo.audit_catalog(catalog, samples, config, catalog)
             self.assertEqual((catalog.read_bytes(), samples.read_bytes()), originals)
+
+
+class AccessionAuditTests(unittest.TestCase):
+    config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+
+    def test_accession_audit_checks_evidence_in_order_and_flags_cohorts(self):
+        cases = (
+            ('Colorectal cancer expression', 'Colon tumors were sequenced',
+             'We analyzed colorectal tumors.', 'title', 'CRC-related'),
+            ('GRHL2-mediated ferroptosis in colorectal cancer cells', '', '',
+             'title', 'CRC-related'),
+            ('Profiling in HCT116 cells', 'We sequenced colorectal tumors',
+             'We analyzed colorectal tumors.', 'overall_design', 'CRC-related'),
+            ('Expression profiles', 'Tumor RNA was sequenced',
+             'We analyzed colorectal tumors.', 'sample', 'CRC-related'),
+            ('Expression profiles', 'Tumor RNA was sequenced',
+             'We analyzed colorectal tumors.', 'summary', 'CRC-related'),
+            ('Transcriptome analysis', '', 'We analyzed previously published data from colorectal tumors.',
+             'summary', 'CRC-related'),
+            ('Profiling in HCT116 cells', 'The cells were sequenced',
+             'Previous studies reported this in colorectal cancer. We analyzed breast tumors.',
+             '', 'no CRC evidence found'),
+            ('RNA profiles', '',
+             'Another research group sequenced colon cancer cells.We studied gastric cancer cells.',
+             '', 'no CRC evidence found'),
+            ('Neuroblastoma regulation', '',
+             'We found that a CRC module includes several transcription factors.',
+             '', 'no CRC evidence found'),
+        )
+        phrase = geo.accession_audit_phrase(self.config)
+        normal = {'title': ['Healthy normal colon control'], 'characteristics_ch1': ['disease: healthy']}
+        other_cancer = {'title': ['Matched normal tissue'], 'characteristics_ch1': ['cancer type: breast']}
+        for title, design, summary, field, status in cases:
+            with self.subTest(title=title, field=field, summary=summary):
+                series = {'title': title, 'overall_design': design, 'summary': summary,
+                          'type': ['Expression profiling by array'], 'sample_organism': ['Mus musculus'],
+                          'sample_id': ['GSM1', 'GSM2']}
+                sample = {'title': ['Colorectal cancer biopsy']} if field == 'sample' else normal
+                result = geo.accession_audit_result(
+                    'GSE1', series, self.config, phrase, lambda: {'GSM1': sample, 'GSM2': other_cancer}
+                )
+                self.assertEqual((result['evidence_field'], result['crc_status']), (field, status))
+                self.assertEqual(result['assay_flag'], 'mismatch')
+                self.assertEqual(result['species_flag'], 'mismatch')
+                self.assertEqual(result['cohort_gsm'], 'GSM2')
+                self.assertEqual(result['cohort_flags'], 'non_colorectal_cancer')
+                self.assertEqual(result['evidence_gsm'], 'GSM1' if field == 'sample' else '')
+
+    def test_accession_audit_keeps_crc_evidence_when_cohort_lookup_fails(self):
+        series = {'title': 'Colorectal cancer RNA profiles', 'summary': '', 'overall_design': '',
+                  'type': ['RNA profiling'], 'sample_id': ['GSM1']}
+        with patch.object(geo, 'other_cancer_label') as check:
+            result = geo.accession_audit_result('GSE1', series, self.config,
+                                                geo.accession_audit_phrase(self.config), lambda: {})
+        check.assert_not_called()
+        self.assertEqual((result['crc_status'], result['cohort_status']), ('CRC-related', 'unverified'))
+        self.assertIn('0 of 1', result['lookup_error'])
+
+    def test_audit_snapshot_checks_current_text_and_gsm_membership(self):
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.executescript(
+                "CREATE TABLE gse (gse, title, overall_design, summary, type);"
+                "CREATE TABLE gsm (gsm, title, source_name_ch1, source_name_ch2, characteristics_ch1,"
+                " characteristics_ch2, organism_ch1, organism_ch2);"
+                "CREATE TABLE gse_gsm (gse, gsm);"
+                "INSERT INTO gse VALUES ('GSE1', 'CRC profiles', 'Design.', 'Background. ; ; Results.', 'RNA profiling');"
+                "INSERT INTO gsm VALUES ('GSM1', 'CRC tumor', NULL, NULL, 'diagnosis: CRC', NULL, 'Homo sapiens', NULL);"
+                "INSERT INTO gse_gsm VALUES ('GSE1', 'GSM1');"
+            )
+            current = dict(title='CRC profiles', summary='Background. Results.', gdstype='RNA profiling',
+                           n_samples=1, samples=[{'accession': 'GSM1'}])
+            with patch.object(geo, 'geo_accession_summaries', return_value={'GSE1': current}):
+                verified, _ = geo.snapshot_audit_batch(db, ['GSE1'], lambda: None)
+                self.assertEqual(verified['GSE1'][0]['summary'], 'Background. Results.')
+                self.assertEqual(set(verified['GSE1'][1]), {'GSM1'})
+                current['samples'] = [{'accession': 'GSM2'}]
+                verified, archived_samples = geo.snapshot_audit_batch(db, ['GSE1'], lambda: None)
+                self.assertEqual(verified, {})
+                self.assertIn('GSM1', archived_samples['GSE1'])
+
+    def test_accession_audit_reports_lookup_failure_and_resumes_from_checkpoint(self):
+        series = (
+            '^SERIES = GSE1\n!Series_title = Colorectal cancer\n!Series_sample_id = GSM1\n'
+            '!Series_sample_organism = Homo sapiens\n!Series_type = RNA profiling\n'
+        )
+        with TemporaryDirectory() as root:
+            accession_file = Path(root) / 'gse.txt'
+            accession_file.write_text('GSE1\nGSE2\nGSE1\n', encoding='utf-8')
+            output = Path(root) / 'audit.csv'
+            command = ['fetch_geo_data.py', 'search', '--audit', '--accession-file', str(accession_file),
+                       '--output', str(output)]
+            def fetch(gse, **_):
+                if gse == 'GSE1':
+                    return series
+                raise ValueError('GEO did not return the requested series')
+
+            with patch('sys.argv', command), patch.object(geo, 'load_search_config', return_value=self.config), patch.object(
+                geo, 'fetch_geo_series', side_effect=fetch
+            ) as fetch_series, patch.object(
+                geo, 'request_geo_text', return_value='^SAMPLE = GSM1\n!Sample_title = Healthy control\n'
+            ):
+                self.assertEqual(geo.main(), 0)
+                self.assertCountEqual([call.args[0] for call in fetch_series.call_args_list], ['GSE1', 'GSE2'])
+                _, results = geo.read_catalog_rows(output)
+                self.assertEqual([r['gse'] for r in results], ['GSE1', 'GSE2'])
+                self.assertEqual([r['crc_status'] for r in results], ['CRC-related', 'unverified'])
+                self.assertEqual(results[0]['cohort_status'], 'no other cohort found')
+                self.assertIn('Series lookup', results[1]['lookup_error'])
+                original = output.read_bytes()
+                output.unlink()
+                fetch_series.reset_mock()
+                self.assertEqual(geo.main(), 0)
+                fetch_series.assert_not_called()
+                self.assertEqual(output.read_bytes(), original)
 
 
 class CountEvidenceTests(unittest.TestCase):

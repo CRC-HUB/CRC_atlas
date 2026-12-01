@@ -6,7 +6,7 @@ The [Atlas app](app/README.md#start) displays saved GEO studies and sample metad
 
 The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. Study and sample records can be retrieved from NCBI GEO with [`fetch_geo_data.py`](scripts/api_scripts/fetch_geo_data.py).
 
-The curated catalog contains 1,347 studies and 25,326 distinct GSMs. The catalog audit removed studies without a configured CRC phrase or with explicit non-colorectal cancer evidence. Species and experiment type mismatches from the audit remain in the catalog. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The sample export includes `sample_class`, `cohort_group`, `biosample`, `biological_material`, and `seq_type`. Eleven legacy extraction and provenance columns were archived locally.
+The curated catalog contains 1,269 studies and 23,749 distinct GSMs. The catalog audit removed studies without a configured CRC phrase or with explicit non-colorectal cancer evidence. Species and experiment type mismatches from the audit remain in the catalog. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The study catalog includes `seq_type`. The sample export includes `sample_class`, `cohort_group`, `biosample`, and `biological_material`. Eleven legacy extraction and provenance columns were archived locally.
 
 Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/geo_search.yaml) to configure the species, assay, and search phrases. The following search merges up to 10 matching studies that are missing from the existing catalog.
 
@@ -35,11 +35,19 @@ To backfill the BioSample columns for the GSMs already in `geo_sample_metadata.c
 python scripts/api_scripts/fetch_geo_data.py samples --biosample-only
 ```
 
-The backfill uses `single_cell_rna_seq`, `bulk_rna_seq`, `ribo_seq`, and `unknown` in the `seq_type` column. Sample-level evidence of ribosome profiling, such as an explicit Ribo-seq description or a library annotated as ribosome-protected fragments, yields `ribo_seq`. An `RNA-Seq` library with a `transcriptomic single cell` source is `single_cell_rna_seq`, including single-nucleus expression libraries with that source. Explicit spatial or bulk evidence for that sample keeps a conflicting record `unknown`. For other RNA-seq records, the script uses sample-level extraction and processing methods and unambiguous study designs. Remaining `RNA-Seq` records with a `transcriptomic` library source default to `bulk_rna_seq` after checks for single-cell, other-assay, and conflicting evidence. The backfill below retrieves missing RNA-seq extraction protocols from GEO and checkpoints them by GSM. [GEO SOFT field definitions](https://www.ncbi.nlm.nih.gov/geo/info/soft.html)
+The study catalog's `seq_type` checks the GSE title, then the GEO Summary, then Overall design. The Summary can describe a publication's companion assays. The classifier checks the Series design for those discrepancies before assigning a label. It uses unqualified RNA-seq as a bulk fallback. If those fields identify no sequencing method, agreement across linked samples on `library_strategy = RNA-Seq` and `library_source = transcriptomic` supports `rna_seq_bulk`. When all linked samples report `library_source = transcriptomic single cell`, the script assigns `single_cell_rna_seq` and preserves an explicit single-nucleus label from the title or design. Specific library strategies such as miRNA-Seq, ncRNA-Seq, ssRNA-seq, RIP-Seq, and Hi-C can also supply a study label when the linked samples agree. Studies that use NanoString nCounter receive `bulk_rna_seq(nCounter)`. The backfill reads the linked sample CSV and retrieves GEO summaries when the title is inconclusive and the input CSV has no saved `geo_summary` for the study. Recalculate the saved catalog with the command below.
 
 ```powershell
-python scripts/api_scripts/fetch_geo_data.py samples --seq-type-only
+python scripts/api_scripts/fetch_geo_data.py search --seq-type-only
 ```
+
+Joint single-cell RNA and protein assays in the CITE-seq family, including ExCITE-seq, receive `multiomics`. Sample-level evidence combines a named assay with protein features such as antibody-derived tags. Sample hashing can accompany single-cell RNA-seq to identify multiplexed specimens.
+
+A Series with separate sequencing assays can have multiple values in `seq_type`, separated by a semicolon. For example, `rna_seq_bulk; mirna_seq` records both bulk RNA-seq and miRNA sequencing in the same Series.
+
+An explicit assay name ending in `-seq` can supply its own label, such as `POINT-seq` becoming `point_seq`. The classifier applies established assay labels first and also recognizes aliases such as `global run-on sequencing` for `gro_seq`.
+
+When a sample’s structured library fields leave its assay unresolved, the script checks for an explicit `Library strategy:` declaration in the sample’s `data_processing` field. The declared label is used when it agrees with any assay named in the sample title.
 
 To screen count availability and refresh existing GSM-based evidence or previous `no_count_file_found` results, run:
 
@@ -78,14 +86,16 @@ python -B ../aws_test/fetch_sra_counts.py
 python -B -m unittest discover -s ../aws_test -p test_fetch_sra_counts.py
 ```
 
-The first run caches the roughly 606 MiB AWS index. Allow about 1.3 GB of temporary space while it assembles the index ranges. Repeat the same command after an interruption. The script resumes partial objects when their S3 ETags match and reuses downloaded counts after checking their index MD5. Use `--refresh-index` to check AWS for a newer index and `--refresh-metadata` to update the GEO and SRA records.
+The first run caches the roughly 606 MiB AWS index. Allow about 1.3 GB of temporary space while it assembles the index ranges. Repeat the same command after an interruption. The script resumes partial objects when their S3 ETags match and reuses downloaded counts after checking their index MD5. Use `--refresh-index` to check AWS for a newer index and `--refresh-metadata` to update the GEO, SRA, and BioSample records.
+
+To add or update the biological material column in an existing pilot CSV, run `python -B ../aws_test/fetch_sra_counts.py --biosample-only`. The column uses the cell line and any reported culture context, or the reported tissue or sample source. [NCBI BioSample attributes](https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/)
 
 Outputs are saved in the local `../aws_test/pilot/` directory beside the script.
 
 | Output | Contents |
 | --- | --- |
 | `pilot_studies.csv` | Five accessions, catalog evidence, and selection rationale |
-| `sra_run_metadata.csv` | GSE–GSM–run mapping, library and BioSample details, and duplicate-run flags |
+| `sra_run_metadata.csv` | GSE–GSM–run mapping, library details, BioSample material, and duplicate-run flags |
 | `sra_count_availability.csv` | Exact AWS keys and checksums, availability, download status, and SRA analysis metadata |
 | `raw_runs/` | Original checksum-verified NCBI count files |
 | `matrices/` | TSV matrices with `GeneID` rows and GSM columns |

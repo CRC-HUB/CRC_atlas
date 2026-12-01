@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.error import URLError
 from flask import Flask, abort, jsonify, request, send_from_directory
 
+from assay_classification import ASSAY_MAPPING_VERSION, study_assays
 from cell_lines import cell_line_response, snapshot_ready
 
 ROOT = Path(__file__).resolve().parent
@@ -138,7 +139,14 @@ def health():
 @app.get('/api/studies')
 def studies():
     try:
-        return jsonify(records())
+        return jsonify([
+            {
+                **row,
+                'assay_mapping_version': ASSAY_MAPPING_VERSION,
+                'assays': study_assays(row.get('seq_type'), row['gse']),
+            }
+            for row in records()
+        ])
     except (OSError, sqlite3.Error, ValueError) as error:
         app.logger.error('Study catalog failed to load: %s', error)
         return jsonify(error='Unable to load the study collection.'), 500

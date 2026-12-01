@@ -1,3 +1,15 @@
+export interface AssayIdentity {
+  assay_type: string;
+  assay_category: string;
+}
+
+export interface StudyAssay extends AssayIdentity {
+  original_seq_type: string | null;
+  mapping_status: 'mapped' | 'reviewed' | 'partial' | 'unknown' | 'unmapped' | 'missing';
+  components: AssayIdentity[];
+  note?: string;
+}
+
 export interface Study {
   gse: string;
   title: string;
@@ -7,7 +19,9 @@ export interface Study {
   geo_experiment_type?: string;
   geo_release_status?: string;
   geo_overall_design?: string;
-  seq_type?: string;
+  seq_type?: string | null;
+  assays?: StudyAssay[];
+  assay_mapping_version?: string;
   sample_types?: string;
   contain_treatment?: string | boolean;
   contain_cell_lines?: string | boolean;

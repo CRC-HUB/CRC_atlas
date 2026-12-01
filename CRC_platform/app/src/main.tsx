@@ -124,7 +124,7 @@ function App() {
         document.getElementById('workspace')?.focus();
       }}>Skip to content</a>
       {!hideWorkspace && <WorkspaceNavigation active={view} onNavigate={navigate}/>}
-      <main className="content" id="workspace" tabIndex={-1}>
+      <main className={view === 'collection' ? 'content collection-workspace' : 'content'} id="workspace" tabIndex={-1}>
         <div hidden={view !== 'collection'}>
           <StudyCollection studies={studies} uniqueSampleCount={uniqueSampleCount}
             loading={catalogLoading} error={catalogError} onOpenStudy={openDrawer}/>

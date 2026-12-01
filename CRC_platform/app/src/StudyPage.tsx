@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { ArrowLeft, ArrowUpRight, ExternalLink, FileBarChart, RefreshCw } from 'lucide-react';
 import { buildCharts, type ChartData } from './chartData';
 import { SampleTable } from './SampleTable';
+import StudyAssayDetails from './StudyAssayDetails';
 import { speciesForStudy, titleForStudy } from './normalize';
 import type { SampleRecord, SimilarityData, Study } from './types';
 import { Status } from './ui';
@@ -107,6 +108,11 @@ export default function StudyPage({
           <div><span>Collected samples</span><b>{study.sample_count || '—'}</b></div>
           <div><span>Saved samples</span><b>{loading ? 'Loading…' : error ? 'Unavailable' : samples.length}</b></div>
         </div>
+
+        <section className="profile-section" aria-labelledby="assay-heading">
+          <h2 id="assay-heading">Assay classification</h2>
+          <StudyAssayDetails study={study}/>
+        </section>
 
         <section className="profile-section" aria-labelledby="sample-overview-heading">
           <div className="profile-section-head">

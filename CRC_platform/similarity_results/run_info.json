@@ -1,5 +1,5 @@
 {
-  "records": 1333,
+  "records": 1269,
   "design_errors": 0,
   "design_missing": 0,
   "method": "TF-IDF word and bigram cosine similarity; title repeated twice, overall design once",
@@ -7,9 +7,9 @@
   "minimum_similarity": 0.15,
   "edge_rule": "union of each node’s top-k qualifying neighbors; actual degree may exceed k",
   "group_rule": "connected components of selected graph; isolated nodes labelled isolated",
-  "edges": 823,
-  "groups": 144,
-  "isolated": 719,
+  "edges": 812,
+  "groups": 138,
+  "isolated": 674,
   "warning": "Keyword overlap is not evidence of biological equivalence; connected components may join indirectly. Review high scoring pairs and adjust threshold.",
   "input": "Geo_studies_metadata.csv"
 }

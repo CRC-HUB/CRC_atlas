@@ -1,15 +1,29 @@
 import {lazy, Suspense, useMemo, useRef, useState} from 'react';
-import {ArrowUpRight, ChevronLeft, ChevronRight, Database, Dna, FileText, FlaskConical, Search, X} from 'lucide-react';
+import {Activity, ArrowUpRight, ChartNoAxesColumn, ChevronLeft, ChevronRight, Combine, Database, Dna,
+  FileText, FlaskConical, Grid2X2, Layers, Scan, Search, X} from 'lucide-react';
 import LandingHero from './LandingHero';
 import {catalogFlag, catalogLabel, catalogLabels, speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
+import {applyAssayShortcut, assayFacets, assayMemberships, assayShortcutCount, assayShortcuts, changeAssayCategory,
+  discoveryDefaults, distinctStudies, filterStudies, searchable, selectedAssayShortcut, specializedRNA,
+  specificAssayGroups} from './studyDiscovery';
 import type {Study} from './types';
 import {MetricCard, Status} from './ui';
 import './StudyCollection.css';
 
 const FileReview = lazy(() => import('./FileReview'));
 const pageSize = 10;
-const defaults = {search: '', assay: '', treatment: '', cellLines: '', species: '', strategy: '', minimum: '', maximum: ''};
-const searchable = (text: string) => text.toLowerCase().replace(/[-_]/g, ' ');
+const shortcutIcons = {
+  '': Layers,
+  'Bulk gene expression': ChartNoAxesColumn,
+  'Single-cell transcriptomics': Scan,
+  'Spatial transcriptomics': Grid2X2,
+  [specializedRNA]: Activity,
+  'Multi-omics': Combine,
+};
+
+function countedAssayOption({name, count}: {name: string; count: number}) {
+  return <option key={name} value={name}>{name} ({count.toLocaleString()})</option>;
+}
 
 export default function StudyCollection({studies, uniqueSampleCount, loading, error, onOpenStudy}: {
   studies: Study[];
@@ -18,57 +32,57 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
   error?: string;
   onOpenStudy: (study: Study) => void;
 }) {
-  const [filters, setFilters] = useState(defaults);
+  const [filters, setFilters] = useState(discoveryDefaults);
   const [sampleTypes, setSampleTypes] = useState<string[]>([]);
   const [page, setPage] = useState(1);
   const [chosen, setChosen] = useState<string[]>([]);
   const [review, setReview] = useState<string[] | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
-  const rows = useMemo(() => studies.map(study => {
+  const rows = useMemo(() => distinctStudies(studies).map(study => {
     const title = titleForStudy(study);
     const species = speciesForStudy(study);
     const strategy = strategiesForStudy(study);
-    const assays = catalogLabels(study.seq_type);
+    const rawAssays = catalogLabels(study.seq_type);
+    const memberships = assayMemberships(study.assays);
+    const assayNames = [...new Set(study.assays?.map(assay => assay.assay_type) ?? rawAssays.map(catalogLabel))];
     const specimens = catalogLabels(study.sample_types);
     const treatment = catalogFlag(study.contain_treatment);
     const cellLines = catalogFlag(study.contain_cell_lines);
     const keywords = searchable([study.gse, title, study.geo_overall_design, ...species, ...strategy,
-      ...assays, ...specimens, ...assays.map(catalogLabel), ...specimens.map(catalogLabel)].join(' '));
-    return {study, title, species, strategy, assays, specimens, treatment, cellLines, keywords};
+      ...rawAssays, ...specimens, ...specimens.map(catalogLabel),
+      ...memberships.flatMap(assay => [assay.assay_type, assay.assay_category])].join(' '));
+    return {study, title, species, strategy, assayMemberships: memberships, assayNames, specimens, treatment, cellLines, keywords};
   }), [studies]);
   const species = useMemo(() => [...new Set(rows.flatMap(row => row.species))].sort(), [rows]);
   const strategies = useMemo(() => [...new Set(rows.flatMap(row => row.strategy))].sort(), [rows]);
-  const assays = useMemo(() => [...new Set(rows.flatMap(row => row.assays))]
-    .sort((a, b) => catalogLabel(a).localeCompare(catalogLabel(b))), [rows]);
   const specimens = useMemo(() => [...new Set(rows.flatMap(row => row.specimens))]
     .sort((a, b) => catalogLabel(a).localeCompare(catalogLabel(b))), [rows]);
 
-  const min = filters.minimum === '' ? 0 : Number(filters.minimum);
-  const max = filters.maximum === '' ? Infinity : Number(filters.maximum);
-  const hasBounds = filters.minimum !== '' || filters.maximum !== '';
-  const invalid = [filters.minimum, filters.maximum].some(value =>
-    value !== '' && (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value))));
-  const rangeError = invalid ? 'Enter a whole number of samples, zero or higher.'
-    : min > max ? 'The minimum sample count must be at most the maximum.' : '';
-  const query = searchable(filters.search).trim().split(/\s+/).filter(Boolean);
   const hasFilters = Object.values(filters).some(Boolean) || sampleTypes.length > 0;
-  const filtered = rangeError ? [] : rows.filter(row => {
-    const reported = (row.study.sample_count ?? '').trim();
-    return (!hasBounds || (/^\d+$/.test(reported) && Number(reported) >= min && Number(reported) <= max))
-      && query.every(term => row.keywords.includes(term))
-      && sampleTypes.every(type => row.specimens.includes(type))
-      && (!filters.assay || row.assays.includes(filters.assay))
-      && (!filters.treatment || row.treatment === filters.treatment)
-      && (!filters.cellLines || row.cellLines === filters.cellLines)
-      && (!filters.species || row.species.includes(filters.species))
-      && (!filters.strategy || row.strategy.includes(filters.strategy));
-  });
+  const {filtered, matchingNonAssay, rangeError} = useMemo(
+    () => filterStudies(rows, filters, sampleTypes), [rows, filters, sampleTypes],
+  );
+  const facets = useMemo(() => assayFacets(rows, matchingNonAssay), [rows, matchingNonAssay]);
+  const specificGroups = specificAssayGroups(facets.categories, filters.assayCategory);
+  const specialtyGroups = specificAssayGroups(facets.categories, specializedRNA);
+  const selectedShortcut = selectedAssayShortcut(filters.assayCategory);
+  const specificCount = filters.assayCategory === specializedRNA ? facets.specialized : specificGroups[0]?.count ?? 0;
   const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, pages);
   const start = (currentPage - 1) * pageSize;
 
-  function updateFilter(key: keyof typeof defaults, value: string) {
+  function updateFilter(key: keyof typeof discoveryDefaults, value: string) {
     setFilters(current => ({...current, [key]: value}));
+    setPage(1);
+  }
+
+  function updateAssayCategory(value: string) {
+    setFilters(current => changeAssayCategory(current, value, facets.categories));
+    setPage(1);
+  }
+
+  function chooseShortcut(value: (typeof assayShortcuts)[number]['value']) {
+    setFilters(current => applyAssayShortcut(current, value));
     setPage(1);
   }
 
@@ -94,7 +108,7 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
     <div className="study-intro">
       <LandingHero onSearch={focusSearch}/>
       {!loading && !error && <div className="metrics">
-        <MetricCard label="Curated studies" value={studies.length} icon={Database} note="GEO series in this atlas"/>
+        <MetricCard label="Curated studies" value={rows.length} icon={Database} note="GEO series in this atlas"/>
         <MetricCard label="Unique samples" value={uniqueSampleCount} icon={FlaskConical} tone="indigo" note="One per saved GEO sample ID"/>
         <MetricCard label="Human studies" value={rows.filter(row => row.species.includes('Homo sapiens')).length}
           icon={Dna} tone="amber" note="Includes mixed-species studies"/>
@@ -102,67 +116,101 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
     </div>
     <section className="collection study-catalog" aria-labelledby="collection-title">
       <header className="section-head">
-        <div><h2 id="collection-title">Explore studies</h2><p>Find studies that match your research question.</p></div>
+        <h2 id="collection-title">Explore studies</h2>
         {!loading && !error && <span className="result-count" aria-live="polite">
           {filtered.length.toLocaleString()} {filtered.length === 1 ? 'study' : 'studies'}
         </span>}
       </header>
-      <div className="filters study-search-target">
-        <label className="search">
-          <Search size={18} aria-hidden="true"/>
-          <input ref={searchInput} type="search" value={filters.search} onChange={event => updateFilter('search', event.target.value)}
-            placeholder="Search by GSE, title, or study design" aria-label="Search studies"/>
-        </label>
-        <div className="discovery-fields">
-          <label className="select"><span>Sample type</span>
-            <select value="" onChange={event => toggleSample(event.target.value)}>
-              <option value="">{sampleTypes.length ? 'Add another type' : 'All sample types'}</option>
-              {specimens.filter(item => !sampleTypes.includes(item)).map(item =>
-                <option key={item} value={item}>{catalogLabel(item)}</option>)}
-            </select>
-          </label>
-          <label className="select"><span>Assay</span>
-            <select value={filters.assay} onChange={event => updateFilter('assay', event.target.value)}>
-              <option value="">All assays</option>
-              {assays.map(item => <option key={item} value={item}>{catalogLabel(item)}</option>)}
-            </select>
-          </label>
-          {(['treatment', 'cellLines'] as const).map(key => <label key={key} className="select">
-            <span>{key === 'treatment' ? 'Treatment' : 'Cell lines'}</span>
-            <select value={filters[key]} onChange={event => updateFilter(key, event.target.value)}>
-              <option value="">Any</option>
-              <option value="Yes">Included</option><option>None identified</option>
-            </select>
-          </label>)}
-        </div>
-        {sampleTypes.length > 0 && <div className="selected-specimens">
-          <span>Study includes {sampleTypes.length === 1 ? '' : 'all of'}</span>
-          {sampleTypes.map(type => <button type="button" key={type} onClick={() => toggleSample(type)}
-            aria-label={`Remove ${catalogLabel(type)}`}>{catalogLabel(type)} <X size={13} aria-hidden="true"/></button>)}
+      <div className="study-discovery">
+        {!loading && !error && <div className="assay-shortcuts" role="group" aria-label="Assay shortcuts">
+          {assayShortcuts.map(({value, label}) => {
+            const Icon = shortcutIcons[value];
+            return <button className="assay-shortcut" type="button" key={value}
+              aria-pressed={value === selectedShortcut} onClick={() => chooseShortcut(value)}>
+              <span className="assay-shortcut-icon"><Icon size={17} aria-hidden="true"/></span>
+              <span className="assay-shortcut-copy">
+                <span>{label}</span>
+                <strong>{assayShortcutCount(value, facets).toLocaleString()}</strong>
+              </span>
+            </button>;
+          })}
         </div>}
-        <details className="discovery-more"><summary>More filters
-          {[filters.species, filters.strategy, filters.minimum, filters.maximum].some(Boolean) && ' (active)'}
-        </summary><div className="discovery-fields">
-        <label className="select"><span>Species</span>
-          <select value={filters.species} onChange={event => updateFilter('species', event.target.value)}>
-            <option value="">All species</option>{species.map(item => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-        <label className="select"><span>Experiment type</span>
-          <select value={filters.strategy} onChange={event => updateFilter('strategy', event.target.value)}>
-            <option value="">All experiment types</option>{strategies.map(item => <option key={item}>{item}</option>)}
-          </select>
-        </label>
-        {(['minimum', 'maximum'] as const).map(key => <label className="select sample-bound" key={key}>
-          <span>{key === 'minimum' ? 'Min samples' : 'Max samples'}</span>
-          <input type="number" min="0" step="1" placeholder="Any" value={filters[key]}
-            aria-label={key === 'minimum' ? 'Minimum samples' : 'Maximum samples'} aria-invalid={Boolean(rangeError)}
-            aria-describedby={rangeError ? 'sample-range-error' : undefined} onChange={event => updateFilter(key, event.target.value)}/>
-        </label>)}
-        </div></details>
-        {hasFilters && <button className="clear" type="button" onClick={() => {
-          setFilters(defaults); setSampleTypes([]); setPage(1);
-        }}>Clear filters</button>}
+        <div className="filters study-search-target">
+          <label className="search">
+            <Search size={18} aria-hidden="true"/>
+            <input ref={searchInput} type="search" value={filters.search} onChange={event => updateFilter('search', event.target.value)}
+              placeholder="Search by GSE, title, or study design" aria-label="Search studies"/>
+          </label>
+          <div className="discovery-fields discovery-assays">
+            <label className="select"><span>Assay category</span>
+              <select value={filters.assayCategory} onChange={event => updateAssayCategory(event.target.value)}>
+                <option value="">All categories ({facets.all.toLocaleString()})</option>
+                {facets.categories.filter(category => selectedAssayShortcut(category.name) !== specializedRNA)
+                  .map(countedAssayOption)}
+                <optgroup label="Specialized RNA assays">
+                  <option value={specializedRNA}>All specialized RNA assays ({facets.specialized.toLocaleString()})</option>
+                  {specialtyGroups.map(countedAssayOption)}
+                </optgroup>
+              </select>
+            </label>
+            <label className="select"><span>Specific assay</span>
+              <select value={filters.specificAssay} disabled={!specificGroups.length}
+                onChange={event => updateFilter('specificAssay', event.target.value)}>
+                <option value="">{filters.assayCategory
+                  ? `All assays in selection (${specificCount.toLocaleString()})` : 'Choose a category first'}</option>
+                {filters.assayCategory === specializedRNA
+                  ? specificGroups.map(group => <optgroup label={group.name} key={group.name}>
+                    {group.types.map(countedAssayOption)}
+                  </optgroup>)
+                  : specificGroups[0]?.types.map(countedAssayOption)}
+              </select>
+            </label>
+          </div>
+          <div className="discovery-fields discovery-samples">
+            <label className="select"><span>Sample type</span>
+              <select value="" onChange={event => toggleSample(event.target.value)}>
+                <option value="">{sampleTypes.length ? 'Add another type' : 'All sample types'}</option>
+                {specimens.filter(item => !sampleTypes.includes(item)).map(item =>
+                  <option key={item} value={item}>{catalogLabel(item)}</option>)}
+              </select>
+            </label>
+            {(['treatment', 'cellLines'] as const).map(key => <label key={key} className="select">
+              <span>{key === 'treatment' ? 'Treatment' : 'Cell lines'}</span>
+              <select value={filters[key]} onChange={event => updateFilter(key, event.target.value)}>
+                <option value="">Any</option>
+                <option value="Yes">Included</option><option>None identified</option>
+              </select>
+            </label>)}
+          </div>
+          {sampleTypes.length > 0 && <div className="selected-specimens">
+            <span>Study includes {sampleTypes.length === 1 ? '' : 'all of'}</span>
+            {sampleTypes.map(type => <button type="button" key={type} onClick={() => toggleSample(type)}
+              aria-label={`Remove ${catalogLabel(type)}`}>{catalogLabel(type)} <X size={13} aria-hidden="true"/></button>)}
+          </div>}
+          <details className="discovery-more"><summary>More filters
+            {[filters.species, filters.strategy, filters.minimum, filters.maximum].some(Boolean) && ' (active)'}
+          </summary><div className="discovery-fields">
+          <label className="select"><span>Species</span>
+            <select value={filters.species} onChange={event => updateFilter('species', event.target.value)}>
+              <option value="">All species</option>{species.map(item => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          <label className="select"><span>Experiment type</span>
+            <select value={filters.strategy} onChange={event => updateFilter('strategy', event.target.value)}>
+              <option value="">All experiment types</option>{strategies.map(item => <option key={item}>{item}</option>)}
+            </select>
+          </label>
+          {(['minimum', 'maximum'] as const).map(key => <label className="select sample-bound" key={key}>
+            <span>{key === 'minimum' ? 'Min samples' : 'Max samples'}</span>
+            <input type="number" min="0" step="1" placeholder="Any" value={filters[key]}
+              aria-label={key === 'minimum' ? 'Minimum samples' : 'Maximum samples'} aria-invalid={Boolean(rangeError)}
+              aria-describedby={rangeError ? 'sample-range-error' : undefined} onChange={event => updateFilter(key, event.target.value)}/>
+          </label>)}
+          </div></details>
+          {hasFilters && <button className="clear" type="button" onClick={() => {
+            setFilters(discoveryDefaults); setSampleTypes([]); setPage(1);
+          }}>Clear filters</button>}
+        </div>
       </div>
       <div className="file-toolbar">
         <span aria-live="polite">{chosen.length} selected</span>
@@ -190,7 +238,7 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
                 </button></td>
                 <td><div className="badges">{row.specimens.length ? row.specimens.map(item =>
                   <span className="badge" key={item}>{catalogLabel(item)}</span>) : 'Not reported'}</div></td>
-                <td>{row.assays.map(catalogLabel).join(', ') || 'Not reported'}
+                <td>{row.assayNames.join(', ') || 'Not reported'}
                   <span className="study-context">{row.strategy.join(', ')}</span></td>
                 <td><span className="sample-number">{row.study.sample_count || '—'}</span></td>
               </tr>)}</tbody>
