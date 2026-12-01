@@ -11,6 +11,8 @@
 !app/server.py
 !app/requirements.txt
 !app/cell_lines.py
+!app/assay_classification.py
+!app/assay_mapping.v1.json
 !scripts/api_scripts/build_geo_dbs.py
 !app/src/
 !app/src/**
