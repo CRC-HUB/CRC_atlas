@@ -2122,6 +2122,10 @@ TREATMENT_KEYS = {
     'radiotherapy', 'stimulation', 'cytokine stimulation', 'chemical/cytokine treatment', 'transfection',
     'knockdown', 'gene knockdown', 'knockout', 'crispr knockout', 'knock out and knock down',
 }
+MISSING_TREATMENT_LABELS = {
+    '', '?', 'na', 'n/a', 'nan', 'nd', 'ns', 'unknown', 'unreported', 'unavailable',
+    'not applicable', 'not available', 'not reported', 'not provided', 'not specified',
+}
 UNTREATED_VALUE = re.compile(
     r"^(?:no\b|not (?:treated|exposed|stimulated)\b|without\b|none\b|untreated\b|mock\b|"
     r"un(?:induced|stimulated|infected|exposed)\b|(?:treatment )?na[i\u00ef]ve\b|"
@@ -2189,12 +2193,36 @@ def treatment_in_text(text):
     return False
 
 
-def sample_has_treatment(sample):
+def sample_treatment_fields(sample):
     for entry in re.split(r'\n|[,;](?=\s*[\w /_-]+:)', sample.get('characteristics') or ''):
         key, sep, value = entry.partition(':')
-        if sep and normalize_seq_text(key) in TREATMENT_KEYS and active_treatment(value):
+        key = normalize_seq_text(key)
+        if sep and key in TREATMENT_KEYS:
+            yield key, value
+
+
+def sample_has_treatment(sample):
+    return (any(active_treatment(value) for _, value in sample_treatment_fields(sample))
+            or any(treatment_in_text(sample.get(field)) for field in ('title', 'description')))
+
+
+def sample_treatment_groups(sample):
+    labels = (normalize_seq_text(value).strip(' -.,()')
+              for key, value in sample_treatment_fields(sample) if key == 'treatment')
+    return {label for label in labels
+            if label not in MISSING_TREATMENT_LABELS and not TECHNICAL_TREATMENT.search(label)}
+
+
+def samples_have_treatment(samples):
+    prior_groups = set()
+    for sample in samples:
+        if sample_has_treatment(sample):
             return True
-    return any(treatment_in_text(sample.get(field)) for field in ('title', 'description'))
+        groups = sample_treatment_groups(sample)
+        if prior_groups and groups and len(prior_groups | groups) > 1:
+            return True
+        prior_groups.update(groups)
+    return False
 
 
 def study_has_treatment(row, *, summary=''):
@@ -2264,8 +2292,8 @@ def study_has_cell_lines(row, *, summary=''):
 
 
 STUDY_FLAGS = {
-    'contain_treatment': (study_has_treatment, sample_has_treatment),
-    'contain_cell_lines': (study_has_cell_lines, sample_has_cell_line),
+    'contain_treatment': (study_has_treatment, samples_have_treatment),
+    'contain_cell_lines': (study_has_cell_lines, lambda samples: any(map(sample_has_cell_line, samples))),
 }
 
 
@@ -2930,10 +2958,10 @@ def retrieve_studies(accessions, excluded, limit, *, config=None):
                                             sample_bulk_confirmed=bulk_confirmed)
             row['seq_type'] = seq_type
         unresolved_flags = []
-        for field, (classify_study, classify_sample) in STUDY_FLAGS.items():
+        for field, (classify_study, classify_samples) in STUDY_FLAGS.items():
             row[field] = row[field] or classify_study(row, summary=summary)
             if not row[field]:
-                unresolved_flags.append((field, classify_sample))
+                unresolved_flags.append((field, classify_samples))
         sample_rows = []
         try:
             study_samples = load_samples()
@@ -2945,8 +2973,8 @@ def retrieve_studies(accessions, excluded, limit, *, config=None):
                 {field: field_values(sample, EXPORT_FIELDS[field]) for field in STUDY_FLAG_SAMPLE_FIELDS}
                 for sample in study_samples.values()
             ]
-        for field, classify_sample in unresolved_flags:
-            row[field] = any(classify_sample(sample) for sample in sample_rows)
+        for field, classify_samples in unresolved_flags:
+            row[field] = classify_samples(sample_rows)
         labels = sample_labels_for_study(sample_rows)
         row['sample_types'] = catalog_sample_types(row, labels, samples=sample_rows)
         if row['sample_types'] == UNKNOWN_SEQ:
@@ -3182,8 +3210,17 @@ def backfill_study_seq_types(source, output, *, sample_csv=None):
     return int(not write_catalog(output, fields, rows))
 
 
+def saved_samples_by_study(sample_csv, accessions):
+    _, samples = read_sample_export(sample_csv)
+    by_study = defaultdict(list)
+    for sample in samples.values():
+        for accession in accessions.intersection(GSE.findall(sample['gse_ids'])):
+            by_study[accession].append(sample)
+    return by_study
+
+
 def backfill_study_flag(source, output, field, *, sample_csv=None):
-    classify_study, classify_sample = STUDY_FLAGS[field]
+    classify_study, classify_samples = STUDY_FLAGS[field]
     fields, rows = read_catalog_rows(source)
     if not {'title', 'geo_overall_design'}.intersection(fields):
         raise ValueError(f'{source} must have a title or geo_overall_design column')
@@ -3191,20 +3228,17 @@ def backfill_study_flag(source, output, field, *, sample_csv=None):
     if len(accessions) != len(rows) or any(not GSE.fullmatch(gse) for gse in accessions):
         raise ValueError(f'{source} must contain unique GSE accessions')
 
-    matched = set()
+    by_study = {}
     if sample_csv is not None:
         if sample_csv.resolve() == output.resolve():
             raise ValueError('Choose a study output path separate from the sample metadata CSV')
-        _, samples = read_sample_export(sample_csv)
-        for sample in samples.values():
-            memberships = accessions.intersection(GSE.findall(sample['gse_ids']))
-            if memberships - matched and classify_sample(sample):
-                matched.update(memberships)
+        by_study = saved_samples_by_study(sample_csv, accessions)
 
     unresolved = {}
     for row in rows:
         accession = row['gse'].strip().upper()
-        row[field] = accession in matched or classify_study(row, summary=row.get('geo_summary'))
+        row[field] = (classify_samples(by_study.get(accession, ()))
+                      or classify_study(row, summary=row.get('geo_summary')))
         if not row[field] and not row.get('geo_summary'):
             unresolved[accession] = row
     if unresolved:
@@ -3224,12 +3258,8 @@ def backfill_study_sample_types(source, output, *, sample_csv=None):
     if sample_csv is not None:
         if sample_csv.resolve() == output.resolve():
             raise ValueError('Choose a study output path separate from the sample metadata CSV')
-        _, samples = read_sample_export(sample_csv)
         accessions = {row['gse'].strip().upper() for row in rows}
-        for sample in samples.values():
-            memberships = accessions.intersection(GSE.findall(sample['gse_ids']))
-            for accession in memberships:
-                by_study[accession].append(sample)
+        by_study = saved_samples_by_study(sample_csv, accessions)
     unresolved = {}
     pace = sample_request_pacer()
     for row in rows:

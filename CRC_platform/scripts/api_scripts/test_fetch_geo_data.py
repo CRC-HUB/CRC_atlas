@@ -126,7 +126,7 @@ class StudyDiscoveryTests(unittest.TestCase):
             'GSE1': ('A mixed cohort', 'Colorectal cancer and breast cancer biopsies', ('GSM1', 'GSM2')),
             'GSE2': ('A biopsy cohort', 'Tumor biopsies', ('GSM3',)),
             'GSE3': ('COLORECTAL-Cancer study by single-cell RNA-seq', 'Cancer biopsies', ('GSM4',)),
-            'GSE4': ('A treatment study', 'Bulk RNA-seq of biopsies from colorectal cancer patients', ('GSM5',)),
+            'GSE4': ('A treatment study', 'Bulk RNA-seq of biopsies from colorectal cancer patients', ('GSM5', 'GSM9')),
             'GSE5': ('An expression study', 'Tumor biopsies', ('GSM6',)),
             'GSE6': ('Colorectal cancer by array', 'Tumor biopsies', ('GSM7',)),
             'GSE7': ('Colorectal cancer expression study', 'Tumor biopsies', ('GSM8',)),
@@ -147,7 +147,8 @@ class StudyDiscoveryTests(unittest.TestCase):
             'GSE2': '^SAMPLE = GSM3\n!Sample_title = Tumor sample 1',
             'GSE3': ('^SAMPLE = GSM4\n!Sample_title = Treated tumor biopsy\n'
                      '!Sample_characteristics_ch1 = treatment: pembrolizumab'),
-            'GSE4': '^SAMPLE = GSM5\n!Sample_title = Normal colon control',
+            'GSE4': ('^SAMPLE = GSM5\n!Sample_title = Biopsy 1\n!Sample_characteristics_ch1 = treatment: ctrl\n'
+                     '^SAMPLE = GSM9\n!Sample_title = Biopsy 2\n!Sample_characteristics_ch1 = treatment: exp'),
             'GSE5': ('^SAMPLE = GSM6\n!Sample_title = Liver metastasis\n'
                      '!Sample_characteristics_ch1 = diagnosis: metastatic colorectal cancer\n'
                      '!Sample_library_strategy = RNA-Seq\n!Sample_library_source = transcriptomic'),
@@ -171,7 +172,7 @@ class StudyDiscoveryTests(unittest.TestCase):
             with output.open(encoding='utf-8-sig', newline='') as stream:
                 self.assertEqual([(row['gse'], row['seq_type'], row['contain_treatment'], row['contain_cell_lines'])
                                   for row in csv.DictReader(stream)], [
-                    ('GSE3', geo.SINGLE_CELL_SEQ, 'True', 'False'), ('GSE4', geo.CATALOG_BULK_SEQ, 'False', 'False'),
+                    ('GSE3', geo.SINGLE_CELL_SEQ, 'True', 'False'), ('GSE4', geo.CATALOG_BULK_SEQ, 'True', 'False'),
                     ('GSE5', geo.CATALOG_BULK_SEQ, 'False', 'False'), ('GSE7', geo.SINGLE_CELL_SEQ, 'False', 'True'),
                 ])
 
@@ -272,6 +273,19 @@ class StudyDiscoveryTests(unittest.TestCase):
         self.assertFalse(geo.treatment_in_text('No patients received neoadjuvant chemotherapy.'))
         self.assertFalse(geo.treatment_in_text('Extracted RNA was treated with bisulfite before sequencing.'))
 
+    def test_treatment_field_compares_reported_groups_across_samples(self):
+        for values, expected in (
+            (('ctrl', 'exp'), True),
+            (('2D', '3D'), True),
+            (('ctrl', ' CTRL ', 'n/a', 'unknown', ''), False),
+            (('untreated', 'PRAISE'), False),
+            (('control', 'RNase R'), False),
+            (('ctrl\ntreatment: exp',), False),
+        ):
+            with self.subTest(values=values):
+                samples = [{'characteristics': f'Treatment: {value}'} for value in values]
+                self.assertEqual(geo.samples_have_treatment(samples), expected)
+
     def test_search_treatment_backfill_uses_saved_samples_and_geo_summary(self):
         with TemporaryDirectory() as root:
             catalog = Path(root) / 'catalog.csv'
@@ -281,13 +295,16 @@ class StudyDiscoveryTests(unittest.TestCase):
                 'GSE1,Tissue profiling,Patients received neoadjuvant chemotherapy.,rna_seq_bulk\n'
                 'GSE2,Tissue profiling,Cell line profiling.,rna_seq_bulk\n'
                 'GSE3,Tissue profiling,Cell line profiling.,rna_seq_bulk\n'
-                'GSE4,Tissue profiling,Adjacent normal controls and tumor biopsies.,pseudouridine_seq\n',
+                'GSE4,Tissue profiling,Adjacent normal controls and tumor biopsies.,pseudouridine_seq\n'
+                'GSE5,Tissue profiling,Colorectal tumor biopsies.,rna_seq_bulk\n',
                 encoding='utf-8',
             )
             samples.write_text(
                 'gsm,gse_ids,characteristics\n'
                 'GSM1,GSE2,treatment: irinotecan\n'
-                'GSM2,GSE4,treatment: PRAISE\n',
+                'GSM2,GSE4,treatment: PRAISE\n'
+                'GSM3,GSE4; GSE5,"tissue: tumor, Treatment: ctrl"\n'
+                'GSM4,GSE5,treatment: exp\n',
                 encoding='utf-8',
             )
             fields, before = geo.read_catalog_rows(catalog)
@@ -301,7 +318,7 @@ class StudyDiscoveryTests(unittest.TestCase):
             self.assertEqual(set(lookup.call_args.args[0]), {'GSE3', 'GSE4'})
             new_fields, after = geo.read_catalog_rows(catalog)
             self.assertEqual(new_fields, [*fields, 'contain_treatment'])
-            self.assertEqual([row.pop('contain_treatment') for row in after], ['True', 'True', 'True', 'False'])
+            self.assertEqual([row.pop('contain_treatment') for row in after], ['True', 'True', 'True', 'False', 'True'])
             self.assertEqual(after, before)
 
     def test_cell_line_detection_uses_identity_and_ignores_mislabeled_tissue(self):
