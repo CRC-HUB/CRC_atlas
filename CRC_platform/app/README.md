@@ -44,6 +44,20 @@ python scripts/api_scripts/fetch_geo_data.py files GSE350441
 python scripts/api_scripts/fetch_geo_data.py download GSE350441 GSE350442
 ```
 
+## Assay category counts
+
+In the Study collection preview, **All studies** counts unique GEO series by GSE accession. Each assay card counts a series once within that category. A series can appear on multiple cards when it reports separate assays or when a multi-omics assay includes a component such as single-cell RNA-seq.
+
+In the 1,269-study preview snapshot, the five assay cards add up to 1,287. Twenty studies appear on two cards each.
+
+| Overlapping categories | Studies |
+| --- | ---: |
+| Bulk gene expression + Specialized RNA assays | 13 |
+| Single-cell transcriptomics + Multi-omics | 6 |
+| Bulk gene expression + Multi-omics | 1 |
+
+Two studies appear only under **Other or unclassified** in the **Assay category** dropdown. Subtract the 20 repeated counts and add those two studies to get 1,269 unique studies.
+
 ## Design component plan
 
 | Layer | Pattern to reuse | Where it applies |
