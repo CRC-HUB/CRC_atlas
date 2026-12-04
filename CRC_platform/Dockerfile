@@ -9,7 +9,7 @@ RUN npm run build
 FROM python:3.13-slim AS snapshot
 WORKDIR /build
 COPY scripts/api_scripts/build_geo_dbs.py ./scripts/api_scripts/
-COPY sqlite_snapshots/geo_catalog.sqlite.gz sqlite_snapshots/geo_samples.sqlite.gz sqlite_snapshots/cell_lines.sqlite.gz ./sqlite_snapshots/
+COPY sqlite_snapshots/geo_studies_and_samples.sqlite.gz sqlite_snapshots/cell_lines.sqlite.gz ./sqlite_snapshots/
 RUN python scripts/api_scripts/build_geo_dbs.py --restore --include-cell-lines \
  && chmod a-w app/data/*.sqlite
 

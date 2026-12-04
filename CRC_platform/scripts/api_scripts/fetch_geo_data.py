@@ -147,6 +147,7 @@ RAW_UNAVAILABLE = re.compile(
 COUNT_FIELDS = ('count_status', 'count_terms', 'count_evidence')
 
 ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_COUNT_FILES = ROOT / "input_data" / "GEO_count_files"
 DEFAULT_SAMPLE_OUTPUT = ROOT / "geo_sample_metadata_by_gse.csv"
 SAMPLE_METADATA = ROOT / "geo_sample_metadata.csv"
 STUDY_CATALOG = ROOT / "Geo_studies_metadata.csv"
@@ -1523,7 +1524,7 @@ def run_files(args, parser):
     if args.download_all: selected += matrices
     if not selected:
         print('\nNo matching files found. Check the complete listing and GEO record.'); return 1 if matrix_error else 0
-    root = args.output if args.output else Path(__file__).resolve().parent / 'test_data' / accession
+    root = args.output if args.output else DEFAULT_COUNT_FILES / accession
     failures = 0
     for entry in selected:
         try:
@@ -1568,6 +1569,87 @@ FIELDS = ['gse', 'title', 'geo_release_status', 'sample_count', 'geo_experiment_
           'seq_type', 'contain_treatment', 'contain_cell_lines', 'sample_types']
 
 
+GEO_LIBRARY_SOURCES = (
+    'GENOMIC', 'GENOMIC SINGLE CELL', 'TRANSCRIPTOMIC', 'TRANSCRIPTOMIC SINGLE CELL',
+    'METAGENOMIC', 'METATRANSCRIPTOMIC', 'SYNTHETIC', 'VIRAL RNA', 'OTHER',
+)
+# The GEO submission vocabulary, grouped by biological application. These are
+# selectors for reported GSM library strategies, not inferred assay labels.
+GEO_LIBRARY_STRATEGY_GROUPS = {
+    'Transcriptomics': {
+        'Conventional RNA-seq': ('RNA-Seq', 'ssRNA-Seq'),
+        'Single-cell and single-nucleus': ('scRNA-seq', 'snRNA-Seq'),
+        'Spatial transcriptomics': ('Spatial Transcriptomics',),
+        'Non-coding RNA': ('miRNA-Seq', 'ncRNA-Seq', 'smallRNA-Seq'),
+        'Nascent transcription': ('BRU-Seq', 'GRO-Seq', 'PRO-Seq'),
+        'Transcript-end profiling': ('RNA-Seq (CAGE)', 'RNA-Seq (RACE)'),
+    },
+    'Epigenomics & chromatin': {
+        'Chromatin accessibility and nucleosome organization': ('ATAC-seq', 'scATAC-seq', 'DNase-Hypersensitivity', 'FAIRE-seq', 'MNase-Seq'),
+        'Chromatin and protein–DNA profiling': ('ChIP-Seq', 'ChEC-seq', 'CUT&Run', 'CUT&Tag', 'DamID-Seq'),
+        'DNA methylation': ('Bisulfite-Seq', 'Bisulfite-Seq (reduced representation)', 'EM-seq', 'MBD-Seq', 'MeDIP-Seq', 'MRE-Seq'),
+        '3D genome organization': ('Hi-C', 'HiChIP', '4C-Seq', 'Capture-C', 'ChIA-PET'),
+    },
+    'RNA regulation & translation': {
+        'Epitranscriptomics': ('MeRIP-Seq', 'RNAmethylation'),
+        'RNA-associated molecular interactions': ('RIP-Seq', 'iCLIP', 'ChIRP-seq'),
+        'Translatomics': ('Ribo-Seq',),
+    },
+    'Multiomics': {
+        'Transcriptomics + proteomics': ('CITE-seq',),
+    },
+    'Immune repertoire profiling': {
+        'B-cell and T-cell receptors': ('BCR-Seq', 'TCR-Seq'),
+    },
+    'Functional genomics': {
+        'Genetic screens': ('CRISPR Screen', 'Tn-Seq'),
+    },
+    'Microbiome': {
+        'Microbial community profiling': ('16S rRNA-seq',),
+    },
+    'Molecular selection': {
+        'Molecular binding and selection': ('SELEX',),
+    },
+    'Other': {
+        'Unclassified strategies': ('OTHER',),
+    },
+}
+LIBRARY_FILTER_FIELDS = ('library_source', 'library_strategy')
+
+
+def library_strategy_selectors():
+    """Resolve major categories, subcategories and exact GEO strategy names."""
+    selectors = {}
+    for category, groups in GEO_LIBRARY_STRATEGY_GROUPS.items():
+        selectors[normalize_seq_text(category)] = tuple(strategy for values in groups.values() for strategy in values)
+        for group, strategies in groups.items():
+            selectors[normalize_seq_text(group)] = strategies
+            for strategy in strategies:
+                selectors[normalize_seq_text(strategy)] = (strategy,)
+    return selectors
+
+
+def resolve_library_filter(path, field, value):
+    """Validate one optional YAML selector and expand it to native GSM values."""
+    if value is None:
+        return []
+    values = [value] if isinstance(value, str) else value
+    if not isinstance(values, list) or any(
+            not isinstance(item, str) or not item.strip() or re.search(r'["\x00-\x1f\x7f]', item)
+            for item in values):
+        raise ValueError(f'{path}: {field} must be a nonempty string, a list of nonempty strings, or null.')
+    selectors = ({normalize_seq_text(source): (source,) for source in GEO_LIBRARY_SOURCES}
+                 if field == 'library_source' else library_strategy_selectors())
+    resolved = []
+    for item in values:
+        matches = selectors.get(normalize_seq_text(item))
+        if matches is None:
+            raise ValueError(f'{path}: unknown {field} selector {item!r}. '
+                             'Use a documented GEO library value or, for library_strategy, a category or subcategory.')
+        resolved.extend(matches)
+    return list(dict.fromkeys(resolved))
+
+
 def load_search_config(path):
     try:
         import yaml
@@ -1582,8 +1664,16 @@ def load_search_config(path):
             config = yaml.safe_load(stream)
         except yaml.YAMLError as exc:
             raise ValueError(f'Invalid YAML in {path}: {exc}') from exc
-    if not isinstance(config, dict) or config.keys() != {'species', 'assay', 'search_terms'}:
-        raise ValueError(f'{path} must define species, assay, and search_terms.')
+    return validate_search_config(config, path)
+
+
+def validate_search_config(config, path='Search configuration'):
+    """Validate and resolve a discovery configuration without reading a file."""
+    required = {'species', 'assay', 'search_terms'}
+    optional = set(LIBRARY_FILTER_FIELDS)
+    if not isinstance(config, dict) or not required <= config.keys() or config.keys() - required - optional:
+        raise ValueError(f'{path} must define species, assay, and search_terms; optional fields are '
+                         'library_source and library_strategy.')
 
     terms = config['search_terms']
     if not isinstance(terms, list) or not terms:
@@ -1593,14 +1683,20 @@ def load_search_config(path):
         if any(not isinstance(value, str) or not value.strip() or re.search(r'["\x00-\x1f\x7f]', value)
                for value in values):
             raise ValueError(f'{path}: {name} must contain nonempty text without double quotes or control characters.')
-    return {
+    validated = {
         'species': config['species'].strip(),
         'assay': config['assay'].strip(),
         'search_terms': [term.strip() for term in terms],
     }
+    for field in LIBRARY_FILTER_FIELDS:
+        if resolved := resolve_library_filter(path, field, config.get(field)):
+            validated[field] = resolved
+    return validated
 
 
 def build_search_query(config):
+    # GEO DataSets does not expose the GSM library fields as Entrez filters.
+    # Apply them to the retrieved GSM metadata in screen_study instead.
     terms = ' OR '.join(f'"{term}"' for term in config['search_terms'])
     return (
         f'GSE[Entry Type] AND "{config["species"]}"[Organism] '
@@ -2677,14 +2773,98 @@ def other_disease_label(sample):
 
 
 CRC_SITE = r'(?:colorectal|colonic|colon|rectal)'
-CRC_TOPIC_TERMS = rf'(?:{CRC_SITE} (?:cancer|carcinoma|adenocarcinoma)|crc)'
+CRC_TOPIC_TERMS = rf'(?:{CRC_SITE} (?:cancers?|carcinomas?|adenocarcinomas?)|crc)'
 CRC_TOPIC = re.compile(rf'\b{CRC_TOPIC_TERMS}\b')
+CRC_DISEASE_TERM = re.compile(rf'{CRC_SITE} (?:cancer|carcinoma|adenocarcinoma)s?')
+CRC_CELL_LINE_REFERENCE = Path(__file__).resolve().with_name('crc_cell_lines.csv')
+
+
+def crc_cell_line_alias_pattern(alias):
+    """Match case-normalized names with or without spaces/hyphens."""
+    parts = re.findall(r'[a-z]+|\d+|[^\s]', normalize_seq_text(alias))
+    return r'\s*'.join(map(re.escape, parts))
+
+
+def load_crc_cell_line_patterns(path=CRC_CELL_LINE_REFERENCE):
+    """Compile the versioned local reference; no external lookups at runtime."""
+    automatic, contextual, seen = set(), set(), set()
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        if not {'name', 'cellosaurus_id', 'aliases', 'context_only_aliases'} <= set(reader.fieldnames or []):
+            raise ValueError(f'{path} is missing CRC cell-line reference columns.')
+        for row in reader:
+            rrid = row['cellosaurus_id']
+            if not row['name'].strip() or not re.fullmatch(r'CVCL_[A-Z0-9]{4}', rrid) or rrid in seen:
+                raise ValueError(f'{path}: invalid or duplicate CRC cell-line record {rrid!r}.')
+            seen.add(rrid)
+            names = {row['name'], rrid, *row['aliases'].split('|')}
+            contexts = {crc_cell_line_alias_pattern(name) for name in row['context_only_aliases'].split('|') if name.strip()}
+            patterns = {crc_cell_line_alias_pattern(name) for name in names if name.strip()}
+            if not contexts <= patterns:
+                raise ValueError(f'{path}: unknown context-only alias for {row["name"]}.')
+            automatic.update(patterns - contexts)
+            contextual.update(contexts)
+    if not automatic:
+        raise ValueError(f'{path} has no CRC cell-line references.')
+
+    def compile_aliases(patterns):
+        # Word boundaries prevent SW48 from matching SW4800, for example.
+        return re.compile(r'\b(?:' + '|'.join(sorted(patterns, key=lambda p: (-len(p), p))) + r')\b'
+                          if patterns else r'(?!)')
+
+    return compile_aliases(automatic - contextual), compile_aliases(contextual)
+
+
+# Kept separate from CELL_LINE_NAME, which also includes non-cancer and
+# non-CRC lines. Ambiguous labels such as GEO and C10 require cell-line context.
+CRC_KNOWN_CELL_LINE, CRC_CONTEXT_CELL_LINE = load_crc_cell_line_patterns()
+CRC_CONTEXT_LINE_MENTION = re.compile(
+    rf'{CRC_CONTEXT_CELL_LINE.pattern}(?=\s+(?:cells?|cell lines?)\b)'
+    rf'|\bcell lines?\s*[:=]?\s*{CRC_CONTEXT_CELL_LINE.pattern}'
+)
+CRC_SAMPLE_SITE = re.compile(r'\b(?:colorectal|colonic|colon|rectal|rectum)\b')
+CRC_SAMPLE_ANATOMY = re.compile(r'\b(?:colorectal|colonic|colon|rectal|rectum|intestine|intestinal|large bowel)\b')
+CRC_SAMPLE_SMALL_BOWEL = re.compile(r'\b(?:small (?:intestine|intestinal|bowel)|duoden\w*|jejun\w*|ileum|ileal)\b')
+CRC_SAMPLE_TUMOR = re.compile(r'\b(?:tumou?rs?|tumou?rous|cancers?|(?:adeno)?carcinomas?|malignant|neoplastic)\b')
+CRC_SAMPLE_TUMOR_DESCRIPTION = re.compile(
+    r'(?:(?:sample(?: type)?|tissue|source|diagnosis|disease(?: state)?)\s*:\s*)?'
+    r'(?:(?:human|primary|metastatic|fresh|resected) )*'
+    r'(?:colorectal|colonic|colon|rectal|rectum) (?:tumou?rs?|tumou?rous tissue|(?:adeno)?carcinomas?|cancers?)'
+    r'(?: (?:samples?|tissues?|biops(?:y|ies)|specimens?|cells?))?(?: \d+)?'
+)
+CRC_SAMPLE_NON_TUMOR = re.compile(
+    r'\b(?:normal|healthy|benign|non ?(?:tumou?r(?:ous)?|cancer(?:ous)?|malignant|neoplastic)|'
+    r'cancer free|tumou?r free|adjacent tissue|adjacent mucosa|adjacent to (?:the )?tumou?r)\b'
+)
+CRC_SAMPLE_SITE_FIELDS = {
+    'tissue', 'tissue type', 'organ', 'site', 'sample site', 'sampling site',
+    'primary site', 'anatomical site', 'tissue of origin', 'origin', 'material', 'source', 'source name',
+}
+CRC_SAMPLE_STATUS_FIELDS = SPECIMEN_STATUS_FIELDS | SAMPLE_DIAGNOSIS_FIELDS | {
+    'tissue group', 'tissue status', 'tumor tissue', 'tumour tissue', 'disease status',
+    'clinical diagnosis', 'clinical condition', 'condition', 'phenotype',
+}
+# Interpret these abbreviations only in an explicit clinical cohort context,
+# not in arbitrary text (LARC can also denote a chemokine).
+CRC_COHORT_ABBREVIATIONS = {
+    'larc': ('rectal cancer', 'rectal carcinoma', 'rectal adenocarcinoma', 'crc'),
+    'mcrc': ('colorectal cancer', 'colorectal carcinoma', 'colorectal adenocarcinoma', 'crc'),
+}
+CRC_COHORT_ABBREVIATION = re.compile(r'\b(?:larc|mcrc)\b')
+CRC_COHORT_PEOPLE = r'(?:patients?|participants?|donors?|subjects?|cases?|cohorts?)'
+CRC_COHORT_SUFFIX = re.compile(rf'\s+{CRC_COHORT_PEOPLE}\b')
+CRC_COHORT_PREFIX = re.compile(
+    rf'\b(?:{CRC_COHORT_PEOPLE} (?:diagnosed )?with|'
+    r'(?:clinical diagnosis|primary diagnosis|diagnosis|disease(?: state| status)?|'
+    r'clinical condition|cancer type|cohort|group)\s*:)\s*$'
+)
 CRC_MODEL_CELL_LINES = rf'\b(?<!non ){CRC_TOPIC_TERMS}(?: \(crc\))?(?: derived)? cell lines?\b'
+CRC_ORIGIN_LINE_NAME = rf'(?:{CELL_LINE_NAME.pattern}|{CRC_KNOWN_CELL_LINE.pattern})'
 CRC_CELL_LINE_ORIGIN = re.compile(
     rf'\b{CRC_TOPIC_TERMS}(?: derived)? cell lines?\b'
     rf'|\b(?:using|used) (?:human )?{CRC_TOPIC_TERMS}(?: derived)? cells\b'
-    rf'|{CELL_LINE_NAME.pattern}(?: cells?)?(?:\s*\(\s*|,\s*)(?:an? )?(?:human )?{CRC_TOPIC_TERMS}\b'
-    rf'|\b(?:cell lines?|{CELL_LINE_NAME.pattern}) (?:cells? )?(?:derived )?from (?:human )?{CRC_TOPIC_TERMS}\b'
+    rf'|{CRC_ORIGIN_LINE_NAME}(?: cells?)?(?:\s*\(\s*|,\s*)(?:an? )?(?:human )?{CRC_TOPIC_TERMS}\b'
+    rf'|\b(?:cell lines?|{CRC_ORIGIN_LINE_NAME}) (?:cells? )?(?:derived )?from (?:human )?{CRC_TOPIC_TERMS}\b'
     rf'|\bcell line\s*:\s*(?:human )?{CRC_TOPIC_TERMS}\b'
 )
 CRC_CELL_ORIGIN = re.compile(
@@ -2745,13 +2925,136 @@ def study_search_phrases(config):
     terms = [normalize_seq_text(term) or term.casefold() for term in config['search_terms']]
 
     def compile_phrases(values):
-        phrases = '|'.join(map(re.escape, values))
+        # Expand only disease nouns in recognized CRC phrases, not arbitrary
+        # user search terms. The configured Entrez query itself is unchanged.
+        phrases = '|'.join(re.escape(value.rstrip('s')) + 's?' if CRC_DISEASE_TERM.fullmatch(value)
+                           else re.escape(value) for value in values)
         return re.compile(rf'(?<!\w)(?<!non )(?:{phrases})(?!\w)')
 
     title_phrase = compile_phrases(terms)
     crc_terms = {'colorectal cancer', 'colorectal carcinoma', 'colorectal adenocarcinoma'}
-    fallback_phrase = compile_phrases([*terms, 'crc']) if crc_terms.intersection(terms) else title_phrase
+    fallback_phrase = compile_phrases([*terms, 'crc']) if crc_terms.intersection(term.rstrip('s') for term in terms) else title_phrase
     return title_phrase, fallback_phrase
+
+
+def crc_positive_match(pattern, text):
+    """Do not use a negated diagnosis or past cancer history as positive evidence."""
+    return any(not (CANCER_HISTORY_OR_NEGATION.search(text[:match.start()])
+                    or NON_DISEASE_CONTEXT.search(text[:match.start()]))
+               for match in pattern.finditer(text))
+
+
+def crc_clinical_cohort_match(text, phrase):
+    """Recognize LARC/mCRC when they describe the sampled clinical cohort."""
+    for match in CRC_COHORT_ABBREVIATION.finditer(text):
+        if not any(phrase.search(term) for term in CRC_COHORT_ABBREVIATIONS[match[0]]):
+            continue
+        prefix, suffix = text[:match.start()], text[match.end():]
+        if CANCER_HISTORY_OR_NEGATION.search(prefix) or NON_DISEASE_CONTEXT.search(prefix):
+            continue
+        if CRC_COHORT_SUFFIX.match(suffix) or CRC_COHORT_PREFIX.search(prefix):
+            return True
+    return False
+
+
+def crc_gsm_evidence(sample, phrase):
+    """Return direct disease, model, anatomical, or no standalone evidence.
+
+    Site and tumor status can be in different fields, but must refer to the
+    same GSM. Intestinal/colorectal anatomy supports specimen provenance even
+    without a tumor label, but anatomy alone does not establish CRC disease.
+    Known CRC lines likewise require a separate study-focus check.
+    """
+    specimen = {name: field_values(sample, EXPORT_FIELDS[name])
+                for name in ('title', 'source_name', 'characteristics')}
+    values = [normalize_seq_text(value) for value in field_values(sample, SAMPLE_SEARCH_FIELDS).splitlines()]
+    named_labels = [normalize_seq_text(value) for name in ('title', 'source_name')
+                    for value in specimen[name].splitlines()]
+    specimen_labels, model_labels = named_labels[:], named_labels[:]
+    explicit_model_labels = []
+    for characteristic in re.split(r'\n|[,;](?=\s*[\w /_-]+:)', specimen['characteristics']):
+        key, sep, value = characteristic.partition(':')
+        if not sep:
+            continue
+        name, label = normalize_seq_text(key), normalize_seq_text(value)
+        if name in CRC_SAMPLE_SITE_FIELDS | CRC_SAMPLE_STATUS_FIELDS:
+            specimen_labels.append(label)
+        if name in CELL_LINE_FIELDS | {'cell type', 'source'}:
+            model_labels.append(label)
+        if name in CELL_LINE_FIELDS:
+            explicit_model_labels.append(label)
+    # Description is often a filename or free-form method note. Only treat an
+    # explicit, standalone tumor specimen label there as site/status evidence.
+    for line in field_values(sample, EXPORT_FIELDS['description']).splitlines():
+        label = normalize_seq_text(line)
+        if CRC_SAMPLE_TUMOR_DESCRIPTION.fullmatch(label):
+            specimen_labels.append(label)
+
+    known_model = (any(crc_positive_match(CRC_KNOWN_CELL_LINE, label) or
+                       crc_positive_match(CRC_CONTEXT_LINE_MENTION, label) for label in model_labels)
+                   or any(crc_positive_match(CRC_CONTEXT_CELL_LINE, label) for label in explicit_model_labels))
+    model = sample_has_cell_line(specimen) or (known_model and not any(
+        OTHER_SAMPLE_MODEL.search(normalize_seq_text(value)) for value in specimen.values()))
+    def disease_evidence(value):
+        return crc_positive_match(phrase, value) or crc_clinical_cohort_match(value, phrase)
+
+    direct_phrase = any(disease_evidence(CRC_CELL_LINE_ORIGIN.sub(' ', value)) for value in values)
+    if not model and direct_phrase:
+        return 'direct'
+
+    # Specific colorectal anatomy plus a tumor label is direct disease
+    # evidence. Broader intestinal anatomy can include non-colorectal tissue.
+    tumor = (not any(is_non_tumor_specimen(label) or CRC_SAMPLE_NON_TUMOR.search(label)
+                     for label in specimen_labels)
+             and any(crc_positive_match(CRC_SAMPLE_TUMOR, label) for label in specimen_labels))
+    site = any(crc_positive_match(CRC_SAMPLE_SITE, label) for label in specimen_labels)
+    if not model and site and tumor:
+        return 'direct'
+
+    # A known line, or an explicit CRC phrase limited to cell-line origin, is
+    # useful even if the Series title/design don't name the disease.
+    if (known_model or any(disease_evidence(value) for value in values)
+            or (model and site and tumor)):
+        return 'model'
+    if not model and (site or any(
+        crc_positive_match(CRC_SAMPLE_ANATOMY, label) and not CRC_SAMPLE_SMALL_BOWEL.search(label)
+        for label in specimen_labels
+    )):
+        return 'anatomical'
+    return ''
+
+
+def screen_library_filters(samples, config):
+    """Require at least one GSM to match all active library filters.
+
+    Values within a field are alternatives; fields must match on the same
+    GSM. Missing annotations are not equivalent to the reported value OTHER.
+    """
+    filters = {field: {normalize_seq_text(value) for value in config.get(field, ())}
+               for field in LIBRARY_FILTER_FIELDS if config.get(field)} if config is not None else {}
+    if not filters:
+        return None
+    possible_unknown = not samples
+    for sample in samples.values():
+        missing = False
+        for field, allowed in filters.items():
+            observed = {normalize_seq_text(value) for value in field_values(sample, EXPORT_FIELDS[field]).splitlines()}
+            observed -= MISSING_MATERIAL | {'not reported'}
+            if not observed:
+                missing = True
+            elif observed.isdisjoint(allowed):
+                break
+        else:
+            if not missing:
+                return None
+            possible_unknown = True
+    criteria = '; '.join(f'{field}: {", ".join(config[field])}' for field in filters)
+    if possible_unknown:
+        return ('unverified', 'library_metadata_unavailable', '',
+                f'No GSM could be confirmed against the configured library filters ({criteria}); '
+                'potentially matching GSM metadata is missing.')
+    return ('excluded', 'library_filter_mismatch', '',
+            f'No GSM matches all configured library filters ({criteria}).')
 
 
 def screen_study(row, config, phrases, load_samples, *, load_summary=None):
@@ -2769,16 +3072,25 @@ def screen_study(row, config, phrases, load_samples, *, load_summary=None):
     title = normalize_seq_text(row['title'])
     design = normalize_seq_text(row['geo_overall_design'])
     title_match = title_phrase is not None and bool(title_phrase.search(title))
-    design_match = fallback_phrase is not None and bool(fallback_phrase.search(design))
     screen_crc_models = config is not None and all(
         CRC_TOPIC.fullmatch(normalize_seq_text(term)) for term in config['search_terms']
     )
-    cell_line_match = False
+    cell_line_match = anatomical_match = False
     if screen_crc_models:
-        if title_match and not crc_study_topic(title, title_phrase):
+        if crc_clinical_cohort_match(title, fallback_phrase):
+            title_match = True
+        elif title_match and not crc_study_topic(title, title_phrase):
             title_match = False
             cell_line_match = True
-        if design_match and not crc_study_topic(design, fallback_phrase):
+    # Evaluate both Series fields for cohort context, prioritizing the title.
+    # Only fall back to positive GSM evidence if neither field is conclusive.
+    # A clear CRC cohort in the Series establishes relevance even when its
+    # GSMs are simply labelled plasma, biopsy, tumor, or matched normal tissue.
+    design_match = fallback_phrase is not None and bool(fallback_phrase.search(design))
+    if screen_crc_models:
+        if crc_clinical_cohort_match(design, fallback_phrase):
+            design_match = True
+        elif design_match and not crc_study_topic(design, fallback_phrase):
             design_match = False
             cell_line_match = True
     relevant = title_match or design_match or fallback_phrase is None
@@ -2786,32 +3098,40 @@ def screen_study(row, config, phrases, load_samples, *, load_summary=None):
         samples = load_samples()
     except (OSError, HTTPException, ValueError) as exc:
         return 'unverified', 'sample_metadata_unavailable', '', f'Could not verify sample metadata: {exc}'
+    if library_result := screen_library_filters(samples, config):
+        return library_result
+    # Cohort exclusion is independent of positive relevance. Never skip this
+    # just because the title, design, or one GSM establishes CRC relevance.
     for gsm, sample in samples.items():
         if label := other_cancer_label(sample):
             return 'excluded', 'non_colorectal_cancer', gsm, f'Excluded because {gsm} is annotated as {label}.'
         if label := other_disease_label(sample):
             return 'excluded', 'non_crc_disease_cohort', gsm, f'Excluded because {gsm} is annotated as {label}.'
-        if fallback_phrase is not None and not relevant:
-            values = [normalize_seq_text(value) for value in field_values(sample, SAMPLE_SEARCH_FIELDS).splitlines()]
-            if not any(fallback_phrase.search(value) for value in values):
-                continue
-            if screen_crc_models:
-                specimen = {field: field_values(sample, EXPORT_FIELDS[field])
-                            for field in ('title', 'source_name', 'characteristics')}
-                if sample_has_cell_line(specimen) or not any(
-                    fallback_phrase.search(CRC_CELL_LINE_ORIGIN.sub(' ', value)) for value in values
-                ):
-                    cell_line_match = True
-                    continue
-            relevant = True
     for sentence in re.split(r'(?<=[.!?])\s+|\n+', row['geo_overall_design']):
         text = normalize_seq_text(sentence)
         if match := DESIGN_DISEASE_COHORT.search(text):
             if not (DESIGN_REFERENCE.search(text) or DESIGN_CONTROL_SPECIMEN.search(text[:match.start()])
                     or DISEASE_ASSOCIATED_CRC.match(text, match.end())):
                 return 'excluded', 'non_crc_disease_cohort', '', f'Overall design identifies a {match["disease"]} cohort.'
-    if not relevant and cell_line_match:
-        # Sample evidence identifies the disease behind a CRC abbreviation in a Series title.
+    if not relevant and fallback_phrase is not None:
+        for sample in samples.values():
+            if screen_crc_models:
+                evidence = crc_gsm_evidence(sample, fallback_phrase)
+                if evidence == 'model':
+                    cell_line_match = True
+                elif evidence == 'direct':
+                    relevant = True
+                    break
+                elif evidence == 'anatomical':
+                    anatomical_match = True
+            else:
+                values = [normalize_seq_text(value) for value in field_values(sample, SAMPLE_SEARCH_FIELDS).splitlines()]
+                if any(fallback_phrase.search(value) for value in values):
+                    relevant = True
+                    break
+    if not relevant and (cell_line_match or anatomical_match):
+        # Supporting sample evidence may identify the disease behind an
+        # abbreviation in the title, or justify checking the Series summary.
         if crc_study_topic(title, CRC_TITLE_DISEASE_ABBREVIATION):
             return 'eligible', 'series_title_match', '', ''
         if CRC_TUMOR_FOCUS.search(design) and not CRC_PRIOR_RESEARCH.search(design):
@@ -2821,14 +3141,24 @@ def screen_study(row, config, phrases, load_samples, *, load_summary=None):
         except (OSError, HTTPException, ValueError) as exc:
             return 'unverified', 'study_summary_unavailable', '', f'Could not verify the study focus: {exc}'
         summary = without_external_summary_references(summary, row.get('gse'))
+        # Anatomy by itself is not a diagnosis. Apply the existing, more
+        # conservative summary-focus check for an anatomy-only fallback.
+        if anatomical_match and accession_crc_evidence(summary, fallback_phrase, from_summary=True):
+            return 'eligible', 'series_summary_match', '', ''
         for sentence in re.split(r'(?<=[.!?])\s+|[\n;]+', summary):
             text = normalize_seq_text(sentence)
-            if crc_study_topic(text, fallback_phrase, from_summary=True):
+            if ((cell_line_match and crc_study_topic(text, fallback_phrase, from_summary=True))
+                    or (CRC_SUMMARY_STUDY_CONTEXT.search(text) and not CRC_PRIOR_RESEARCH.search(text)
+                        and crc_clinical_cohort_match(text, fallback_phrase))):
                 return 'eligible', 'series_summary_match', '', ''
+        if anatomical_match:
+            return ('excluded', 'no_search_phrase', '',
+                    'Intestinal or colorectal specimen anatomy was found, but the Series metadata '
+                    'does not establish a CRC research focus.')
         return ('excluded', 'crc_cell_line_only', '',
                 'CRC matches identify cell lines. The Series metadata gives no evidence of a CRC research focus.')
     if not relevant:
-        return 'excluded', 'no_search_phrase', '', 'No search phrase found in the Series title, design, or samples.'
+        return 'excluded', 'no_search_phrase', '', 'No qualifying disease evidence found in the Series title, design, or samples.'
     return 'eligible', 'series_title_match' if title_match else 'sample_screen_passed', '', ''
 
 
@@ -2905,6 +3235,24 @@ def enrich_experiment_types(input_path, output_path):
 
 def retrieve_studies(accessions, excluded, limit, *, config=None):
     """Fill the requested quota after exclusions, lookup failures, and eligibility checks."""
+    # A selected strategy must have a supplementary-file checker before it
+    # can qualify for file-gated discovery. RNA-Seq is the first implementation.
+    # Explicit accession-file metadata imports (config=None) are a separate
+    # pathway, not a configured study-acceptance search.
+    count_checker = None
+    if config is not None:
+        strategies = config.get('library_strategy') or []
+        if 'rna seq' not in {normalize_seq_text(value) for value in strategies}:
+            raise ValueError('Supplementary-file discovery currently supports only RNA-Seq. Select RNA-Seq to run this search.')
+        # Import lazily: the checker uses the shared GEO metadata utilities.
+        from supp_file_checker import check_rna_seq, LOOKUP_ERRORS
+        count_checker = check_rna_seq
+        unsupported = [value for value in strategies if normalize_seq_text(value) != 'rna seq']
+        if unsupported:
+            print('Only RNA-Seq has a supplementary-file checker; other selected strategies are not yet eligible: '
+                  + ', '.join(unsupported), flush=True)
+        config = {**config, 'library_strategy': ['RNA-Seq']}
+
     def new_accessions():
         seen = set(excluded)
         for accession in accessions:
@@ -2916,6 +3264,19 @@ def retrieve_studies(accessions, excluded, limit, *, config=None):
     phrases = study_search_phrases(config)
 
     def fetch(accession):
+        # File availability is the first acceptance gate, before evaluating
+        # CRC relevance. Call the single-study checker directly: a new GSE is
+        # not yet in the catalog and must not be subject to its CLI bulk review.
+        if count_checker is not None:
+            try:
+                counts = count_checker(accession, pace_requests)
+            except LOOKUP_ERRORS as exc:
+                print(f'{accession}: supplementary-file check could not be verified: {exc}', file=sys.stderr, flush=True)
+                return None
+            if not (counts.get('has_rna_seq_counts') is True or counts.get('has_rsem_expected_counts') is True):
+                print(f'{accession}: no verified raw integer or RSEM expected count file; CRC screening skipped.',
+                      file=sys.stderr, flush=True)
+                return None
         try:
             series = fetch_geo_series(accession, before_request=pace_requests)
             row = study_row(accession, series, use_summary=False)
@@ -2932,7 +3293,7 @@ def retrieve_studies(accessions, excluded, limit, *, config=None):
 
         summary = '\n'.join(series_values(series, 'summary'))
         status, reason, _, detail = screen_study(row, config, phrases, load_samples, load_summary=lambda: summary)
-        if detail and reason not in {'species_mismatch', 'assay_mismatch'}:
+        if detail and reason not in {'species_mismatch', 'assay_mismatch', 'library_filter_mismatch'}:
             print(f'{accession}: {detail}', file=sys.stderr, flush=True)
         if status != 'eligible':
             return None
@@ -3315,7 +3676,7 @@ AUDIT_NON_DISEASE_CRC = re.compile(
 AUDIT_SUMMARY_HEADING = re.compile(r'^background(?: and aims)?\s*[:.]?\s+')
 AUDIT_CURRENT_ANALYSIS = re.compile(r'\b(?:we|this study) (?:re)?(?:analy[sz]ed|examined|profiled|studied)\b')
 AUDIT_LOOKUP_ERRORS = (OSError, HTTPException, ValueError)
-ACCESSION_AUDIT_VERSION = 2
+ACCESSION_AUDIT_VERSION = 3
 
 
 def read_study_accessions(path):
@@ -3564,6 +3925,7 @@ def accession_audit_fingerprint(accessions, config, sample_csv, snapshot, *, ver
 
     return hashlib.sha256(json.dumps({'version': version, 'accessions': accessions, 'config': config,
                                      'snapshot': source_stamp(snapshot), 'sample_csv': source_stamp(sample_csv),
+                                     'crc_cell_line_reference': hashlib.sha256(CRC_CELL_LINE_REFERENCE.read_bytes()).hexdigest(),
                                      'fields': ACCESSION_AUDIT_FIELDS}, sort_keys=True).encode()).hexdigest()
 
 
@@ -3654,6 +4016,10 @@ def audit_catalog(catalog, sample_csv, config, output=None):
     }
     if missing := sample_columns.keys() - set(columns):
         raise ValueError(f'{sample_csv} is missing audit columns: {", ".join(sorted(missing))}.')
+    library_columns = {name: EXPORT_FIELDS[name][0] for name in LIBRARY_FILTER_FIELDS if config.get(name)}
+    cached_library_fields = library_columns.keys() <= set(columns)
+    if cached_library_fields:
+        sample_columns.update(library_columns)
     by_study = defaultdict(dict)
     for gsm, sample in saved_samples.items():
         memberships = json.loads(sample['gse_ids'])
@@ -3671,7 +4037,8 @@ def audit_catalog(catalog, sample_csv, config, output=None):
         def samples_for_study():
             saved = by_study.get(row['gse'], {})
             expected = row['sample_count'].strip()
-            if expected.isdecimal() and int(expected) == len(saved) and all(s.get('title') for s in saved.values()):
+            if (cached_library_fields and expected.isdecimal() and int(expected) == len(saved)
+                    and all(s.get('title') for s in saved.values())):
                 return saved
             return fetch_study(row['gse'], pace)[0]
 
@@ -3798,6 +4165,9 @@ def run_search(args, parser):
             config = load_search_config(args.config or DEFAULT_SEARCH_CONFIG)
             query = build_search_query(config)
             print(f'Query: {query}\nExcluding {len(excluded)} saved accessions.', flush=True)
+            for field in LIBRARY_FILTER_FIELDS:
+                if config.get(field):
+                    print(f'GSM {field} filter: {", ".join(config[field])}', flush=True)
             target = limit
             rows = retrieve_studies(search_accessions(query), excluded, limit=target, config=config)
 
@@ -4162,7 +4532,8 @@ def main():
                         help='Select only CSV rows where GEO reports raw counts')
     download_parser.add_argument('--skip', action='append', default=[], metavar='GSE',
                         help='Skip a GEO series (repeat to skip multiple studies)')
-    download_parser.add_argument('--output', type=Path, default=Path('geo_downloads'), help='Download directory')
+    download_parser.add_argument('--output', type=Path, default=DEFAULT_COUNT_FILES,
+                                 help='Download directory (default: input_data/GEO_count_files)')
     download_parser.add_argument('--reserve-gib', type=int, default=5, help='Keep this much disk space free (default: 5 GiB)')
     download_parser.add_argument('--max-file-gb', type=int, help='Skip files larger than this many GB (1 GB = 1 billion bytes)')
     download_parser.set_defaults(handler=run_download, command_parser=download_parser)

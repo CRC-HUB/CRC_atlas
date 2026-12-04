@@ -2,6 +2,7 @@ import {lazy, StrictMode, Suspense, useEffect, useMemo, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import StudyCollection from './StudyCollection';
 import StudyDrawer from './StudyDrawer';
+import {studyHref} from './navigation';
 import {PageHeader, Status} from './ui';
 import type {SampleRecord, SimilarityData, Study} from './types';
 import {useResource} from './useResource';
@@ -87,7 +88,7 @@ function App() {
   }
 
   function openProfile(study: Study) {
-    window.history.pushState({studyPage: true}, '', `#/study/${encodeURIComponent(study.gse)}`);
+    window.history.pushState({studyPage: true}, '', studyHref(study.gse));
     setProfileGse(study.gse.toUpperCase());
     setDrawerStudy(null);
     if (selected?.gse !== study.gse) refresh();

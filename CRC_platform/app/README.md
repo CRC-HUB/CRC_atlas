@@ -17,14 +17,13 @@ Run the restore command from `CRC_platform`. Open http://127.0.0.1:8000 and sele
 
 For development, run `python server.py` in one terminal and `npm run dev` in another, then use the Vite URL. Rebuild with `npm run build` after editing the frontend for the Python-served version.
 
-The app reads the catalog from `app/data/geo_catalog.sqlite` and sample records
-from `app/data/geo_samples.sqlite`. The `--restore` command prepares both from
-the compressed snapshots in `sqlite_snapshots`. After changing the
-local catalog or final sample CSV at the `CRC_platform` root, run
-`python scripts/api_scripts/build_geo_dbs.py` to rebuild both databases, then run
-`python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed
-snapshots. The catalog shows the counts reported by GEO, and the sample table
-shows saved GSMs with study links from the current catalog.
+The app reads the `studies` and `samples` tables from
+`app/data/geo_studies_and_samples.sqlite`. Each sample's `gse_ids` array holds
+its study memberships. The `--restore` command loads the database from its
+compressed snapshot in `sqlite_snapshots`. After changing either metadata CSV
+at the `CRC_platform` root, run `python scripts/api_scripts/build_geo_dbs.py`
+to rebuild the combined database. Run
+`python scripts/api_scripts/build_geo_dbs.py --package` to refresh its snapshot.
 
 From `CRC_platform`, use the shared GEO script to search for studies, export
 sample metadata, review file links, or download files in bulk. Use `--help`
@@ -93,11 +92,11 @@ docker build --platform linux/amd64 -t crc-study-atlas:local .
 docker run --rm -p 127.0.0.1:8001:10000 crc-study-atlas:local
 ```
 
-Open http://127.0.0.1:8001 and check the Study collection, Similarity map, and Cell lines. GET `/healthz` checks the built frontend, both GEO databases, the similarity graph, and the cell-line snapshot. A missing component returns HTTP 503.
+Open http://127.0.0.1:8001 and check the Study collection, Similarity map, and Cell lines. GET `/healthz` checks the built frontend, both GEO tables, the similarity graph, and the Cell Lines snapshot. A missing component returns HTTP 503.
 
-The Docker build restores all three compressed SQLite databases from
+The Docker build restores the compressed GEO and Cell Lines databases from
 `sqlite_snapshots`. The runtime image contains the read-only databases.
-For a Git-backed Render build, commit the three gzip snapshots. For the
+For a Git-backed Render build, commit both gzip snapshots. For the
 surrounding `crc_mutational_process` repository, the Blueprint file is
 `CRC_platform/render.yaml`.
 

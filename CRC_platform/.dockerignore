@@ -1,7 +1,6 @@
 **
 !Dockerfile
-!sqlite_snapshots/geo_catalog.sqlite.gz
-!sqlite_snapshots/geo_samples.sqlite.gz
+!sqlite_snapshots/geo_studies_and_samples.sqlite.gz
 !sqlite_snapshots/cell_lines.sqlite.gz
 !app/package.json
 !app/package-lock.json

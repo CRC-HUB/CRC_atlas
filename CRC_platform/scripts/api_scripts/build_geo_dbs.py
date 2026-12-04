@@ -2,9 +2,8 @@
 
 # Inputs and outputs
 #   The default build reads Geo_studies_metadata.csv and geo_sample_metadata.csv.
-#   It writes geo_catalog.sqlite and
-#   geo_samples.sqlite in app/data, including the many-to-many GSE/GSM links.
-#   Sample memberships are restricted to studies in the input catalog.
+#   It writes geo_studies_and_samples.sqlite in app/data. The samples.gse_ids
+#   JSON arrays preserve all study memberships within the input catalog.
 #   Legacy PEPHub fields in the sample CSV are omitted from the app database.
 #   --package compresses existing databases into sqlite_snapshots. --restore
 #   restores and validates those snapshots. --include-cell-lines includes
@@ -17,7 +16,7 @@
 #   build_samples imports sample rows and validates their study memberships.
 #   validate_snapshot checks integrity and required nonempty tables.
 #   package_snapshots and restore_snapshots stage validated gzip or SQLite files.
-#   build_from_csv publishes both databases after their imports succeed.
+#   build_from_csv publishes the combined database after validation.
 #   main parses the command and selects the build, package, or restore workflow.
 
 import argparse
@@ -37,10 +36,9 @@ DATA = ROOT / "app" / "data"
 SNAPSHOTS = ROOT / "sqlite_snapshots"
 CATALOG = ROOT / "Geo_studies_metadata.csv"
 SAMPLES = ROOT / "geo_sample_metadata.csv"
-TABLES = {
-    "geo_catalog.sqlite": ("studies",),
-    "geo_samples.sqlite": ("samples", "sample_studies"),
-}
+GEO_DB = "geo_studies_and_samples.sqlite"
+TABLES = {GEO_DB: ("studies", "samples")}
+LEGACY_GEO_TABLES = {"geo_catalog.sqlite": "studies", "geo_samples.sqlite": "samples"}
 CELL_LINE_TABLES = {"cell_lines.sqlite": ("cohort_reports", "models", "genes", "expression", "drug_responses")}
 CATALOG_FIELDS = {"gse", "title", "sample_count", "geo_species", "geo_experiment_type"}
 SAMPLE_FIELDS = {
@@ -68,8 +66,8 @@ def create_table(db, table, fields, key):
     return f"INSERT INTO {table} VALUES ({', '.join('?' for _ in fields)})"
 
 
-def build_catalog(source, target):
-    with closing(sqlite3.connect(target)) as db, db, source.open(encoding="utf-8-sig", newline="") as stream:
+def build_catalog(source, db):
+    with source.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         fields = validate_header(reader, CATALOG_FIELDS, source)
         insert = create_table(db, "studies", fields, "gse")
@@ -80,27 +78,17 @@ def build_catalog(source, target):
                 raise ValueError(f"Invalid GSE on line {reader.line_num} of {source.name}.")
             db.execute(insert, tuple(row[field] for field in fields))
             studies.add(gse)
-        if not studies or db.execute("PRAGMA integrity_check").fetchone() != ("ok",):
-            raise ValueError("The catalog database failed validation.")
         return studies
 
 
-def build_samples(source, target, studies):
-    with closing(sqlite3.connect(target)) as db, db, source.open(encoding="utf-8-sig", newline="") as stream:
-        db.execute("PRAGMA foreign_keys=ON")
+def build_samples(source, db, studies):
+    with source.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         fields = [
             field for field in validate_header(reader, SAMPLE_FIELDS, source)
             if not field.startswith("pephub_")
         ]
         insert = create_table(db, "samples", fields, "gsm")
-        db.execute("""
-            CREATE TABLE sample_studies (
-                gse TEXT NOT NULL,
-                gsm TEXT NOT NULL REFERENCES samples(gsm),
-                PRIMARY KEY (gse, gsm)
-            ) WITHOUT ROWID
-        """)
         count = links = 0
         for row in reader:
             gsm = row["gsm"]
@@ -115,15 +103,8 @@ def build_samples(source, target, studies):
             if catalog_accessions != accessions:
                 row["gse_ids"] = json.dumps(catalog_accessions)
             db.execute(insert, tuple(row[field] for field in fields))
-            db.executemany("INSERT INTO sample_studies VALUES (?, ?)",
-                           ((gse, gsm) for gse in dict.fromkeys(catalog_accessions)))
             count += 1
             links += len(set(catalog_accessions))
-        db.execute("CREATE INDEX sample_studies_by_gsm ON sample_studies(gsm)")
-        if not count or db.execute("PRAGMA foreign_key_check").fetchone() is not None or (
-            db.execute("PRAGMA integrity_check").fetchone() != ("ok",)
-        ):
-            raise ValueError("The sample database failed validation.")
         return count, links
 
 
@@ -134,6 +115,24 @@ def validate_snapshot(path, tables):
         for table in tables:
             if db.execute(f'SELECT 1 FROM "{table}" LIMIT 1').fetchone() is None:
                 raise ValueError(f"{path.name} has an empty {table} table.")
+        if path.name == GEO_DB:
+            names = {row[0] for row in db.execute(
+                "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT GLOB 'sqlite_*'"
+            )}
+            if names != set(tables):
+                raise ValueError(f"{path.name} must contain the studies and samples tables.")
+            invalid = db.execute("""
+                SELECT s.gsm FROM samples AS s
+                WHERE json_type(s.gse_ids) IS NOT 'array' OR json_array_length(s.gse_ids) = 0
+                   OR EXISTS (
+                       SELECT 1 FROM json_each(s.gse_ids) AS membership
+                       LEFT JOIN studies ON studies.gse = membership.value
+                       WHERE studies.gse IS NULL
+                   )
+                LIMIT 1
+            """).fetchone()
+            if invalid is not None:
+                raise ValueError(f"Sample {invalid[0]} has invalid study memberships.")
 
 
 def package_snapshots(data_dir, snapshot_dir, snapshots=TABLES):
@@ -152,13 +151,38 @@ def package_snapshots(data_dir, snapshot_dir, snapshots=TABLES):
             print(f"Packaged {archive.replace(snapshot_dir / archive.name)}")
 
 
+def unpack_snapshot(archive, destination):
+    with gzip.open(archive, "rb") as source, destination.open("wb") as target:
+        shutil.copyfileobj(source, target, length=1024 * 1024)
+
+
+def restore_legacy_geo_snapshot(snapshot_dir, path):
+    with closing(sqlite3.connect(path, uri=True)) as db, db:
+        db.execute("BEGIN")
+        for name, table in LEGACY_GEO_TABLES.items():
+            legacy = path.with_name(name)
+            unpack_snapshot(snapshot_dir / f"{name}.gz", legacy)
+            alias = f"old_{table}"
+            db.execute(f"ATTACH DATABASE ? AS {alias}", (legacy.resolve().as_uri() + "?mode=ro",))
+            schema, = db.execute(
+                f"SELECT sql FROM {alias}.sqlite_schema WHERE type = 'table' AND name = ?", (table,)
+            ).fetchone()
+            db.execute(schema)
+            db.execute(f"INSERT INTO main.{table} SELECT * FROM {alias}.{table} ORDER BY rowid")
+
+
 def restore_snapshots(snapshot_dir, output_dir, snapshots=TABLES):
     output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output_dir) as temporary:
         for name, tables in snapshots.items():
             path = Path(temporary) / name
-            with gzip.open(snapshot_dir / f"{name}.gz", "rb") as source, path.open("wb") as target:
-                shutil.copyfileobj(source, target, length=1024 * 1024)
+            archive = snapshot_dir / f"{name}.gz"
+            if name == GEO_DB and not archive.exists() and all(
+                (snapshot_dir / f"{legacy}.gz").is_file() for legacy in LEGACY_GEO_TABLES
+            ):
+                restore_legacy_geo_snapshot(snapshot_dir, path)
+            else:
+                unpack_snapshot(archive, path)
             validate_snapshot(path, tables)
         for name in snapshots:
             print(f"Restored {(Path(temporary) / name).replace(output_dir / name)}")
@@ -167,19 +191,21 @@ def restore_snapshots(snapshot_dir, output_dir, snapshots=TABLES):
 def build_from_csv(catalog, samples, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output_dir) as temporary:
-        paths = [Path(temporary) / name for name in TABLES]
-        studies = build_catalog(catalog, paths[0])
-        count, links = build_samples(samples, paths[1], studies)
-        for path in paths:
-            print(f"Saved {path.replace(output_dir / path.name)}")
+        path = Path(temporary) / GEO_DB
+        with closing(sqlite3.connect(path)) as db, db:
+            db.execute("BEGIN")
+            studies = build_catalog(catalog, db)
+            count, links = build_samples(samples, db, studies)
+        validate_snapshot(path, TABLES[GEO_DB])
+        print(f"Saved {path.replace(output_dir / path.name)}")
     print(f"Imported {len(studies):,} studies, {count:,} samples, and {links:,} study memberships.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--restore", action="store_true", help="Restore both SQLite databases from the gzip snapshots.")
-    mode.add_argument("--package", action="store_true", help="Package the existing SQLite databases as gzip snapshots.")
+    mode.add_argument("--restore", action="store_true", help="Restore the combined GEO database from its gzip snapshot.")
+    mode.add_argument("--package", action="store_true", help="Package the combined GEO database as a gzip snapshot.")
     parser.add_argument("--include-cell-lines", action="store_true",
                         help="Include the Cell Lines database when packaging or restoring snapshots.")
     parser.add_argument("--catalog", type=Path, default=CATALOG, help="Catalog CSV for a rebuild.")

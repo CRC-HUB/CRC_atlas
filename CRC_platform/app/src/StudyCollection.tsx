@@ -2,6 +2,7 @@ import {lazy, Suspense, useMemo, useRef, useState} from 'react';
 import {Activity, ArrowUpRight, ChartNoAxesColumn, ChevronLeft, ChevronRight, Combine, Database, Dna,
   FileText, FlaskConical, Grid2X2, Layers, Scan, Search, X} from 'lucide-react';
 import LandingHero from './LandingHero';
+import {followLocalLink, studyHref} from './navigation';
 import {catalogFlag, catalogLabel, catalogLabels, speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
 import {applyAssayShortcut, assayFacets, assayMemberships, assayShortcutCount, assayShortcuts, changeAssayCategory,
   discoveryDefaults, distinctStudies, filterStudies, searchable, selectedAssayShortcut, specializedRNA,
@@ -229,13 +230,14 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
               <tbody>{filtered.slice(start, start + pageSize).map(row => <tr key={row.study.gse}>
                 <td><input type="checkbox" aria-label={`Select ${row.study.gse}`} checked={chosen.includes(row.study.gse)}
                   onChange={event => select(row.study.gse, event.target.checked)}/></td>
-                <td><button className="study-cell" type="button" onClick={() => onOpenStudy(row.study)}>
+                <td><a className="study-cell" href={studyHref(row.study.gse)}
+                  onClick={event => followLocalLink(event, () => onOpenStudy(row.study))}>
                   <span className="study-icon"><FileText size={17} aria-hidden="true"/></span>
                   <span><span className="accession">{row.study.gse} <ArrowUpRight size={13} aria-hidden="true"/></span>
                     <span className="study-title">{row.title}</span>
                     <span className="study-context">{[...row.species, ...(row.treatment === 'Yes' ? ['Treatment'] : []),
                       ...(row.cellLines === 'Yes' ? ['Cell lines'] : [])].join(' · ')}</span></span>
-                </button></td>
+                </a></td>
                 <td><div className="badges">{row.specimens.length ? row.specimens.map(item =>
                   <span className="badge" key={item}>{catalogLabel(item)}</span>) : 'Not reported'}</div></td>
                 <td>{row.assayNames.join(', ') || 'Not reported'}

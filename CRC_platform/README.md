@@ -6,16 +6,41 @@ The [Atlas app](app/README.md#start) displays saved GEO studies and sample metad
 
 The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. Study and sample records can be retrieved from NCBI GEO with [`fetch_geo_data.py`](scripts/api_scripts/fetch_geo_data.py).
 
-The curated catalog contains 1,269 studies and 23,749 distinct GSMs. The catalog audit removed studies without a configured CRC phrase or with explicit non-colorectal cancer evidence. Species and experiment type mismatches from the audit remain in the catalog. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The study catalog includes `seq_type`. The sample export includes `sample_class`, `cohort_group`, `biosample`, and `biological_material`. Eleven legacy extraction and provenance columns were archived locally.
+The curated catalog contains 780 studies and 13,163 distinct GSMs. The catalog audit removed studies without a configured CRC phrase or with explicit non-colorectal cancer evidence. Species and experiment type mismatches from the audit remain in the catalog. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The study catalog includes `seq_type`. The sample export includes `sample_class`, `cohort_group`, `biosample`, and `biological_material`. Eleven legacy extraction and provenance columns were archived locally.
 
-Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/geo_search.yaml) to configure the species, assay, and search phrases. The following search merges up to 10 matching studies that are missing from the existing catalog.
+Install the search dependency and use [`geo_search.yaml`](scripts/api_scripts/geo_search.yaml) to configure the species, GEO experiment type, search phrases, and optional GSM library filters. The following search merges up to 10 matching studies that are missing from the existing catalog.
 
 ```powershell
 python -m pip install -r scripts/api_scripts/requirements.txt
 python scripts/api_scripts/fetch_geo_data.py search --config scripts/api_scripts/geo_search.yaml --limit 10 --merge --output Geo_studies_metadata.csv
 ```
 
-The search checks the Series title for the configured phrases first. A matching title completes the relevance check. The fallback accepts a configured phrase or the `CRC` abbreviation in the overall design or linked sample metadata when looking for colorectal cancer. It excludes the Series if a sample has an explicit non-colorectal cancer label. Explicit normal or non-tumor specimen labels take precedence over the donor's cancer diagnosis. A sample labeled as cirrhotic liver from a hepatocellular carcinoma patient still provides evidence of a non-colorectal cancer cohort. The sample check reads titles, source names, characteristics, and descriptions for phrase matches.
+To explore the discovery parameters without retrieving data, use [GEOsift](streamlit_geo_search/README.md). From `CRC_platform`, run:
+
+```powershell
+cd streamlit_geo_search
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+It initializes from `geo_search.yaml`, narrows the library-strategy menus using an editable [knowledge-based recommendation map](streamlit_geo_search/library_strategy_recommendations.yaml), previews the Entrez query and resolved GSM filters, and exports a draft YAML without changing the existing configuration or catalog. Show all strategies overrides the recommendations, which never change the backend's matching rules. The search button is disabled.
+
+The optional `library_source` and `library_strategy` filters are applied to the reported GSM metadata after the GSE search, not sent to Entrez. They accept a single value or a list of values; `[]` or `null` disables a filter. For example:
+
+```yaml
+library_source: [Transcriptomic, Transcriptomic single cell]
+library_strategy: [Conventional RNA-seq, Single-cell and single-nucleus]
+```
+
+The library strategy selector also accepts major categories (e.g. `Transcriptomics`), all documented subcategories listed in `geo_search.yaml`, or the individual GEO strategy names. Within each field, values are alternatives; at least one GSM must satisfy both enabled fields. All GSMs are still reviewed for CRC relevance and other cohort exclusions. The original `assay` filter still applies, and the inferred `seq_type` is independent of the reported library strategy. Records with missing metadata are not assumed to match; for example, `RNA-Seq` annotated at GSM level might actually be a single-cell experiment, and `OTHER` does not imply a missing value. These optional fields affect configured study discovery and catalog eligibility audits, not the separate accession-file CRC evidence audit.
+
+CRC relevance uses both the Series title and overall design for cohort context, prioritizing the title when both fields establish relevance. CRC disease phrases match their singular and plural forms in retrieved metadata. Linked GSM metadata is used as a positive relevance fallback only if neither Series field is conclusive. An explicitly CRC-related Series can contain generically labelled tumor biopsies, plasma, paired normal tissue, or other specimens without repeating the diagnosis in every GSM; the design may identify the sampled cohort, including clinical labels such as `LARC patients` (locally advanced rectal cancer) and `mCRC patients` (metastatic colorectal cancer). The GSM fallback checks sample titles, source names, characteristics, and descriptions for configured CRC phrases, `CRC`, and the contextual clinical abbreviations. A colorectal/colon/rectal anatomical label together with an explicit tumor or carcinoma label in the same GSM establishes direct cancer evidence (including a standalone colorectal tumor description). Intestinal or colorectal anatomical labels such as `intestine`, `rectal biopsy`, and `normal colon` also provide anatomical evidence without requiring malignancy in the specimen; if the title and design are inconclusive, this evidence can be corroborated by the Series research focus in the title or summary, but it does not establish cancer by itself.
+
+The offline [CRC cell-line reference](scripts/api_scripts/crc_cell_lines.csv) contains 104 named human colorectal cancer model records and their aliases, with Cellosaurus accessions and available Broad/Sanger identifiers. It was assembled from the project's Broad DepMap 24Q4 and Sanger 13 October 2026 colorectal model lists, excluding conflicting non-cancer annotations, HCC-56, SW527, and records without a Cellosaurus accession; five additional lines are linked to their Cellosaurus entries. The reference includes SW48, SW1463 and LS513. Names match across case and spacing or hyphen variants. Ambiguous names such as `GEO` and `C10`, and the historically misclassified SW626, require explicit cell-line context. This is a metadata recognition reference, not an assertion that every named model is an independently derived or authenticated culture. If the only evidence is cell-line provenance, the existing Series research-focus check still applies.
+
+The cohort exclusions are independent of relevance: every linked GSM is still screened for explicit non-CRC cancer and unrelated disease cohorts, even when the Series title is conclusive. Explicit normal or non-tumor specimen labels take precedence over the donor's cancer diagnosis. A sample labeled as cirrhotic liver from a hepatocellular carcinoma patient still provides evidence of a non-colorectal cancer cohort. The existing overall-design cohort exclusion also remains in effect.
+
+GSE154752 and GSE154753 were removed from the saved catalog after manual review of their full sample cohorts; their eight saved GSMs belonged exclusively to those studies. No permanent accession exclusion is configured for future discovery.
 
 To audit an existing catalog, run `python scripts/api_scripts/fetch_geo_data.py search --audit --input Geo_studies_metadata.csv`. The audit checks the saved Series fields and sample metadata, fetches sample records from GEO when the saved membership is incomplete, and reports excluded and unverified studies. Use `--output` with a new filename to save the report as a CSV.
 
@@ -25,7 +50,7 @@ Supply the GSE accessions from the appended rows to merge their sample records. 
 python scripts/api_scripts/fetch_geo_data.py samples GSE350441 --merge --output geo_sample_metadata.csv
 ```
 
-For GSMs already in the CSV, the merge keeps saved metadata and adds any newly reported series memberships. After updating the CSVs, rebuild the app databases. Rebuild the similarity graph when the study catalog changes.
+For GSMs already in the CSV, the merge keeps saved metadata and adds any newly reported series memberships. After updating the CSVs, rebuild the combined GEO database. Rebuild the similarity graph when the study catalog changes.
 
 The `biosample` column stores NCBI SAMN accessions and uses one accession per line when a GSM has several links. The `biological_material` column uses submitted BioSample attributes such as the cell line and culture conditions or the tissue. It uses material reported in GEO when BioSample provides no material. [NCBI BioSample attributes](https://www.ncbi.nlm.nih.gov/biosample/docs/attributes/)
 
@@ -48,6 +73,12 @@ A Series with separate sequencing assays can have multiple values in `seq_type`,
 An explicit assay name ending in `-seq` can supply its own label, such as `POINT-seq` becoming `point_seq`. The classifier applies established assay labels first and also recognizes aliases such as `global run-on sequencing` for `gro_seq`.
 
 When a sample’s structured library fields leave its assay unresolved, the script checks for an explicit `Library strategy:` declaration in the sample’s `data_processing` field. The declared label is used when it agrees with any assay named in the sample title.
+
+The dedicated [supplementary file checker](scripts/api_scripts/supp_file_checker.py) verifies downloadable integer raw counts and RSEM expected counts for bulk RNA-seq studies. Its available options are listed by running `python scripts/api_scripts/supp_file_checker.py --help`.
+
+Downloaded GEO count and supplementary files are consolidated in `input_data/GEO_count_files/`, with one subfolder named by GSE accession for every curated study. An empty study subfolder indicates that no local source file is currently stored for that study, not that GEO has no downloadable counts. The file inventory at `output/geo_count_files_inventory.csv` records each consolidated file's original location and SHA-256 checksum. The download commands and count-matrix preparation script use this directory by default; their explicit output or download-directory options can still override it. The processed matrix builds, metadata and evidence reports remain separate from the downloaded source files.
+
+Configured study discovery calls the checker's strategy-specific `check_rna_seq(gse, pace)` entry point immediately after obtaining each candidate accession, before CRC relevance screening. A candidate proceeds only when a downloadable integer raw count or RSEM expected count file is verified; normalized-only or unverified evidence does not pass. For now, set `library_strategy: [RNA-Seq]` in the search configuration. Other selected strategies have no checker yet and cannot qualify; a category containing RNA-Seq is restricted to that implemented strategy during discovery. Explicit accession-file metadata imports and the metadata-only catalog audit remain separate workflows. The file gate verifies study-level availability, not complete sample-by-sample coverage.
 
 To screen count availability and refresh existing GSM-based evidence or previous `no_count_file_found` results, run:
 
@@ -73,7 +104,7 @@ python -m pip install scikit-learn
 python scripts/api_scripts/study_similarity.py
 ```
 
-Use `python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed GEO snapshots for deployment.
+Use `python scripts/api_scripts/build_geo_dbs.py --package` to refresh the compressed snapshot of the combined GEO database for deployment.
 
 ## NCBI SRA gene counts pilot
 

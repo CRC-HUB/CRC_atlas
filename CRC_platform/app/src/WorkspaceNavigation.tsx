@@ -1,5 +1,5 @@
-import type {MouseEvent} from 'react';
 import {Dna} from 'lucide-react';
+import {followLocalLink} from './navigation';
 import './WorkspaceNavigation.css';
 
 export const cellLinesHash = '#/cell-lines';
@@ -24,14 +24,8 @@ export default function WorkspaceNavigation({active, onNavigate}: {
   active: Workspace;
   onNavigate: (workspace: Workspace) => void;
 }) {
-  function activate(event: MouseEvent<HTMLAnchorElement>, workspace: Workspace) {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    onNavigate(workspace);
-  }
-
   return <header className="topbar">
-    <a className="workspace-brand" href={workspaceHref('')} onClick={event => activate(event, 'collection')}
+    <a className="workspace-brand" href={workspaceHref('')} onClick={event => followLocalLink(event, () => onNavigate('collection'))}
       aria-label="CRC Study Atlas, open Study collection">
       <span className="workspace-brandmark"><Dna size="1.25em" aria-hidden="true"/></span>
       <strong>CRC Study Atlas</strong>
@@ -40,7 +34,7 @@ export default function WorkspaceNavigation({active, onNavigate}: {
       {workspaces.map(workspace => <a key={workspace.id} className="workspace-link"
         href={workspaceHref(workspace.hash)} aria-label={workspace.title}
         aria-current={active === workspace.id ? 'page' : undefined}
-        onClick={event => activate(event, workspace.id)}>
+        onClick={event => followLocalLink(event, () => onNavigate(workspace.id))}>
         <span className="workspace-link-wide">{workspace.title}</span>
         <span className="workspace-link-short" aria-hidden="true">{workspace.shortTitle}</span>
       </a>)}

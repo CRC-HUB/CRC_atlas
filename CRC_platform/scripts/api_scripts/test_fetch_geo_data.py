@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 import fetch_geo_data as geo
+import supp_file_checker as supp
 
 
 def metadata(series_files=(), descriptions=(), sample_files=()):
@@ -25,7 +26,415 @@ def metadata(series_files=(), descriptions=(), sample_files=()):
     return '\n'.join(lines)
 
 
+class LibraryDiscoveryFiltersTests(unittest.TestCase):
+    base_config = ('species: Homo sapiens\n'
+                   'assay: expression profiling by high throughput sequencing\n'
+                   'search_terms: [colorectal cancer]\n')
+
+    def config(self, extra=''):
+        with TemporaryDirectory() as root:
+            path = Path(root) / 'geo_search.yaml'
+            path.write_text(self.base_config + extra, encoding='utf-8')
+            return geo.load_search_config(path)
+
+    @staticmethod
+    def sample(source=None, strategy=None, **fields):
+        record = {'title': ['Colorectal cancer biopsy'], **fields}
+        if source is not None:
+            record['library_source'] = [source]
+        if strategy is not None:
+            record['library_strategy'] = [strategy]
+        return record
+
+    def screen(self, config, samples):
+        row = {'gse': 'GSE1', 'title': 'Colorectal cancer profiling',
+               'geo_species': 'Homo sapiens', 'geo_experiment_type': config['assay'],
+               'geo_overall_design': 'Matched tumor and normal biopsies.'}
+        return geo.screen_study(row, config, geo.study_search_phrases(config), lambda: samples)
+
+    def test_old_and_disabled_configs_leave_entrez_query_unchanged(self):
+        original = self.config()
+        disabled = self.config('library_source: []\nlibrary_strategy: null\n')
+        selected = self.config('library_source: [Transcriptomic, Transcriptomic single cell]\n'
+                               'library_strategy: [Conventional RNA-seq, Single-cell and single-nucleus]\n')
+        self.assertEqual(disabled, original)
+        self.assertEqual(selected['library_source'], ['TRANSCRIPTOMIC', 'TRANSCRIPTOMIC SINGLE CELL'])
+        self.assertEqual(selected['library_strategy'], ['RNA-Seq', 'ssRNA-Seq', 'scRNA-seq', 'snRNA-Seq'])
+        self.assertEqual(geo.build_search_query(original), geo.build_search_query(selected))
+
+    def test_strategy_selector_covers_all_48_strategies(self):
+        groups = geo.GEO_LIBRARY_STRATEGY_GROUPS
+        strategies = [strategy for category in groups.values() for values in category.values() for strategy in values]
+        self.assertEqual(len(strategies), 48)
+        self.assertEqual(len(set(map(geo.normalize_seq_text, strategies))), 48)
+        self.assertCountEqual(geo.resolve_library_filter('test', 'library_strategy', list(groups)), strategies)
+        for category in groups.values():
+            for subcategory, values in category.items():
+                self.assertEqual(geo.resolve_library_filter('test', 'library_strategy', subcategory), list(values))
+                for value in values:
+                    self.assertEqual(geo.resolve_library_filter('test', 'library_strategy', value), [value])
+        config = self.config('library_strategy: [Transcriptomics, RNA-Seq, Conventional RNA-seq]\n')
+        self.assertEqual(len(config['library_strategy']), 13)
+
+    def test_invalid_library_selectors_are_rejected(self):
+        for extra in ('library_source: 123\n', 'library_source: [Transcriptomic, false]\n',
+                      'library_source: nonexistent\n', 'library_strategy: Conventional RNA sequencing\n',
+                      'library_strategy: ""\n', 'unknown_filter: test\n'):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.config(extra)
+
+    def test_same_gsm_must_satisfy_both_filters_and_other_cohorts_still_exclude(self):
+        config = self.config('library_source: Transcriptomic\nlibrary_strategy: Conventional RNA-seq\n')
+        cross_sample = {'GSM1': self.sample('transcriptomic', 'ATAC-seq'),
+                        'GSM2': self.sample('genomic', 'RNA-Seq')}
+        self.assertEqual(self.screen(config, cross_sample)[:2], ('excluded', 'library_filter_mismatch'))
+        mixed = {**cross_sample, 'GSM3': self.sample('TRANSCRIPTOMIC', 'rna-seq')}
+        self.assertEqual(self.screen(config, mixed)[0], 'eligible')
+        mixed['GSM4'] = self.sample('transcriptomic', 'RNA-Seq', characteristics_ch1=['diagnosis: Breast cancer'])
+        self.assertEqual(self.screen(config, mixed)[:3], ('excluded', 'non_colorectal_cancer', 'GSM4'))
+
+    def test_library_source_is_exact_and_multiple_values_are_alternatives(self):
+        samples = {'GSM1': self.sample('transcriptomic single cell', 'snRNA-seq')}
+        self.assertEqual(self.screen(self.config('library_source: transcriptomic\n'), samples)[:2],
+                         ('excluded', 'library_filter_mismatch'))
+        config = self.config('library_source: [Transcriptomic, TranscriptOMIC single cell]\n'
+                             'library_strategy: [Conventional RNA-seq, Single-cell and single-nucleus]\n')
+        self.assertEqual(self.screen(config, samples)[0], 'eligible')
+        # An older single-cell experiment can still report the generic RNA-Seq strategy.
+        samples = {'GSM1': self.sample('transcriptomic single cell', 'RNA-Seq')}
+        self.assertEqual(self.screen(config, samples)[0], 'eligible')
+        self.assertEqual(self.screen(self.config('library_strategy: Single-cell and single-nucleus\n'), samples)[:2],
+                         ('excluded', 'library_filter_mismatch'))
+
+    def test_missing_annotations_are_unverified_not_other(self):
+        config = self.config('library_source: Transcriptomic\nlibrary_strategy: OTHER\n')
+        for samples in ({}, {'GSM1': self.sample('transcriptomic')},
+                        {'GSM1': self.sample('transcriptomic', 'not reported')}):
+            with self.subTest(samples=samples):
+                self.assertEqual(self.screen(config, samples)[:2], ('unverified', 'library_metadata_unavailable'))
+        self.assertEqual(self.screen(config, {'GSM1': self.sample('genomic')})[:2],
+                         ('excluded', 'library_filter_mismatch'))
+        self.assertEqual(self.screen(config, {'GSM1': self.sample('transcriptomic', 'other')})[0], 'eligible')
+
+    def test_discovery_fills_eligible_quota_using_the_already_retrieved_gsm_data(self):
+        config = self.config('library_source: Transcriptomic\nlibrary_strategy: Conventional RNA-seq\n')
+        records = {'GSE1': {'GSM1': self.sample('genomic', 'ATAC-seq')},
+                   'GSE2': {'GSM2': self.sample('transcriptomic')},
+                   'GSE3': {'GSM3': self.sample('transcriptomic', 'RNA-Seq')}}
+
+        def series(gse, before_request=None):
+            return '\n'.join([f'^SERIES = {gse}', '!Series_title = Colorectal cancer profiling',
+                              '!Series_sample_organism = Homo sapiens', f'!Series_type = {config["assay"]}',
+                              *(f'!Series_sample_id = {gsm}' for gsm in records[gse])])
+
+        with patch.object(supp, 'check_rna_seq', return_value={'has_rna_seq_counts': True}), patch.object(geo, 'fetch_geo_series', side_effect=series), patch.object(
+            geo, 'fetch_study', side_effect=lambda gse, pace, series: (records[gse], ('', ''))
+        ) as fetch_samples:
+            rows = geo.retrieve_studies(iter(records), set(), 1, config=config)
+        self.assertEqual([row['gse'] for row in rows], ['GSE3'])
+        self.assertCountEqual([call.args[0] for call in fetch_samples.call_args_list], records.keys())
+
+    def test_rna_seq_file_gate_precedes_crc_screen_and_rejects_unverified_files(self):
+        config = self.config('library_source: Transcriptomic\nlibrary_strategy: Conventional RNA-seq\n')
+        accessions = ['GSE1', 'GSE2', 'GSE3', 'GSE4', 'GSE5', 'GSE6']
+        evidence = {
+            'GSE1': {'has_rna_seq_counts': False, 'has_rsem_expected_counts': False},
+            'GSE2': {'has_rna_seq_counts': True, 'has_rsem_expected_counts': False},
+            'GSE3': {'has_rna_seq_counts': False, 'has_rsem_expected_counts': True},
+            'GSE4': {'has_rna_seq_counts': False, 'has_rsem_expected_counts': False,
+                     'has_normalized_expression': True},
+            'GSE5': {'has_rna_seq_counts': True},
+        }
+        events = []
+
+        def count_check(gse, pace):
+            events.append((gse, 'files'))
+            if gse == 'GSE6':
+                raise OSError('temporary lookup failure')
+            return evidence[gse]
+
+        def series(gse, before_request=None):
+            events.append((gse, 'series'))
+            return '\n'.join([f'^SERIES = {gse}', '!Series_title = Colorectal cancer profiling',
+                              '!Series_sample_organism = Homo sapiens', f'!Series_type = {config["assay"]}',
+                              '!Series_sample_id = GSM1'])
+
+        def samples(gse, pace, series):
+            # The only implemented strategy must match the actual GSM, even
+            # when the selected category also includes an unsupported strategy.
+            return {'GSM1': self.sample('transcriptomic', 'ssRNA-Seq' if gse == 'GSE5' else 'RNA-Seq')}, ('', '')
+
+        original_screen = geo.screen_study
+
+        def screen(row, *args, **kwargs):
+            events.append((row['gse'], 'crc'))
+            return original_screen(row, *args, **kwargs)
+
+        with patch.object(supp, 'check_rna_seq', side_effect=count_check), \
+             patch.object(geo, 'fetch_geo_series', side_effect=series), \
+             patch.object(geo, 'fetch_study', side_effect=samples), \
+             patch.object(geo, 'screen_study', side_effect=screen):
+            rows = geo.retrieve_studies(iter(accessions), set(), None, config=config)
+        self.assertEqual([row['gse'] for row in rows], ['GSE2', 'GSE3'])
+        for gse in ('GSE1', 'GSE4', 'GSE6'):
+            self.assertEqual([event for accession, event in events if accession == gse], ['files'])
+        for gse in ('GSE2', 'GSE3', 'GSE5'):
+            self.assertEqual([event for accession, event in events if accession == gse], ['files', 'series', 'crc'])
+
+    def test_file_gated_discovery_requires_a_supported_strategy(self):
+        for config in (self.config(), self.config('library_strategy: Single-cell and single-nucleus\n')):
+            with self.subTest(config=config), patch.object(supp, 'check_rna_seq') as check, \
+                 patch.object(geo, 'fetch_geo_series') as fetch:
+                with self.assertRaisesRegex(ValueError, 'supports only RNA-Seq'):
+                    geo.retrieve_studies(iter(['GSE1']), set(), 1, config=config)
+                check.assert_not_called()
+                fetch.assert_not_called()
+
+    def test_catalog_audit_reuses_library_metadata_or_fetches_when_columns_absent(self):
+        config = self.config('library_source: Transcriptomic\nlibrary_strategy: Conventional RNA-seq\n')
+        with TemporaryDirectory() as root:
+            catalog, sample_csv = Path(root) / 'catalog.csv', Path(root) / 'samples.csv'
+            with catalog.open('w', encoding='utf-8', newline='') as stream:
+                writer = csv.DictWriter(stream, fieldnames=geo.FIELDS)
+                writer.writeheader()
+                writer.writerow({'gse': 'GSE1', 'title': 'Colorectal cancer', 'sample_count': 1,
+                                 'geo_species': 'Homo sapiens', 'geo_experiment_type': config['assay']})
+            for present in (True, False):
+                fields = ['gsm', 'gse_ids', 'title', 'source_name', 'characteristics', 'description']
+                sample = {'gsm': 'GSM1', 'gse_ids': '["GSE1"]', 'title': 'Colorectal cancer biopsy'}
+                if present:
+                    fields.extend(geo.LIBRARY_FILTER_FIELDS)
+                    sample.update(library_source='genomic', library_strategy='ATAC-seq')
+                with sample_csv.open('w', encoding='utf-8', newline='') as stream:
+                    writer = csv.DictWriter(stream, fieldnames=fields)
+                    writer.writeheader()
+                    writer.writerow(sample)
+                report = Path(root) / f'report-{present}.csv'
+                with patch.object(geo, 'fetch_study', return_value=(
+                    {'GSM1': self.sample('transcriptomic', 'RNA-Seq')}, ('', '')
+                )) as fetch:
+                    self.assertEqual(geo.audit_catalog(catalog, sample_csv, config, report), 0)
+                self.assertEqual(fetch.call_count, 0 if present else 1)
+                _, rows = geo.read_catalog_rows(report)
+                self.assertEqual([row['reason'] for row in rows], ['library_filter_mismatch'] if present else [])
+
+
 class StudyDiscoveryTests(unittest.TestCase):
+    def test_crc_fallback_is_used_only_after_title_and_design_are_insufficient(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Colorectal cancer profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        samples = {'GSM1': {'title': ['Tumor_A']}, 'GSM2': {'title': ['Normal_A']}}
+        with patch.object(geo, 'crc_gsm_evidence', side_effect=AssertionError('Unexpected GSM relevance fallback')):
+            self.assertEqual(geo.screen_study(row, config, phrases, lambda: samples)[:2],
+                             ('eligible', 'series_title_match'))
+            design = {**row, 'title': 'Tumor profiling', 'geo_overall_design': 'Biopsies from colorectal cancer patients.'}
+            self.assertEqual(geo.screen_study(design, config, phrases, lambda: samples)[:2],
+                             ('eligible', 'sample_screen_passed'))
+            mixed = {**samples, 'GSM3': {'characteristics_ch1': ['diagnosis: Breast cancer']}}
+            self.assertEqual(geo.screen_study(row, config, phrases, lambda: mixed)[:3],
+                             ('excluded', 'non_colorectal_cancer', 'GSM3'))
+
+    def test_crc_series_cohort_explains_generic_sample_labels(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling',
+                  'search_terms': ['colorectal cancer', 'rectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling'}
+        # Representative metadata patterns from GSE348945, GSE333629,
+        # GSE289583, GSE157982 and GSE260661, respectively.
+        cases = (
+            ('Bulk RNA-seq profiling of paired colorectal cancer and adjacent tissues',
+             'Ten matched pairs of cancer and adjacent tissue.', {
+                 'GSM1': {'title': ['Normal_A'], 'source_name_ch1': ['intestine'],
+                          'characteristics_ch1': ['tissue group: Normal']},
+                 'GSM2': {'title': ['Tumor_A'], 'source_name_ch1': ['intestine'],
+                          'characteristics_ch1': ['tissue group: Tumor']},
+             }, 'series_title_match'),
+            ('Plasma transcriptomic profiling',
+             'RNA-seq profiling of plasma extracted from 6 LARC patients (3 pCR vs. 3 non-pCR).',
+             {'GSM1': {'source_name_ch1': ['plasma'], 'characteristics_ch1': ['genotype: pCR']}},
+             'sample_screen_passed'),
+            ('Baseline tumor features in metastatic colorectal cancer',
+             'RNA-seq profiling of tumor biopsies collected at baseline.',
+             {'GSM1': {'title': ['Baseline biopsy'], 'source_name_ch1': ['Tumor biopsy']}},
+             'series_title_match'),
+            ('Scottish Colorectal Cancer Vitamin D Intervention Study',
+             'Rectal biopsies taken pre- and post-supplementation.',
+             {'GSM1': {'source_name_ch1': ['rectal biopsy'], 'characteristics_ch1': ['time point: pre']}},
+             'series_title_match'),
+            ('MicroRNA patterns during chemotherapy',
+             'Expression profiling of plasma from patients with colorectal cancer who received FOLFOX.',
+             {'GSM1': {'source_name_ch1': ['plasma'], 'characteristics_ch1': ['cycle: FOLFOX 2 cycles']}},
+             'sample_screen_passed'),
+        )
+        for title, design, samples, reason in cases:
+            with self.subTest(title=title):
+                fields = {**row, 'title': title, 'geo_overall_design': design}
+                with patch.object(geo, 'crc_gsm_evidence', side_effect=AssertionError('Unneeded GSM fallback')):
+                    self.assertEqual(geo.screen_study(fields, config, phrases, lambda: samples)[:2],
+                                     ('eligible', reason))
+                    mixed = {**samples, 'GSM3': {'characteristics_ch1': ['diagnosis: Breast cancer']}}
+                    self.assertEqual(geo.screen_study(fields, config, phrases, lambda: mixed)[:3],
+                                     ('excluded', 'non_colorectal_cancer', 'GSM3'))
+
+    def test_crc_clinical_abbreviations_require_clinical_context(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Expression profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        samples = {'GSM1': {'source_name_ch1': ['plasma']}}
+        for design in ('Plasma from 6 LARC patients.', 'Biopsies from patients with LARC.',
+                       'RNA samples from mCRC patients.'):
+            with self.subTest(design=design):
+                self.assertEqual(geo.screen_study({**row, 'geo_overall_design': design}, config, phrases,
+                                                  lambda: samples)[:2], ('eligible', 'sample_screen_passed'))
+        for design in ('LARC expression was measured.', 'No LARC patients were enrolled.',
+                       'Plasma from non-LARC patients.', 'No patients with LARC were included.'):
+            with self.subTest(design=design):
+                self.assertEqual(geo.screen_study({**row, 'geo_overall_design': design}, config, phrases,
+                                                  lambda: samples)[:2], ('excluded', 'no_search_phrase'))
+        for label in ('diagnosis: LARC', 'cohort: mCRC'):
+            with self.subTest(label=label):
+                sample = {'source_name_ch1': ['plasma'], 'characteristics_ch1': [label]}
+                self.assertEqual(geo.crc_gsm_evidence(sample, phrases[1]), 'direct')
+                self.assertEqual(geo.screen_study(row, config, phrases, lambda: {'GSM1': sample})[:2],
+                                 ('eligible', 'sample_screen_passed'))
+        self.assertEqual(geo.crc_gsm_evidence({'description': ['LARC expression was measured.']}, phrases[1]), '')
+        colon_only = {**config, 'search_terms': ['colon cancer']}
+        self.assertEqual(geo.screen_study({**row, 'geo_overall_design': 'Plasma from LARC patients.'},
+                                          colon_only, geo.study_search_phrases(colon_only), lambda: samples)[:2],
+                         ('excluded', 'no_search_phrase'))
+
+    def test_crc_anatomical_evidence_can_be_corroborated_without_requiring_a_tumor_label(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Expression profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        for label in ('intestine', 'rectal biopsy', 'normal colon', 'intestinal tissue', 'large bowel'):
+            with self.subTest(label=label):
+                sample = {'source_name_ch1': [label]}
+                self.assertEqual(geo.crc_gsm_evidence(sample, phrases[1]), 'anatomical')
+                for summary in ('We studied biopsies from colorectal cancer patients.',
+                                'We collected samples from LARC patients.'):
+                    self.assertEqual(geo.screen_study(row, config, phrases, lambda: {'GSM1': sample},
+                                                      load_summary=lambda: summary)[:2],
+                                     ('eligible', 'series_summary_match'))
+                for summary in ('We analyzed healthy tissue.',
+                                'We analyzed biopsies from donors without colorectal cancer.',
+                                'We previously studied colorectal cancer. Here we profiled healthy tissue.'):
+                    self.assertEqual(geo.screen_study(row, config, phrases, lambda: {'GSM1': sample},
+                                                      load_summary=lambda: summary)[:2],
+                                     ('excluded', 'no_search_phrase'))
+        self.assertEqual(geo.crc_gsm_evidence({'source_name_ch1': ['small intestine']}, phrases[1]), '')
+        sample = {'source_name_ch1': ['rectal biopsy']}
+        self.assertEqual(geo.screen_study({**row, 'title': 'Gene expression in CRC'}, config, phrases,
+                                          lambda: {'GSM1': sample})[:2], ('eligible', 'series_title_match'))
+
+    def test_crc_gsm_fallback_recognizes_colorectal_tumor_and_structured_anatomic_labels(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Expression profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        cases = (
+            {'title': ['Primary colorectal tumor']},
+            {'source_name_ch1': ['Colon'], 'characteristics_ch1': ['tissue group: Tumor']},
+            {'source_name_ch1': ['Rectum'], 'characteristics_ch1': ['disease state: Adenocarcinoma']},
+            {'title': ['Tumor_A'], 'characteristics_ch1': ['site: Colorectal']},
+            {'characteristics_ch1': ['tissue: rectal tumor']},
+            {'description': ['Primary colorectal tumor biopsy']},
+            {'source_name_ch1': ['Normal colon'], 'characteristics_ch1': ['diagnosis: colorectal cancer']},
+        )
+        for sample in cases:
+            with self.subTest(sample=sample):
+                self.assertEqual(geo.crc_gsm_evidence(sample, phrases[1]), 'direct')
+                self.assertEqual(geo.screen_study(row, config, phrases, lambda: {'GSM1': sample})[:2],
+                                 ('eligible', 'sample_screen_passed'))
+        mixed = {'GSM1': cases[1], 'GSM2': {'characteristics_ch1': ['diagnosis: Pancreatic cancer']}}
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: mixed)[:3],
+                         ('excluded', 'non_colorectal_cancer', 'GSM2'))
+
+    def test_crc_gsm_fallback_does_not_infer_cancer_from_anatomy_or_unrelated_notes(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Expression profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        cases = (
+            {'GSM1': {'source_name_ch1': ['Colon']}},
+            {'GSM1': {'source_name_ch1': ['Intestine'], 'characteristics_ch1': ['tissue group: Tumor']}},
+            {'GSM1': {'source_name_ch1': ['Colon'], 'characteristics_ch1': ['tissue group: Normal']}},
+            {'GSM1': {'source_name_ch1': ['Colon']}, 'GSM2': {'title': ['Tumor'] }},
+            {'GSM1': {'source_name_ch1': ['Colon'], 'characteristics_ch1': ['disease state: no tumor']}},
+            {'GSM1': {'characteristics_ch1': ['diagnosis: history of colorectal cancer']}},
+            {'GSM1': {'description': ['Previously published colorectal tumor data were compared.']}},
+            {'GSM1': {'source_name_ch1': ['Colon'], 'characteristics_ch1': ['treatment: Tumor conditioned medium']}},
+        )
+        for samples in cases:
+            with self.subTest(samples=samples):
+                self.assertEqual(geo.screen_study(row, config, phrases, lambda: samples)[:2],
+                                 ('excluded', 'no_search_phrase'))
+
+    def test_crc_gsm_fallback_recognizes_known_crc_line_aliases_without_accepting_origin_alone(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        row = {'gse': 'GSE1', 'title': 'Expression profiling', 'geo_species': 'Homo sapiens',
+               'geo_experiment_type': 'RNA profiling', 'geo_overall_design': ''}
+        for name in ('SW480_1', 'SW-620', 'HCT 116', 'HT-29', 'DLD-1', 'SW1116', 'Caco-2', 'COLO205', 'LoVo', 'RKO'):
+            with self.subTest(name=name):
+                sample = {'title': [name], 'characteristics_ch1': [f'cell line: {name}']}
+                self.assertEqual(geo.crc_gsm_evidence(sample, phrases[1]), 'model')
+                self.assertEqual(geo.screen_study(row, config, phrases, lambda: {'GSM1': sample},
+                                                  load_summary=lambda: 'We investigated colorectal cancer progression.')[:2],
+                                 ('eligible', 'series_summary_match'))
+                self.assertEqual(geo.screen_study(row, config, phrases, lambda: {'GSM1': sample},
+                                                  load_summary=lambda: 'We evaluated the sequencing platform.')[:2],
+                                 ('excluded', 'crc_cell_line_only'))
+        for name in ('HEK293T', 'NCM460', 'A549', 'SW4800'):
+            with self.subTest(name=name):
+                self.assertEqual(geo.crc_gsm_evidence({'source_name_ch1': [name]}, phrases[1]), '')
+        self.assertEqual(geo.crc_gsm_evidence({'description': ['SW480 was used in a prior study.']}, phrases[1]), '')
+
+    def test_crc_cell_line_reference_has_provenance_and_scoped_aliases(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling', 'search_terms': ['colorectal cancer']}
+        phrases = geo.study_search_phrases(config)
+        with geo.CRC_CELL_LINE_REFERENCE.open(encoding='utf-8-sig', newline='') as stream:
+            records = list(csv.DictReader(stream))
+        self.assertGreaterEqual(len(records), 100)
+        self.assertEqual(len({row['cellosaurus_id'] for row in records}), len(records))
+        for row in records:
+            with self.subTest(line=row['name']):
+                sample = {'characteristics_ch1': [f'cell line: {row["name"]}']}
+                self.assertEqual(geo.crc_gsm_evidence(sample, phrases[1]), 'model')
+                self.assertEqual(row['source_url'], 'https://www.cellosaurus.org/' + row['cellosaurus_id'])
+        for name in ('SW48', 'SW-48', 'SW 48', 'SW1463', 'LS-513', 'LS 513', 'LS174T',
+                     'SNU-C2A', 'HCT-GEO', 'COLO320DM', 'SW1222', 'LIM1863', 'CVCL_1724'):
+            with self.subTest(name=name):
+                self.assertEqual(geo.crc_gsm_evidence({'source_name_ch1': [name]}, phrases[1]), 'model')
+        for value in ('GEO dataset', 'GEO', 'C10', 'Sample C75', 'SW4800', 'SW527',
+                      'HCC-56', 'SW626', 'NCM460', 'Hs 255.T', 'HEK293T'):
+            with self.subTest(value=value):
+                self.assertEqual(geo.crc_gsm_evidence({'source_name_ch1': [value]}, phrases[1]), '')
+        for value in ('GEO', 'C10', 'SW626'):
+            self.assertEqual(geo.crc_gsm_evidence({'characteristics_ch1': [f'cell line: {value}']}, phrases[1]), 'model')
+
+    def test_crc_plural_disease_titles_and_explicit_model_design(self):
+        config = {'species': 'Homo sapiens', 'assay': 'RNA profiling',
+                  'search_terms': ['colorectal cancer', 'colorectal carcinoma', 'rectal adenocarcinoma']}
+        phrases = geo.study_search_phrases(config)
+        for phrase in ('colorectal cancers', 'colorectal carcinomas', 'rectal adenocarcinomas'):
+            self.assertTrue(phrases[0].search(phrase), phrase)
+        row = {'gse': 'GSE248558', 'title': 'Metabolic signatures of CMS3 colorectal cancers',
+               'geo_species': 'Homo sapiens', 'geo_experiment_type': 'RNA profiling',
+               'geo_overall_design': 'SW1463 and LS513 CRC cell lines were profiled.'}
+        samples = {'GSM1': {'source_name_ch1': ['LS513']}, 'GSM2': {'source_name_ch1': ['SW1463']}}
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: samples)[:2], ('eligible', 'series_title_match'))
+        self.assertEqual(geo.screen_study(row, config, phrases, lambda: {**samples, 'GSM3': {
+            'characteristics_ch1': ['diagnosis: Breast cancer']}})[:3], ('excluded', 'non_colorectal_cancer', 'GSM3'))
+        self.assertEqual(geo.screen_study({**row, 'title': 'Sequencing workflow calibration'}, config, phrases,
+                                          lambda: samples, load_summary=lambda: 'We evaluated the sequencing platform.')[:2],
+                         ('excluded', 'crc_cell_line_only'))
+
     def test_sample_cancer_labels_distinguish_other_primaries_from_crc(self):
         cases = [
             ({'title': ['Sample_001, Breast cancer, biopsy']}, 'breast cancer'),
@@ -121,7 +530,8 @@ class StudyDiscoveryTests(unittest.TestCase):
 
     def test_search_checks_title_first_and_screens_samples_on_fallback(self):
         assay = 'Expression profiling by high throughput sequencing'
-        config = {'species': 'Homo sapiens', 'assay': assay, 'search_terms': ['colorectal cancer']}
+        config = {'species': 'Homo sapiens', 'assay': assay, 'search_terms': ['colorectal cancer'],
+                  'library_strategy': ['RNA-Seq']}
         series_records = {
             'GSE1': ('A mixed cohort', 'Colorectal cancer and breast cancer biopsies', ('GSM1', 'GSM2')),
             'GSE2': ('A biopsy cohort', 'Tumor biopsies', ('GSM3',)),
@@ -156,11 +566,16 @@ class StudyDiscoveryTests(unittest.TestCase):
                      '!Sample_source_name_ch1 = HCT116\n'
                      '!Sample_library_source = transcriptomic single cell'),
         }
+        # All fixture samples use the implemented reported strategy. The
+        # existing assay classifier's title/design distinctions still apply.
+        metadata_by_gse = {gse: '\n'.join(line + ('\n!Sample_library_strategy = RNA-Seq'
+                            if line.startswith('^SAMPLE = ') else '') for line in text.splitlines())
+                           for gse, text in metadata_by_gse.items()}
         accessions = ('GSE6', 'GSE1', 'GSE2', 'GSE3', 'GSE4', 'GSE5', 'GSE7')
         with TemporaryDirectory() as root:
             output = Path(root) / 'catalog.csv'
             command = ['fetch_geo_data.py', 'search', '--limit', '4', '--output', str(output)]
-            with patch('sys.argv', command), patch.object(geo, 'load_search_config', return_value=config), patch.object(
+            with patch('sys.argv', command), patch.object(supp, 'check_rna_seq', return_value={'has_rna_seq_counts': True}), patch.object(geo, 'load_search_config', return_value=config), patch.object(
                 geo, 'search_accessions', return_value=iter(accessions)
             ), patch.object(geo, 'fetch_geo_series', side_effect=series) as fetch_series, patch.object(
                 geo, 'request_geo_text', side_effect=lambda gse, *_: metadata_by_gse[gse]

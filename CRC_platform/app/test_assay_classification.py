@@ -99,7 +99,7 @@ class AssayClassificationTests(unittest.TestCase):
                 original = ' rna_seq_bulk; ribo_seq '
                 db.execute('INSERT INTO studies VALUES (?, ?)', ('GSE106858', original))
             db.close()
-            with patch.object(server, 'CATALOG_DB', path):
+            with patch.object(server, 'GEO_DB', path):
                 response = server.app.test_client().get('/api/studies')
                 self.assertEqual(response.status_code, 200)
                 row, = response.json

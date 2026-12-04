@@ -1,4 +1,5 @@
 import {ArrowUpRight, ExternalLink, RefreshCw, X} from 'lucide-react';
+import {followLocalLink, studyHref} from './navigation';
 import {catalogFlag, catalogLabel, catalogLabels, speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
 import {SampleTable} from './SampleTable';
 import StudyAssayDetails from './StudyAssayDetails';
@@ -41,9 +42,12 @@ export default function StudyDrawer({study, samples, loading, error, tableSearch
         {study.geo_overall_design && <details><summary>Overall design</summary><p className="study-design-text">{study.geo_overall_design}</p></details>}
       </div>
       <div className="drawer-actions">
-        <button className="visualize-button" type="button" onClick={onShowProfile}>Visualize sample metadata <ArrowUpRight size={15}/></button>
-        <a className="geo-link" target="_blank" rel="noreferrer" href={`https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=${study.gse}`}>
-          View GEO record <ExternalLink size={14}/></a>
+        <a className="visualize-button" href={studyHref(study.gse)} onClick={event => followLocalLink(event, onShowProfile)}>
+          Visualize sample metadata <ArrowUpRight size={15} aria-hidden="true"/></a>
+        <a className="drawer-action-link" href={studyHref(study.gse)} target="_blank" rel="noopener">
+          Open study in new tab <ExternalLink size={14} aria-hidden="true"/></a>
+        <a className="drawer-action-link" target="_blank" rel="noreferrer" href={`https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=${study.gse}`}>
+          View GEO record <ExternalLink size={14} aria-hidden="true"/></a>
       </div>
       <section className="detail-section">
         <header className="detail-section-head"><div><h2>Sample metadata</h2></div>

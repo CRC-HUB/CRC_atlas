@@ -16,8 +16,7 @@ ROOT = Path(__file__).resolve().parent
 GEO_HELPERS = ROOT.parent / 'scripts' / 'api_scripts'
 sys.path.insert(0, str(GEO_HELPERS))
 from fetch_geo_data import geo_metadata, extract_files, series_matrices
-CATALOG_DB = ROOT / 'data' / 'geo_catalog.sqlite'
-SAMPLES_DB = ROOT / 'data' / 'geo_samples.sqlite'
+GEO_DB = ROOT / 'data' / 'geo_studies_and_samples.sqlite'
 GRAPH_PATH = ROOT.parent / 'similarity_results'
 DIST = ROOT / 'dist'
 app = Flask(__name__, static_folder=DIST / 'assets', static_url_path='/assets')
@@ -46,33 +45,33 @@ SAMPLE_COLUMNS = {
 SAMPLE_ANNOTATIONS = ('biosample', 'biological_material', 'seq_type')
 
 
-def open_geo_db(path):
-    connection = sqlite3.connect(path.as_uri() + '?mode=ro', uri=True)
+def open_geo_db():
+    connection = sqlite3.connect(GEO_DB.as_uri() + '?mode=ro', uri=True)
     connection.row_factory = sqlite3.Row
     return connection
 
 def records():
-    with closing(open_geo_db(CATALOG_DB)) as db:
+    with closing(open_geo_db()) as db:
         return [dict(row) for row in db.execute("SELECT * FROM studies ORDER BY rowid")]
 
 
-def require_catalog_study(accession):
-    with closing(open_geo_db(CATALOG_DB)) as db:
-        if db.execute("SELECT 1 FROM studies WHERE gse = ?", (accession,)).fetchone() is None:
-            abort(404)
+def require_catalog_study(db, accession):
+    if db.execute("SELECT 1 FROM studies WHERE gse = ?", (accession,)).fetchone() is None:
+        abort(404)
 
 
 def saved_geo_samples(accession):
-    require_catalog_study(accession)
-    with closing(open_geo_db(SAMPLES_DB)) as db:
+    with closing(open_geo_db()) as db:
+        require_catalog_study(db, accession)
         available = {column['name'] for column in db.execute('PRAGMA table_info(samples)')}
         columns = {**SAMPLE_COLUMNS, **{field: field for field in SAMPLE_ANNOTATIONS if field in available}}
         projection = ', '.join(f's.{field}' for field in columns)
         rows = db.execute(f"""
             SELECT {projection}
-            FROM sample_studies AS membership
-            JOIN samples AS s ON s.gsm = membership.gsm
-            WHERE membership.gse = ?
+            FROM samples AS s
+            WHERE EXISTS (
+                SELECT 1 FROM json_each(s.gse_ids) AS membership WHERE membership.value = ?
+            )
             ORDER BY s.rowid
         """, (accession,))
         return [{key: json.loads(row[field]) if field == 'gse_ids' else row[field]
@@ -121,9 +120,9 @@ def health():
         app.logger.warning('GEO readiness check failed: %s', error)
         return jsonify(status='unavailable', component='geo_catalog'), 503
     try:
-        with closing(open_geo_db(SAMPLES_DB)) as db:
-            if db.execute("SELECT gsm FROM sample_studies LIMIT 1").fetchone() is None:
-                raise ValueError('The GEO sample database is empty.')
+        with closing(open_geo_db()) as db:
+            if db.execute("SELECT 1 FROM samples LIMIT 1").fetchone() is None:
+                raise ValueError('The GEO samples table is empty.')
     except (sqlite3.Error, ValueError) as error:
         app.logger.warning('GEO sample readiness check failed: %s', error)
         return jsonify(status='unavailable', component='geo_samples'), 503
@@ -155,7 +154,7 @@ def studies():
 @app.get('/api/samples/count')
 def sample_count():
     try:
-        with closing(open_geo_db(SAMPLES_DB)) as db:
+        with closing(open_geo_db()) as db:
             return jsonify(unique_samples=db.execute("SELECT COUNT(*) FROM samples").fetchone()[0])
     except sqlite3.Error as error:
         app.logger.error('GEO sample count query failed: %s', error)
@@ -196,7 +195,8 @@ def geo_accession(value):
 def study_files(accession):
     accession = geo_accession(accession)
     try:
-        require_catalog_study(accession)
+        with closing(open_geo_db()) as db:
+            require_catalog_study(db, accession)
         files, relations = extract_files(geo_metadata(accession), accession)
     except sqlite3.Error as error:
         app.logger.error('GEO catalog query failed for %s: %s', accession, error)
