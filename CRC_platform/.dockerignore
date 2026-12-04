@@ -16,6 +16,7 @@
 !app/src/
 !app/src/**
 !scripts/api_scripts/fetch_geo_data.py
+!scripts/api_scripts/crc_cell_lines.csv
 !similarity_results/nodes.csv
 !similarity_results/edges.csv
 !similarity_results/run_info.json
