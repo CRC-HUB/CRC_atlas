@@ -38,3 +38,4 @@
 /scripts/depmap/
 /scripts/models/
 /scripts/modules/
+/scripts/api_scripts/fetch_geo_data.py

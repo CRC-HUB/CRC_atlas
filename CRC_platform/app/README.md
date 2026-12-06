@@ -25,7 +25,7 @@ at the `CRC_platform` root, run `python scripts/api_scripts/build_geo_dbs.py`
 to rebuild the combined database. Run
 `python scripts/api_scripts/build_geo_dbs.py --package` to refresh its snapshot.
 
-From `CRC_platform`, use the shared GEO script to search for studies, export
+From `CRC_platform`, use your local copy of the GEO script to search for studies, export
 sample metadata, review file links, or download files in bulk. Use `--help`
 after a command to see its options.
 

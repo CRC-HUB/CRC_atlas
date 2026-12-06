@@ -4,7 +4,7 @@ The [Atlas app](app/README.md#start) displays saved GEO studies and sample metad
 
 ## Update GEO metadata
 
-The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. Study and sample records can be retrieved from NCBI GEO with [`fetch_geo_data.py`](scripts/api_scripts/fetch_geo_data.py).
+The [study catalog](Geo_studies_metadata.csv) has one row per GSE. The [sample metadata](geo_sample_metadata.csv) has one row per GSM and records its GEO series memberships. The command-line examples below use a local copy of `scripts/api_scripts/fetch_geo_data.py`. For discovery in a separate checkout, see [SiftGeo](https://github.com/CRC-HUB/SiftGeo).
 
 The curated catalog contains 780 studies and 13,163 distinct GSMs. The catalog audit removed studies without a configured CRC phrase or with explicit non-colorectal cancer evidence. Species and experiment type mismatches from the audit remain in the catalog. It excludes GEO SuperSeries, studies whose `geo_experiment_type` contains `Genome binding` or `Methylation profiling`, and the 134 studies previously removed for being annotated only as `Mus musculus`. Each exported GSM has at least one membership in the retained catalog. The study catalog includes `seq_type`. The sample export includes `sample_class`, `cohort_group`, `biosample`, and `biological_material`. Eleven legacy extraction and provenance columns were archived locally.
 
