@@ -75,7 +75,7 @@ When changing a shared component, check desktop and phone layouts and keyboard f
 
 ## Cell Lines explorer
 
-From the `CRC_platform` directory, run `python scripts/depmap/build_cell_lines_db.py` to build `app/data/cell_lines.sqlite`. The builder reads the three curated CSVs for model metadata, log₂(TPM + 1) expression, and IC50 responses, plus `cohort_audit.json`, from `input_data/cell_line_inputs`. The JSON contains the catalog totals and candidate coverage fields used by the Cohort Selection page. The builder stores this data in SQLite and checks that the audited model IDs match the model data after excluding HCC-56 (`ACH-000467`). The current snapshot has 60 cell lines, 41,145 gene rows per line, and 16,899 drug-response records. The input folder also holds the RSEM expected-count CSV for Celligner.
+In a local checkout with the DepMap scripts, run `python scripts/depmap/build_cell_lines_db.py` from the `CRC_platform` directory to build `app/data/cell_lines.sqlite`. The builder reads the three curated CSVs for model metadata, log₂(TPM + 1) expression, and IC50 responses, plus `cohort_audit.json`, from `input_data/cell_line_inputs`. The JSON contains the catalog totals and candidate coverage fields used by the Cohort Selection page. The builder stores this data in SQLite and checks that the audited model IDs match the model data after excluding HCC-56 (`ACH-000467`). The current snapshot has 60 cell lines, 41,145 gene rows per line, and 16,899 drug-response records. The input folder also holds the RSEM expected-count CSV for Celligner.
 
 Use `--refresh-audit` to rerun the audit from the Broad, Sanger, and drug-screen sources in `local_rebuild_inputs/DepMap`.
 Run `python scripts/api_scripts/build_geo_dbs.py --package --include-cell-lines`

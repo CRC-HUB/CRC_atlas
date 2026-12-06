@@ -31,3 +31,10 @@
 !/local_rebuild_inputs/DepMap/sanger_crc_rnaseq/prism_comparison/README.md
 !/local_rebuild_inputs/DepMap/ccle_pharmacological/
 !/local_rebuild_inputs/DepMap/ccle_pharmacological/README.md
+
+# Offline research scripts kept in local checkouts.
+/scripts/ARCHS4/
+/scripts/count_data/
+/scripts/depmap/
+/scripts/models/
+/scripts/modules/
