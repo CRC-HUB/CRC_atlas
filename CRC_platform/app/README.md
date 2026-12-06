@@ -65,13 +65,13 @@ Two studies appear only under **Other or unclassified** in the **Assay category*
 | Navigation and headings | Keep workspace links visible in the top header and mark the active page. Use one `PageHeader` per explorer and section headings inside panels. Each workspace has its own URL for refreshes and browser history. | Study collection, similarity map, metadata overview, and cell lines |
 | Metrics and panels | Use `MetricCard` for a labeled count and context. Use the shared collection surface for panels. Use the chart palette alongside text labels, counts, and units. | Collection summary, overview charts, and cell-line provenance |
 | Forms and tables | Use the shared search, filter, button, and pagination styles. Keep wide tables inside labeled, keyboard-scrollable regions. Reuse `SampleTable` so the drawer and full profile format the same records consistently. | Study and cell-line tables, sample metadata, and map search |
-| Overlays and feedback | Use `Dialog` for focused tasks and `Status` for loading, empty, and error states. Keep labels on icon-only controls. Use visible focus and keep mobile map controls at least 44 px. | Study details, GEO file review, and data-driven panels |
+| Overlays and feedback | Use `Dialog` for focused tasks and `Status` for loading, empty, and error states. Keep labels on icon-only controls. Use visible focus and keep mobile map controls at least 44 px. | Study details and data-driven panels |
 
 Start new screens with those components and add feature-specific styles only for layouts that need them, such as the map or the cohort workflow. The landing image is a microscopy-inspired illustration. The graph and charts use the app’s data.
 
 Use strict TypeScript for data payloads and component props. Keep request state in the component or hook that owns it, cancel requests when inputs change, and derive filters and totals from the returned data. Explorer screens load on demand. `npm run typecheck` checks types during development, and `npm run build` checks types before bundling.
 
-When changing a shared component, check desktop and phone layouts and keyboard focus in the local app. Exercise search and pagination, open and close both dialogs, and check zoom in, zoom out, and reset on the map.
+When changing a shared component, check desktop and phone layouts and keyboard focus in the local app. Exercise search and pagination, open and close the study details drawer, and check zoom in, zoom out, and reset on the map.
 
 ## Cell Lines explorer
 
@@ -107,7 +107,3 @@ Select **Similarity map** to explore the saved graph in `../similarity_results`.
 After updating the GEO catalog, run `python scripts/api_scripts/study_similarity.py` from `CRC_platform` with scikit-learn installed. This rebuilds the saved graph for the map and the Similar studies sections. Refresh the app to load the updated graph.
 
 The map has species and experiment-type filters using the same normalized values as the study explorer. Click a selected node again, click the background, or use **Clear** to remove its selection. Open a study, then choose **Visualize sample metadata** for charts and a table from the saved records, and links to connected studies. The charts are descriptive summaries and report missing values.
-
-## GEO supplementary files
-
-Select one or more studies in the collection and choose **Review GEO files**. The app discovers available GEO series matrices, as well as series- and sample-level supplementary links, labels filenames that may contain counts, and provides individual download links. Downloads go directly from GEO to the browser. Count labels are filename heuristics, not a guarantee of raw counts; inspect the file contents before analysis. Raw sequencing reads are usually linked through SRA. Lookup failures can be retried by closing and reopening the review.

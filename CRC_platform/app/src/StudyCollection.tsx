@@ -1,4 +1,4 @@
-import {lazy, Suspense, useMemo, useRef, useState} from 'react';
+import {useMemo, useRef, useState} from 'react';
 import {Activity, ArrowUpRight, ChartNoAxesColumn, ChevronLeft, ChevronRight, Combine, Database, Dna,
   FileText, FlaskConical, Grid2X2, Layers, Scan, Search, X} from 'lucide-react';
 import LandingHero from './LandingHero';
@@ -11,7 +11,6 @@ import type {Study} from './types';
 import {MetricCard, Status} from './ui';
 import './StudyCollection.css';
 
-const FileReview = lazy(() => import('./FileReview'));
 const pageSize = 10;
 const shortcutIcons = {
   '': Layers,
@@ -36,8 +35,6 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
   const [filters, setFilters] = useState(discoveryDefaults);
   const [sampleTypes, setSampleTypes] = useState<string[]>([]);
   const [page, setPage] = useState(1);
-  const [chosen, setChosen] = useState<string[]>([]);
-  const [review, setReview] = useState<string[] | null>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const rows = useMemo(() => distinctStudies(studies).map(study => {
     const title = titleForStudy(study);
@@ -99,10 +96,6 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
     input.focus({preventScroll: true});
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     input.scrollIntoView({behavior: reduce ? 'instant' : 'smooth', block: 'center'});
-  }
-
-  function select(gse: string, checked: boolean) {
-    setChosen(current => checked ? [...current, gse] : current.filter(id => id !== gse));
   }
 
   return <>
@@ -213,11 +206,6 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
           }}>Clear filters</button>}
         </div>
       </div>
-      <div className="file-toolbar">
-        <span aria-live="polite">{chosen.length} selected</span>
-        <button type="button" disabled={!chosen.length} onClick={() => setReview([...chosen])}>Review GEO files</button>
-        {chosen.length > 0 && <button type="button" onClick={() => setChosen([])}>Clear selection</button>}
-      </div>
       {loading ? <Status kind="loading" title="Loading study collection"/>
         : error ? <Status kind="error" title="Unable to load study collection">{error}</Status>
         : rangeError ? <Status kind="error" title={rangeError} id="sample-range-error"/>
@@ -225,11 +213,9 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
         : <>
           <div className="table-wrap" role="region" aria-label="Study results" tabIndex={0}>
             <table className="study-table">
-              <thead><tr><th scope="col"><span className="sr-only">Select</span></th><th scope="col">Study</th>
+              <thead><tr><th scope="col">Study</th>
                 <th scope="col">Sample types</th><th scope="col">Assay</th><th scope="col">Samples</th></tr></thead>
               <tbody>{filtered.slice(start, start + pageSize).map(row => <tr key={row.study.gse}>
-                <td><input type="checkbox" aria-label={`Select ${row.study.gse}`} checked={chosen.includes(row.study.gse)}
-                  onChange={event => select(row.study.gse, event.target.checked)}/></td>
                 <td><a className="study-cell" href={studyHref(row.study.gse)}
                   onClick={event => followLocalLink(event, () => onOpenStudy(row.study))}>
                   <span className="study-icon"><FileText size={17} aria-hidden="true"/></span>
@@ -254,8 +240,5 @@ export default function StudyCollection({studies, uniqueSampleCount, loading, er
           </div>
         </>}
     </section>
-    {review && <Suspense fallback={<Status kind="loading" title="Opening GEO file review"/>}>
-      <FileReview accessions={review} onClose={() => setReview(null)}/>
-    </Suspense>}
   </>;
 }

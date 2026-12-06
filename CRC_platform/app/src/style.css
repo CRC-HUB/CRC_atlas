@@ -120,19 +120,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 .sample-bound { flex: 0 1 100px; }
 .sample-bound span { white-space: nowrap; }
 .sample-bound:has([aria-invalid=true]) { border-color: var(--danger); }
-.visualize-button, .open-study, .clear, .refresh, .back-link, .close, .pagination button, .file-toolbar button, .map-clear-selection {
+.visualize-button, .open-study, .clear, .refresh, .back-link, .close, .pagination button, .map-clear-selection {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 36px; padding: 6px 11px; border: 1px solid var(--line); border-radius: var(--small-radius);
   background: var(--surface); font-weight: 650; font-size: 13px; color: var(--text);
 }
-.visualize-button, .open-study, .file-toolbar button:first-of-type { background: var(--accent); border-color: var(--accent); color: white; }
+.visualize-button, .open-study { background: var(--accent); border-color: var(--accent); color: white; }
 .visualize-button { text-decoration: none; }
-.visualize-button:hover, .open-study:hover:not(:disabled), .file-toolbar button:first-of-type:hover:not(:disabled) { background: #084f48; }
+.visualize-button:hover, .open-study:hover:not(:disabled) { background: #084f48; }
 .clear:hover, .refresh:hover, .back-link:hover, .close:hover, .pagination button:hover:not(:disabled), .map-clear-selection:hover { background: var(--surface-alt); }
 .close { flex: none; width: 38px; padding: 0; }
-.file-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 9px var(--panel-padding); border-top: 1px solid var(--line); background: var(--surface-alt); }
-.file-toolbar span { color: var(--muted); margin-right: auto; font-size: 12px; }
-.file-toolbar button { min-height: 32px; }
 
 /* Tables and information states */
 .table-wrap, .sample-table-wrap { overflow: auto; max-width: 100%; }
@@ -142,7 +139,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 .study-table th, .study-table td, .sample-table th, .sample-table td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); }
 .study-table th, .sample-table th { color: var(--muted); background: var(--surface-alt); font-size: 11px; letter-spacing: .045em; font-weight: 670; text-transform: uppercase; }
 .study-table th { border-top: 1px solid var(--line); }
-.study-table td:first-child, .study-table th:first-child { padding-left: var(--panel-padding); width: 52px; }
+.study-table td:first-child, .study-table th:first-child { padding-left: var(--panel-padding); }
 .study-table tr:hover td, .sample-table tr:hover td { background: #f8fafc; }
 .study-table td { font-size: 13px; }
 .sample-table th { position: sticky; z-index: 1; top: 0; white-space: nowrap; }
@@ -201,7 +198,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 .map-legend i, .overview-legend i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 50%; }
 .map-caveat { padding: 0 var(--panel-padding) 14px; color: var(--muted); font-size: 12px; }
 
-/* Drawers, sample profiles, and file review */
+/* Drawers and sample profiles */
 .drawer { position: fixed; inset: 0 0 0 auto; padding: var(--panel-padding); margin: 0; border: 0; border-left: 1px solid var(--line); max-width: 100%; width: min(710px, 100%); height: 100dvh; max-height: 100dvh; overflow-y: auto; background: var(--surface); color: var(--text); }
 .drawer::backdrop { background: #111a31a5; }
 body:has(.drawer[open]) { overflow: hidden; }
@@ -210,8 +207,8 @@ body:has(.drawer[open]) { overflow: hidden; }
 .detail-meta, .profile-metrics { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 13px 14px; margin: 15px 0; border-radius: var(--small-radius); background: var(--surface-alt); }
 .detail-meta dt, .profile-metrics span { color: var(--muted); font-size: 12px; }
 .detail-meta dd, .profile-metrics b { display: block; margin: 3px 0 0; font-weight: 650; }
-.detail-block, .drawer-related, .detail-section, .file-study { padding-block: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
-.detail-block p, .drawer-related p, .file-study p, .file-study summary { color: var(--muted); margin: 5px 0 9px; }
+.detail-block, .drawer-related, .detail-section { padding-block: 14px; border-top: 1px solid var(--line); margin-top: 14px; }
+.detail-block p, .drawer-related p { color: var(--muted); margin: 5px 0 9px; }
 .detail-block b { margin-right: 6px; color: var(--text); }
 .study-assay-details code { overflow-wrap: anywhere; white-space: pre-wrap; }
 .study-assay-details p { margin: 5px 0 9px; }
@@ -262,11 +259,6 @@ body:has(.drawer[open]) { overflow: hidden; }
 :is(.study-drawer, .study-page) .sample-table td {
   min-width: 9em; max-width: 24em; color: var(--text); vertical-align: top;
 }
-.file-list { list-style: none; margin: 10px 0; padding: 0; }
-.file-list li { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-.file-list small { display: block; color: var(--muted); }
-.file-list a { display: inline-flex; gap: 6px; align-items: center; font-weight: 650; }
-.file-list li > span { color: var(--muted); }
 .study-page {
   --panel-padding: clamp(16px, 1.5vw, 48px);
   padding: clamp(16px, 2vw, 64px);

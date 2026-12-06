@@ -29,7 +29,6 @@
 .study-catalog h2 { font-size: clamp(21px, 1.65cqw, 56px); }
 .study-catalog .filters,
 .study-catalog .select select,
-.study-catalog .file-toolbar button,
 .study-catalog .clear,
 .study-catalog .study-table td,
 .study-catalog .pagination {
@@ -37,7 +36,6 @@
 }
 .study-catalog .result-count,
 .study-catalog .select span,
-.study-catalog .file-toolbar span,
 .study-catalog .study-table th,
 .study-catalog .badge,
 .study-catalog .accession,
@@ -128,14 +126,10 @@
   border: 1px solid #bbdcd2; border-radius: 20px; background: var(--accent-soft); color: var(--accent); }
 .selected-specimens button:hover { border-color: var(--accent); }
 .study-context { display: block; margin-top: 4px; font-weight: 400; }
-.study-catalog .study-table td:nth-child(2) { width: 46%; }
-.study-catalog .study-table td:nth-child(3) { width: 21%; }
+.study-catalog .study-table td:first-child { width: 46%; }
+.study-catalog .study-table td:nth-child(2) { width: 21%; }
 .study-catalog .study-table th,
 .study-catalog .study-table td { padding-block: .8em; }
-.study-catalog .study-table input[type="checkbox"] {
-  width: clamp(16px, .86cqw, 28px);
-  height: clamp(16px, .86cqw, 28px);
-}
 .study-catalog .study-icon {
   width: clamp(34px, 1.95cqw, 62px);
   height: clamp(34px, 1.95cqw, 62px);

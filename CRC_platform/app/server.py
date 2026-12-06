@@ -6,16 +6,12 @@ import re
 import sqlite3
 import sys
 from pathlib import Path
-from urllib.error import URLError
 from flask import Flask, abort, jsonify, request, send_from_directory
 
 from assay_classification import ASSAY_MAPPING_VERSION, study_assays
 from cell_lines import cell_line_response, snapshot_ready
 
 ROOT = Path(__file__).resolve().parent
-GEO_HELPERS = ROOT.parent / 'scripts' / 'api_scripts'
-sys.path.insert(0, str(GEO_HELPERS))
-from fetch_geo_data import geo_metadata, extract_files, series_matrices
 GEO_DB = ROOT / 'data' / 'geo_studies_and_samples.sqlite'
 GRAPH_PATH = ROOT.parent / 'similarity_results'
 DIST = ROOT / 'dist'
@@ -189,26 +185,6 @@ def geo_accession(value):
     if not re.fullmatch(r'GSE\d+', value, re.I):
         abort(404)
     return value.upper()
-
-
-@app.get('/api/studies/<accession>/files')
-def study_files(accession):
-    accession = geo_accession(accession)
-    try:
-        with closing(open_geo_db()) as db:
-            require_catalog_study(db, accession)
-        files, relations = extract_files(geo_metadata(accession), accession)
-    except sqlite3.Error as error:
-        app.logger.error('GEO catalog query failed for %s: %s', accession, error)
-        return jsonify(error='The GEO study catalog could not be read.'), 503
-    except (URLError, TimeoutError, ValueError, OSError) as error:
-        return jsonify(error=f'Could not load GEO supplementary files: {error}'), 502
-    try:
-        matrices, matrix_error = series_matrices(accession), ''
-    except (URLError, TimeoutError, ValueError, OSError) as error:
-        matrices, matrix_error = [], f'Could not check GEO series matrices: {error}'
-    return jsonify(accession=accession, files=files, matrices=matrices,
-                   matrix_error=matrix_error, relations=relations)
 
 
 @app.get('/api/studies/<accession>/samples')

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import server
-from build_geo_dbs import CATALOG_FIELDS, GEO_DB, SAMPLE_FIELDS, build_from_csv
+from scripts.api_scripts.build_geo_dbs import CATALOG_FIELDS, GEO_DB, SAMPLE_FIELDS, build_from_csv
 
 
 class GeoDatabaseTests(unittest.TestCase):
