@@ -10,7 +10,7 @@
 
 # CRC Study Atlas
 
-The CRC Study Atlas brings together colorectal cancer studies and sample metadata from the [NCBI Gene Expression Omnibus](https://www.ncbi.nlm.nih.gov/geo/).
+The CRC Study Atlas provides a collection of standardized study and sample metadata for colorectal cancer studies from the [NCBI Gene Expression Omnibus](https://www.ncbi.nlm.nih.gov/geo/). The collection is curated with the large language model (LLM) workflow implemented in [SiftGeo](https://github.com/CRC-HUB/siftgeo).
 
 **[Open the Atlas](https://crc-study-atlas.onrender.com/)**
 
