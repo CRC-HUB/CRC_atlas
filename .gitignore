@@ -1,4 +1,9 @@
 # Local app artifacts, GEO exports, and analysis data.
+# Private API credentials. Only the empty template may be committed.
+.env
+.env.*
+!.env.example
+
 /app/node_modules/
 /app/dist/
 /geo_sample_metadata_by_gse.csv
