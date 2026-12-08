@@ -1,6 +1,6 @@
 import {ArrowUpRight, ExternalLink, RefreshCw, X} from 'lucide-react';
 import {followLocalLink, studyHref} from './navigation';
-import {catalogFlag, catalogLabel, catalogLabels, speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
+import {browseSampleTypes, catalogFlag, catalogLabel, speciesForStudy, strategiesForStudy, titleForStudy} from './normalize';
 import {SampleTable} from './SampleTable';
 import StudyAssayDetails from './StudyAssayDetails';
 import {Dialog, Status} from './ui';
@@ -35,7 +35,7 @@ export default function StudyDrawer({study, samples, loading, error, tableSearch
         <div><dt>Reported samples</dt><dd>{study.sample_count || 'Not reported'}</dd></div></dl>
       <div className="detail-block"><p><b>Experiment type</b> {strategiesForStudy(study).join(', ') || 'Not reported'}</p>
         <StudyAssayDetails study={study}/>
-        <p><b>Sample types</b> {catalogLabels(study.sample_types).map(catalogLabel).join(', ') || 'Not reported'}</p>
+        <p><b>Sample types</b> {browseSampleTypes(study).map(catalogLabel).join(', ') || 'Not reported'}</p>
         <p><b>Treatment</b> {catalogFlag(study.contain_treatment)}</p>
         <p><b>Cell lines</b> {catalogFlag(study.contain_cell_lines)}</p>
         <p><b>Release status</b> {study.geo_release_status || 'Not reported'}</p>

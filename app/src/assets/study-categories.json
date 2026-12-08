@@ -1,0 +1,32 @@
+[
+  {
+    "id": "genes",
+    "name": "Molecular Genetics",
+    "description": "Gene regulation, molecular subtypes and DNA repair."
+  },
+  {
+    "id": "cells",
+    "name": "Cell Biology",
+    "description": "Cell states, stress, invasion and interactions between cells."
+  },
+  {
+    "id": "treatment",
+    "name": "Treatments",
+    "description": "Therapies, drug sensitivity, resistance and treatment response."
+  },
+  {
+    "id": "clinical",
+    "name": "Clinical Features",
+    "description": "Patient cohorts, tumor characteristics and disease progression."
+  },
+  {
+    "id": "environment",
+    "name": "Environmental Exposures",
+    "description": "Diet, microbes, oxygen availability and physical exposures."
+  },
+  {
+    "id": "models",
+    "name": "Experimental Models",
+    "description": "Cell cultures, implanted models and comparisons across experimental systems."
+  }
+]

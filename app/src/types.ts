@@ -22,6 +22,7 @@ export interface Study {
   seq_type?: string | null;
   assays?: StudyAssay[];
   assay_mapping_version?: string;
+  study_category?: string | null;
   sample_types?: string;
   contain_treatment?: string | boolean;
   contain_cell_lines?: string | boolean;

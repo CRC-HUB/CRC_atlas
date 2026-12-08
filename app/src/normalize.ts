@@ -4,6 +4,29 @@ export function catalogLabels(value?: string | null) {
   return [...new Set((value || '').split(';').map(item => item.trim()).filter(Boolean))];
 }
 
+export const browseSampleGroups = [
+  {id: 'cell_line', name: 'Cell lines', description: 'Established cell lines grown in culture.'},
+  {id: 'biospecimen', name: 'Biospecimens', description: 'Tissue, blood and cells isolated from human or animal specimens.'},
+  {id: 'organoid', name: 'Organoids', description: 'Three-dimensional cultures that model tissue structure and function.'},
+  {id: 'xenograft', name: 'Xenografts', description: 'Tumor or cell grafts grown in another species.'},
+  {id: 'spheroid', name: 'Spheroids', description: 'Three-dimensional aggregates of cultured cells.'},
+  {id: 'immune_cells', name: 'Immune cells', description: 'Profiled immune populations, such as T cells or macrophages.'},
+] as const;
+
+export type BrowseSampleType = typeof browseSampleGroups[number]['id'];
+const biospecimenTypes = new Set(['biospecimen', 'biopsy', 'intestinal_tissue', 'skeletal_muscle',
+  'normal_tissue', 'stromal', 'epithelial', 'endothelial_cells']);
+// The intestinal and stromal labels in these records refer to cultured cell lines.
+const culturedCellLabels = new Map([['GSE154057', 'intestinal_tissue'], ['GSE198382', 'stromal']]);
+
+export function browseSampleTypes(study: Study): BrowseSampleType[] {
+  const culturedLabel = culturedCellLabels.get(study.gse.trim().toUpperCase());
+  const types = catalogLabels(study.sample_types)
+    .filter(type => type !== culturedLabel)
+    .map(type => biospecimenTypes.has(type) ? 'biospecimen' : type);
+  return browseSampleGroups.filter(group => types.includes(group.id)).map(group => group.id);
+}
+
 const displayNames: Record<string, string> = {
   cell_line: 'Cell line', healthy_normal: 'Healthy normal', adjacent_normal: 'Adjacent normal',
   metastasis_unspecified: 'Metastasis (site unspecified)',

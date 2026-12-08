@@ -1,60 +1,72 @@
 .atlas-hero {
-  position: relative;
   isolation: isolate;
+  position: relative;
   overflow: hidden;
-  container-type: inline-size;
   display: grid;
   align-items: center;
-  min-height: 320px;
+  min-height: clamp(255px, 22vw, 320px);
+  color: #fff;
   border-radius: var(--radius);
-  border: 1px solid #202b49;
-  background: #0a1328 url("./atlas-microscopy.webp") right center / cover no-repeat;
-  color: white;
-  box-shadow: 0 5px 16px #15244124;
+  background: #101d33 url("./atlas-microscopy.webp") 78% 48% / cover no-repeat;
 }
-
 .atlas-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
   content: "";
-  background: linear-gradient(90deg, #0a1328 0%, #0a1328ec 29%, #0a132878 58%, transparent 88%);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(95deg, #0d182e 8%, #0d182eea 33%, #101e3440 72%, transparent);
 }
+.atlas-hero-copy { padding: clamp(26px, 3.3vw, 52px); }
+.atlas-hero .eyebrow { margin: 0 0 12px; color: #a2e5d7; letter-spacing: .09em; }
+.atlas-hero h1 { font-size: clamp(38px, 4.55vw, 68px); font-weight: 740; line-height: .99; letter-spacing: -.055em; }
+.atlas-hero-stats { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 0; }
+.atlas-hero-stats div { display: flex; flex-direction: column-reverse; }
+.atlas-hero-stats div + div { border-inline-start: 1px solid #d3e5f243; padding-inline-start: 24px; }
+.atlas-hero-stats dt { color: #c1cfe0; font-size: 12px; }
+.atlas-hero-stats dd { margin: 0; color: #fff; font: 630 21px/1.2 var(--display); font-variant-numeric: tabular-nums; }
 
-.atlas-hero-copy { width: min(100%, 63cqw); padding: clamp(24px, 4.2cqw, 145px); }
-.atlas-hero .eyebrow {
-  margin: 0 0 .85em;
-  color: #98e1d2;
-  font-size: clamp(11px, .83cqw, 26px);
+.atlas-topics { margin: clamp(24px, 3vw, 44px) 0; }
+.atlas-topics-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.atlas-topics h2 { font-size: clamp(25px, 2.3vw, 36px); letter-spacing: -.05em; }
+.atlas-all, .category-clear {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--line); border-radius: 30px; color: var(--text); background: var(--surface);
+  padding: 8px 14px; font: 600 13px/1.3 var(--body); cursor: pointer;
 }
-.atlas-hero h1 { font-size: clamp(36px, 5.6cqw, 165px); font-weight: 740; line-height: 1.01; letter-spacing: -.06em; }
-.atlas-hero-description {
-  max-width: 43ch;
-  margin: .95em 0 1.3em;
-  color: #dce6f5;
-  font-size: clamp(15px, 1.25cqw, 36px);
+.atlas-all:hover, .category-clear:hover { border-color: var(--accent); color: var(--accent); }
+.atlas-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.3vw, 20px); }
+.atlas-category {
+  --topic-ink: #215c50; --topic-wash: #eff7f3; --topic-line: #c4dbd3; --topic-icon: #d8eee5;
+  display: flex; flex-direction: column; align-items: flex-start; position: relative;
+  width: 100%; min-height: clamp(195px, 14vw, 230px); padding: clamp(18px, 1.7vw, 28px);
+  border: 1px solid var(--topic-line); border-radius: var(--radius);
+  background: var(--topic-wash); color: var(--text); text-align: start;
+  font: inherit; cursor: pointer; transition: border-color .16s, box-shadow .16s, transform .16s;
 }
-.atlas-hero-search {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .6em;
-  min-height: clamp(44px, 2.6cqw, 88px);
-  padding: .45em .9em;
-  border: 1px solid #a9eedf;
-  border-radius: var(--small-radius);
-  background: #a1e9d9;
-  color: #112f32;
-  font-size: clamp(14px, .9cqw, 30px);
-  font-weight: 700;
+.atlas-category[data-sample-type=biospecimen] { --topic-ink: #594780; --topic-wash: #f4f1f8; --topic-line: #dcd4e8; --topic-icon: #e6dff1; }
+.atlas-category[data-sample-type=organoid] { --topic-ink: #8a4738; --topic-wash: #faf1ed; --topic-line: #e6d4ca; --topic-icon: #f2ded2; }
+.atlas-category[data-sample-type=xenograft] { --topic-ink: #355b7b; --topic-wash: #eef4f8; --topic-line: #cbdce6; --topic-icon: #d9e7f2; }
+.atlas-category[data-sample-type=spheroid] { --topic-ink: #506830; --topic-wash: #f2f5e9; --topic-line: #d6dfc4; --topic-icon: #e1e9cb; }
+.atlas-category[data-sample-type=immune_cells] { --topic-ink: #775626; --topic-wash: #faf5ea; --topic-line: #e5d9c3; --topic-icon: #efe4cb; }
+.atlas-category:hover, .atlas-category[aria-pressed=true] { border-color: var(--topic-ink); box-shadow: inset 0 0 0 1px var(--topic-ink); }
+.atlas-category:hover { transform: translateY(-2px); }
+.atlas-category:focus-visible, .atlas-all:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.atlas-category-top { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 18px; }
+.atlas-category-icon { display: grid; place-items: center; width: 42px; height: 42px; color: var(--topic-ink); background: var(--topic-icon); border-radius: 12px; }
+.atlas-category-arrow { color: var(--topic-ink); }
+.atlas-category strong { color: var(--text); font: 690 clamp(21px, 1.7vw, 28px)/1.1 var(--display); letter-spacing: -.04em; }
+.atlas-category-description { margin: 7px 0 16px; color: #455363; line-height: 1.45; max-width: 47ch; }
+.atlas-category-count { margin-top: auto; color: var(--topic-ink); font: 500 12px/1.2 var(--mono); }
+@media (max-width: 930px) { .atlas-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) {
+  .atlas-hero { min-height: 236px; background-position: 66% center; }
+  .atlas-hero::before { background: linear-gradient(90deg, #0d182efa, #0d182ec5 65%, #0d182e4d); }
+  .atlas-hero-stats { gap: 8px 12px; }
+  .atlas-hero-stats div + div { padding-inline-start: 12px; }
+  .atlas-hero-stats dt { font-size: 11px; }
+  .atlas-category-grid { grid-template-columns: minmax(0, 1fr); }
+  .atlas-category { min-height: 0; padding: 19px 22px; }
+  .atlas-category-top { margin-bottom: 13px; }
+  .atlas-category-description { margin-bottom: 12px; }
 }
-.atlas-hero-search:hover { background: #c5faf0; }
-.atlas-hero-search:focus-visible { outline-color: #fff; }
-
-@media (max-width: 760px) {
-  .atlas-hero { min-height: 295px; background-position: 69% center; }
-  .atlas-hero::before { background: linear-gradient(90deg, #0a1328f5, #0a132890 73%, #0a132842); }
-  .atlas-hero-copy { width: 100%; }
-  .atlas-hero h1 { font-size: clamp(33px, 7.7vw, 52px); }
-  .hero-break { display: none; }
-}
+@media (prefers-reduced-motion: reduce) { .atlas-category { transition: none; } .atlas-category:hover { transform: none; } }

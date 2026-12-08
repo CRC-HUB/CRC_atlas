@@ -1,7 +1,15 @@
+import categoryCatalog from './assets/study-categories.json' with {type: 'json'};
 import type {AssayIdentity, Study, StudyAssay} from './types';
 
+export const studyCategories = categoryCatalog;
+
+export function categoriesForStudy(study: Study): string[] {
+  const names = new Set((study.study_category ?? '').split(';').map(name => name.trim()));
+  return studyCategories.filter(category => names.has(category.name)).map(category => category.id);
+}
+
 export const discoveryDefaults = {
-  search: '', assayCategory: '', specificAssay: '', treatment: '', cellLines: '',
+  search: '', studyCategory: '', assayCategory: '', specificAssay: '', treatment: '', cellLines: '',
   species: '', strategy: '', minimum: '', maximum: '',
 };
 export type DiscoveryFilters = typeof discoveryDefaults;
@@ -14,6 +22,7 @@ export interface DiscoveryRow {
   assayMemberships: AssayIdentity[];
   assayNames: string[];
   specimens: string[];
+  categoryIds: string[];
   treatment: string;
   cellLines: string;
   keywords: string;
@@ -35,7 +44,7 @@ const specializedRNACategories = new Set([
 ]);
 
 export const assayShortcuts = [
-  {value: '', label: 'All studies'},
+  {value: '', label: 'All assays'},
   {value: 'Bulk gene expression', label: 'Bulk gene expression'},
   {value: 'Single-cell transcriptomics', label: 'Single-cell transcriptomics'},
   {value: 'Spatial transcriptomics', label: 'Spatial transcriptomics'},
@@ -143,6 +152,7 @@ export function filterStudies(rows: readonly DiscoveryRow[], filters: DiscoveryF
   const matchingNonAssay = rows.filter(row => {
     const reported = (row.study.sample_count ?? '').trim();
     return (!hasBounds || (/^\d+$/.test(reported) && Number(reported) >= min && Number(reported) <= max))
+      && (!filters.studyCategory || row.categoryIds.includes(filters.studyCategory))
       && query.every(term => row.keywords.includes(term))
       && sampleTypes.every(type => row.specimens.includes(type))
       && (!filters.treatment || row.treatment === filters.treatment)
