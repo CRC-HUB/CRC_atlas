@@ -1,140 +1,108 @@
 ﻿gse,title,sample_count,geo_design_status,has_overall_design,group
-GSE352606,Transcriptomic profiling of Gem-miR-15a treatment in parental and drug resistant HCT116 colorectal cancer cells,4,ok,True,group_004
-GSE351755,Proteasomes in extracellular vesicles mediate most transcriptional effects in recipient colorectal cancer cells,28,ok,True,isolated
+GSE352606,Transcriptomic profiling of Gem-miR-15a treatment in parental and drug resistant HCT116 colorectal cancer cells,4,ok,True,group_002
 GSE347316,Paired Transcriptomic Profiling Identifies Shared Liver Metas-tasis-Associated Molecular Features in Colorectal Cancer,12,ok,True,isolated
 GSE350441,Bulk RNA sequencing of HCT116 cells with OSM overexpression and empty-vector controls,6,ok,True,isolated
 GSE351220,Targeting BMI1 enhances cell adhesion to inhibit colorectal cancer progression and improve the efficacy of cetuximab,6,ok,True,isolated
 GSE349165,Targeting Ion Channel Dysregulation in Colorectal Cancer: Identification of Clofilium as a Potent Inhibitor of Tumor Growth and Metastatic Potential,6,ok,True,isolated
 GSE349730,Patient‑derived colorectal cancer models reveal LTBP2‑linked collagen I niches that drive cell plasticity and an inflammatory chemo‑response,48,ok,True,isolated
 GSE349327,Metastasis-Related Transcriptional Profile in Colorectal Cancer,4,ok,True,isolated
-GSE342684,RNF43 p.G659fs Leads to Natural Killer Cell Dysfunction in MSI-high Colorectal Cancer Through PI3K/AKT/mTOR Signaling and HLA-E Upregulation,19,ok,True,group_010
-GSE347528,Transcriptomic comparison of colorectal cancer biopsies and human iPSC-derived intestinal organoids,20,ok,True,isolated
 GSE346887,Transcriptome profiling of PAXX knockdown in HCT116 colorectal cancer cells,6,ok,True,isolated
-GSE343714,Patient-derived Colorectal Cancer Organoids Enable Functional Prioritization of Molecular Tumor Board-Recommended Therapies,24,ok,True,isolated
 GSE315876,The GSEC-encoded polypeptide GESP drives colorectal cancer tumorigenesis via NPM1-c-Myc–mediated repression of NDRG1,6,ok,True,isolated
 GSE342462,Integrated transcriptomic and bioelectrical profiling of stem-like cellular states in a colorectal cancer using SdFFF and UHF-DEP,12,ok,True,isolated
 GSE312474,MODULATION OF VIRUS–TUMOR-STROMAL INTERACTIONS BY MINNELIDE ENHANCES SYSTEMIC DUAL TARGETED MEASLES VIROTHERAPY IN BRAF-MUTANT COLORECTAL CANCER,14,ok,True,isolated
 GSE341447,Effect of levofloxacin on apoptosis pathways in SW48 colorectal cancer cells,6,ok,True,isolated
 GSE332607,SETD8-mediated mono-methylation of YAP at K76 promotes K48-linked polyubiquitination and degradation to suppress colorectal cancer​​,6,ok,True,isolated
-GSE335441,HCFC2 knockdown in human colorectal cancer cell lines,18,ok,True,isolated
-GSE333925,Gene expression profile of 31 RAS/RAF-wild-type colorectal cancer (CRC) stem-cell (SC)  spheroids and 7 FGFR-inhibitor resistant CSC-SC spheroids,38,ok,True,group_023
-GSE314768,Transcriptomic profiling of oxaliplatin-resistant colorectal cancer cells,6,ok,True,group_004
+GSE333925,Gene expression profile of 31 RAS/RAF-wild-type colorectal cancer (CRC) stem-cell (SC)  spheroids and 7 FGFR-inhibitor resistant CSC-SC spheroids,38,ok,True,group_020
+GSE314768,Transcriptomic profiling of oxaliplatin-resistant colorectal cancer cells,6,ok,True,group_002
 GSE297912,Development of an AI Model to Predict Tumor Immune Responsiveness in Colorectal Cancer Using Organoid–Immune Co-Culture platforms,10,ok,True,isolated
 GSE330032,Subtype-specific heterogeneity of anti-epidermal growth factor receptor antibody sensitivity in KRAS-mutant colorectal cancer revealed by patient-derived organoids,6,ok,True,isolated
 GSE272805,tsRNAs sequencing of FFPE tissues reveals i-tRF-Gly-GCC as a biomarker for colorectal cancer,24,ok,True,isolated
 GSE280266,Reprogramming of Cellular Plasticity via ETS and MYC Core-regulatory circuits During Response to MAPK Inhibition in BRAF-mutant colorectal cancer.,48,ok,True,isolated
-GSE303444,Transcriptional and immune repertoire profiling of mismatch repair-deficient colorectal cancer,30,ok,True,group_021
+GSE303444,Transcriptional and immune repertoire profiling of mismatch repair-deficient colorectal cancer,30,ok,True,group_018
 GSE328387,LSD1 Attenuates Ferroptosis Sensitivity in Colorectal Cancer Cells via a Demethylase-Independent Manner: An Innovative Antitumor Strategy via Targeted Degradation of LSD1,6,ok,True,isolated
 GSE312175,HyperTRIBE uncovers MEX3A RNA-binding activity in colorectal cancer (CRC) cells,6,ok,True,isolated
-GSE267911,KAT2B-Mediated Epigenetic Suppression of RAD51C Enhances Olaparib Sensitivity in Colorectal Cancer,6,ok,True,group_083
+GSE267911,KAT2B-Mediated Epigenetic Suppression of RAD51C Enhances Olaparib Sensitivity in Colorectal Cancer,6,ok,True,group_055
 GSE292184,FOXM1 drives metabolic adaptations in colorectal cancer brain metastases and represents a potential therapeutic target,17,ok,True,isolated
 GSE310401,Reactivation of the silenced BASP1 gene suppresses oncogenic WNT signaling in human colorectal cancer cells,9,ok,True,isolated
-GSE313460,Effects of phytogalactolipids on drug-resistant colorectal cancer,9,ok,True,group_004
+GSE313460,Effects of phytogalactolipids on drug-resistant colorectal cancer,9,ok,True,group_002
 GSE312326,DKC1 promotes colorectal cancer progression and therapy resistance by dysregulating sphingolipid biosynthesis,6,ok,True,isolated
-GSE311274,Dynamin 1 promotes colorectal cancer progression by activating the PI3K/Akt signaling pathway,6,ok,True,group_071
+GSE311274,Dynamin 1 promotes colorectal cancer progression by activating the PI3K/Akt signaling pathway,6,ok,True,group_007
 GSE307937,PKM2 lactylation promotes colorectal cancer vasculogenic mimicry and resistance to bevacizumab treatment by facilitating FOSL1 super-enhancer formation [RNA-Seq],6,ok,True,isolated
-GSE309233,PI3K and MAPK signaling nodes as divergent drivers of phenotypic plasticity in cancer-associated fibroblasts in colorectal cancer,12,ok,True,group_025
-GSE290045,Colorectal cancer-derived osteopontin rewires macrophages into a pro-metastatic M2 state via the PI3K/AKT/CSF1-CSF1R axis,6,ok,True,isolated
-GSE298852,NSMF Mitigates Excessive Replication Stress to Facilitate Colorectal Cancer Progression,26,ok,True,isolated
+GSE309233,PI3K and MAPK signaling nodes as divergent drivers of phenotypic plasticity in cancer-associated fibroblasts in colorectal cancer,12,ok,True,group_022
 GSE214255,Functional Dynamic Modulation of Colorectal Cancer Initiation and Metastatic Capacity by a Novel MiR-7974 Regulatory Axis,4,ok,True,isolated
 GSE315569,Aptamer-modified 5-fluorouracil encapsulated metal-organic framework nanodrugs for enhanced therapy of colorectal cancer via peroxidative induced cell death,8,ok,True,isolated
 GSE309341,KRAS-ERK Signaling Drives Metastasis in Colorectal Cancer via Phosphorylation Dependent Activation of the ZBTB20-TGFBR2 Axis,6,ok,True,isolated
-GSE303377,Colorectal Cancer cohort from the Geneva Cancer Registry,384,ok,True,group_029
+GSE303377,Colorectal Cancer cohort from the Geneva Cancer Registry,384,ok,True,group_025
 GSE290622,Opposing functions of distinct regulatory T cell subsets in colorectal cancer,102,ok,True,group_001
 GSE281112,Genome-wide profiling by Next Generation Sequencing reveals protective effects of dietary EPA+DHA on chemotherapy-induced muscle toxicity in a clinically relevant model of colorectal cancer,20,ok,True,isolated
-GSE308020,Integrative multi-omics deciphers the potential mechanism and microbial biomarkers for lymph node metastasis in colorectal cancer,66,ok,True,group_021
+GSE308020,Integrative multi-omics deciphers the potential mechanism and microbial biomarkers for lymph node metastasis in colorectal cancer,66,ok,True,group_018
 GSE299648,4-Acetylantrocamol LT3 Suppresses Colorectal Cancer Growth and Metastasis via PI3K/AKT and MAPK Pathway Modulation,5,ok,True,isolated
-GSE274325,IKKa modulates colorectal cancer metastasis by preventing tight junction stabilization and collective cell migration [RNA-seq Tumoroid],4,ok,True,group_085
-GSE274326,IKKa modulates colorectal cancer metastasis by preventing tight junction stabilization and collective cell migration [RNA-seq PDX],6,ok,True,group_085
+GSE274325,IKKa modulates colorectal cancer metastasis by preventing tight junction stabilization and collective cell migration [RNA-seq Tumoroid],4,ok,True,group_057
+GSE274326,IKKa modulates colorectal cancer metastasis by preventing tight junction stabilization and collective cell migration [RNA-seq PDX],6,ok,True,group_057
 GSE301888,Effects of UBE2S on colorectal cancer cell line RKO,12,ok,True,isolated
 GSE276336,ZEB1-mediated Epithelial to Mesenchymal Transition in Colorectal cancer HT-29 cell line,6,ok,True,group_001
-GSE311262,Recapitulating Patient-to-Patient Colorectal Cancer Tumor Heterogeneity  Using Patient-Derived Xenograft Cells in an Engineered Tissue Model,18,ok,True,group_053
+GSE311262,Recapitulating Patient-to-Patient Colorectal Cancer Tumor Heterogeneity  Using Patient-Derived Xenograft Cells in an Engineered Tissue Model,18,ok,True,group_040
 GSE285503,Fibroblast-Derived Thrombospondin 2 Shapes the Immune-Exclusionary Environment at Invasive Fronts in Colorectal Cancer [RNA-seq_Human_CRC],4,ok,True,isolated
-GSE280384,Mesenchymal Colorectal Cancers Secrete Vesicles With Unique Cargo That Can Be Used For Liquid Biopsy Based Diagnostics [RNA-seq plasma],17,ok,True,group_029
-GSE309532,SPOCK1 activates Wnt/β-Catenin signaling to drive colorectal cancer stemness and progression,8,ok,True,group_060
-GSE300002,Tumor suppressor genes p53 and p21 influence metformin’s antitumor efficacy in KRAS-mutated HCT116 colorectal cancer cells,12,ok,True,group_086
-GSE308083,OSBPL3 Drives Colorectal Cancer Progression via Hippo-YAP Signaling and Modulates MEK Inhibitor Sensitivity,6,ok,True,group_087
+GSE280384,Mesenchymal Colorectal Cancers Secrete Vesicles With Unique Cargo That Can Be Used For Liquid Biopsy Based Diagnostics [RNA-seq plasma],17,ok,True,group_025
+GSE309532,SPOCK1 activates Wnt/β-Catenin signaling to drive colorectal cancer stemness and progression,8,ok,True,group_042
+GSE308083,OSBPL3 Drives Colorectal Cancer Progression via Hippo-YAP Signaling and Modulates MEK Inhibitor Sensitivity,6,ok,True,group_058
 GSE294823,A plastic EMP1⁺ to LGR5⁺ cell state conversion as a therapeutic bypass to KRAS-G12D inhibition in metastatic colorectal cancer [RNA-Seq human],8,ok,True,isolated
 GSE308653,YAP-driven stemness and TEAD-induced neuroendocrine cells drive resistance to KRASG12C therapies in metastatic colorectal cancer,50,ok,True,isolated
 GSE273457,Small nucleolar RNA SNORA67 regulates DLGAP5-activated Wnt pathway to promote colorectal cancer development,6,ok,True,isolated
 GSE292281,Effect of depletion of AURKB on gene expression in colorectal cancer,6,ok,True,group_001
-GSE279572,Candida albicans drives colorectal cancer progression by inducing hypoxia signaling,9,ok,True,group_087
+GSE279572,Candida albicans drives colorectal cancer progression by inducing hypoxia signaling,9,ok,True,group_058
 GSE294276,"Microbial Bile acid metabolite, 3-oxo-LCA, prohibits colorectal cancer progression",6,ok,True,isolated
 GSE282110,RBM47 functions as an anti-oncogene by regulating expression and alternative splicing of cell proliferation and apoptosis associated genes in colorectal cancer cells,6,ok,True,isolated
-GSE245085,Glutaminase as a metabolic target of choice to counter acquired resistance to Palbociclib by colorectal cancer cells,28,ok,True,isolated
-GSE269369,LIN28B-mediated activation of the PI3K/AKT pathway promotes metastasis and unravels a new therapeutic vulnerability in colorectal cancer,18,ok,True,isolated
 GSE270525,CD8(+) T cells cell-in-cell mediates colorectal cancer progression via P38 activation,6,ok,True,isolated
-GSE296173,Model systems and unique biological features of high and low-grade colorectal cancer (CRC) revealed by xenografting 84 human CRC cell lines,8,ok,True,isolated
-GSE200407,RNA-seq between  between FOLFOX chemotherapy sensitivity and insensitivity in colorectal cancer,22,ok,True,group_024
+GSE200407,RNA-seq between  between FOLFOX chemotherapy sensitivity and insensitivity in colorectal cancer,22,ok,True,group_021
 GSE261717,Effect of fructose on human colon DNA methylation: implication for racial disparities in colorectal cancer risk,10,ok,True,isolated
 GSE268199,Proteasome inhibition induces alteration of DNA methylation profile by attenuating the synthesis of DNA methyltransferase 1 and 3B in colorectal cancer,9,ok,True,isolated
-GSE253112,FXR isoforms drive differentiation and differentially inhibit proliferation in colorectal cancer,30,ok,True,isolated
 GSE274027,RNA m1A methyltransferase TRMT61A induces MAPK/ERK signaling and is a therapeutic target in colorectal cancer I,4,ok,True,isolated
-GSE197313,Using VBIM technique to discover ARMC4/ODAD2 as a novel negative regulator of NF-κB  and a new tumor suppressor in colorectal cancer,4,ok,True,isolated
 GSE285472,Cancer-associated fibroblast-derived urea cycle metabolites promote colorectal cancer growth,5,ok,True,isolated
 GSE244319,Oxidative phosphorylation inhibition with IACS-010759 treatment in colorectal cancer cells,8,ok,True,isolated
 GSE251958,Predicting patient outcome based on gene-expression biomarkers learned from colorectal cancer organoids and cell lines,21,ok,True,isolated
-GSE285815,Effect of HERV-R env Knockout on Tumorigenic Characteristics of Colorectal Cancer Cells,2,ok,True,isolated
+GSE285815,Effect of HERV-R env Knockout on Tumorigenic Characteristics of Colorectal Cancer Cells,2,ok,True,group_001
 GSE284657,lncSLERT promotes liver metastasis in colorectal cancer by down-regulating HUNK expression via RBM15-mediated m6A modification,12,ok,True,group_001
 GSE245475,FH enhances the therapeutic effect of PD-1 inhibitors on colorectal cancer by inhibiting the expression of PCSK9.,6,ok,True,isolated
-GSE266748,GATA6 is a Novel Regulator of Gene Expression and 3D Genome in Colorectal Cancer (RNA-Seq),28,ok,True,isolated
-GSE245860,YTHDC1 affects the ubiquitination level of RAD51 by negatively regulating UBE3A expression and inhibits colorectal cancer cells apoptosis,12,ok,True,isolated
 GSE268979,PTEN depletion reduces global levels of H3K27me3 to promote epithelial-to-mesenchymal transition in epithelial colorectal cancer cells [RNA-seq],12,ok,True,group_001
-GSE272456,Mitochondrial metabolism is a key determinant of chemotherapy sensitivity in Colorectal Cancer (HCT116),9,ok,True,group_024
-GSE276849,Prognostic and diagnostic value of metal metabolism in colorectal cancer,20,ok,True,isolated
-GSE271642,Effects of Simulated Microgravity on Colorectal Cancer Organoids Growth and Drug Response,8,ok,True,isolated
-GSE275628,"TAS-102, Irinotecan, and Bevacizumab in Pre-treated Metastatic Colorectal Cancer (TABAsCO), A Phase II Clinical Trial. ClinicalTrials.gov NCT04109924",34,ok,True,isolated
-GSE275190,A Novel Piperine Derivative Inhibits Colorectal Cancer Progression by Modulating EMT Signaling Pathways: An Integrated Transcriptomic and Machine Learning Analysis,4,ok,True,group_028
+GSE272456,Mitochondrial metabolism is a key determinant of chemotherapy sensitivity in Colorectal Cancer (HCT116),9,ok,True,group_021
+GSE275190,A Novel Piperine Derivative Inhibits Colorectal Cancer Progression by Modulating EMT Signaling Pathways: An Integrated Transcriptomic and Machine Learning Analysis,4,ok,True,group_024
 GSE241076,Inhibition of circulating glycocholic acid-regulated signaling potentiates immune checkpoint therapy in colorectal cancer,6,ok,True,isolated
-GSE181537,RNA-Seq profiling of circular RNAs in human colorectal cancer 5-fluorouracil resistance and the potential biomarkers,12,ok,True,group_066
-GSE266390,Transcriptome profiling associated with CARD11 overexpression in Colorectal Cancer implicates a potential role for Tumour Immune Microenvironment and Cancer pathways modulation via NF-κB,35,ok,True,isolated
+GSE181537,RNA-Seq profiling of circular RNAs in human colorectal cancer 5-fluorouracil resistance and the potential biomarkers,12,ok,True,group_045
 GSE180948,RNA-Seq based transcriptome analysis of colorectal cancer cells in response to lactate treatment,12,ok,True,isolated
 GSE270298,KAT7 promotes malignant phenotypes of colorectal cancer via MRAS-mediated activation of the MAPK/ERK pathway,6,ok,True,group_001
 GSE264145,Inhibition of DUSP18 impairs cholesterol biosynthesis and promotes anti-tumor immunity in colorectal cancer,12,ok,True,isolated
-GSE256159,Glucocorticoid promotes metastasis of colorectal cancer via co-regulation of glucocorticoid receptor and TET2 (RNA-Seq),21,ok,True,isolated
-GSE226723,Patient-derived mini-colons enable long-term modeling of tumor-microenvironment complexity,9,ok,True,group_025
-GSE244968,Expression data from human colorectal cancer tissues and the corresponding non-cancerous tissues,6,ok,True,group_006
-GSE173606,Non-coding RNA and mRNA expression profile in multi-drug resistance of colorectal cancer,9,ok,True,group_007
+GSE226723,Patient-derived mini-colons enable long-term modeling of tumor-microenvironment complexity,9,ok,True,group_022
+GSE244968,Expression data from human colorectal cancer tissues and the corresponding non-cancerous tissues,6,ok,True,group_003
+GSE173606,Non-coding RNA and mRNA expression profile in multi-drug resistance of colorectal cancer,9,ok,True,group_005
 GSE248258,Loss of the proteasome deubiquitinase USP14 induces growth defects and a senescence phenotype in colorectal cancer cells.,6,ok,True,isolated
-GSE232217,Tissue-specific reprogramming leads to angiogenic neutrophil specialization and tumor vascularization in colorectal cancer,28,ok,True,isolated
 GSE261177,Pan-cancer bioinformatics analysis of TNFRSF12A and functional study in colorectal cancer,6,ok,True,isolated
 GSE260979,New therapy for colorectal cancer targeting cancer metabolism through serotonin receptor HTR2B,6,ok,True,isolated
-GSE260661,Exploring MicroRNA Patterns as Biomarkers of FOLFOX Chemotherapy-Induced Peripheral Neuropathy in Patients with Colorectal Cancer,16,ok,True,group_024
-GSE255300,Global decay of regulatory chromatin architecture promotes rebalancing of gene expression during colorectal cancer development [RNA-seq II],24,ok,True,group_075
+GSE260661,Exploring MicroRNA Patterns as Biomarkers of FOLFOX Chemotherapy-Induced Peripheral Neuropathy in Patients with Colorectal Cancer,16,ok,True,group_021
+GSE255300,Global decay of regulatory chromatin architecture promotes rebalancing of gene expression during colorectal cancer development [RNA-seq II],24,ok,True,group_049
 GSE236003,UBR5 mediates chemoresistance in colorectal cancer by attenuating ferroptosis via Lys11 ubiquitin-dependent stabilization of Smad3-SLC7A11 signaling,12,ok,True,isolated
 GSE232193,Effect of knockdown or overexpression of CYP1B1 on gene expression during proliferation process of colorectal cancer cells (RKO and SW480).,8,ok,True,group_001
-GSE252858,The anticancer Ruthenium drug BOLD-100 regulates apoptosis of BRAFMT colorectal cancer cells through modulation of the AhR/ROS/ATR signalling axis.,18,ok,True,isolated
-GSE196006,Transcriptome analysis implicates MYC as a driver of early onset colorectal cancer,42,ok,True,group_006
-GSE251845,Identification of unique gene expression and splicing events in early-onset colorectal cancer,44,ok,True,group_006
-GSE261888,Global gene expression profile of colon biopsy samples from healthy patients and colorectal cancer.,18,ok,True,isolated
-GSE158559,The molecular subtype in colorectal cancer,53,ok,True,group_009
+GSE196006,Transcriptome analysis implicates MYC as a driver of early onset colorectal cancer,42,ok,True,group_003
+GSE251845,Identification of unique gene expression and splicing events in early-onset colorectal cancer,44,ok,True,group_003
+GSE158559,The molecular subtype in colorectal cancer,53,ok,True,group_011
 GSE267010,A consensus molecular subtypes classification strategy for clinical colorectal cancer tissues,104,ok,True,isolated
 GSE190826,Inflammatory fibroblasts mediate resistance to neoadjuvant therapy in rectal cancer,117,ok,True,group_001
 GSE151165,Neutrophils expressing lysyl oxidase-like 4 protein are present in colorectal cancer liver metastases resistant to anti-angiogenic therapy,30,ok,True,isolated
-GSE315715,Circulating mRNA candidates as non-invasive biomarkers for colorectal neoplasia,56,ok,True,isolated
 GSE341217,Integrative discovery and functional dependency mapping uncover essential chimeric RNAs in the active transcriptome,6,ok,True,isolated
 GSE348203,A mitotic restriction point for extrachromosomal DNA hubs in cancer cells [RNA-Seq],9,ok,True,isolated
 GSE348945,Bulk RNA-seq profiling of paired colorectal cancer and adjacent tissues,20,ok,True,isolated
 GSE279919,"Bivalent promoters are predisposed to gain and retain DNA methylation, leading to paradoxical gene activation [RNA-seq]",15,ok,True,isolated
 GSE342379,Inhibition of a corrupted embryonic developmental regulator reverses colon cancer to a normal-like state [Normal organoid],9,ok,True,isolated
-GSE345612,Transcriptomic Profiling of adherent (2D) and spheroid (3D) cultures of SW480 colorectal cancer cells,6,ok,True,group_022
-GSE333907,Transcriptional profiling of Dana-Farber Cancer Institute early-onset colorectal cancer cohort.,83,ok,True,group_006
+GSE345612,Transcriptomic Profiling of adherent (2D) and spheroid (3D) cultures of SW480 colorectal cancer cells,6,ok,True,group_019
+GSE333907,Transcriptional profiling of Dana-Farber Cancer Institute early-onset colorectal cancer cohort.,83,ok,True,group_003
 GSE343051,Mechanical stress remodeling drives epithelial-mesenchymal transition in the tumor microenvironment,12,ok,True,isolated
 GSE326566,Effect of overexpression of DDX17(P82) on gene expression in LIM1215 cells,6,ok,True,group_001
 GSE344104,Epithelial Tissue Architecture Acts as a Barrier to Carcinoma Initiation,12,ok,True,isolated
 GSE306289,Human ZBP1 Is a Potent Inducer of RIPK1-Dependent Cell Death Through Mechanisms Divergent from Mouse ZBP1 [human],16,ok,True,isolated
-GSE305943,GBP2 Enhances Anti–PD-L1 Response in Colorectal Cancer by Non-Pyroptotic Inhibition of GSDMD-Mediated YAP Activation,6,ok,True,group_081
+GSE305943,GBP2 Enhances Anti–PD-L1 Response in Colorectal Cancer by Non-Pyroptotic Inhibition of GSDMD-Mediated YAP Activation,6,ok,True,group_053
 GSE343784,Transcriptional Response of WT and MCL1-KO HCT116 Cells to the Chemotherapy Doxorubicin,12,ok,True,isolated
-GSE289424,IGF2BP3 regulates RNA metabolism during unfolded protein response [RNA-Seq],18,ok,True,group_003
-GSE289214,IGF2BP3 regulates RNA metabolism during unfolded protein response,32,ok,True,group_003
-GSE338197,Dissection of Poly(A)-binding protein (PABPC) cellular function using degron-mediated depletion with replacement,33,ok,True,isolated
-GSE337675,Truncating ASXL1 variants rewire cellular metabolism via mitochondrial pyruvate carrier repression,28,ok,True,isolated
-GSE324345,Analysis of ER stress-induced three-dimensional enhancer network in wild-type and transcription facotr-knockout HCT116 cells [RNA-Seq],66,ok,True,isolated
-GSE294934,Epigenomic analysis of organoids from colorectal cancer peritoneal and liver metastases uncovers a mechanism of resistance to doxorubicin,15,ok,True,group_049
-GSE334973,Genome-wide characterization of extrachromosomal circular DNA and its functional role in colon cancer carcinogenesis and progression [RNA-seq],6,ok,True,isolated
-GSE335198,"RNA-seq and ONT full-length transcriptome profiling of HCT116 and WiDr cells treated with DMSO, GSK025, or GSK715",19,ok,True,isolated
+GSE294934,Epigenomic analysis of organoids from colorectal cancer peritoneal and liver metastases uncovers a mechanism of resistance to doxorubicin,15,ok,True,group_036
 GSE333629,An Exploratory Integrative Analysis of Plasma Transcriptomic and Proteomic Predictors of Response to Total Neoadjuvant Therapy in Locally Advanced Rectal Cancer,6,ok,True,group_001
-GSE329293,Macrophages transfer functional target-cell proteins to their surface during live cell uptake,20,ok,True,isolated
 GSE298489,Metabolic surgery reduces CRC disease progression mediated by circulating bile acid diversion,12,ok,True,isolated
 GSE319208,GDPD5-CD55-EGFR Competitive Binding Axis Regulates Radioresistance and Lipid Accumulation in Rectal Cancer,6,ok,True,isolated
 GSE318640,Transcriptome analysis on RKO cells treated with EZA,6,ok,True,isolated
@@ -142,66 +110,50 @@ GSE317808,Effect of grape pomace skin colonic ferments on  differentiated monola
 GSE308712,Effects of overexpression of HKDC1 on gene expression in two colon cancer cells.,12,ok,True,isolated
 GSE327697,Mast cells interact directly with colorectal cancer cells to promote epithelial-to-mesenchymal transition,12,ok,True,group_001
 GSE288724,Network analysis of normal colon organoids exposed to metformin reveals likely regulatory role for colorectal cancer genome-wide association study candidate genes,20,ok,True,isolated
-GSE327208,Control of Cellular Differentiation Trajectories for Cancer Reversion,12,ok,True,isolated
-GSE319745,DNMT1 loss leads to hypermethylation of a subset of late replicating domains by DNMT3A (RNA-seq),10,ok,True,group_082
-GSE284007,The long noncoding RNA C1QTNF1-AS1 interacts with RSRC2 to ensure mitotic fidelity,24,ok,True,isolated
+GSE319745,DNMT1 loss leads to hypermethylation of a subset of late replicating domains by DNMT3A (RNA-seq),10,ok,True,group_054
 GSE290123,Comprehensive Transcriptomic Analysis of DLD1 Colon Cancer Cells Overexpressing TRMT6 and TRMT61A Genes [RNA-seq],8,ok,True,isolated
 GSE289217,The alterations of gene expression profiling induced by ORM1 knockdown in HCT116 cells.,9,ok,True,group_001
 GSE289213,The alterations of gene expression profiling induced by EXOSC10-AS1 knockdown in HCT116 cells.,9,ok,True,group_001
-GSE289583,"Baseline tumor features and peripheral blood immune dynamics that underlie efficacy in MSS metastatic colorectal cancer treated with regorafenib, ipilimumab, and nivolumab",14,ok,True,group_016
-GSE289582,"Baseline tumor features and peripheral blood immune dynamics that underlie efficacy in MSS metastatic colorectal cancer treated with regorafenib, ipilimumab, and nivolumab [Blood]",115,ok,True,group_016
-GSE299943,BCL-xL as a therapeutic target in cetuximab-refractory colorectal cancer,9,ok,True,group_057
+GSE289583,"Baseline tumor features and peripheral blood immune dynamics that underlie efficacy in MSS metastatic colorectal cancer treated with regorafenib, ipilimumab, and nivolumab",14,ok,True,isolated
+GSE299943,BCL-xL as a therapeutic target in cetuximab-refractory colorectal cancer,9,ok,True,group_041
 GSE309969,Proteasome activity maintains cell type-specific gene expression,16,ok,True,isolated
 GSE312849,Effect of QPRT overexpression on gene expression in cancer pericyte cells,6,ok,True,isolated
 GSE313499,Identification of Novel Regulators of LINE-1 Expression via CRISPR/Cas9 Screening,12,ok,True,isolated
 GSE307698,RNA-seq of colorectal cancer patient-derived xenograft (PDX) tumors treated with FAP-CAR mRNA-LNP therapy,5,ok,True,isolated
 GSE291093,Obese adipose tissue extracellular vesicles activate mitochondrial fatty acid -oxidation to drive colonic stemness,9,ok,True,isolated
-GSE278412,Colon cancer low metastatic clone after escape of late apoptosis,6,ok,True,group_005
-GSE278411,"VGLL1 KO in colon cancer cells primary culture clone E3, clone 22",6,ok,True,group_005
-GSE236692,ATP11C Knock down in clone E3 from colon cancer CC14 primary culture,6,ok,True,group_005
-GSE236691,CSAG1 Knock out in clone E3 from colon cancer CC14 primary culture,6,ok,True,group_005
-GSE236690,Analysis of gene expression patterns tracking increasing metastatic potential of different clones from  colon cancer CC36 primary culture,48,ok,True,group_005
-GSE236688,Analysis of gene expression patterns tracking increasing metastatic potential of different clones from  colon cancer CC14 primary culture,36,ok,True,group_005
-GSE302917,TP53 Mutation is a Prognostic Biomarker for Patients with Advanced RAS Wild-Type Colorectal Adenocarcinoma Treated with Cetuximab and Pembrolizumab [dataset 1],28,ok,True,group_029
+GSE278412,Colon cancer low metastatic clone after escape of late apoptosis,6,ok,True,group_004
+GSE278411,"VGLL1 KO in colon cancer cells primary culture clone E3, clone 22",6,ok,True,group_004
+GSE236692,ATP11C Knock down in clone E3 from colon cancer CC14 primary culture,6,ok,True,group_004
+GSE236691,CSAG1 Knock out in clone E3 from colon cancer CC14 primary culture,6,ok,True,group_004
+GSE302917,TP53 Mutation is a Prognostic Biomarker for Patients with Advanced RAS Wild-Type Colorectal Adenocarcinoma Treated with Cetuximab and Pembrolizumab [dataset 1],28,ok,True,group_025
 GSE282027,Multi-omics analyses integration reveals a novel TRF2-miR-181a-5p-S100A10 regulatory axis in colon cancer [RNA-seq],6,ok,True,isolated
-GSE304295,Effect of adenoviral E1A on oxaliplatin response in oxaliplatin-sensitive and resistant human colorectal cancer HCT116 cells,24,ok,True,group_004
 GSE250483,Discovery of novel circular RNAs through integration of short- and long-read RNA sequencing,13,ok,True,isolated
-GSE291524,"ColoStem, a core transcriptional signature that identifies poor prognosis fetal-type colorectal tumors",18,ok,True,group_055
-GSE305053,mtROS-driven Sp1-dependent retrograde signaling promotes colorectal tumor progression via SIRT3-PAGM5 axis-governed mitochondrial homeostasis,8,ok,True,isolated
 GSE300639,Next Generation Sequencing Analysis of control and siHNRNPM treated RKO cells Transcriptomes,2,ok,True,group_002
 GSE308900,Mechanism Study of Ganoderma Triterpenoid Extracts Inhibiting Colon Cancer Stemness and Migration Capacity,11,ok,True,isolated
-GSE277585,The Ashkenazi-centric G334R variant of TP53 is severely impaired for transactivation but retains tumor suppressor function in a mouse model [RNA-seq],18,ok,True,isolated
-GSE275021,SDR42E1 modulates vitamin D absorption and cancer pathogenesis: insights from an in vitro model,9,ok,True,group_086
+GSE275021,SDR42E1 modulates vitamin D absorption and cancer pathogenesis: insights from an in vitro model,9,ok,True,isolated
 GSE261294,Study of the transcriptomic changes induced by Aurora A inhibition in the colorectal cancer cell line C10,12,ok,True,isolated
 GSE285466,SLC6A8-mediated creatine uptake suppresses ERK2-FSP1 signaling and induces ferroptosis in colorectal cancer,4,ok,True,isolated
 GSE284535,"Genome-wide homeostatic regulation of R-loops by the dual RNA-DNA topoisomerase, topoisomerase III-β (TOP3B) II",4,ok,True,isolated
 GSE304110,Stress-Survival Pathway Profiling Reveals MCM10 as a Candidate Biomarker of Hispanic Colorectal Cancer Disparities,11,ok,True,isolated
-GSE301380,Effect of Fatty Acid Binding Protein 1 (FABP1) knockdown on gene expression profile in Caco-2 colorectal cancer cells,6,ok,True,group_046
+GSE301380,Effect of Fatty Acid Binding Protein 1 (FABP1) knockdown on gene expression profile in Caco-2 colorectal cancer cells,6,ok,True,group_033
 GSE304081,3D collagen high-throughput screen identifies drugs that induce epithelial polarity and enhance chemotherapy response in colorectal cancer,12,ok,True,isolated
-GSE299428,RNA-seq of oxaliplatin resistant HCT116 and SW480,24,ok,True,group_004
-GSE302922,"Phase I/II trial of encorafenib, cetuximab, and nivolumab in microsatellite stable, BRAFV600E metastatic colorectal cancer [dataset 2]",12,ok,True,group_088
-GSE302921,"Phase I/II trial of encorafenib, cetuximab, and nivolumab in microsatellite stable, BRAFV600E metastatic colorectal cancer [dataset 1]",50,ok,True,group_088
+GSE302922,"Phase I/II trial of encorafenib, cetuximab, and nivolumab in microsatellite stable, BRAFV600E metastatic colorectal cancer [dataset 2]",12,ok,True,group_059
+GSE302921,"Phase I/II trial of encorafenib, cetuximab, and nivolumab in microsatellite stable, BRAFV600E metastatic colorectal cancer [dataset 1]",50,ok,True,group_059
 GSE298365,The deubiquitinase USP17 regulates the expression of the oncogenic driver β-catenin in colorectal cancer,5,ok,True,isolated
 GSE245341,RBM25 depletion suppresses colon cancer progression through regulating alternative splicing of MNK2,4,ok,True,group_001
 GSE264227,Effect of pharmacological inhibition of SMYD3 on gene expression in patient-derived CRC-SCs,42,ok,True,isolated
-GSE262672,NanoCMSer: A Clinically Applicable Tool for Stratification of Colorectal Cancer Samples [March2024.CODE],33,ok,True,group_027
-GSE262671,NanoCMSer: A Clinically Applicable Tool for Stratification of Colorectal Cancer Samples [March2024.MATCH],113,ok,True,group_027
-GSE262670,NanoCMSer: A Clinically Applicable Tool for Stratification of Colorectal Cancer Samples [March2024],25,ok,True,group_027
-GSE278103,DNA methylation protects cancer cells against non-canonical senescence,36,ok,True,group_018
-GSE292288,Separation-of-function mutants reveal the NF-κB-independent involvement of IκBα in the regulation of intestinal stemness [RNAseq Knock-ins IKBa],18,ok,True,group_074
-GSE206515,Separation-of-function mutants reveal the NF-κB-independent involvement of IκBα in the regulation of intestinal stemness [RNA-Seq],12,ok,True,group_074
-GSE296656,RNA seq of human colon cancer cell line HT29 treated with nanocurcumin,4,ok,True,group_068
+GSE262672,NanoCMSer: A Clinically Applicable Tool for Stratification of Colorectal Cancer Samples [March2024.CODE],33,ok,True,group_023
+GSE262671,NanoCMSer: A Clinically Applicable Tool for Stratification of Colorectal Cancer Samples [March2024.MATCH],113,ok,True,group_023
+GSE262670,NanoCMSer: A Clinically Applicable Tool for Stratification of Colorectal Cancer Samples [March2024],25,ok,True,group_023
+GSE296656,RNA seq of human colon cancer cell line HT29 treated with nanocurcumin,4,ok,True,group_046
 GSE296228,The robust inflammatory responses caused by MjHKU4r-S mediated cell fusion,12,ok,True,isolated
 GSE287014,CNOT7 Promotes Radiation Resistance in Colorectal Cancer via XRCC6-Mediated NHEJ DNA Repair Pathway,6,ok,True,isolated
-GSE253843,Effect of PXR on gene expression in LS174T cells,12,ok,True,isolated
-GSE265884,Tripartite phosphorylation of SPT5 by CDK9 times pause release and tunes elongation rate of RNA polymerase II (RNA-Seq),10,ok,True,isolated
 GSE234203,A lineage-specific super-enhancer for MYB controls the development of gastrointestinal adenocarcinomas (RNA-Seq),6,ok,True,isolated
 GSE292379,RNAseq analysis of streptomycin on SW620 colon cancer cell line,9,ok,True,isolated
 GSE262144,C1Q + TPP1 + macrophages promote colon cancer progression through SETD8-driven p53 methylation.,4,ok,True,isolated
 GSE290475,Next generation sequencing to identify KDM4A regulating signaling pathway in CRC,6,ok,True,isolated
 GSE289818,Lipid droplets impair anti-tumor immunity by disrupting IFNGR1 trafficking via TGN diacylglycerol depletion,6,ok,True,isolated
 GSE289758,IGF2BP3 enhances ferroptosis resistance in colon cancer by stabilizing SLC7A11 mRNA and is regulated by miR-98-5p,6,ok,True,isolated
-GSE289252,Lamin B1 and LAP2β resist cytoskeletal force to maintain lamin A/C meshwork organization and preserve nuclear integrity,46,ok,True,isolated
 GSE264582,Sequencing to Explore the Mechanism Network of N-acetyltransferase 10 (NAT10) Promoting Colorectal cancer in human colorectal cancer cell SW620,6,ok,True,group_001
 GSE272835,A novel USP4 inhibitor suppresses colorectal cancer stemness and enhances chemotherapy sensitivity by promoting the degradation of β-catenin and Twist1,8,ok,True,isolated
 GSE271639,Transcriptomic analysis of RNA psi modification in colorectal cancer reveals an epitranscriptomic regulation in cellular senescence,6,ok,True,isolated
@@ -210,76 +162,62 @@ GSE274551,Novel PET/CT Imaging Biomarkers of CB-839 in Combination With Panitumu
 GSE259373,"Analysis of an HCA-7 derived cell line (CC-CR) and  cell lines generated with knockout of miR-100, miR-125b, or both miRNAs (RNAseq_human_miR_KO.7223)",30,ok,True,isolated
 GSE261537,"TR-107, An Agonist of Caseinolytic Peptidase Proteolytic Subunit, Disrupts Mitochondrial Metabolism and Inhibits the Growth of Human Colorectal Cancer Cells",6,ok,True,isolated
 GSE276623,Human RNaseH2 subunit upregulation counteracts oncogene- and chemotherapy-induced replication stress,12,ok,True,isolated
-GSE278476,Pre-vaccination transcriptomic profiles of immune responders to the MUC1 peptide vaccine for colon cancer prevention,89,ok,True,isolated
 GSE243188,Epithelial barrier function and its underlying mechanical regulation affects the biology of Macro-Metastasis Parenchyma Interface (MMPI).,28,ok,True,isolated
 GSE248558,Enterocyte like differentiation defines metabolic gene signatures of CMS3 colorectal cancers and provides therapeutic vulnerability,12,ok,True,isolated
-GSE281408,TNF-α inhibits the chemotherapy resistance caused by upregulation of the PERK-ATF4 pathway in colorectal cancer cells,16,ok,True,isolated
-GSE280188,Neratinib derivative 7A induces apoptosis in colon cancer cells via the p53 pathway,4,ok,True,group_028
-GSE255105,Transcriptome Analysis of Human Cancer Cells with Depleted or Overexpressed STELLA Proteins [RNA-seq],51,ok,True,isolated
+GSE280188,Neratinib derivative 7A induces apoptosis in colon cancer cells via the p53 pathway,4,ok,True,group_024
 GSE279800,Caffeine modulates immunoproteasome activity and content in colorectal adenocarcinoma cells,8,ok,True,isolated
 GSE236701,Effect of knockdown of KAT7 on gene expression in HCT116 cell line.,2,ok,True,group_001
-GSE272874,IGF2BP1 phosphorylation regulates ribonucleoprotein condensate formation by impairing low-affinity protein and RNA interactions (RNA-Seq),26,ok,True,isolated
 GSE266321,The BAF complex enhances transcription through interaction with H3K56ac in the histone globular domain,8,ok,True,isolated
-GSE275553,A novel Nilotinib derivative N-12 inhibits the proliferation and migration of colon cancer cells through the EMT signaling pathway,4,ok,True,group_028
+GSE275553,A novel Nilotinib derivative N-12 inhibits the proliferation and migration of colon cancer cells through the EMT signaling pathway,4,ok,True,group_024
 GSE255875,5-Fluorouracil Treatment Represses Pseudouridine-Containing miRNA Export into Extracellular Vesicles (RNA-seq),6,ok,True,isolated
 GSE270887,Toggling of BRD4 functions is triggered through its phosphorylation by JNK [RNAseq-JQ1],12,ok,True,isolated
 GSE41586,Expression data for HT29 cells treated with 5-aza-deoxy-cytidine [RNA-Seq],9,ok,True,isolated
-GSE50760,Gene expression profiling study by RNA-seq in colorectal cancer,54,ok,True,group_014
+GSE50760,Gene expression profiling study by RNA-seq in colorectal cancer,54,ok,True,group_008
 GSE52429,Functional Annotation of Colon Cancer Risk SNPs,2,ok,True,isolated
 GSE56660,Establishment of Highly Tumorigenic Human Colorectal Cancer Cell Line (CR4) with Properties of Putative Cancer Stem Cells,4,ok,True,isolated
-GSE56788,RNA-seq analysis of vorinostat-resistant HCT116 cells following gene knockdown of potential vorinostat-resistance candidate genes,45,ok,True,group_089
 GSE57325,BCLAF1 and its pre-mRNA splicing regulator SRSF10 both regulate tumorigenic capacity of human colon cancer cells,2,ok,True,isolated
-GSE57397,Transriptional profiling upon heat shock and recovery in cells deficient for FBXW7 and their wild type counterpart.,8,ok,True,group_059
-GSE57871,RNA-seq analysis of vorinostat-resistant HCT116 cells following gene knockdown of GLI1 or PSMD13 with or without vorinostat treatment,42,ok,True,group_089
-GSE57961,"Bioreactor-engineered cancer tissues mimic phenotypes, gene expression profiles and drug resistance mechanisms detectable in xenografts and clinical specimens.",12,ok,True,group_022
+GSE57397,Transriptional profiling upon heat shock and recovery in cells deficient for FBXW7 and their wild type counterpart.,8,ok,True,isolated
+GSE57961,"Bioreactor-engineered cancer tissues mimic phenotypes, gene expression profiles and drug resistance mechanisms detectable in xenografts and clinical specimens.",12,ok,True,group_019
 GSE58107,Characterization of human CDK12 and CDK13 in the regulation of RNA processing,8,ok,True,isolated
 GSE58507,Genomewide analysis of the human p53 transcriptional network unveils a lncRNA tumor suppressor signature (RNA-seq),4,ok,True,isolated
 GSE59290,MiRNA23B REGULATES SELF-RENEWAL AND CHEMORESISTANCE PROPERTIES OF COLON CANCER STEM CELLS,4,ok,True,isolated
 GSE60939,"Potent antitumor activity of Cabozantinib, a c-MET and VEGFR2 Inhibitor, in a Colorectal Cancer Patient-derived Tumor Explant Model",6,ok,True,isolated
-GSE62804,An siRNA screen identifies CHD4 as a target for epigenetic therapy,18,ok,True,isolated
-GSE62889,Genome-wide expression profile of the Tet-On HCT116 inducible cell line that express either the human HNF4α2 or HNF4α8 under control of Doxycycline (DOX) [RNAseq],21,ok,True,isolated
 GSE67109,Genome-wide RNA-expression analysis after p53 activation in colorectal cancer cells.,2,ok,True,isolated
 GSE67931,Disruption of Na+/H+ exchanger regulatory factor 2 scaffold suppresses colon cancer proliferation,9,ok,True,isolated
 GSE69415,Fra-1 is a key driver of colon cancer metastasis and a Fra-1 classifier predicts disease-free survival,9,ok,True,isolated
 GSE70833,HCT116 MYC 3' TBE1 (WT) and KO RNA-Seq,4,ok,True,isolated
-GSE71511,ARID1A loss impairs enhancer-mediated gene regulation and drives colon cancer in mice [HCT116_RNA-seq],6,ok,True,group_065
-GSE72577,Circular RNAs are down-regulated in KRAS mutant colon cancer cells and can be transferred to exosomes,15,ok,True,isolated
+GSE71511,ARID1A loss impairs enhancer-mediated gene regulation and drives colon cancer in mice [HCT116_RNA-seq],6,ok,True,isolated
 GSE73318,Gene expression analysis following JQ1 treatments in colon cancer lines,36,ok,True,isolated
-GSE75440,Gene expression profiles in NORAD knockout and PUMILIO overexpressing cells,17,ok,True,isolated
-GSE75962,RNA-seq Generated Transcriptional Profile of H2O2 Treated HCT116 vs. Untreated HCT116,4,ok,True,isolated
+GSE75962,RNA-seq Generated Transcriptional Profile of H2O2 Treated HCT116 vs. Untreated HCT116,4,ok,True,group_008
 GSE76307,Differential RNA-seq analysis comparing APC-defective and APC-restored SW480 colorectal cancer cells,9,ok,True,isolated
-GSE76987,Gene signature in sessile serrated polyps identifies colon cancer subtype,86,ok,True,isolated
-GSE77032,"Total RNA sequencing of HCT116 cells with vitamin C, 5-Aza-CdR and combination treatment compared to untreated cells I",4,ok,True,group_090
-GSE77034,"Total RNA sequencing of HCT116 cells with vitamin C, 5-Aza-CdR and combination treatment compared to untreated cells II",4,ok,True,group_090
+GSE77032,"Total RNA sequencing of HCT116 cells with vitamin C, 5-Aza-CdR and combination treatment compared to untreated cells I",4,ok,True,group_060
+GSE77034,"Total RNA sequencing of HCT116 cells with vitamin C, 5-Aza-CdR and combination treatment compared to untreated cells II",4,ok,True,group_060
 GSE77462,Searching for target genes of miR-508/509/506/514 in HCT116 cells,14,ok,True,isolated
-GSE78195,Next Generation Sequencing Facilitates Quantitative Analysis of colorectal cancer cells transfected with NC siRNA or RPL9 siRNA,8,ok,True,group_002
 GSE78506,24hr CA treatment vs. DMSO in HCT116 cells (from 'Identification of CDK8 and CDK19 substrates in human cells using cortistatin A and quantitative phosphoproteomics'),6,ok,True,isolated
 GSE78684,total RNA-seq from HT-29 (ENCSR971GPJ),2,ok,True,group_001
 GSE79249,Identification of long noncoding RNAs regulated by p53,14,ok,True,isolated
 GSE79395,Knockdown of ADNP in HCT116 colon cancer cells,6,ok,True,isolated
-GSE80606,Gene expression profiling study by RNA-seq to identify gene signature resposed to chemo-radiotherapy in colorectal cancers.,22,ok,True,group_014
+GSE80606,Gene expression profiling study by RNA-seq to identify gene signature resposed to chemo-radiotherapy in colorectal cancers.,22,ok,True,group_008
 GSE81513,Splicing towards noncoding isoforms in colorectal carcinoma is associated with tumor hypoxia and the DNA damage response,12,ok,True,isolated
-GSE81601,A long noncoding RNA regulates sister chromatid cohesion [RNA-seq],3,ok,True,group_042
+GSE81601,A long noncoding RNA regulates sister chromatid cohesion [RNA-seq],3,ok,True,group_030
 GSE82338,RNA-seq of HCT116 and HCT116-DKO colon cancer cell lines,2,ok,True,isolated
 GSE84267,Transcriptomics changes in liver metastatic biopsies of colorectal carcinoma between pre-treated and acquired resistance to Cetuximab [mRNA],4,ok,True,isolated
-GSE84902,The LIM protein AJUBA promotes colorectal cancer cell survival through suppression of JAK1/STAT1/IFIT2 network,2,ok,True,group_048
+GSE84902,The LIM protein AJUBA promotes colorectal cancer cell survival through suppression of JAK1/STAT1/IFIT2 network,2,ok,True,isolated
 GSE85522,Next Generation Sequencing Analysis of control and hnRNPK-/- RKO cells Transcriptomes,2,ok,True,group_002
 GSE85685,RNA profiling of four DLD1 colorectal cancer cell derivatives that recapitulate EMT/MET transitions during metastasis.,4,ok,True,isolated
 GSE86179,Knockdowns of total NFYA and a NFYA long 3’ UTR isoform followed by RNA-seq to determine isoform-specific effects on gene expression,12,ok,True,isolated
 GSE86190,Effect daunorubicin treatment on the transcriptome of HCT116 cells [RNA-seq],4,ok,True,isolated
-GSE86562,Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq I),54,ok,True,group_030
-GSE86563,Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq II),56,ok,True,group_030
-GSE86564,Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq III),54,ok,True,group_030
+GSE86562,Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq I),54,ok,True,group_026
+GSE86563,Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq II),56,ok,True,group_026
+GSE86564,Adaptation of a RAS pathway activation signature from FF to FFPE tissues in colorectal cancer (FFPE RNA-Seq III),54,ok,True,group_026
 GSE87400,The methylome of Alu repeats in colon cancer (RNA-Seq),2,ok,True,isolated
 GSE88945,Colonic Organoids Derived from Human Pluripotent Stem Cells for Modeling Colorectal Cancer and Drug Discovery,3,ok,True,isolated
 GSE89729,Quantitative Analysis of PPARD Transcriptomes  in Colon Cancer Cells by Next Generation Sequencing (NGS),8,ok,True,group_002
-GSE90830,Integrative proteogenomic characterization of colorectal cancer cell lines and primary tumors,44,ok,True,group_020
+GSE90830,Integrative proteogenomic characterization of colorectal cancer cell lines and primary tumors,44,ok,True,isolated
 GSE90944,RNA-seq in HT-29 colorectal cancer cells after F. nucleatum treatment,6,ok,True,group_001
 GSE92914,RNA-Seq analysis of human colorectal cancer with liver metastasis,12,ok,True,isolated
 GSE93904,Gene expression profile of CRC-derived HILEC,20,ok,True,isolated
 GSE95132,Coding and noncoding transcriptome sequencing of KRAS mutated colorectal tumors and adjacent tissues from cancer patients and KRAS mutated Aberrant Crypt Foci and matching normal crypts from healthy individuals [RNA-Seq],31,ok,True,isolated
-GSE95499,Stem cell functionality is microenvironmentally defined during tumor expansion and therapy response in colon cancer,12,ok,True,isolated
-GSE95513,Identification of differential expressed genes of JQ1 or JQ1+Bortezomib in colorectal cancer cells,12,ok,True,group_012
 GSE95605,SLC25A25-AS1 knockdown data of two colorectal carcinoma cell lines (HT29 and SW480),4,ok,True,group_001
 GSE96917,Splicing Modulators Act at the Branch Point Adenosine Binding Pocket Defined by the PHF5A-SF3b Complex,24,ok,True,isolated
 GSE98508,Next Generation Sequencing Analysis of control and siSRSF1 treated RKO cell Transcriptomes,2,ok,True,group_002
@@ -287,273 +225,211 @@ GSE98922,Treatment of SW480 colon cancer cell induced xenografts with AZD and DB
 GSE99794,Activation of the p53 transcriptional program sensitizes cancer cells to Cdk7 inhibitors,8,ok,True,isolated
 GSE100063,"RNA-seq reveals abundant circRNA, lncRNA and mRNA in blood exosomes of patients with colorectal carcinoma",12,ok,True,isolated
 GSE100785,RNA-Seq on the effect of VitaminD on colonic and tumor organoids,24,ok,True,isolated
-GSE101386,RNA-seq analysis of various colon cancer cell lines with TET2 overexpression,9,ok,True,group_031
 GSE101588,A Low-cost Multiplex Biomarker Assay Stratifies Colorectal Cancer Patient Samples into Clinically-relevant Subtypes: Singapore Cohort RNA-seq,17,ok,True,isolated
-GSE101668,PRDM1 inhibits proliferation of human colon cancer organoids,12,ok,True,isolated
-GSE102635,MTA1 interacts with primary RNAs to regulate expression and AS by protein dependent manner [RNA],6,ok,True,group_032
+GSE102635,MTA1 interacts with primary RNAs to regulate expression and AS by protein dependent manner [RNA],6,ok,True,group_027
 GSE102923,Modulation of gene transcription and epigenetics of colon carcinoma cells by bacterial membrane vesicles,9,ok,True,isolated
-GSE104016,RNA-Seq analysis of HCT-116 colon cancer cells upon lysophosphatidic acid treatment,2,ok,True,group_033
-GSE104103,SOX9 has distinct regulatory roles in alternative splicing and transcription,13,ok,True,isolated
-GSE104178,RNA-Sequencing approach for the identification of novel long non-coding RNA biomarkers in colorectal cancer,6,ok,True,group_007
+GSE104016,RNA-Seq analysis of HCT-116 colon cancer cells upon lysophosphatidic acid treatment,2,ok,True,isolated
+GSE104103,SOX9 has distinct regulatory roles in alternative splicing and transcription,13,ok,True,group_001
+GSE104178,RNA-Sequencing approach for the identification of novel long non-coding RNA biomarkers in colorectal cancer,6,ok,True,group_005
 GSE104608,Epigenetic Inactivation of Cysteine Dioxygenase Type 1 Contributes to ROS-dependent Progression of Colorectal Cancer,6,ok,True,isolated
 GSE104836,Differentially expressed LncRNAs and mRNA identified by SEQ analysis in colorectal cancer patients,20,ok,True,isolated
-GSE105094,RNA sequencing of HCT116 and HKE3 colorectal cancer cell lines before and after stimulation with TGF-alpha,36,ok,True,group_034
 GSE106166,Chromatin de-condensation by switching substrate elasticity,6,ok,True,isolated
 GSE106378,HNF4alpha P1 and P2 isoforms regulate different gene networks in the colorectal cancer cell line Caco2/15.,9,ok,True,isolated
 GSE106407,Transcriptome analysis by RNA sequencing after treatment with JIB-04 in colorectal cancer,2,ok,True,isolated
 GSE106920,Tissue-specific transcription reprogramming promotes liver metastasis of colorectal cancer (RNA-Seq),8,ok,True,group_001
-GSE107422,Gene expression profiling study to identify key markers associated with disease recurrence in colorectal cancers.,110,ok,True,group_014
+GSE107422,Gene expression profiling study to identify key markers associated with disease recurrence in colorectal cancers.,110,ok,True,group_008
 GSE107980,RING-finger protein 6 amplification activates JAK/STAT3 pathway by modifying SHP-1 ubiquitylation and associates with poor outcome in colorectal cancer,6,ok,True,isolated
 GSE108140,Identification of Differentially Expressed Splice Variants by the Proteogenomic Pipeline Splicify,16,ok,True,isolated
 GSE108621,Transcriptional profiling of HT-29 cells with different treatments,12,ok,True,group_001
 GSE108907,RNA sequencing to study transcriptomic changes in DLD-1 (colorectal adenocarcinoma) cells exposed to soft polyacrylamide matrices (~2 kPa and ~55 kPa) for short time scale of 90 minutes,6,ok,True,isolated
 GSE109203,The Epigenetic dysregulation of lncRNA on gene expression in Colorectal tumor [RNA-seq],15,ok,True,isolated
-GSE109607,Mechanistic insights into anti-cancer properties of oligomeric proanthocyanidins from grape seeds in colorectal cancer,30,ok,True,group_035
+GSE109607,Mechanistic insights into anti-cancer properties of oligomeric proanthocyanidins from grape seeds in colorectal cancer,30,ok,True,isolated
 GSE109968,Genome-wide maps of upregulated or downregulated genes in reconstituted SW48O KOEMT cells without or with a nuclear PTEN (C124S) mutant,3,ok,True,isolated
-GSE110649,RNA sequencing of wildtype-KRAS HKE3 (wtHKE3) and mutant-KRAS HKE3 (mtHKE3) colorectal cancer cell lines before and after stimulation with TGF-alpha,36,ok,True,group_034
-GSE110989,Analysis of gene expression in co-culture of PBMCs with colon cancer cell lines by High-Throughput Sequencing,10,ok,True,group_015
 GSE111084,A20 regulates canonical wnt-signaling through an interaction with RIPK4,8,ok,True,isolated
 GSE111741,RNA-seq analysis of colorectal cancer cell line (CRC) SW1116 overexpressed POLR1D,2,ok,True,group_001
-GSE112565,Gene Expression Profiling of Estrogen Signaling in Colon Cancer Cell Line [CRC Project],16,ok,True,group_036
-GSE112568,Gene Expression Profiling of Estrogen Signaling in Colon Cancer Cell Line [CRC Project_addendum],8,ok,True,group_036
+GSE112568,Gene Expression Profiling of Estrogen Signaling in Colon Cancer Cell Line [CRC Project_addendum],8,ok,True,isolated
 GSE112590,Silencing of BEX2 promotes colorectal cancer metastasis through Hedgehog signaling pathway,3,ok,True,isolated
 GSE112628,RNA-sequence results of knockdown ETV5 in Human CRC cell line HT29,6,ok,True,isolated
-GSE113218,Epigenetic changes induced by Bacteroides fragilis toxin (BFT) [RNA-seq],12,ok,True,group_001
-GSE113585,Profiling of colorectal tumor-infiltrating CD8 T cells according to their expression status of CD39,24,ok,True,group_016
-GSE114012,Identifying dormant cells in colorectal cancer spheroids,64,ok,True,group_037
-GSE114013,Identifying the molecular mode of action of itraconazole in colorectal cancer,16,ok,True,group_037
+GSE113218,Epigenetic changes induced by Bacteroides fragilis toxin (BFT) [RNA-seq],12,ok,True,isolated
+GSE113585,Profiling of colorectal tumor-infiltrating CD8 T cells according to their expression status of CD39,24,ok,True,isolated
+GSE114013,Identifying the molecular mode of action of itraconazole in colorectal cancer,16,ok,True,isolated
 GSE116087,A role for p53 in the adaptation to glutamine starvation through the expression of Slc1a3,12,ok,True,isolated
 GSE116213,Transcriptomic data of parent and NAPE-PLD deteled Caco-2 cells,4,ok,True,isolated
 GSE116521,RNA-sequencing analysis of differentially expressed genes (DEGs) induced by STC2 overexpression in colorectal cancer cells,2,ok,True,group_001
-GSE116631,SFPQ depletion is synthetically lethal with BRAFV600E in colorectal cancer cells I,8,ok,True,group_038
-GSE116823,LHX9 rescues KRAS suppression through transcriptional regulation of YAP1 [RNA-Seq],12,ok,True,isolated
+GSE116631,SFPQ depletion is synthetically lethal with BRAFV600E in colorectal cancer cells I,8,ok,True,group_028
 GSE118105,Next generation sequencing facilities quantitative analysis of negative control HCT116 cells and 5MP1-overexpressed HCT116 cells.,2,ok,True,group_002
-GSE118490,Transcriptomic analysis of trametinib-resistant HCT116 colorectal carcinoma cells compared to the parental control cells,6,ok,True,group_004
-GSE118548,"Transcriptomic analysis of T84 colon carcinoma cell line treated with trametinib, JQ1 or their combination",12,ok,True,group_004
-GSE119013,Effect for target mRNA degradation by methylated microRNAs,5,ok,True,isolated
+GSE118490,Transcriptomic analysis of trametinib-resistant HCT116 colorectal carcinoma cells compared to the parental control cells,6,ok,True,group_002
+GSE118548,"Transcriptomic analysis of T84 colon carcinoma cell line treated with trametinib, JQ1 or their combination",12,ok,True,group_002
 GSE119603,Differential ncRNAs of oxaliplatin-resistant versus parental HCT116 cells,12,ok,True,isolated
 GSE119866,A novel lncRNA lncRNA-AF339830 promotes colorectal carcinogenesis and glucose metabolism by stabilizing and specifying the transcription modification pattern of c-Myc [RNA-Seq],6,ok,True,group_001
-GSE119968,An optimised protocol harnessing laser capture microdissection for transcriptomic analysis on matched primary and metastatic colorectal tumours to identify novel biomarker,20,ok,True,isolated
 GSE121043,Integrated multi-omics approach reveals a role of ALDH1A1 in lipid metabolism in human colon cancer cells,6,ok,True,isolated
-GSE121149,RNA sequencing analysis of necroptosis related genes in TBZ treated HT-29 cells.,12,ok,True,group_001
 GSE121207,Oncogenic HOXB8 is driven by MYC-regulated super-enhancer and potentiates colorectal cancer invasiveness via BACH1 [RNA-seq],8,ok,True,isolated
 GSE121553,Integrative genomic analyses revealed colorectal cancer susceptibility genes in risk loci identified in genome-wide association studies,4,ok,True,isolated
 GSE121621,ZFP90 promotes colorectal carcinogenesis and stemness [RNA-seq],6,ok,True,group_001
 GSE121842,Next Generation  Sequencing  Analysis of Colorectal Cancer Tissue Transcriptomes,12,ok,True,group_002
-GSE121964,Diverse Long RNAs Are Differentially Sorted into Extracellular Vesicles Secreted by Colorectal Cancer Cells,27,ok,True,isolated
 GSE122587,Insights into the mechanism underlying the therapeutic effects of raspberry ketone on human colorectal carcinoma cells revealed by RNA sequencing and bioinformatics analysis,5,ok,True,isolated
-GSE122761,Acetylation of spliceosome protein PHF5A modulates stress responses and colorectal carcinogenesis through alternative splicing mediated upregulation of KDM3A,6,ok,True,group_039
-GSE123416,RNA-seq of human colorectal cancer cells in presence and absence of ZEB1,12,ok,True,group_040
+GSE122761,Acetylation of spliceosome protein PHF5A modulates stress responses and colorectal carcinogenesis through alternative splicing mediated upregulation of KDM3A,6,ok,True,group_029
+GSE123416,RNA-seq of human colorectal cancer cells in presence and absence of ZEB1,12,ok,True,isolated
 GSE123734,Functional dissection of MIEN1 trans-regulation provides new evidence for colorectal cancer genome editing-based therapeutics,8,ok,True,isolated
 GSE123807,Combined MEKi (GDC-0973) and WNT (G007-LK) treatment in APC and KRAS mutant HCT-15 cell line,12,ok,True,isolated
-GSE123957,RNA-binding chromatin modifier MTA1 regulates mitotic transition and tumorigenesis by orchestrating mitotic mRNA processing [Non-synchronized RNA-seq],6,ok,True,group_041
-GSE123958,RNA-binding chromatin modifier MTA1 regulates mitotic transition and tumorigenesis by orchestrating mitotic mRNA processing [Synchronized RNA-seq],16,ok,True,group_041
-GSE124189,The mevalonate pathway is required for pyrimidine synthesis and survival of p53-deficient colon cancer cells in metabolically compromised environments,30,ok,True,isolated
-GSE124526,A recurrently amplified long noncoding RNA in colorectal cancer regulates p53 protein stability through GRWD1/RPL11/MDM2 axis [RNA-seq],6,ok,True,group_042
+GSE123957,RNA-binding chromatin modifier MTA1 regulates mitotic transition and tumorigenesis by orchestrating mitotic mRNA processing [Non-synchronized RNA-seq],6,ok,True,isolated
+GSE124526,A recurrently amplified long noncoding RNA in colorectal cancer regulates p53 protein stability through GRWD1/RPL11/MDM2 axis [RNA-seq],6,ok,True,group_030
 GSE124993,Genome-wide profiling of mutant p53 unveils a subset of lncRNAs correlated with colorectal cancer stemness maintenance [RNA-seq],6,ok,True,isolated
-GSE125202,Transcriptomic profile of cohesin proficient and deficient cells,10,ok,True,isolated
-GSE125247,Compare of gene expression between p16INK4A positive and negative Colon cancer [2017HC070],2,ok,True,group_008
-GSE125248,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC067],2,ok,True,group_008
-GSE125250,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC100],2,ok,True,group_008
-GSE125251,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC173],2,ok,True,group_008
-GSE125252,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC346],2,ok,True,group_008
+GSE125247,Compare of gene expression between p16INK4A positive and negative Colon cancer [2017HC070],2,ok,True,group_006
+GSE125248,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC067],2,ok,True,group_006
+GSE125250,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC100],2,ok,True,group_006
+GSE125251,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC173],2,ok,True,group_006
+GSE125252,Compare of gene expression between p16INK4A positive and negative Colon cancer [2018HC346],2,ok,True,group_006
 GSE125282,TMED9-gated CNIH4 and TGFa signaling promotes pro-metastatic states in human primary colon cancer cells,15,ok,True,isolated
-GSE125342,Effect of sodium hydrosulfide on gene expression of intestinal epithelial cells,12,ok,True,group_043
-GSE125382,Gene expression profiling of human colon cancer cell lines implanted in colon and liver of mice,40,ok,True,isolated
+GSE125342,Effect of sodium hydrosulfide on gene expression of intestinal epithelial cells,12,ok,True,group_031
 GSE125648,RNA-sequencing analysis for gene expression profiles affected by CASC9 knockdown,6,ok,True,isolated
-GSE125852,Effect of the twelve isoforms of Hepatocyte nuclear factor 4 alpha on HCT116 cell line transcriptome,39,ok,True,isolated
-GSE126109,RNA sequencing analysis of selumetinib-resistant CRC cells lines,10,ok,True,group_004
+GSE126109,RNA sequencing analysis of selumetinib-resistant CRC cells lines,10,ok,True,group_002
 GSE126504,Next Generation Sequencing Facilitates Quantitative Analysis of SW480 cells and HPSE-knockdown SW480 cells Transcriptomes,6,ok,True,group_002
 GSE127905,Oncogenic Antisense LncRNA P14AS Regulates Expression of ANRIL through AUF1 Binding,8,ok,True,isolated
 GSE127934,Correlation between immune lymphoid cells and plasmacytoid DCs in colon cancer,14,ok,True,isolated
 GSE128257,RNA-seq of RKO cells with cTAZ KO or putback,6,ok,True,group_002
-GSE128465,LINC00266-1-encoded peptide regulates mRNA splicing,9,ok,True,group_044
-GSE128526,Aberrant expression of select piRNA-pathway genes does not reactivate piRNA silencing in cancer cells,32,ok,True,isolated
+GSE128465,LINC00266-1-encoded peptide regulates mRNA splicing,9,ok,True,group_032
 GSE128969,Screening key lncRNAs for human rectal adenocarcinoma based on lncRNA-mRNA functional synergistic network,6,ok,True,isolated
 GSE128998,"SNHG15 is a bifunctional MYC-regulated noncoding locus encoding a lncRNA that promotes cell proliferation, invasion and drug resistance in colorectal cancer by interacting with AIF",6,ok,True,isolated
-GSE129231,Transcriptome wide identification of retained introns upon depletion of the splicing factors WBP11 or SNW1,5,ok,True,group_045
 GSE129950,A novel lncRNA lncRNA-AK096729 promotes colorectal carcinogenesis and glucose metabolism by stabilizing and specifying the transcription modification pattern of c-Myc,6,ok,True,group_001
 GSE130012,METTL3 promotes carcinogenesis in colorectal cancer,6,ok,True,group_001
-GSE130152,The bacteroides fragilis(BF) in colorectal carcinogenesis,19,ok,True,group_001
-GSE130234,Gene expression profile in Caco-2 cells upon co-treatment with lovastatin and selective AHR ligands,9,ok,True,group_046
-GSE130236,Disrupting ß-catenin dependent Wnt signaling activates an invasive gene program predictive of colon cancer progression,21,ok,True,isolated
+GSE130234,Gene expression profile in Caco-2 cells upon co-treatment with lovastatin and selective AHR ligands,9,ok,True,group_033
 GSE130482,Gene expression profiling by RNA-seq of SW480 and HCT116 cells after TGM2 knockdown,16,ok,True,group_001
-GSE130969,"Differential Gene expression of furin knockout (KO) DLD1, HCA7 and HT29 colorectal cancer cells",12,ok,True,isolated
 GSE131575,Differential gene expression upon shRNA-mediated silencing of APC in HT-29 colorectal cancer cells,4,ok,True,group_001
 GSE131948,"Wnt signaling inhibition in human colon cancer cell lines (SW480 and SW620) drives changes in gene programs for cell adhesion, mobility, and cell junction",16,ok,True,isolated
-GSE132008,Suppression of ribosomal pausing by eIF5A is necessary to maintain the fidelity of start codon selection (RNA-sequencing),6,ok,True,group_011
-GSE132519,High-throughput RNA sequencing analysis of human colon cancer cell line HCT116 transfected with LINC00152 siRNA.,4,ok,True,group_015
+GSE132008,Suppression of ribosomal pausing by eIF5A is necessary to maintain the fidelity of start codon selection (RNA-sequencing),6,ok,True,group_009
+GSE132519,High-throughput RNA sequencing analysis of human colon cancer cell line HCT116 transfected with LINC00152 siRNA.,4,ok,True,group_034
 GSE132868,RelA mutants 'reconstituted' and cell cycle synchronized HCT116 Colorectal Cancer Cells,14,ok,True,isolated
 GSE133286,Transcriptional profiling of LS1034 cells treated with tepoxalin,6,ok,True,isolated
 GSE134095,Colorectal cancer cells respond differentially to autophagy inhibition in vivo,4,ok,True,isolated
 GSE134442,"miR-4711-5p regulates the cancer stemness and cell cycle progression through direct binding to KLF5, MDM2 and TFDP1 in colon cancer cells",4,ok,True,isolated
-GSE135328,Loss of the nuclear Wnt pathway effector TCF7L2 promotes migration and invasion of human colorectal cancer cells,14,ok,True,isolated
-GSE135460,Colorectal cancer cell lines with SETDB1 depletion [RNA-seq],30,ok,True,isolated
 GSE135873,Effect of zinc chelation in Caco-2 cells,4,ok,True,isolated
 GSE136011,NRF2 signalling associated with radioresistance in colorectal cancer models,12,ok,True,isolated
-GSE136040,LncRNA LUCRC regulates colorectal cancer cell proliferation and tumorigenesis by targeting endoplasmic reticulum stress response,4,ok,True,group_003
+GSE136040,LncRNA LUCRC regulates colorectal cancer cell proliferation and tumorigenesis by targeting endoplasmic reticulum stress response,4,ok,True,group_013
 GSE136369,Comparative gene expression in NCI-H716 cells grown in different glucose concentrations,2,ok,True,isolated
-GSE136630,RNA-seq access dataset for epigenomics landscape of colorectal cancer,12,ok,True,group_001
+GSE136630,RNA-seq access dataset for epigenomics landscape of colorectal cancer,12,ok,True,group_010
 GSE137053,Identification of circular RNAs during colorectal cancer progression and metastasis using a preclinical mouse model during LDM topotecan chemotherapy,11,ok,True,isolated
 GSE137155,Identification of a STAT2 transcriptome in HCT116 p53 null tumor xenografts,5,ok,True,isolated
 GSE137203,mRNA expression data of Tumor budding cells and Tumor center cells,6,ok,True,isolated
 GSE137327,Differential gene expression between human colon cancers and the adjacent nomral colon tissues.,18,ok,True,isolated
 GSE137779,Histone-acetyl Epigenome Regulates TGF-β Pathway-associated Chemoresistance in Colorectal Cancer,6,ok,True,isolated
-GSE138574,RNA sequencing analysis of HCT116 cells following 24 hours of metabolic recovery from methionine restriction +/- small molecule treatment.,12,ok,True,group_017
-GSE139169,RUNX2/CBFB modulates the response to MEK inhibitors through activation of receptor tyrosine kinases in KRAS mutant colorectal cancer,6,ok,True,isolated
-GSE139402,Long non-coding RNAs are  involved in the  activation  of glycolysis in colorectal cancer,10,ok,True,group_007
-GSE139406,LOC90024-encoded small protein SRSP regulates mRNA splicing,9,ok,True,group_044
+GSE138574,RNA sequencing analysis of HCT116 cells following 24 hours of metabolic recovery from methionine restriction +/- small molecule treatment.,12,ok,True,group_014
+GSE139402,Long non-coding RNAs are  involved in the  activation  of glycolysis in colorectal cancer,10,ok,True,group_005
+GSE139406,LOC90024-encoded small protein SRSP regulates mRNA splicing,9,ok,True,group_032
 GSE139455,Identification of STAT3 downstream targets involved in chemoradiotherapy resistance,24,ok,True,isolated
-GSE139546,RNAseq analysis for transcriptomes of colon cancer cell line HCT116 upon p53 and/or iASPP knockdown with or without nutlin treatment,16,ok,True,isolated
 GSE139924,LSD1 mediates AKT activity in PIK3CA mutant colorectal cancer [RNA-Seq],18,ok,True,isolated
 GSE140116,Exogenous NAD+ induces mucin secretion in LS 174T goblet cells via the PLC-delta/PTGES/PKC-delta/ERK1/2/CREB signalling pathway,6,ok,True,isolated
 GSE140198,RNA-seq analysis of colorectal cancer cell lines HT29-POLR1D-silenced and SW480-POLR1D-silenced,20,ok,True,group_001
-GSE140792,Identification of differential expressed genes after LAMB3 knockdown in colorectal cancer cells,4,ok,True,group_012
+GSE140792,Identification of differential expressed genes after LAMB3 knockdown in colorectal cancer cells,4,ok,True,group_015
 GSE140984,The role of the Calcium-Sensing receptor in colorectal cancer,12,ok,True,isolated
 GSE141805,The Fusobacterium Nucleatum (Fn) in colorectal carcinogenesis,6,ok,True,group_001
 GSE142247,RNA-seq analysis of DLD-1 cell lines expressing cDNAs of subunits on human mei-cohesin complexes,12,ok,True,isolated
 GSE142314,PRMT1 inhibition induces differentiation of colon cancer cells,12,ok,True,isolated
 GSE142340,Optimized high-order low-dose drug mixtures boost selectivity and efficacy of colorectal carcinoma treatment,24,ok,True,isolated
 GSE142430,PRMT5 promotes cancer cell migration and invasion through the E2F pathway,12,ok,True,isolated
-GSE143505,mRNA sequencing of human colorectal cancer organoids,8,ok,True,isolated
-GSE144164,RNA-seq of ABCE1-knockout cells,4,ok,True,group_011
+GSE143505,mRNA sequencing of human colorectal cancer organoids,8,ok,True,group_016
+GSE144164,RNA-seq of ABCE1-knockout cells,4,ok,True,group_009
 GSE144259,RNA-seq of CRC tissues,9,ok,True,group_002
 GSE144319,MUC1-c is a target for suppressing stemness in the progression of colitis and colorectal cancer,5,ok,True,isolated
-GSE144381,Naproxen Chemoprevention Promotes Immune Activation In Lynch Syndrome Colorectal Mucosa,118,ok,True,isolated
 GSE144506,Exogenous and Endogenous Sources of Serine Contribute to Colon Cancer Metabolism and Growth,12,ok,True,isolated
 GSE145180,RNA-seq of GAP43 overexpressed and control SW620 cancer cells,4,ok,True,isolated
 GSE145249,Transcriptional reprogramming of cancer cells upon loss of the PPM1G/PP2Cγ phosphatase,12,ok,True,isolated
-GSE145356,Colorectal cancer cells possess an equipotent capacity to enter a reversible diapause-like state to survive chemotherapy,25,ok,True,isolated
 GSE145407,Next Generation Sequencing Profiles Transcriptomes of Control and shDANCR HCT116 Cell Lines,3,ok,True,group_002
-GSE145428,Reducing metastases stiffness by targeting fibroblasts improves therapeutic outcome in colorectal cancer [Cells],12,ok,True,group_047
-GSE145429,Reducing metastases stiffness by targeting fibroblasts improves therapeutic outcome in colorectal cancer [Tissue],22,ok,True,group_047
+GSE145428,Reducing metastases stiffness by targeting fibroblasts improves therapeutic outcome in colorectal cancer [Cells],12,ok,True,group_035
+GSE145429,Reducing metastases stiffness by targeting fibroblasts improves therapeutic outcome in colorectal cancer [Tissue],22,ok,True,group_035
 GSE145482,MANIO: Mechanism of wild-type and mutant p53 activation and therapeutic potential in colorectal cancer,8,ok,True,isolated
 GSE146009,Immune-Related Gene Expression and Cytokine Secretion is Reduced Among African American Colon Cancer Patients,65,ok,True,isolated
 GSE146311,Emergent metastatic heterogeneity of primary tumor cells is restricted by the Ig-transmembrane protein VSIG II,9,ok,True,isolated
 GSE146501,FACSorting cell population depending on their relative expression of VSIG1,12,ok,True,isolated
-GSE147111,The LIM protein Ajuba promotes a metastatic phenotype in colon cancer cells,16,ok,True,group_048
 GSE147334,RNAi Screening Identifies that TEX10 Promotes the Proliferation of Colorectal Cancer Cells by Increasing NF-κB Activation,10,ok,True,isolated
 GSE147456,Transcriptome analysis of SRD5A1 knockdown (Dox) and control (KD) in colorectal cancer,2,ok,True,isolated
-GSE147971,Medium-throughput drug screening of patient-derived organoids from colorectal peritoneal metastases can be used to guide therapy,17,ok,True,group_049
+GSE147971,Medium-throughput drug screening of patient-derived organoids from colorectal peritoneal metastases can be used to guide therapy,17,ok,True,group_036
 GSE148347,High-throughput automated organoid culture via stem-cell aggregation in microcavity arrays,4,ok,True,isolated
 GSE148823,ZEB2-mediated EMT in CRC cell line DLD-1,6,ok,True,isolated
-GSE148918,Modeling Tumor Development and Metastasis using Paired Organoids Derived from Patients with Colorectal Cancer Liver Metastases,16,ok,True,isolated
-GSE149206,Dickkopf 1 Impairs Sensitivity to PD-1 Blockade through CD8+ T Cell Inactivation in dMMR/MSI Colorectal Cancer,22,ok,True,isolated
-GSE149233,"RNA-seq analysis of HCT116, HCP-1 and DLD-1 cells after IOX1 treatment",6,ok,True,isolated
-GSE149262,RNA-sequencing analysis of transcriptional changes in DLD-1 KRAS MUT and WT isogenic cells following IL-22 or IL-6 stimulation,36,ok,True,isolated
-GSE149370,SFPQ depletion is synthetically lethal with BRAFV600E in colorectal cancer cells II,8,ok,True,group_038
+GSE149370,SFPQ depletion is synthetically lethal with BRAFV600E in colorectal cancer cells II,8,ok,True,group_028
 GSE149426,Overexpression of CYGB led to differential gene expression in HCT116 cells (RNA-seq),6,ok,True,group_001
-GSE149783,lncSLCC1(RP11-400N13.2)-regulated genes in Colorectal Cancer,6,ok,True,group_050
-GSE149867,AHR regulated genes in Colorectal Cancer,6,ok,True,group_050
+GSE149783,lncSLCC1(RP11-400N13.2)-regulated genes in Colorectal Cancer,6,ok,True,group_037
+GSE149867,AHR regulated genes in Colorectal Cancer,6,ok,True,group_037
 GSE150134,Voltage-gated Sodium Channel SCN5A Promotes Tumor Progression and Enhances Chemosensitivity to 5-Fluorouracil in Colorectal Cancer,6,ok,True,isolated
-GSE150261,Gene expression profiling of HCT116 cells with or without PHGDH knockout,4,ok,True,group_051
+GSE150261,Gene expression profiling of HCT116 cells with or without PHGDH knockout,4,ok,True,group_038
 GSE150309,Fusobacterium nucleatum Reducing METTL3-mediated m6A Modification Contributes to Colorectal Cancer Aggressiveness [RNA-Seq],4,ok,True,group_001
-GSE150523,RNA-seq of Bafilomycin-treated cells,4,ok,True,group_011
-GSE150524,RNA-seq of Paraquat-treated cells,4,ok,True,group_011
-GSE150716,p53-induced RNA-binding protein ZMAT3 is splicing regulator that inhibits the splicing of oncogenic CD44 variants in CRC [RNA-seq_UPF1],6,ok,True,group_052
-GSE150717,p53-induced RNA-binding protein ZMAT3 is splicing regulator that inhibits the splicing of oncogenic CD44 variants in CRC [RNA-seq_ZMAT3],12,ok,True,group_052
-GSE151069,Generation of an in vitro 3D Engineered Colorectal Cancer Patient-Derived Xenograft Model,6,ok,True,group_053
+GSE150523,RNA-seq of Bafilomycin-treated cells,4,ok,True,group_009
+GSE150524,RNA-seq of Paraquat-treated cells,4,ok,True,group_009
+GSE150716,p53-induced RNA-binding protein ZMAT3 is splicing regulator that inhibits the splicing of oncogenic CD44 variants in CRC [RNA-seq_UPF1],6,ok,True,group_039
+GSE150717,p53-induced RNA-binding protein ZMAT3 is splicing regulator that inhibits the splicing of oncogenic CD44 variants in CRC [RNA-seq_ZMAT3],12,ok,True,group_039
+GSE151069,Generation of an in vitro 3D Engineered Colorectal Cancer Patient-Derived Xenograft Model,6,ok,True,group_040
 GSE151934,TCF7L2 silencing results in altered gene expression patterns accompanied by local genomic reorganization,8,ok,True,isolated
-GSE152258,Non-canonical immune response to inhibition of DNA methylation via stabilization of dsRNAs from endogenous retroviruses,11,ok,True,group_018
+GSE152258,Non-canonical immune response to inhibition of DNA methylation via stabilization of dsRNAs from endogenous retroviruses,11,ok,True,isolated
 GSE152395,Predicting Impact of Myeloid Cells on T Cells Effector Function from Spatial Organization of TiME in CRC,74,ok,True,isolated
-GSE152430,Next generation sequencing of FFPE human colon cancer samples for validation of ColoType consensus molecular subtype (CMS) assay,49,ok,True,group_009
-GSE152958,Gene expression changes upon siCTNNB1 and compound treatment,21,ok,True,isolated
-GSE153412,Downregulation of KRAB zinc finger proteins in 5-fluorouracil resistant colorectal cancer cells,54,ok,True,isolated
+GSE152430,Next generation sequencing of FFPE human colon cancer samples for validation of ColoType consensus molecular subtype (CMS) assay,49,ok,True,group_011
 GSE153492,A novel class of CLK inhibitors that targets SRSF10 and promote p53-mediated cytotoxicity on human colorectal cancer cells,3,ok,True,isolated
-GSE153642,CBFβ promotes colorectal tumor growth and metastasis in a RUNX2-dependent manner (RNA-seq),4,ok,True,group_032
-GSE154057,Pharmacological modulation of H3K9me2 deposition in human intestinal models and transformed ES cells,14,ok,True,isolated
+GSE153642,CBFβ promotes colorectal tumor growth and metastasis in a RUNX2-dependent manner (RNA-seq),4,ok,True,group_027
 GSE154429,Endogenous miRNA-200b/c activity and regulation explored by a functional dual fluorescence reporter,8,ok,True,isolated
-GSE154646,RNA-seq analysis of various colon cancer cell lines treated with TGFb1 and repsox,24,ok,True,group_031
-GSE154754,Characterization of novel natural compound derivatives with cancer-selective cytotoxicity (RNA-seq dataset 3),12,ok,True,isolated
-GSE154927,Phenotypic plasticity underlies local invasion and distant metastasis in colon cancer (Bulk RNA-Seq),16,ok,True,group_054
-GSE155231,RNA-seq data of prefoldin subunits PFDN2 and PFDN5 knockdowns in HCT116 human colon carcinoma cells,12,ok,True,isolated
-GSE155343,Co-cultivation of colorectal cancer cells and human skin fibroblasts in 3D collagen gel and comparison of co-cultivated fibroblasts with CAFs,25,ok,True,isolated
-GSE155354,p53 wild-type colorectal cancer cells that express a fetal gene signature are associated with metastasis and poor prognosis,14,ok,True,group_055
+GSE154927,Phenotypic plasticity underlies local invasion and distant metastasis in colon cancer (Bulk RNA-Seq),16,ok,True,isolated
+GSE155354,p53 wild-type colorectal cancer cells that express a fetal gene signature are associated with metastasis and poor prognosis,14,ok,True,isolated
 GSE155375,LoopSeq Synthetic Long Read Sequencing Uncovers Isoform Modulation in the progression of Colon Cancer [RNA-seq],16,ok,True,isolated
-GSE155457,Genome-wide analysis of the FOXA1 transcriptional network identifies novel protein coding and lncRNA targets in colorectal cancer cells,18,ok,True,isolated
 GSE156082,Genome-scale CRISPR-Cas9 screen of Wnt/β-catenin signalling identifies therapeutic targets for Colorectal Cancer (RNA-seq),9,ok,True,isolated
-GSE156221,Anti-cancer activity of Cotyledon orbiculata extract,6,ok,True,group_056
+GSE156221,Anti-cancer activity of Cotyledon orbiculata extract,6,ok,True,isolated
 GSE156281,Therapy-induced senescence of cancer-associated fibroblasts determines survival in rectal cancer,116,ok,True,group_001
-GSE156451,Genome-wide analysis of enhancer landscape in colorectal cancer subgroups (RNA-seq),144,ok,True,group_001
-GSE157181,Exploration of the synergistic mechanism of Gegen Qinlian Decoction on Wnt signaling pathway based on an integrated strategy of network pharmacology and transcriptomics,12,ok,True,isolated
-GSE157300,Temporal gene regulation by p53 is associated with the rotational setting of its binding motifs in nucleosomes,14,ok,True,isolated
+GSE156451,Genome-wide analysis of enhancer landscape in colorectal cancer subgroups (RNA-seq),144,ok,True,group_010
 GSE157663,AKIRIN2 controls the nuclear import  of proteasomes in vertebrates,9,ok,True,isolated
 GSE157894,Next Generation Sequencing Facilitates Quantitative Analysis of Cystine-regulated Transcriptomes,12,ok,True,group_002
-GSE157951,Next Generation Sequencing Facilitates Quantitative Analysis of TP53-WT and TP53-KO HCT116 cells transcriptomes [RNA-seq],16,ok,True,group_002
-GSE157982,Scottish Colorectal Cancer Vitamin D Intervention Study (SCoViDS) [RNA-seq],98,ok,True,isolated
-GSE158164,Immune modulation underpins the anti-cancer activity of HDAC inhibitors,18,ok,True,group_056
 GSE158294,Impact of transcription factor ETV1 on HCT116 colon cancer cells.,3,ok,True,isolated
 GSE158445,LncRNA AC010789.1 promotes colorectal cancer progression by targeting microRNA-432-3p/ZEB1 axis and the Wnt/β-catenin signaling pathway,6,ok,True,isolated
 GSE159160,Raw RNA-seq data from control and Ki-67-depleted HCT116 human colon cancer cells,4,ok,True,isolated
 GSE159351,Glucose deprivation induced gene expression,2,ok,True,group_001
 GSE159352,EZH2 deficiency induced gene expression change in CRCs,4,ok,True,group_001
-GSE159504,BCL-XL inhibition induces an FGFR4 mediated rescue response in colorectal cancer,2,ok,True,group_057
+GSE159504,BCL-XL inhibition induces an FGFR4 mediated rescue response in colorectal cancer,2,ok,True,group_041
 GSE160089,Pharmacological target dysfunction cell  cycle pathways induce vulnerabilities of chemotherapy in colorectal cancer,8,ok,True,isolated
-GSE160515,Gene expression and intron retention analysis of bktRNA1-depleted human cells,15,ok,True,group_058
 GSE160661,RNA-seq analysis on SW480 cells treated with or without YH-620 under hypoxia,6,ok,True,group_002
-GSE161083,Transposon-activated POU5F1B promotes colorectal cancer growth and metastasis I,6,ok,True,group_019
+GSE161083,Transposon-activated POU5F1B promotes colorectal cancer growth and metastasis I,6,ok,True,group_017
 GSE161186,Next Generation Sequencing Facilitates Quantitative Analysis of  Transcriptomes in negative control and miR-1290 knockdown HCT116 cells,6,ok,True,group_002
-GSE161349,RNAseq of CD44v6+ and CD44v6- colon cancer cells,28,ok,True,group_020
-GSE161963,FGF19 facilitates colorectal cancer metastasis through FGFR4-ERK-NF-κB signaling pathway,8,ok,True,isolated
-GSE162104,RNAseq of primary colorectal cancer cell lines.,60,ok,True,group_020
+GSE161963,FGF19 facilitates colorectal cancer metastasis through FGFR4-ERK-NF-κB signaling pathway,8,ok,True,group_001
 GSE162297,LncRNA ITGB8-AS1 functions as a ceRNA to promote colorectal cancer growth and migration through integrin-mediated focal adhesion signaling,2,ok,True,isolated
 GSE162561,Adipose stromal cell niche reprograms the colorectal cancer stem cell metastatic machinery,12,ok,True,isolated
 GSE162960,High-Throughput Profiling of Colorectal Cancer Liver Metastases Reveals Intra- and Inter-Patient Heterogeneity in the EGFR and WNT Pathways Associated with Clinical Outcome,54,ok,True,isolated
-GSE163396,SLCO1B3 promotes the progression of colorectal cancer cells by regulating the STAT3 pathway,6,ok,True,group_010
-GSE163726,Pro-inflammatory polarization and colorectal cancer modulate alternative and intronic polyadenylation in primary human macrophages,22,ok,True,isolated
-GSE163819,Combinatorial Gene Essentiality and Pharmacological Profiling uncovers enhancer-mediated synthetic lethal interactions with Mediator Kinase [RNA-Seq],26,ok,True,isolated
+GSE163396,SLCO1B3 promotes the progression of colorectal cancer cells by regulating the STAT3 pathway,6,ok,True,group_007
 GSE163974,Colorectal cancer stem cell states uncovered by simultaneous single-cell analysis of transcriptome and telomeres,2,ok,True,isolated
 GSE164334,Transcriptome analysis of Caco-2 Cells upon deoxynivalenol and its acetylated exposure,12,ok,True,isolated
-GSE164492,Next generation sequencing analysis of control and KSR1 knockdown CRC cell line translatomes.,24,ok,True,group_002
 GSE164541,Identification of genes associated with the onset of colorectal cancer by transcriptomic analyses of the adenoma-carcinoma sequence,15,ok,True,isolated
 GSE164730,DNA damage contributes to cGAS-STING activation in colon cancer,12,ok,True,isolated
-GSE164834,Mitochondrial protease Lonp1 localizes to the nucleus in response to heat shock,18,ok,True,group_059
 GSE165115,FTO-mediated cytoplasmic m6Am demethylation adjusts stem-like properties in colorectal cancer cell,28,ok,True,isolated
 GSE165255,Impact of preoperative antibiotics on integrated microbiome-host transcriptomic data generated from colorectal cancer resections.,172,ok,True,isolated
-GSE165325,Analysis of transcriptional changes associated to proteasome inhibition in HCT-116 human colorectal cancer cells,20,ok,True,isolated
-GSE165814,Dysregulation of ILC3s unleashes progression and immunotherapy resistance in colon cancer,8,ok,True,isolated
 GSE165875,Transcriptome analysis of novel CPT-CEF-treated HT29 colon cancer cells to evaluate drug cytotoxicity,4,ok,True,isolated
 GSE167395,Expression profiles of the spheroids derived from colon cancer patients,17,ok,True,isolated
 GSE167474,Histone N-terminal acetyltransferase NAA40 links one-carbon metabolism to chemoresistance,16,ok,True,isolated
-GSE167947,Mitochondrial matrix protein C14orf159 attenuates colorectal cancer metastasis through suppression of Wnt/β-catenin signaling,4,ok,True,group_060
+GSE167947,Mitochondrial matrix protein C14orf159 attenuates colorectal cancer metastasis through suppression of Wnt/β-catenin signaling,4,ok,True,group_042
 GSE168145,Colorectal liver metastases-specific lncRNA CRLM1 inhibits apoptosis and promotes metastasis through transcriptional regulation cooperated with hnRNPK [CRLM1_OE],9,ok,True,isolated
-GSE168602,Gene expression profiling during  treatment of COLO205 cells with selumetinib,23,ok,True,group_061
 GSE168888,Phosphorylation of Cajal body protein coilin activated by UHMK1 influences the sensitivity of colon cancer cells to 5-FU,8,ok,True,isolated
 GSE169211,Next Generation Sequencing Facilitates Quantitative Analysis of Wild Type and hnRNPA2B1-KO sw480 cell line Transcriptomes,6,ok,True,group_002
 GSE169213,"Escherichia coli alpha-hemolysin HlyA induces host cell polarity changes, epithelial barrier dysfunction and cell detachment in human colon carcinoma Caco-2 cell model via PTEN-dependent dysregulation of cell junctions",8,ok,True,isolated
 GSE169567,RNA-seq analysis of HCT116 human colon cancer cell line silenced ID4 expression,2,ok,True,group_001
 GSE169720,Prrx1 is a Master Transcription Factor of myofibroblastic Cancer-Associated Fibroblasts [Human_CAF_RNA_seq],27,ok,True,isolated
-GSE169722,Long Non-coding RNA LINC02474  Affects Metastasis and Apoptosis  of Colorectal Cancer by Inhibiting  the Expression of GZMB,6,ok,True,group_007
-GSE171214,Quantitative analysis of phosphoproteome in necroptosis reveals a role of TRIM28 phosphorylation in promoting necroptosis-induced cytokine production,24,ok,True,isolated
-GSE171468,Genome-wide maps of colorectal cancer diagnosis and toxicity of capecitabine-based chemotherapy.,59,ok,True,group_062
-GSE171543,Colon cancer cells after escape of late apoptosis [exp_1],6,ok,True,group_005
-GSE171560,Colon cancer cells after escape of late apoptosis [exp_2],6,ok,True,group_005
+GSE169722,Long Non-coding RNA LINC02474  Affects Metastasis and Apoptosis  of Colorectal Cancer by Inhibiting  the Expression of GZMB,6,ok,True,group_005
+GSE171543,Colon cancer cells after escape of late apoptosis [exp_1],6,ok,True,group_004
+GSE171560,Colon cancer cells after escape of late apoptosis [exp_2],6,ok,True,group_004
 GSE171611,Fusobacterium nucleatum promotes colorectal cancer cells adhesion to endothelial cells and facilitates extravasation and metastasis by inducing ALPK1/NF-κB/ICAM1 axis,6,ok,True,group_001
 GSE172201,ZKSCAN3 knockout HCT116 colorectal cancer cell line,6,ok,True,isolated
 GSE173450,ORC1 binds to cis-transcribed RNAs for efficient activation of human origins [AntiGAA_RNAseq],4,ok,True,isolated
 GSE173549,Fusobacterium nucleatum promotes colorectal cancer metastasis through miR-1322/CCL20 axis and M2 polarization,6,ok,True,group_001
 GSE173575,RNA-seq analysis of HT8 cells based on PPDPF knockdown,4,ok,True,isolated
 GSE173609,The prevalence of human cytomegalovirus in colorectal cancer and viral gene expression profiles,10,ok,True,isolated
-GSE174519,Expression profiles for lymph node metastasis in I-III colorectal cancer,10,ok,True,group_021
-GSE174650,Single-cell deconvolution of colon organoids exposed to carcinogens reveals novel insights into the early molecular events defining the role of smoking in colorectal cancer,74,ok,True,group_006
-GSE175056,total RNA-seq from HCT116 (ENCSR698RPL),1,ok,True,group_001
+GSE174519,Expression profiles for lymph node metastasis in I-III colorectal cancer,10,ok,True,group_018
+GSE174650,Single-cell deconvolution of colon organoids exposed to carcinogens reveals novel insights into the early molecular events defining the role of smoking in colorectal cancer,74,ok,True,group_003
 GSE175593,Transcriptome of DLD-1 co-cultured with or without Fusobacterium nucleatum,6,ok,True,group_001
 GSE175803,m6Am RNA methyltransferases PCIF1 regulate tumorigenesis of colorectal cancer and its immune responses to anti-PD-1 therapy,26,ok,True,isolated
 GSE176026,Transcriptional response to reverse-turn peptidomimetics in human colorectal cancer cells,8,ok,True,isolated
-GSE176062,Identification of TEAD4 target genes in the colorectal cancer cells,6,ok,True,group_039
-GSE176475,Identification of differential expressed genes after HHEX/YAP/TAZ/TEAD knockdwon in colorectal cancer cells,8,ok,True,group_012
+GSE176062,Identification of TEAD4 target genes in the colorectal cancer cells,6,ok,True,group_029
+GSE176475,Identification of differential expressed genes after HHEX/YAP/TAZ/TEAD knockdwon in colorectal cancer cells,8,ok,True,group_015
 GSE178862,Downregulation of iNOS/NO Promotes Epithelial-Mesenchymal Transition and Metastasis in Colorectal Cancer,6,ok,True,group_001
-GSE179294,Identification of differential expressed genes after ELK4 knockdown in colorectal cancer cells,5,ok,True,group_012
-GSE179462,DBC1 is a positive regulator of enhancer epigenomic writers KMT2D and p300 [RNA-seq],6,ok,True,group_063
-GSE179464,RNF43 G659fs is an oncogenic colorectal cancer mutation and sensitizes tumor cells to PI3K/mTOR inhibition,6,ok,True,group_010
-GSE179843,Mammalian UPF3A and UPF3B activate NMD independently of their EJC binding,51,ok,True,isolated
+GSE179294,Identification of differential expressed genes after ELK4 knockdown in colorectal cancer cells,5,ok,True,group_015
+GSE179462,DBC1 is a positive regulator of enhancer epigenomic writers KMT2D and p300 [RNA-seq],6,ok,True,group_043
+GSE179464,RNF43 G659fs is an oncogenic colorectal cancer mutation and sensitizes tumor cells to PI3K/mTOR inhibition,6,ok,True,isolated
 GSE179862,Sturgeon chondroitin sulfates inhibit the proliferation of colorectal cancer cells by inducing cell cycle arrest and apoptosis,4,ok,True,isolated
-GSE179975,RNA-sequencing of tumor-infiltrated T cells in colorectal tumors,19,ok,True,isolated
 GSE179979,RNA-seq analysis on primary tumor and liver metastatic lesion of CRC,7,ok,True,isolated
-GSE180042,Transcriptome-wide identification of transcripts regulated by PHF5A in colorectal cancer cells,2,ok,True,group_045
-GSE180282,VprBP directs epigenetic gene silencing through H2A phosphorylation in colon cancer,6,ok,True,group_064
+GSE180042,Transcriptome-wide identification of transcripts regulated by PHF5A in colorectal cancer cells,2,ok,True,isolated
+GSE180282,VprBP directs epigenetic gene silencing through H2A phosphorylation in colon cancer,6,ok,True,group_044
 GSE180440,NTRK1 fusions for the therapeutic intervention of Korean patients with colon cancer,190,ok,True,isolated
-GSE180475,ARID1A loss derepresses human endogenous retrovirus-H to modulate BRD4-dependent transcription,34,ok,True,group_065
 GSE180480,RNA-Seq to probe transcription of patient-derived organotypic colorectal cancer.,54,ok,True,isolated
 GSE180790,Peritoneal metastasis of colorectal cancer (pmCRC): Identification of predictive molecular signatures by a novel preclinical platform of matching pmCRC PDX/PD3D models,35,ok,True,isolated
 GSE180805,LYAR promotes colorectal cancer progression by up-regulating FSCN1 expression and is closely related to fatty acid metabolism,2,ok,True,isolated
@@ -562,117 +438,94 @@ GSE181011,"Only the loss-of-function but not the gain-of-function properties of 
 GSE181327,Epigenomic and transcriptomic features induced by silencing of ZNF280C in colon cancer cells and  knock-out of Zfp280c in mice [RNA-Seq],12,ok,True,isolated
 GSE181337,F. nucleatum-derived succinic acid induces tumor resistance to immunotherapy in colorectal cancer,6,ok,True,group_001
 GSE181722,A colorectal cancer 3D bioprinting workflow as a platform for disease modelling and chemotherapeutic screening,4,ok,True,isolated
-GSE182031,T-cell receptor repertoire in metastatic colorectal cancer during chemotherapy,103,ok,True,isolated
-GSE182086,Treatment of HCT116 cells with a small molecule inhibitor of ß-catenin/BCL9 interaction,6,ok,True,group_017
+GSE182086,Treatment of HCT116 cells with a small molecule inhibitor of ß-catenin/BCL9 interaction,6,ok,True,group_014
 GSE182226,Nonylphenol treatment effect on RNA expression in colorectal cancer cell line,4,ok,True,isolated
-GSE182257,RNA-seq of ITPR3 knockout in SW480 colorectal cancer metastases,6,ok,True,group_067
-GSE182386,RNA-seq of SW480 colorectal cancer cells transfected with siRNAs targeting different putative metastasis promoting genes,54,ok,True,isolated
-GSE182465,Transposon-activated POU5F1B promotes colorectal cancer growth and metastasis II,9,ok,True,group_019
-GSE182466,Transposon-activated POU5F1B promotes colorectal cancer growth and metastasis III,9,ok,True,group_019
-GSE182830,Gene expression and intron retention analysis of ZCRB1-knockdown human cells,9,ok,True,group_058
+GSE182257,RNA-seq of ITPR3 knockout in SW480 colorectal cancer metastases,6,ok,True,isolated
+GSE182465,Transposon-activated POU5F1B promotes colorectal cancer growth and metastasis II,9,ok,True,group_017
+GSE182466,Transposon-activated POU5F1B promotes colorectal cancer growth and metastasis III,9,ok,True,group_017
+GSE182830,Gene expression and intron retention analysis of ZCRB1-knockdown human cells,9,ok,True,isolated
 GSE183150,Exercise Training Influences Inflammatory and Immune Systems in Patients at High Risk for Colorectal Cancer: The CYCLE-P Study,60,ok,True,isolated
-GSE183859,Gene expression profiling during  treatment of HT29 cells with selumetinib,8,ok,True,group_061
-GSE183977,SHH is downstream of immediate early genes and is targeted by chemotherapy on a specific enhancer [RNA-seq],4,ok,True,group_068
+GSE183859,Gene expression profiling during  treatment of HT29 cells with selumetinib,8,ok,True,isolated
+GSE183977,SHH is downstream of immediate early genes and is targeted by chemotherapy on a specific enhancer [RNA-seq],4,ok,True,group_046
 GSE183984,"Longitudinal clinico-genomic data generation, drugable target development and multi-sites validation for drug development enhancement",113,ok,True,isolated
-GSE184040,Genome-wide analysis of differentially expressed genes in Fbw7 mutant cells [RNA-seq],15,ok,True,group_001
 GSE184103,The WNT-dependent gating of MYC requires non-canonical functions of a distal CTCF binding site (RNA-Seq II),5,ok,True,isolated
-GSE184125,"9-ING-41, a small molecule inhibitor of GSK-3β, potentiates the effects of chemotherapy in KRAS mutated colorectal cancer",6,ok,True,group_017
+GSE184125,"9-ING-41, a small molecule inhibitor of GSK-3β, potentiates the effects of chemotherapy in KRAS mutated colorectal cancer",6,ok,True,group_014
 GSE184726,RNAseq analysis of DDX21-silenced colorectal cancer cell HCT8,4,ok,True,isolated
-GSE185055,Gene expression profiles of colorectal cancer cells grown in 2D/3D conditions,192,ok,True,group_022
+GSE185055,Gene expression profiles of colorectal cancer cells grown in 2D/3D conditions,192,ok,True,group_019
 GSE185141,Dihydroartemisinin suppresses the tumorigenesis and cycle progression of colorectal cancer by targeting CDK1/CCNB1/PLK1 signaling,6,ok,True,isolated
 GSE185331,super-ehancer landscape shaped by master regulator in liver metastasis of colorectal cancer [RNA-seq],6,ok,True,group_001
-GSE185744,An enhancer-driven stem cell-like program mediated by SOX9 blocks intestinal differentiation in colorectal cancer [rnaseq_ht115],15,ok,True,group_069
-GSE185745,An enhancer-driven stem cell-like program mediated by SOX9 blocks intestinal differentiation in colorectal cancer [rnaseq_ls180],12,ok,True,group_069
-GSE186111,Genome-wide maps of chromatin state in HCT116 colorectal cancer cell. [RNA-Seq],12,ok,True,group_062
+GSE186111,Genome-wide maps of chromatin state in HCT116 colorectal cancer cell. [RNA-Seq],12,ok,True,isolated
 GSE186371,RNA-seq in HCT116 cell lines,4,ok,True,group_002
-GSE186618,Endogenous retroviruses mediate transcriptional rewiring in response to oncogenic signaling in colorectal cancer [RNA-seq],31,ok,True,isolated
 GSE186791,Gene expression profiling by RNA-seq of control and METTL14-knockdown HCT116 human colon cancer cells,8,ok,True,group_001
 GSE186940,Transcriptomes of 8 radiosensitive and 8 radioresistant colorectal cancer (CRC) patients,16,ok,True,isolated
-GSE189212,Gene expression profile of RAS/RAF–wild-type colorectal cancer patient-derived spheroids,31,ok,True,group_023
-GSE189366,Evolution of drug resistance in cancer cells involves generation of numerous mutations in non-coding genome that reduces the chances of DNA breaks,8,ok,True,group_007
+GSE189212,Gene expression profile of RAS/RAF–wild-type colorectal cancer patient-derived spheroids,31,ok,True,group_020
+GSE189366,Evolution of drug resistance in cancer cells involves generation of numerous mutations in non-coding genome that reduces the chances of DNA breaks,8,ok,True,group_005
 GSE189499,FBXW7,8,ok,True,isolated
 GSE189697,Profiling of DHOK targets through transcriptome sequencing,6,ok,True,isolated
 GSE190093,"Dissecting the mechanism of action of spiperone, a candidate of drug repurposing for colorectal cancer",8,ok,True,isolated
 GSE190234,SHMT2 drives the progression of colorectal cancer by regulating UHRF1 expression,4,ok,True,isolated
 GSE190435,Next Generation Sequencing Facilitates Quantitative Analysis of Wild Type HCT116 and MTF1-KO HCT116 injected tumor Transcriptomes,8,ok,True,group_002
-GSE190609,Peritoneal Metastases from Colorectal Cancer belong to Consensus Molecular Subtype 4 and are sensitized to oxaliplatin by inhibiting reducing capacity,113,ok,True,group_009
+GSE190609,Peritoneal Metastases from Colorectal Cancer belong to Consensus Molecular Subtype 4 and are sensitized to oxaliplatin by inhibiting reducing capacity,113,ok,True,group_011
 GSE191257,Fusobacterium nucleatum promotes colorectal carcinogenesis via an m6A dependent pathway,6,ok,True,group_001
 GSE192372,Transcriptome profiling of HCT116 cells and HCT116 cells with knockdown of SETDB1 by RNA-sequencing,2,ok,True,isolated
 GSE192374,Transcriptome profiling of SW480 cells and cells derived from xenograft tumors from serial transplantation of SW480 cells by RNA-sequencing,4,ok,True,isolated
-GSE192376,RNA-fractionation sequencing,21,ok,True,isolated
-GSE192489,Phosphorylation and stabilization of EZH2 by VprBP trigger aberrant gene silencing in colon cancer,3,ok,True,group_064
+GSE192489,Phosphorylation and stabilization of EZH2 by VprBP trigger aberrant gene silencing in colon cancer,3,ok,True,group_044
 GSE192743,RNA sequencing of control and DAC-treated tumor tissue from PDX model,2,ok,True,isolated
-GSE192877,Alternative spliced genes downstream of EMT enhance phenotypic plasticity and malignant behaviour in colon cancer,12,ok,True,group_054
-GSE193019,(RNA-seq) USP7 regulates the ncPRC1 Polycomb axis to stimulate genomic H2AK119ub1 deposition uncoupled from H3K27me3,15,ok,True,isolated
-GSE193248,Liver colonisation by colorectal cancer metastases requires YAP-controlled plasticity at the micrometastatic stage,15,ok,True,isolated
 GSE193814,Transcriptome sequencing analysis of CSF-1Rhigh TAMs and CSF-1Rlow TAMs in colon adenocarcinoma.,10,ok,True,isolated
 GSE193865,Increased CD44 expression in low-dose chemotherapeutic treated colon cancer cells is controlled by ELF3,6,ok,True,isolated
-GSE193936,RNA-seq analyses of autophagy-high and autophagy-low cells from human colon cancer organoids,6,ok,True,group_070
-GSE193937,RNA-seq analyses of doxycycline-induced PROX1-exprressing cells in human colon cancer spheroids,6,ok,True,group_070
+GSE193936,RNA-seq analyses of autophagy-high and autophagy-low cells from human colon cancer organoids,6,ok,True,group_016
+GSE193937,RNA-seq analyses of doxycycline-induced PROX1-exprressing cells in human colon cancer spheroids,6,ok,True,group_016
 GSE195985,Immunopeptidomic analyses of colorectal cancers with and without microsatellite instability,17,ok,True,isolated
-GSE195994,Elevated ATGL in colon cancer cells and cancer stem cells promotes metabolic and tumorigenic reprogramming reinforced by obesity,15,ok,True,isolated
 GSE196263,Expression data from 5 colorectal cancer patients neoadjuvantly treated with Imatinib (ImPACCT study),30,ok,True,isolated
 GSE196576,Tumor immunogenomic features determine outcomes in metastatic colorectal cancer patients treated with standard-of-care combinations of bevacizumab and cetuximab,579,ok,True,isolated
-GSE196900,RNA-seq profiles between human parental and 5-FU drug resistant HCT116 and SW480 colorectal cancer cell lines,8,ok,True,group_004
-GSE197535,Human colon cancer cell line HCT116 stably transfected with EPXH2 was constructed and analyzed by RNA sequencing.,6,ok,True,group_015
-GSE197576,RNA-seq of ITPR3 and RELB knockout in SW480 under normoxia and hypoxia,12,ok,True,group_067
-GSE197706,LncRNA LINC00839 promotes colorectal cancer progression by RUVBL1/Tip60-NRF1 signaling pathway,6,ok,True,group_071
-GSE197906,"RNA sequencing of human regulatory T cell clones, both Faecalibacterium prausnitzii-reactive DP8a (CD4,CD8alphalow) Tregs and (CD4,CD25high,CD127low) Foxp3 Tregs obtained  from the colon lamina propria and from the blood.",36,ok,True,isolated
-GSE197985,Optimization of Class I Histone Deacetylase JPS0s Reveals HDAC1/2 Degradation is Critical to Induce Apoptosis and Cell Arrest in Cancer Cells,36,ok,True,isolated
+GSE196900,RNA-seq profiles between human parental and 5-FU drug resistant HCT116 and SW480 colorectal cancer cell lines,8,ok,True,group_002
+GSE197535,Human colon cancer cell line HCT116 stably transfected with EPXH2 was constructed and analyzed by RNA sequencing.,6,ok,True,group_034
+GSE197706,LncRNA LINC00839 promotes colorectal cancer progression by RUVBL1/Tip60-NRF1 signaling pathway,6,ok,True,group_007
 GSE198382,Transcriptional profile of NOMO1 knockout cell lines [RNA-seq],12,ok,True,isolated
-GSE198630,Gene expression of colorectal cancer cells treated with Celastrol or compound 19-048,12,ok,True,group_040
-GSE198697,Patient-derived organoid fibroblast co-cultures closely mimic tumor cell heterogeneity of colorectal cancer,72,ok,True,isolated
 GSE198804,IMP1/IGF2BP1 enters extracellular vesicles in colorectal cancer,4,ok,True,isolated
-GSE199835,Cell-line-specific gene expression changes following inactivation of the CTNNB1 gene in human colorectal cancer cell lines,24,ok,True,isolated
 GSE200023,Analysis of total RNA transcriptome in TRIM40 overexpressing HT-29 cells [RNA-seq],4,ok,True,group_001
-GSE200129,Revealing and harnessing CD39 for the treatment of colorectal cancer and liver metastases by engineered T cells [mCRC],42,ok,True,group_072
-GSE200130,Revealing and harnessing CD39 for the treatment of colorectal cancer and liver metastases by engineered T cells [CRC],37,ok,True,group_072
+GSE200129,Revealing and harnessing CD39 for the treatment of colorectal cancer and liver metastases by engineered T cells [mCRC],42,ok,True,group_047
+GSE200130,Revealing and harnessing CD39 for the treatment of colorectal cancer and liver metastases by engineered T cells [CRC],37,ok,True,group_047
 GSE200272,Next Generation Sequencing Analysis of control and siSRSF2 treated RKO cells Transcriptomes,2,ok,True,group_002
 GSE200427,Gene expression profiles of colorectal cancer tissues and tumor-adjacant tissues reveal key genes that participate in oncogenic activities,4,ok,True,isolated
-GSE200660,Cancer-associated fibroblasts in T1 colorectal cancer,20,ok,True,group_025
+GSE200660,Cancer-associated fibroblasts in T1 colorectal cancer,20,ok,True,group_022
 GSE200998,Complete transcriptome analysis of gene expression in colorectal cancer cells treated with β-elemene,12,ok,True,isolated
-GSE201107,MUC3A promotes the progression of colorectal cancer through the PI3K/Akt/mTOR pathway,6,ok,True,group_010
-GSE201363,DBC1 is a positive regulator of enhancer epigenomic writers KMT2D and p300 [HCT116 RNA-seq],6,ok,True,group_063
+GSE201107,MUC3A promotes the progression of colorectal cancer through the PI3K/Akt/mTOR pathway,6,ok,True,group_007
+GSE201363,DBC1 is a positive regulator of enhancer epigenomic writers KMT2D and p300 [HCT116 RNA-seq],6,ok,True,group_043
 GSE201660,Effect of overexpression of VCP on gene expression during colorectal cancer progression of HCT116 cells,6,ok,True,group_001
 GSE201778,Effect of inhibition of VCP on gene expression during colorectal cancer progression of HCT116 cells,8,ok,True,group_001
 GSE202073,EHF and CDX1 co-operate to drive extensive transcriptional reprogramming and chromatin remodelling in CRC cells [RNA-seq],12,ok,True,isolated
 GSE203017,Genomic alterations drive brain metastases formation in colorectal cancer: The role of IRS2,6,ok,True,isolated
 GSE203120,"Chemical genomic screen identifies SP2509, WT hTERT specific repressor in colorectal cancer",6,ok,True,isolated
 GSE203236,The effect of depletion of BRD8 or TIP60 on gene expression in colorectal cancer cells,30,ok,True,group_001
-GSE203518,Matrin3 regulates mitotic spindle dynamics by controlling alternative splicing of CDC14B [Ribo-deplete],6,ok,True,group_073
-GSE203519,Matrin3 regulates mitotic spindle dynamics by controlling alternative splicing of CDC14B [polyA capture],6,ok,True,group_073
+GSE203518,Matrin3 regulates mitotic spindle dynamics by controlling alternative splicing of CDC14B [Ribo-deplete],6,ok,True,group_048
+GSE203519,Matrin3 regulates mitotic spindle dynamics by controlling alternative splicing of CDC14B [polyA capture],6,ok,True,group_048
 GSE204749,RNA Polymerase I activity prevents terminal differentiation and growth arrest in colorectal cancer and induce vulnerability for senolytics,12,ok,True,isolated
 GSE205366,FBL promotes cancer cell proliferation and DNA damage repair via YBX1,6,ok,True,group_001
 GSE205547,KCTD9 inhibits the Wnt/β-catenin pathway by decreasing the level of β-catenin in colorectal cancer,3,ok,True,isolated
 GSE205630,Effect of depletion of GMDS-AS1 on gene expression of HCT116 colorectel cancer cells,6,ok,True,group_001
-GSE205787,Gene expression profile of RAS/RAF–wild-type colorectal cancer patient-derived spheroids II,53,ok,True,group_023
+GSE205787,Gene expression profile of RAS/RAF–wild-type colorectal cancer patient-derived spheroids II,53,ok,True,group_020
 GSE206517,Potent and selective PTDSS1 inhibitor targeting collateral lethality against cancer with PTDSS2 deletion [xeno_RNA-seq],18,ok,True,isolated
 GSE207194,CD8+ CD226high T cells in liver metastases dictate the prognosis of colorectal cancer patients treated with chemotherapy and radical surgery,61,ok,True,isolated
-GSE207398,Seeking insights into early onset colorectal cancer through analysis of normal colon organoids of Familial Adenomatous Polyposis patients,13,ok,True,group_006
-GSE207418,"ZC3H4, ARS2, and WDR82 coordinate non-coding transcriptional termination and are opposed by telescripting on protein-coding genes [zc3h4_rescue]",12,ok,True,group_026
-GSE207419,"ZC3H4, ARS2, and WDR82 coordinate non-coding transcriptional termination and are opposed by telescripting on protein-coding genes [u1_amo]",16,ok,True,group_026
+GSE207398,Seeking insights into early onset colorectal cancer through analysis of normal colon organoids of Familial Adenomatous Polyposis patients,13,ok,True,group_003
 GSE207521,Targeting CDK4/6 epigenetically impairs DNA damage repair to overcome the resistance to neoadjuvant chemotherapy in locally advanced rectal cancer II,13,ok,True,group_001
-GSE207618,Phenylacetaldehyde inhibits development of colorectal cancer,11,ok,True,group_033
-GSE207949,Global decay of regulatory chromatin architecture promotes rebalancing of gene expression during colorectal cancer development [RNA-Seq],24,ok,True,group_075
+GSE207618,Phenylacetaldehyde inhibits development of colorectal cancer,11,ok,True,isolated
+GSE207949,Global decay of regulatory chromatin architecture promotes rebalancing of gene expression during colorectal cancer development [RNA-Seq],24,ok,True,group_049
 GSE208203,The diapause-like colorectal cancer cells induced by SMC4 attenuation are characterized by low proliferation and chemotherapy insensitivity [RNA-seq],10,ok,True,isolated
-GSE208278,Oncogene addiction to GNAS in GNASR201 mutant tumors,8,ok,True,isolated
 GSE208310,"Spontaneous metastasis xenograft models link CD44 isoform 4 to angiogenesis, hypoxia, EMT and mitochondria-related pathways in colorectal cancer",14,ok,True,isolated
 GSE208711,LncRNA LIMp27 regulates the DNA damage response through p27 in p53-defective cancer cells,9,ok,True,isolated
 GSE209535,miRNA-483-3p overexpression unleashes invasive growth of metastatic colorectal cancer via NDRG1 downregulation and ensuing activation of the ERBB3/AKT axis,13,ok,True,isolated
 GSE209869,Effect of overexpression of ELAPOR1 on gene expression of colorectal cancer cells,6,ok,True,group_001
 GSE210045,Gene expression profiling by RNA-seq of control and METTL14-knockdown HT29 human colon cancer cells,8,ok,True,group_001
 GSE210384,RNA-seq analysis of human colorectal cancer cells with NAT10 deficiency.,8,ok,True,group_001
-GSE211244,RNAseq Analysis of TP53+/+ and TP53-/- HCT116 colon carcinoma cell lines after treatment with p53 or ATF4-activating compounds,30,ok,True,isolated
 GSE211267,RNA-seq analysis of differentially expressed genes between WT and shTRIM21 HCT116 cells.,6,ok,True,group_001
 GSE211433,Multi-omics of colon tumor progression organoids reveals putative mediators of colorectal cancer metastasis,8,ok,True,isolated
 GSE211804,FIT Links c-Myc and P53 Acetylation by Recruiting RBBP7 During Carcinogenesis of Colorectal Cancer,10,ok,True,isolated
-GSE211831,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer [Tissue RNA-seq],30,ok,True,group_076
-GSE211866,USP11/LSH/CYP24A1 axis activation underlies calcium homeostasis and potentiates the resistance of colorectal cancer cells to ferroptosis,9,ok,True,group_001
+GSE211831,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer [Tissue RNA-seq],30,ok,True,group_050
+GSE211866,USP11/LSH/CYP24A1 axis activation underlies calcium homeostasis and potentiates the resistance of colorectal cancer cells to ferroptosis,9,ok,True,isolated
 GSE212795,"Colon cancer cells DLD1 cells incubated with kynurenine, TCDD, or CH223191 for 1 hour",12,ok,True,isolated
 GSE212835,Transcriptome analysis of MET-constitutively active versus MET-silenced colorectal cancer cells,4,ok,True,isolated
-GSE213092,Early onset colorectal cancer tissues and late onset colorectal cancer tissues,99,ok,True,group_006
-GSE213535,Suppression of endogenous CBS promotes Ferroptosis.,16,ok,True,group_001
-GSE213896,Gene expression profiling analysis of RNA-seq data for colorectal cancer organoids and spontaneous metastases mouse models,70,ok,True,group_077
+GSE213092,Early onset colorectal cancer tissues and late onset colorectal cancer tissues,99,ok,True,group_003
 GSE214030,Molecular dynamics and experimental verification studies of the mechanism of dihydroartemisinin in the treatment of colorectal cancer,6,ok,True,isolated
 GSE214537,"Fasting-mimicking diet synergizes with ferroptosis against quiescent, chemotherapy-resistant cells",6,ok,True,isolated
 GSE215815,Function of YAP in glucose deprivation-induced gene expression,6,ok,True,group_001
@@ -682,100 +535,75 @@ GSE216455,Synthetical lethality of Werner helicase and mismatch repair   deficie
 GSE216513,"Targeting lysine-specific demethylase 1 (KDM1A/LSD1) impairs colorectal cancer tumorigenesis by affecting cancer cells stemness, motility and differentiation",4,ok,True,isolated
 GSE218236,RNAPII-dependent ATM signaling at collisions with replication forks [RNA-seq],9,ok,True,isolated
 GSE218378,Effect of overexpression PBX1 on gene expression in HCT116 cells,6,ok,True,group_001
-GSE218999,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer [long RNA PBMC],14,ok,True,group_076
+GSE218999,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer [long RNA PBMC],14,ok,True,group_050
 GSE219171,The post-translational modifications and translation-regulatory role of METTL14 in 5-fluorouracil-resistant colorectal cancer [mRNA-seq],4,ok,True,isolated
 GSE219181,LncRNA EPR transcriptional activity controls intestinal mucus and prevents susceptibility to inflammation and tumorigenesis SW480 [RNA-Seq],6,ok,True,isolated
 GSE219877,total RNA-seq from Caco-2 (ENCSR469WPG),2,ok,True,group_001
-GSE220040,CMTR1 promotes colorectal cancer cell growth and immune evasion by transcriptionally regulating STAT3,2,ok,True,group_010
+GSE220040,CMTR1 promotes colorectal cancer cell growth and immune evasion by transcriptionally regulating STAT3,2,ok,True,group_007
 GSE220148,"Transcriptomics of colorectal cancer in Siriraj cohort, Thailand (RNA-Seq)",114,ok,True,isolated
 GSE220285,Transcriptomic analysis of colorectal cancer cells treated with Oil Production Waste Products (OPWPs) reveals enrichment of pathways of mitochondrial functionality,15,ok,True,isolated
-GSE221050,Transposable elements as lineage-specific enhancers in endodermal-lineage cancers (RNA-Seq),15,ok,True,isolated
 GSE221557,The LncRNA promotes vessel co-option mediated antiagiogenic therapies (AATs) resistance,6,ok,True,isolated
 GSE221795,E-7386 IS NOT A SPECIFIC CBP/β-CATENIN ANTAGONIST,4,ok,True,isolated
-GSE221925,PFKFB3 overexpression in monocytes of patients with colon but not rectal cancer programs pro-tumor macrophages and is indicative for higher risk of tumor relapse [RNAseq],62,ok,True,isolated
 GSE222521,Pan-cancer analysis revealed H3K4me1 at bivalent promoters premarks DNA hypermethylation during tumor development and identified the regulatory role of DNA methylation in relation to histone modifications[RNA-seq],6,ok,True,isolated
-GSE222769,Genome-wide enhancer-gene regulatory maps link causal variants to target genes underlying human colorectal cancer risk [RNA-seq],10,ok,True,group_078
-GSE223118,Hypoxia-induced cysteine metabolism reprogramming are crucial for the tumorigenesis of colorectal cancer [HCT116],12,ok,True,group_079
-GSE223119,Hypoxia-induced cysteine metabolism reprogramming are crucial for the tumorigenesis of colorectal cancer [tissue pair],40,ok,True,group_079
-GSE223195,Mechanistic insights into anti-cancer properties of Curcumin and Andrographis in colorectal cancer,16,ok,True,group_035
+GSE222769,Genome-wide enhancer-gene regulatory maps link causal variants to target genes underlying human colorectal cancer risk [RNA-seq],10,ok,True,group_010
+GSE223118,Hypoxia-induced cysteine metabolism reprogramming are crucial for the tumorigenesis of colorectal cancer [HCT116],12,ok,True,group_051
+GSE223119,Hypoxia-induced cysteine metabolism reprogramming are crucial for the tumorigenesis of colorectal cancer [tissue pair],40,ok,True,group_051
 GSE224287,CDK13 phosphorylates the translational machinery and promotes tumorigenic protein synthesis,10,ok,True,isolated
 GSE224734,A tumor suppressive-molecular axis EP300/circRERE/miR-6837-3p/MAVS activates type I interferon pathway and anti-tumor immunity to suppress colorectal cancer,4,ok,True,isolated
-GSE224869,Effects of DAB2IP expression on gene expression in DLD1  cells,6,ok,True,group_080
-GSE224870,Effects of DAB2IP depletion on gene expression in HCT116 cells,6,ok,True,group_080
-GSE225060,Combination of a SOS1-KRAS interaction inhibitor with a KRASG12C inhibitor combination can address intrinsic and acquired resistance leading to stronger and more durable response (RNA-Seq).,33,ok,True,isolated
+GSE224869,Effects of DAB2IP expression on gene expression in DLD1  cells,6,ok,True,group_052
+GSE224870,Effects of DAB2IP depletion on gene expression in HCT116 cells,6,ok,True,group_052
 GSE226034,Gene Expression Profiles Associated with Radio-Responsiveness in Locally Advanced Rectal Cancer,6,ok,True,group_001
 GSE226324,Impact of the dopamine transporter knockdown in human colorectal cancer cells,9,ok,True,isolated
 GSE226549,Resveratrol attenuates the mitochondrial RNA-mediated cellular response to immunogenic stress,12,ok,True,isolated
 GSE226584,Activation of AKT induces EZH2-mediated β-catenin trimethylation in colorectal cancer. [RNA-Seq],12,ok,True,group_001
-GSE227069,Transcriptome profiling of colorectal cancer cells on BZW2 knockdown.,6,ok,True,isolated
 GSE227206,Lipid engulfed macrophages interfere with protective T cell immunity and favor tumor progression in human colon carcinogenesis,8,ok,True,isolated
 GSE227230,Characterization of miR-34 effectors in colorectal cancer cells.,12,ok,True,isolated
 GSE227315,RNA-Seq of Oxaliplatin-treated HCT116 human colon cancer cells,6,ok,True,group_001
-GSE227379,Inositol hexaphosphate enhances chemotherapy by reversing persistent endoplasmic reticulum stress-induced senescence in colorectal cancer [RNA-seq I],9,ok,True,group_003
-GSE227609,Inositol hexaphosphate enhances chemotherapy by reversing persistent endoplasmic reticulum stress-induced senescence in colorectal cancer [RNA-seq II],9,ok,True,group_003
+GSE227379,Inositol hexaphosphate enhances chemotherapy by reversing persistent endoplasmic reticulum stress-induced senescence in colorectal cancer [RNA-seq I],9,ok,True,group_013
+GSE227609,Inositol hexaphosphate enhances chemotherapy by reversing persistent endoplasmic reticulum stress-induced senescence in colorectal cancer [RNA-seq II],9,ok,True,group_013
 GSE227707,The nucleoskeleton protein NuMA maintains local chromatin architecture partially through promoting linker histone H1’ binding to chromatin and nucleosome stacking [RNA-Seq],4,ok,True,isolated
 GSE227871,Removal of oxaliplatin- and cisplatin-DNA lesions requires different global genome repair mechanisms that affect their clinical efficacy.,24,ok,True,isolated
-GSE227910,"Treatment of 1,25(OH)2D3 or Antagonist in HCT116 WT and VDRKO cell lines",30,ok,True,isolated
-GSE228291,"ZC3H4, ARS2, and WDR82 coordinate non-coding transcriptional termination and are opposed by telescripting on protein-coding genes [PNUTS_U1_AMO]",8,ok,True,group_026
+GSE228291,"ZC3H4, ARS2, and WDR82 coordinate non-coding transcriptional termination and are opposed by telescripting on protein-coding genes [PNUTS_U1_AMO]",8,ok,True,isolated
 GSE229613,Inhibitory effect of curcumin on colon cancer cells,6,ok,True,group_001
 GSE230067,Assessment of colorectal cancer risk factors through the application of network-based approaches in a biracial cohort of colon organoid stem cells,15,ok,True,isolated
-GSE231436,Multi-omic study of genome-edited human colonoids reveal patterns of microRNA regulation specific to different colorectal cancer mutation profiles,34,ok,True,isolated
-GSE232305,APR-246 enhances colorectal cancer sensitivity to radiotherapy,24,ok,True,isolated
-GSE232639,Chemical genetics in Caenorhabditis elegans identifies anticancer compound chaetocin and p300/CBP as modulators of metal response genes,20,ok,True,isolated
 GSE232678,Gene expression profiling of RKO cells with or without SQLE knockdown.,6,ok,True,isolated
 GSE232944,Effect of WNT hyperactivation by CTNNB1 overexpression or APC knockdown on gene expression in HT29 cells,12,ok,True,isolated
 GSE233326,Effect of coculture with normal colonic epithelial cells on gene expression of RKO colon cancer cells,6,ok,True,isolated
 GSE234513,LIN28B promotes cell invasion and colorectal cancer metastasis via CLDN1 and NOTCH3,12,ok,True,isolated
-GSE234615,Transcriptome analyses by RNA-seq with NELFE knockdown and EPZ-5676 or HMBA treated HCT116 cells,16,ok,True,isolated
-GSE234877,Staufen1 Represses the FOXA1-Regulated Transcriptome by Destabilizing FOXA1 mRNA in Colorectal Cancer Cells,22,ok,True,isolated
-GSE235850,RNA-Seq profiling of circular RNAs in colorectal cancer and circST7L as a potential biomarker,10,ok,True,group_066
+GSE235850,RNA-Seq profiling of circular RNAs in colorectal cancer and circST7L as a potential biomarker,10,ok,True,group_045
 GSE235919,First-line durvalumab and tremelimumab with chemotherapy in RAS-mutated metastatic colorectal cancer: a phase 1b/2 trial [RNA-Seq],34,ok,True,isolated
 GSE236625,PP2A inhibition instructs spliceosome phosphorylation patterns to create splicing vulnerability in colon adenocarcinoma,8,ok,True,isolated
 GSE236764,A novel TOX3-WDR5-ABCG2 signaling axis regulates the progression of colorectal cancer by accelerating stem-like traits and chemoresistance,4,ok,True,isolated
-GSE236896,Select EZH2 inhibitors enhance the viral mimicry effects of DNMT inhibition through a mechanism involving Calcium-Calcineurin-NFAT signaling [RNA-seq],33,ok,True,isolated
 GSE237129,Hedyotis diffusa-Sculellaria barbata (HD-SB) suppresses the progression of colorectal cancer cells via the hsa_circ_0039933/hsa-miR-204-5p/wnt11 axis,2,ok,True,isolated
 GSE237996,Tiam1 methylation by NSD2 promotes Rac1 signaling activation and cancer metastasis II,10,ok,True,isolated
 GSE238108,Gene expression profiling of acidic cell compartments from HCT116 spheroids.,6,ok,True,isolated
 GSE240734,Analysis of gene expression in Idasanutlin-arrested SIN3A and SIN3B depleated cells,11,ok,True,isolated
 GSE241025,TCF7L1 regulates colorectal cancer cell migration and invasion by repressing GAS1 expression (RNA-Seq),3,ok,True,isolated
-GSE241699,Genetic variants that impact alternative polyadenylation in cancer represent candidate causal risk loci [RNA-seq],154,ok,True,group_078
-GSE241878,The effect of MYG1 knockout on gene expression in LoVo cells,6,ok,True,group_051
-GSE242673,Effects of different forms of Anthocyanins on growth inhibition and gene expression of CRC cells,33,ok,True,isolated
-GSE243014,Expression data from colorectal cancer cell lines with USP51 overexpression,12,ok,True,group_077
+GSE241699,Genetic variants that impact alternative polyadenylation in cancer represent candidate causal risk loci [RNA-seq],154,ok,True,group_010
+GSE241878,The effect of MYG1 knockout on gene expression in LoVo cells,6,ok,True,group_038
+GSE243014,Expression data from colorectal cancer cell lines with USP51 overexpression,12,ok,True,isolated
 GSE243108,The role of MDM4 in tumors,6,ok,True,isolated
-GSE243615,Effect of PDD00017273 and GSK2606414 on MZ1-induced cell death,18,ok,True,isolated
-GSE243955,EZH2 Inhibition Enhances PD-L1 Protein Stability through USP22-Mediated Deubiquitination in Colorectal Cancer,6,ok,True,group_081
-GSE244082,several colorectal cancer patient derived tumor organoid RNAseq data,14,ok,True,isolated
-GSE244518,DNMT3B PWWP mutations cause hypermethylation of heterochromatin (RNA-seq),6,ok,True,group_082
+GSE243955,EZH2 Inhibition Enhances PD-L1 Protein Stability through USP22-Mediated Deubiquitination in Colorectal Cancer,6,ok,True,group_053
+GSE244518,DNMT3B PWWP mutations cause hypermethylation of heterochromatin (RNA-seq),6,ok,True,group_054
 GSE245617,The adhesin RadD enhances Fusobacterium nucleatum tumor colonization and colorectal carcinogenesis,9,ok,True,group_001
 GSE245680,Pien Tze Huang induces reactive oxygen species to inhibit colorectal cancer growth,8,ok,True,isolated
 GSE245839,Neutrophil Extracellular Traps induced by chemotherapy inhibit tumor growth in vivo,16,ok,True,isolated
 GSE246045,Chromatin accessibility and transcriptomic responses to HDAC inhibitors in TP53 mutated patient-derived colon cancer organoids [RNA-seq],18,ok,True,isolated
-GSE246493,Effect of depletion of C15ORF48/miR-147 on gene expression in primary colonocytes [HCT116],12,ok,True,isolated
-GSE246615,Fusobacterium nucleatum infection modulates the transcriptome and epigenome of colon cancer cells in an oxygen-dependent manner [RNA-seq],12,ok,True,isolated
-GSE246626,RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 1),7,ok,True,group_013
-GSE246627,RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 2),9,ok,True,group_013
-GSE246781,Epigenetically Down-Regulated BRCA2 through Acetyltransferase KAT2B Increases the Sensitivity of Colorectal Cancer to Olaparib,4,ok,True,group_083
+GSE246626,RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 1),7,ok,True,group_012
+GSE246627,RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 2),9,ok,True,group_012
+GSE246781,Epigenetically Down-Regulated BRCA2 through Acetyltransferase KAT2B Increases the Sensitivity of Colorectal Cancer to Olaparib,4,ok,True,group_055
 GSE247230,ANP32B promotes colorectal cancer cell progression and reduces cell sensitivity to PRAP1 inhibitor through up-regulating HPF1,6,ok,True,isolated
 GSE248373,Jiedu Xiaozheng Yin extract targets cancer stem cell signaling and inhibits patient-derived organoid and xenograft tumor growth in colorectal cancer,8,ok,True,isolated
-GSE248867,Effect of ferrostatin-1 and liproxstatin-1 during TNF-induced HT-29 cells apoptosis,14,ok,True,group_084
-GSE249536,Non-canonical functions of UHRF1 maintain DNA methylation homeostasis in cancer cells [RNA-seq],24,ok,True,group_018
-GSE249870,Effect of 4-HDHA during TNF-induced HT-29 cells apoptosis,12,ok,True,group_084
-GSE249954,KRAS inhibition impacts chromatin organization and transcriptional performance in colorectal cancer cells [HCT116 RNA-seq],8,ok,True,group_003
-GSE250117,KRAS inhibition impacts chromatin organization and transcriptional performance in colorectal cancer cells [LS174T RNA-seq],8,ok,True,group_003
-GSE250118,KRAS inhibition impacts chromatin organization and transcriptional performance in colorectal cancer cells [SW480 RNA-seq],8,ok,True,group_003
+GSE249870,Effect of 4-HDHA during TNF-induced HT-29 cells apoptosis,12,ok,True,isolated
 GSE252753,Short-chain fatty acids propionate and butyrate control growth and differentiation linked to cellular metabolism [RNA-Seq],12,ok,True,isolated
-GSE253106,Transcriptome analysis reveal novel gene fusions in early onset sporadic rectal cancers,37,ok,True,group_006
+GSE253106,Transcriptome analysis reveal novel gene fusions in early onset sporadic rectal cancers,37,ok,True,group_003
 GSE253110,The SW480 cell line as a model of resident and migrating colon cancer stem cells,8,ok,True,isolated
-GSE253554,The effect of CHRDL2 overexpression on gene expression in CACO2 CRC cells,12,ok,True,isolated
-GSE254832,Differential unfolded protein response regulation in KRAS silencing sensitive versus innately resistant colorectal cancer cells [HCT116],4,ok,True,group_003
-GSE254833,Differential unfolded protein response regulation in KRAS silencing sensitive versus innately resistant colorectal cancer cells [LS174T],4,ok,True,group_003
-GSE255129,Enterohemorrhagic Escherichia coli effector EspF triggers oxidative DNA lesions in intestinal epithelial cells,9,ok,True,group_043
-GSE256049,"RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 3.1, RNA-Seq)",2,ok,True,group_013
-GSE256061,RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 4),5,ok,True,group_013
-GSE256268,Transcriptomic Profiling of Plasma Extracellular Vesicles Enables Reliable Annotation of the Cancer-specific Transcriptome and Molecular Subtype (tumor tissues),42,ok,True,group_009
-GSE259422,Transcriptomic Profiling of Plasma Extracellular Vesicles Enables Reliable Annotation of the Cancer-specific Transcriptome and Molecular Subtype (plasma_cancer),156,ok,True,group_009
+GSE254832,Differential unfolded protein response regulation in KRAS silencing sensitive versus innately resistant colorectal cancer cells [HCT116],4,ok,True,group_056
+GSE254833,Differential unfolded protein response regulation in KRAS silencing sensitive versus innately resistant colorectal cancer cells [LS174T],4,ok,True,group_056
+GSE255129,Enterohemorrhagic Escherichia coli effector EspF triggers oxidative DNA lesions in intestinal epithelial cells,9,ok,True,group_031
+GSE256049,"RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 3.1, RNA-Seq)",2,ok,True,group_012
+GSE256061,RNA sequencing of tumors from mice fed diets excluding methionine/tryptophan/niacin (Part 4),5,ok,True,group_012
+GSE256268,Transcriptomic Profiling of Plasma Extracellular Vesicles Enables Reliable Annotation of the Cancer-specific Transcriptome and Molecular Subtype (tumor tissues),42,ok,True,group_011
 GSE262460,O-GlcNAcylation of NONO is Critical for Paraspeckle Component Assembly and Contributes to Tumorigenesis,6,ok,True,isolated
 GSE266220,RNA sequencing analysis of SW480 cells treated with Amuc_0904,6,ok,True,group_002
-GSE266892,A genome-wide screen for peroxisome regulators connects peroxisomes with Wnt signaling through RNF146 and tankyrase,18,ok,True,isolated
 GSE267868,Identification and Validation of Small Molecule Inhibitors Targeting FGFR through Molecular Docking-Based Screening,8,ok,True,isolated
