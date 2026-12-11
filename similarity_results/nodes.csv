@@ -8,7 +8,6 @@ GSE349730,Patient‑derived colorectal cancer models reveal LTBP2‑linked colla
 GSE349327,Metastasis-Related Transcriptional Profile in Colorectal Cancer,4,ok,True,isolated
 GSE346887,Transcriptome profiling of PAXX knockdown in HCT116 colorectal cancer cells,6,ok,True,isolated
 GSE315876,The GSEC-encoded polypeptide GESP drives colorectal cancer tumorigenesis via NPM1-c-Myc–mediated repression of NDRG1,6,ok,True,isolated
-GSE342462,Integrated transcriptomic and bioelectrical profiling of stem-like cellular states in a colorectal cancer using SdFFF and UHF-DEP,12,ok,True,isolated
 GSE312474,MODULATION OF VIRUS–TUMOR-STROMAL INTERACTIONS BY MINNELIDE ENHANCES SYSTEMIC DUAL TARGETED MEASLES VIROTHERAPY IN BRAF-MUTANT COLORECTAL CANCER,14,ok,True,isolated
 GSE341447,Effect of levofloxacin on apoptosis pathways in SW48 colorectal cancer cells,6,ok,True,isolated
 GSE332607,SETD8-mediated mono-methylation of YAP at K76 promotes K48-linked polyubiquitination and degradation to suppress colorectal cancer​​,6,ok,True,isolated
@@ -226,7 +225,6 @@ GSE99794,Activation of the p53 transcriptional program sensitizes cancer cells t
 GSE100063,"RNA-seq reveals abundant circRNA, lncRNA and mRNA in blood exosomes of patients with colorectal carcinoma",12,ok,True,isolated
 GSE100785,RNA-Seq on the effect of VitaminD on colonic and tumor organoids,24,ok,True,isolated
 GSE101588,A Low-cost Multiplex Biomarker Assay Stratifies Colorectal Cancer Patient Samples into Clinically-relevant Subtypes: Singapore Cohort RNA-seq,17,ok,True,isolated
-GSE102635,MTA1 interacts with primary RNAs to regulate expression and AS by protein dependent manner [RNA],6,ok,True,group_027
 GSE102923,Modulation of gene transcription and epigenetics of colon carcinoma cells by bacterial membrane vesicles,9,ok,True,isolated
 GSE104016,RNA-Seq analysis of HCT-116 colon cancer cells upon lysophosphatidic acid treatment,2,ok,True,isolated
 GSE104103,SOX9 has distinct regulatory roles in alternative splicing and transcription,13,ok,True,group_001
@@ -272,7 +270,6 @@ GSE122761,Acetylation of spliceosome protein PHF5A modulates stress responses an
 GSE123416,RNA-seq of human colorectal cancer cells in presence and absence of ZEB1,12,ok,True,isolated
 GSE123734,Functional dissection of MIEN1 trans-regulation provides new evidence for colorectal cancer genome editing-based therapeutics,8,ok,True,isolated
 GSE123807,Combined MEKi (GDC-0973) and WNT (G007-LK) treatment in APC and KRAS mutant HCT-15 cell line,12,ok,True,isolated
-GSE123957,RNA-binding chromatin modifier MTA1 regulates mitotic transition and tumorigenesis by orchestrating mitotic mRNA processing [Non-synchronized RNA-seq],6,ok,True,isolated
 GSE124526,A recurrently amplified long noncoding RNA in colorectal cancer regulates p53 protein stability through GRWD1/RPL11/MDM2 axis [RNA-seq],6,ok,True,group_030
 GSE124993,Genome-wide profiling of mutant p53 unveils a subset of lncRNAs correlated with colorectal cancer stemness maintenance [RNA-seq],6,ok,True,isolated
 GSE125247,Compare of gene expression between p16INK4A positive and negative Colon cancer [2017HC070],2,ok,True,group_006
@@ -363,7 +360,7 @@ GSE152258,Non-canonical immune response to inhibition of DNA methylation via sta
 GSE152395,Predicting Impact of Myeloid Cells on T Cells Effector Function from Spatial Organization of TiME in CRC,74,ok,True,isolated
 GSE152430,Next generation sequencing of FFPE human colon cancer samples for validation of ColoType consensus molecular subtype (CMS) assay,49,ok,True,group_011
 GSE153492,A novel class of CLK inhibitors that targets SRSF10 and promote p53-mediated cytotoxicity on human colorectal cancer cells,3,ok,True,isolated
-GSE153642,CBFβ promotes colorectal tumor growth and metastasis in a RUNX2-dependent manner (RNA-seq),4,ok,True,group_027
+GSE153642,CBFβ promotes colorectal tumor growth and metastasis in a RUNX2-dependent manner (RNA-seq),4,ok,True,isolated
 GSE154429,Endogenous miRNA-200b/c activity and regulation explored by a functional dual fluorescence reporter,8,ok,True,isolated
 GSE154927,Phenotypic plasticity underlies local invasion and distant metastasis in colon cancer (Bulk RNA-Seq),16,ok,True,isolated
 GSE155354,p53 wild-type colorectal cancer cells that express a fetal gene signature are associated with metastasis and poor prognosis,14,ok,True,isolated
