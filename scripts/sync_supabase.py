@@ -22,12 +22,13 @@ STUDY_COLUMNS = (
     'geo_overall_design', 'geo_species', 'count_status', 'count_terms', 'count_evidence',
     'seq_type', 'contain_treatment', 'contain_cell_lines', 'sample_types',
     'same_condition', 'comparisons', 'treatment_type', 'study_category',
+    'conditions', 'n_of_conditions',
 )
 SAMPLE_COLUMNS = (
     'gsm', 'gse_ids', 'queried_gse_ids', 'title', 'characteristics', 'organism',
     'source_name', 'library_strategy', 'platform_id', 'instrument_model', 'description',
     'data_processing', 'submission_date', 'library_source', 'library_selection', 'molecule',
-    'sample_class', 'cohort_group', 'biosample', 'biological_material',
+    'sample_class', 'cohort_group', 'biosample', 'biological_material', 'condition',
 )
 TABLES = {'studies': STUDY_COLUMNS, 'samples': SAMPLE_COLUMNS}
 MEMBERSHIP_COLUMNS = {'gse_ids', 'queried_gse_ids'}
@@ -60,7 +61,18 @@ def load_snapshot(snapshot):
                 raise ValueError('Snapshot failed SQLite integrity check.')
             rows = {table: read_table(db, table, columns) for table, columns in TABLES.items()}
     study_ids = {row[0] for row in rows['studies']}
+    study_conditions = {}
+    for row in rows['studies']:
+        raw = row[STUDY_COLUMNS.index('conditions')]
+        n = row[STUDY_COLUMNS.index('n_of_conditions')]
+        labels = json.loads(raw) if raw else []
+        if (not isinstance(labels, list) or any(not isinstance(v, str) or not v for v in labels)
+                or len(set(labels)) != len(labels) or (str(len(labels)) != n if labels else n not in ('', '0'))):
+            raise ValueError(f'Invalid condition list in {row[0]}.')
+        study_conditions[row[0]] = set(labels)
     roster = Counter()
+    assignments = Counter()
+    assigned_labels = {gse: set() for gse in study_ids}
     converted = []
     for row in rows['samples']:
         values = list(row)
@@ -76,11 +88,24 @@ def load_snapshot(snapshot):
         queried = values[SAMPLE_COLUMNS.index('queried_gse_ids')]
         if not set(queried) <= set(gse_ids):
             raise ValueError(f'Invalid queried memberships in {row[0]}.')
+        condition = values[SAMPLE_COLUMNS.index('condition')]
+        if condition:
+            mapping = {gse_ids[0]: condition} if len(gse_ids) == 1 else json.loads(condition)
+            if (not isinstance(mapping, dict) or not set(mapping) <= set(gse_ids)
+                    or any(not isinstance(label, str) or label not in study_conditions[gse]
+                           for gse, label in mapping.items())):
+                raise ValueError(f'Invalid study condition assignment in {row[0]}.')
+            for gse, label in mapping.items():
+                assignments[gse] += 1
+                assigned_labels[gse].add(label)
         roster.update(gse_ids)
         converted.append(tuple(values))
     for row in rows['studies']:
         if int(row[STUDY_COLUMNS.index('sample_count')]) != roster[row[0]] or not roster[row[0]]:
             raise ValueError(f'Snapshot sample roster disagrees with {row[0]} sample_count.')
+        gse = row[0]
+        if assignments[gse] == roster[gse] and assigned_labels[gse] != study_conditions[gse]:
+            raise ValueError(f'Sample assignments do not represent all study conditions in {gse}.')
     rows['samples'] = converted
     return digest, rows
 

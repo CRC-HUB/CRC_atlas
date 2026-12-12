@@ -38,7 +38,7 @@ SAMPLE_COLUMNS = {
     'sample_class': 'sample_class',
     'cohort_group': 'cohort_group',
 }
-SAMPLE_ANNOTATIONS = ('biosample', 'biological_material', 'seq_type')
+SAMPLE_ANNOTATIONS = ('biosample', 'biological_material', 'seq_type', 'condition')
 
 
 def open_geo_db():

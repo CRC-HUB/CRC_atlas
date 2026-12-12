@@ -5,7 +5,7 @@ import sqlite3
 import tempfile
 import unittest
 
-from sync_supabase import load_snapshot, SNAPSHOT
+from sync_supabase import load_snapshot, SNAPSHOT, SAMPLE_COLUMNS
 
 
 class SnapshotTests(unittest.TestCase):
@@ -14,6 +14,21 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(len(digest), 64)
         self.assertGreater(len(rows['studies']), 0)
         self.assertGreater(len(rows['samples']), 0)
+        self.assertTrue(all(row[SAMPLE_COLUMNS.index('condition')] for row in rows['samples']))
+
+    def test_rejects_condition_outside_study_labels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            altered = Path(directory) / 'bad_condition.sqlite.gz'
+            db = sqlite3.connect(':memory:')
+            db.deserialize(gzip.decompress(SNAPSHOT.read_bytes()))
+            try:
+                db.execute("UPDATE samples SET condition='not a study condition' WHERE gsm=(SELECT min(gsm) FROM samples)")
+                db.commit()
+                altered.write_bytes(gzip.compress(db.serialize()))
+            finally:
+                db.close()
+            with self.assertRaisesRegex(ValueError, 'Invalid study condition assignment'):
+                load_snapshot(altered)
 
     def test_rejects_incomplete_roster(self):
         with tempfile.TemporaryDirectory() as directory:
