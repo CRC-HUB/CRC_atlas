@@ -1,0 +1,71 @@
+snapshot: sqlite_snapshots/geo_studies_and_samples.sqlite.gz
+counts: input_data/GEO_count_files
+sra: input_data/pilot_sra
+output: output/pilot_cohort
+expected_genes: 39376
+min_count: 10
+min_samples: 10
+fdr: 0.05
+# All samples with both a matching condition and a matrix column are retained
+# unless pairs_only is true. Expected counts are checks, never selection quotas.
+studies:
+  GSE196006:
+    Tumor: [Tumor]
+    Normal: [Adjacent normal colon]
+    patient_field: characteristics
+    pattern: 'patient id: ([\d.]+)'
+    expected: [21, 21]
+  GSE223119:
+    Tumor: [Colorectal carcinoma]
+    Normal: [Adjacent para-carcinoma tissue]
+    patient_field: characteristics
+    pattern: 'tissue pair: .*?tissue [CP](\d+)$'
+    expected: [20, 20]
+  GSE137327:
+    Tumor: [Primary colon cancer]
+    Normal: [Adjacent non-cancerous colon tissue]
+    pattern: 'No\.(\d+)$'
+    expected: [9, 9]
+  GSE136630:
+    Tumor: [Colorectal tumor]
+    Normal: [Adjacent normal colon]
+    patient_field: characteristics
+    pattern: 'patient: (COAD-\d+)'
+    expected: [7, 5]
+  GSE128969:
+    Tumor: [Rectal adenocarcinoma tissue]
+    Normal: [Adjacent normal tissue]
+    pattern: '^(\d+)(?:CA|PA)$'
+    expected: [3, 3]
+  GSE146009:
+    Tumor: [African American tumor, Caucasian tumor]
+    Normal: [African American adjacent non-tumor, Caucasian adjacent non-tumor]
+    patient_field: characteristics
+    pattern: 'individual: ([^,]+)'
+    expected: [33, 32]
+  GSE180440:
+    Tumor: [Colon cancer]
+    Normal: [Matched normal colon]
+    pattern: ': (\d+) (?:tumor|normal)$'
+    pairs_only: true
+    expected: [37, 37]
+  GSE156451:
+    Tumor: [Tumor]
+    Normal: [Native tissue]
+    pattern: '^[TN](\d+)-RNA$'
+    pairs_only: true
+    expected: [47, 47]
+  GSE50760:
+    Tumor: [primary colorectal cancer]
+    Normal: [normal colon]
+    exclude: [liver metastasis]
+    pattern: '(AMC_\d+)-[12]$'
+    pairs_only: true
+    expected: [18, 18]
+  GSE95132:
+    Tumor: [Primary tumor]
+    Normal: [Adjacent normal colon]
+    exclude: [Normal colonic crypt, Aberrant crypt foci]
+    pattern: 'patient #(\d+)$'
+    pairs_only: true
+    expected: [10, 10]

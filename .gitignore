@@ -8,6 +8,8 @@
 /app/dist/
 /geo_sample_metadata_by_gse.csv
 /output/geo_count_evidence_*.csv
+/output/pilot_cohort/
+/scripts/cohort_integration/__pycache__/
 /*.checkpoint.sqlite
 /CRC_GEO_Download_Report.docx
 ~$*
