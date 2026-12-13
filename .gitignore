@@ -9,7 +9,9 @@
 /geo_sample_metadata_by_gse.csv
 /output/geo_count_evidence_*.csv
 /output/pilot_cohort/
-/scripts/cohort_integration/__pycache__/
+/output/pilot_cohort_comparison/
+/scripts/cohort_integration/
+/config/pilot_cohort.yaml
 /*.checkpoint.sqlite
 /CRC_GEO_Download_Report.docx
 ~$*
